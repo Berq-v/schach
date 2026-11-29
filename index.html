@@ -890,6 +890,45 @@ details.sumt[open] .sh{margin-top:8px}
 .pfsrv{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .pfline{display:flex;align-items:center;justify-content:space-between;gap:10px}.pfline span{font-size:13px;font-weight:800;color:var(--mute)}.pfline b{font:900 18px ui-monospace,Menlo,Consolas,monospace;color:var(--acc);letter-spacing:.05em}
 .pfsrv details{margin-top:10px}.pfsrv summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--mute)}.pfsrv details p{font-size:12px;color:var(--mute);margin:6px 0 0}
+
+/* Konto */
+.acc{display:flex;gap:14px;align-items:center}
+.acc-ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.acc-ic svg{width:28px;height:28px}
+.acc-ic.err{background:rgba(229,72,77,.14);color:#ff8a8d}
+.acc-t{min-width:0;display:flex;flex-direction:column;gap:3px}
+.acc-t b{font-size:16px;font-weight:900;overflow:hidden;text-overflow:ellipsis}
+.acc-t span{font-size:13px;font-weight:700;color:var(--mute);line-height:1.35}
+.acc-st{display:flex;align-items:center;gap:7px}
+.acc-st.on{color:var(--acc)!important}.acc-st.err{color:#ff8a8d!important}
+.acc-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acc-b .btn{flex:1 1 140px}
+.acc-b .btn.sure{background:#e5484d;color:#fff}
+.acc-hint{margin:12px 0 0;font-size:13px;font-weight:700;color:var(--mute)}
+.acc-spin{flex:none;width:13px;height:13px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:acSpin .8s linear infinite;display:inline-block}
+@keyframes acSpin{to{transform:rotate(360deg)}}
+.acpop{z-index:190}
+.acbox{position:relative;width:min(430px,100%)}
+.acwk svg{width:32px;height:32px}
+.acx{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:var(--ctl);color:var(--mute);font:900 15px Nunito,system-ui,sans-serif;cursor:pointer}
+.acx:hover{color:var(--ink)}
+.acseg{margin:4px 0 16px}
+.acbox h2{font-size:22px}
+.acbox>p{margin-bottom:14px}
+.acf{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.acf>span:first-child{font-size:13px;font-weight:800;color:var(--mute)}
+.acin{position:relative;display:flex}
+.acin input{flex:1;min-width:0;height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font:800 16px Nunito,system-ui,sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
+.acin input[type=password]{padding-right:50px;letter-spacing:.08em}
+.acin input:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.aceye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:10px;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center}
+.aceye svg{width:20px;height:20px}.aceye.on{color:var(--acc)}
+.acgo{width:100%;margin-top:6px}
+.acgo:disabled{opacity:.6;cursor:wait}
+.acwait{display:flex;align-items:center;gap:9px;margin:4px 0 8px;font-size:13px;font-weight:800;color:var(--acc)}
+.acwait[hidden],.onlerr[hidden]{display:none}
+.acnote{margin:12px 0 0;font-size:12px;font-weight:700;color:var(--mute);text-align:center}
+.whave{margin:14px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--mute)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -995,6 +1034,7 @@ details.sumt[open] .sh{margin-top:8px}
     <div class="dgrid">
       <div class="dprev"><div class="mini" id="prevBoard" aria-hidden="true"></div></div>
       <div>
+        <div class="dsec"><h3>Konto</h3><div id="acctSec"></div></div>
         <div class="dsec"><h3>Profil</h3><div id="profSec"></div></div>
         <div class="dsec"><h3>App-Farbe</h3><div id="swAccent"></div></div>
         <div class="dsec"><h3>Brett</h3><div class="sw-grid" id="swBoards"></div></div>
@@ -1857,7 +1897,7 @@ function bestMove(st,opt){return FE.think(st,opt)}
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{const j=JSON.stringify(v);if(localStorage.getItem(k)===j)return;localStorage.setItem(k,j);if(window.__syncTouch)window.__syncTouch(k)}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ================= Sprüche der Gegner ================= */
 const LINES={
@@ -3220,7 +3260,7 @@ function openBotSheet(id){
 }
 const closeSheet=()=>$('#sheet').classList.remove('on');
 function renderDesign(){
-  renderProfileSec();
+  renderAcct();renderProfileSec();
   const prev=parseB('r...k..r'+'pp...ppp'+'..n.b...'+'...qp...'+'.B..P...'+'..N..N..'+'PP...PPP'+'..RQ.RK.');
   $('#prevBoard').innerHTML=miniHTML(prev,[19,27]);
   $('#prevBoard').classList.toggle('nocoords',!CFG.coords);
@@ -3450,11 +3490,12 @@ function showWelcome(){
   if(PROF)return;
   PROF={name:'',av:{t:'em',e:PAV[0][0],c:PAV[0][1]},_tmp:1};
   const ov=document.createElement('div');ov.className='welcome';ov.innerHTML='<div class="wbox"><div class="wk">♞</div><h2>Willkommen bei Schach!</h2><p>Wie sollen dich deine Gegner nennen? Such dir auch ein Profilbild aus. Das sieht auch dein Freund, wenn ihr online spielt.</p><div id="pfWel"></div>'+
-    '<div class="wbtns"><button class="btn" data-w="skip">Später</button><button class="btn pri" data-w="go">Los geht’s</button></div></div>';
+    '<div class="wbtns"><button class="btn" data-w="skip">Später</button><button class="btn pri" data-w="go">Los geht’s</button></div>'+(serverUrl()?'<p class="whave">Schon ein Konto? <button class="lnk" data-w="login">Hier anmelden</button></p>':'')+'</div>';
   document.body.appendChild(ov);
   const draw=()=>{const old=$('#pfW .pfname'),v=old?old.value:'';$('#pfWel').innerHTML=profEditor('pfW');$('#pfW .pfname').value=v;bindProfEditor($('#pfW'),full=>{if(full)draw()})};
   draw();
   ov.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;
+    if(b.dataset.w==='login'){PROF=null;ov.classList.add('out');setTimeout(()=>ov.remove(),300);acctOpen('login');return}
     const n=$('#pfW .pfname').value.trim();
     if(b.dataset.w==='go'&&!n){const i=$('#pfW .pfname');i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');i.focus();return}
     PROF.name=(n||'Spieler').slice(0,18);delete PROF._tmp;saveProf();
@@ -3577,7 +3618,7 @@ function rlMsg(m){
       RL.inv={from,gid:String(d.gid||''),tc:/^\d+(,\d+)?$/.test(String(d.tc))?String(d.tc):'0',col:d.col==='b'?'b':'w',name:pr?pr.name:(f?f.name:'Spieler'),av:pr?pr.av:(f?f.av:null),t:Date.now()};
       showInvite();break}
     case 'cancel':if(RL.inv&&RL.inv.gid===d.gid){RL.inv=null;showInvite()}break;
-    case 'acc':if(RL.out&&RL.out.gid===d.gid&&RL.out.to===from){const o=RL.out;RL.out=null;clearTimeout(o.tm);upd(d.prof);startRelayGame(from,o.gid,o.myCol,o.tc,'host',d.prof)}break;
+    case 'acc':if(RL.out&&RL.out.gid===d.gid&&RL.out.to===from){const o=RL.out;RL.out=null;clearTimeout(o.tm);upd(d.prof);startRelayGame(from,o.gid,o.myCol,o.tc,'host',d.prof);rlSend(from,{k:'cancel',gid:o.gid})}break;
     case 'dec':if(RL.out&&RL.out.gid===d.gid){outFail(d.busy?'spielt gerade eine andere Partie':'hat abgelehnt')}break;
     case 'g':if(ONL.tx&&ONL.gid===d.gid&&ONL.peerId===from&&d.m&&typeof d.m==='object'){
       if(d.m.t==='resync'){const last=S&&S.moves[S.moves.length-1];if(last&&last.c===HC&&d.m.ply===S.moves.length-1)ONL.tx({t:'mv',from:last.from,to:last.to,promo:null,ply:S.moves.length,clk:S.clock?S.clock[HC]:null});break}
@@ -4205,7 +4246,7 @@ const TRACKS=[{id:'live',n:'Live-Musik',d:'Endlos erzeugt · ruhig & geheimnisvo
   {id:'arch',n:'Archaeology',src:'music/archaeology.mp3',ok:null}];
 const TRN=store.get('schach-trn',{});TRACKS.forEach(t=>{if(TRN[t.id])t.n=TRN[t.id]});
 let PL=store.get('schach-pl',[]);if(!Array.isArray(PL))PL=[];
-function savePL(){try{localStorage.setItem('schach-pl',JSON.stringify(PL));return true}catch(e){mpToast('Speicher ist voll – nimm ein kleineres Bild');return false}}
+function savePL(){try{localStorage.setItem('schach-pl',JSON.stringify(PL));if(window.__syncTouch)window.__syncTouch('schach-pl');return true}catch(e){mpToast('Speicher ist voll – nimm ein kleineres Bild');return false}}
 const plOf=id=>PL.find(p=>p.id===id);
 const fmtDur=s=>s&&isFinite(s)?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):'';
 const AU=new Audio();AU.preload='auto';let auFade=null,auCur=null;
@@ -4271,7 +4312,7 @@ const avail=t=>!!t&&t.ok!==false;
 function queue(){const p=CFG.pl&&plOf(CFG.pl);if(p){const L=p.tracks.map(trackOf).filter(avail);if(L.length)return L}return TRACKS.filter(avail)}
 function fadeTo(v,ms,done){clearInterval(auFade);const v0=AU.volume,t0=performance.now();
   auFade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);AU.volume=Math.max(0,Math.min(1,v0+(v-v0)*k));if(k>=1){clearInterval(auFade);done&&done()}},40)}
-function playFile(t){auCur=t;AU.loop=!!CFG.mloop;if(AU.dataset.id!==t.id){AU.src=t.src;AU.dataset.id=t.id}AU.volume=0;
+function playFile(t){if(t.remote&&!t.src){auCur=t;mpToast('Lade „'+t.n+'“ …');acctFetchSong(t).then(()=>{if(auCur===t&&MUSIC.on&&t.src){auCur=null;playFile(t)}},()=>{if(auCur===t)mpToast('Titel konnte nicht geladen werden')});return}auCur=t;AU.loop=!!CFG.mloop;if(AU.dataset.id!==t.id){AU.src=t.src;AU.dataset.id=t.id}AU.volume=0;
   const p=AU.play();if(p&&p.catch)p.catch(()=>{});fadeTo(CFG.mvol,1500)}
 AU.addEventListener('ended',()=>{if(!MUSIC.on)return;const L=queue().filter(t=>!t.live);if(!L.length)return;
   let nx;if(CFG.mshuf&&L.length>1){do nx=L[Math.floor(Math.random()*L.length)];while(nx===auCur)}else{const k=L.indexOf(auCur);nx=L[(k+1)%L.length]}
@@ -4321,7 +4362,7 @@ async function addFiles(files,toPl){
     if(!dur){mpToast('„'+f.name+'“ ließ sich nicht abspielen');continue}
     const ts=Date.now(),nt={id,n:nm,user:1,ok:true,dur,ts,blob:f,src,fresh:1};TRACKS.push(nt);artFor(nt);n++;
     if(toPl){const p=plOf(toPl);if(p&&!p.tracks.includes(id))p.tracks.push(id)}
-    try{await MDB.put({id,n:nm,dur,ts,blob:f})}catch(err){}
+    try{await MDB.put({id,n:nm,dur,ts,blob:f});acctSongAdded(id)}catch(err){}
   }
   if(toPl)savePL();
   if(n)mpToast(n===1?'Titel hinzugefügt':n+' Titel hinzugefügt');
@@ -4329,7 +4370,7 @@ async function addFiles(files,toPl){
 }
 async function renameTrack(t,v){
   v=String(v||'').trim().slice(0,60);if(!v||v===t.n)return;t.n=v;
-  if(t.user){try{await MDB.put({id:t.id,n:v,dur:t.dur,ts:t.ts||Date.now(),blob:t.blob})}catch(e){}}
+  if(t.user){try{if(t.blob)await MDB.put({id:t.id,n:v,dur:t.dur,ts:t.ts||Date.now(),blob:t.blob})}catch(e){}acctSongRenamed(t.id,v)}
   else{TRN[t.id]=v;store.set('schach-trn',TRN)}
   updPop(true);
 }
@@ -4338,6 +4379,7 @@ async function deleteTrack(id){const i=TRACKS.findIndex(t=>t.id===id);if(i<0)ret
   try{URL.revokeObjectURL(TRACKS[i].src)}catch(_){}TRACKS.splice(i,1);
   PL.forEach(p=>{p.tracks=p.tracks.filter(x=>x!==id)});savePL();
   try{await MDB.del(id)}catch(_){}
+  acctSongDeleted(id);
   mpToast('Titel gelöscht');mpRefresh()}
 function newPlaylist(){const p={id:'p'+Date.now().toString(36),name:'Neue Playlist',cover:null,tracks:[],hue:Math.round(Math.random()*50-25)};PL.push(p);savePL();return p}
 function coverFromFile(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();
@@ -4752,8 +4794,280 @@ show((location.hash||'#home').slice(1));
   sp.addEventListener('pointerdown',end,{once:true});setTimeout(end,matchMedia('(prefers-reduced-motion: reduce)').matches?300:1900)}}
 setTimeout(pregen,800);
 try{document.fonts.load("100px 'Noto Sans Symbols 2'",'♚♛♜♝♞♟').then(()=>{measure();({home:renderHome,bots:renderBots,quiz:renderQuiz,design:renderDesign,game:render}[curView]||(()=>{}))()}).catch(()=>{})}catch(e){}
+/* ================= Konto: Anmelden mit Benutzername + Passwort, alles auf allen Geräten ================= */
+const SYNC_KEYS=['schach-cfg','schach-profile','schach-friends','schach-history','schach-pl','schach-trn','schach-prog','schach-custom','schach-tc-local','schach-tc-online'];
+const UNION_KEYS={'schach-history':1,'schach-friends':1,'schach-pl':1};
+let ACCT=store.get('schach-acct',null);if(!ACCT||!ACCT.u||!ACCT.tok)ACCT=null;
+const SY={st:ACCT?'idle':'off',last:0,meta:null,pushT:null,busy:false,again:false,up:0,dl:0,upQ:[],dlQ:[],upRun:false,dlRun:false,dlP:{},remote:null,applying:false,err:''};
+function syMeta(){if(!SY.meta){try{SY.meta=JSON.parse(localStorage.getItem('schach-sync')||'null')}catch(e){}if(!SY.meta||typeof SY.meta!=='object')SY.meta={};SY.meta.t=SY.meta.t||{};SY.meta.d=SY.meta.d||{}}return SY.meta}
+function sySaveMeta(){try{localStorage.setItem('schach-sync',JSON.stringify(syMeta()))}catch(e){}}
+// wird von store.set aufgerufen, wenn sich ein gespeicherter Wert wirklich geändert hat
+window.__syncTouch=k=>{if(!ACCT||SY.applying||!SYNC_KEYS.includes(k))return;const m=syMeta();m.t[k]=Date.now();m.d[k]=1;sySaveMeta();acctPushSoon()};
+const lsGet=k=>{try{const v=localStorage.getItem(k);return v==null?undefined:JSON.parse(v)}catch(e){return undefined}};
+
+async function acApi(method,path,body,opt){
+  opt=opt||{};const base=serverUrl();if(!base)throw{msg:'Es ist kein Online-Server eingestellt.'};
+  const h={};if(ACCT&&ACCT.tok&&!opt.noAuth)h.Authorization='Bearer '+ACCT.tok;
+  let b;if(body instanceof Blob){b=body;h['Content-Type']=/^audio\//.test(body.type)?body.type:'audio/mpeg'}else if(body!==undefined){b=JSON.stringify(body);h['Content-Type']='application/json'}
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),opt.timeout||90000);
+  try{
+    const r=await fetch(base+path,{method,headers:h,body:b,signal:ctl.signal,cache:'no-store',keepalive:!!opt.keep});
+    if(opt.blob&&r.ok)return await r.blob();
+    let j={};try{j=await r.json()}catch(e){}
+    if(!r.ok){if(r.status===401&&ACCT&&!opt.noAuth)acctAuthLost();throw{status:r.status,err:j.err,msg:j.msg||('Der Server meldet Fehler '+r.status+'.')}}
+    return j;
+  }catch(e){if(e&&e.name==='AbortError')throw{msg:'Der Server antwortet nicht. Versuch es gleich nochmal.'};if(e&&e.msg)throw e;throw{msg:'Keine Verbindung zum Server. Bist du online?'}}
+  finally{clearTimeout(to)}
+}
+function acctAuthLost(){if(!ACCT)return;SY.st='auth';renderAcct()}
+
+// Werte direkt in der laufenden App übernehmen (ohne neu zu laden)
+const SY_APPLY={
+  'schach-cfg':v=>{if(!v||typeof v!=='object')return;Object.assign(CFG,v);applyCfg();if(curView==='design')renderDesign()},
+  'schach-profile':v=>{const old=PROF&&PROF.fid;PROF=v&&typeof v==='object'?v:PROF;renderHomeHi();if(curView==='design')renderProfileSec();
+    if(PROF&&PROF.fid&&PROF.fid!==old){try{if(RL.ws)RL.ws.close()}catch(e){}RL.ws=null;RL.ok=false;RL.on.clear();if(serverUrl())rlConnect()}else if(RL.ok)for(const id of RL.on)rlHelloTo(id)},
+  'schach-friends':v=>{RL.friends=Array.isArray(v)?v:[];rlWatch();renderFriends()},
+  'schach-history':v=>{HIST=Array.isArray(v)?v:[];if(curView==='home')renderHome()},
+  'schach-pl':v=>{PL=Array.isArray(v)?v:[];mpRefresh()},
+  'schach-trn':v=>{if(!v||typeof v!=='object')return;Object.assign(TRN,v);TRACKS.forEach(t=>{if(!t.user&&TRN[t.id])t.n=TRN[t.id]});mpRefresh()},
+  'schach-prog':v=>{if(!v||typeof v!=='object')return;PROG=v;PROG.wins=PROG.wins||{};PROG.streak=PROG.streak||0;if(curView==='home')renderHome()},
+  'schach-custom':v=>{if(v&&typeof v==='object')custom=v},
+  'schach-tc-local':v=>{if(typeof v==='string')tcLocal=v},
+  'schach-tc-online':v=>{if(typeof v==='string')ONL.tc=v}
+};
+function syApply(k,v,live){
+  SY.applying=true;
+  try{if(v===undefined)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));if(live&&SY_APPLY[k])SY_APPLY[k](v)}catch(e){console.warn('sync',k,e)}
+  SY.applying=false;
+}
+// Listen mit id zusammenführen (Partien, Freunde, Playlists)
+function syUnion(k,a,b){
+  a=Array.isArray(a)?a:[];b=Array.isArray(b)?b:[];const seen=new Set(),out=[];
+  for(const x of a.concat(b)){const id=x&&x.id;if(!id||seen.has(id))continue;seen.add(id);out.push(x)}
+  if(k==='schach-history'){out.sort((x,y)=>(y.t||0)-(x.t||0));return out.slice(0,20)}
+  return out;
 }
 
+// Daten holen und abgleichen. mode 'login': was im Konto ist, gewinnt (Listen werden zusammengeführt)
+async function acctSync(mode){
+  if(!ACCT)return;
+  if(SY.busy){SY.again=true;return}
+  SY.busy=true;SY.st='sync';const t0=Date.now();const wk=setTimeout(()=>{if(SY.busy){SY.st='wake';renderAcct()}},4500);renderAcct();
+  try{
+    const R=await acApi('GET','/api/data');
+    SY.remote=R;const m=syMeta(),push={};let changed=false;
+    for(const k of SYNC_KEYS){
+      const r=R.keys&&R.keys[k],lv=lsGet(k),lt=m.t[k]||0;
+      if(mode==='login'){
+        if(r&&UNION_KEYS[k]&&lv!==undefined){const u=syUnion(k,r.v,lv);syApply(k,u,false);m.t[k]=Date.now();push[k]={v:u,t:m.t[k]}}
+        else if(r){syApply(k,r.v,false);m.t[k]=r.t;delete m.d[k]}
+        else if(lv!==undefined){m.t[k]=Date.now();push[k]={v:lv,t:m.t[k]}}
+        continue;
+      }
+      if(r&&r.t>lt&&!m.d[k]){syApply(k,r.v,true);m.t[k]=r.t;changed=true}
+      else if(r&&r.t>lt&&m.d[k]&&UNION_KEYS[k]){const u=syUnion(k,lv,r.v);syApply(k,u,true);m.t[k]=Date.now();push[k]={v:u,t:m.t[k]};changed=true}
+      else if(lv!==undefined&&(!r||lt>r.t||m.d[k]))push[k]={v:lv,t:lt||Date.now()};
+    }
+    sySaveMeta();
+    if(Object.keys(push).length)await syPost(push);
+    await sySongs(R,mode);
+    SY.st='ok';SY.last=Date.now();SY.err='';
+    if(changed&&mode!=='login')friendToast('Daten vom anderen Gerät geladen ✓');
+  }catch(e){if(SY.st!=='auth'){SY.st='err';SY.err=e&&e.msg||''}}
+  finally{clearTimeout(wk);SY.busy=false;renderAcct();if(SY.again){SY.again=false;setTimeout(()=>acctSync(),300)}}
+}
+async function syPost(keys,keep){
+  const r=await acApi('POST','/api/data',{keys},{keep});
+  const m=syMeta();
+  for(const k of Object.keys(keys))if(m.t[k]===keys[k].t)delete m.d[k];
+  for(const [k,e] of Object.entries(r.keys||{}))if(SYNC_KEYS.includes(k)){syApply(k,e.v,true);m.t[k]=e.t;delete m.d[k]}
+  sySaveMeta();
+}
+function acctPushSoon(){clearTimeout(SY.pushT);SY.pushT=setTimeout(acctPush,2000)}
+async function acctPush(keep){
+  clearTimeout(SY.pushT);if(!ACCT||SY.st==='auth')return;
+  const m=syMeta(),keys={};
+  for(const k of Object.keys(m.d)){const v=lsGet(k);if(v!==undefined)keys[k]={v,t:m.t[k]||Date.now()};else delete m.d[k]}
+  if(!Object.keys(keys).length)return;
+  if(SY.busy){SY.again=true;return}
+  try{await syPost(keys,keep);if(SY.st!=='sync'&&SY.st!=='wake'){SY.st='ok';SY.last=Date.now()}}
+  catch(e){if(SY.st!=='auth'){SY.st='err';SY.err=e&&e.msg||'';clearTimeout(SY.pushT);SY.pushT=setTimeout(acctPush,30000)}}
+  renderAcct();
+}
+
+/* ---------- Lieder ---------- */
+async function sySongs(R,mode){
+  const rs=R.songs||{},dels=new Set(R.dels||[]);let L=[];try{L=await MDB.all()||[]}catch(e){}
+  const local=new Map(L.map(o=>[o.id,o]));
+  for(const o of L){
+    if(dels.has(o.id)&&!rs[o.id]){const i=TRACKS.findIndex(t=>t.id===o.id);if(i>=0){if(CFG.track===o.id&&MUSIC.on){musicStop();CFG.track='live';applyCfg()}TRACKS.splice(i,1)}try{await MDB.del(o.id)}catch(e){}continue}
+    if(!rs[o.id])syQueueUp(o.id);
+    else if(rs[o.id].n&&rs[o.id].n!==o.n){o.n=rs[o.id].n;try{await MDB.put(o)}catch(e){}const t=trackOf(o.id);if(t)t.n=o.n}
+  }
+  for(const [id,s] of Object.entries(rs)){
+    if(local.has(id))continue;
+    let t=trackOf(id);
+    if(!t){t={id,n:s.n||'Eigener Titel',user:1,ok:true,dur:s.dur,ts:s.ts,remote:1,src:null,blob:null};TRACKS.push(t)}
+    if(t.remote&&!SY.dlQ.includes(id))SY.dlQ.push(id);
+  }
+  // Titel, die es weder hier noch im Konto mehr gibt (z. B. woanders gelöscht und nie geladen)
+  for(let i=TRACKS.length-1;i>=0;i--){const t=TRACKS[i];if(t.remote&&!rs[t.id])TRACKS.splice(i,1)}
+  mpRefresh();syRunUp();syRunDl();
+}
+function syQueueUp(id){if(!ACCT||SY.upQ.includes(id))return;SY.upQ.push(id);syRunUp()}
+async function syRunUp(){
+  if(SY.upRun||!ACCT)return;SY.upRun=true;
+  while(SY.upQ.length&&ACCT){
+    SY.up=SY.upQ.length;renderAcct();const id=SY.upQ[0];
+    let o=null;try{o=(await MDB.all()||[]).find(x=>x.id===id)}catch(e){}
+    if(o&&o.blob){
+      try{await acApi('PUT','/api/song/'+encodeURIComponent(id)+'?n='+encodeURIComponent(o.n||'')+'&dur='+(+o.dur||0)+'&ts='+(+o.ts||0),o.blob,{timeout:300000});
+        if(SY.remote){SY.remote.songs=SY.remote.songs||{};SY.remote.songs[id]={n:o.n,dur:o.dur,ts:o.ts}}}
+      catch(e){if(e&&e.status===413){mpToast(e.msg||'Dein Konto ist voll');SY.upQ=[];break}if(e&&e.status===401)break;SY.upRun=false;SY.up=SY.upQ.length;renderAcct();setTimeout(syRunUp,60000);return}
+    }
+    SY.upQ.shift();
+  }
+  SY.upRun=false;SY.up=SY.upQ.length;renderAcct();
+}
+function acctFetchSong(t){
+  if(SY.dlP[t.id])return SY.dlP[t.id];
+  return SY.dlP[t.id]=(async()=>{
+    const blob=await acApi('GET','/api/song/'+encodeURIComponent(t.id),undefined,{blob:true,timeout:300000});
+    const b=blob.type?blob:new Blob([blob],{type:'audio/mpeg'});
+    try{await MDB.put({id:t.id,n:t.n,dur:t.dur,ts:t.ts||Date.now(),blob:b})}catch(e){}
+    t.blob=b;t.src=URL.createObjectURL(b);t.remote=0;t.art=undefined;artFor(t,b);
+    SY.dlQ=SY.dlQ.filter(x=>x!==t.id);mpRefresh();
+  })().finally(()=>{delete SY.dlP[t.id]});
+}
+async function syRunDl(){
+  if(SY.dlRun||!ACCT)return;SY.dlRun=true;
+  while(SY.dlQ.length&&ACCT){
+    SY.dl=SY.dlQ.length;renderAcct();const t=trackOf(SY.dlQ[0]);
+    if(!t||!t.remote){SY.dlQ.shift();continue}
+    try{await acctFetchSong(t)}catch(e){if(e&&e.status===404){SY.dlQ.shift();const i=TRACKS.indexOf(t);if(i>=0)TRACKS.splice(i,1);mpRefresh();continue}SY.dlRun=false;SY.dl=SY.dlQ.length;renderAcct();setTimeout(syRunDl,60000);return}
+  }
+  SY.dlRun=false;SY.dl=SY.dlQ.length;renderAcct();
+}
+function acctSongAdded(id){if(ACCT)syQueueUp(id)}
+function acctSongRenamed(id,n){if(ACCT&&SY.remote&&SY.remote.songs&&SY.remote.songs[id])acApi('PATCH','/api/song/'+encodeURIComponent(id),{n}).catch(()=>{})}
+function acctSongDeleted(id){if(!ACCT)return;SY.upQ=SY.upQ.filter(x=>x!==id);SY.dlQ=SY.dlQ.filter(x=>x!==id);acApi('DELETE','/api/song/'+encodeURIComponent(id)).catch(()=>{})}
+
+/* ---------- Anmelden / Registrieren / Abmelden ---------- */
+async function acctLogin(mode,u,p){
+  const r=await acApi('POST',mode==='reg'?'/api/register':'/api/login',{u,p},{noAuth:true});
+  ACCT={u:r.u,tok:r.tok};store.set('schach-acct',ACCT);SY.meta={t:{},d:{}};sySaveMeta();SY.st='idle';
+  if(mode==='reg'){const m=syMeta(),now=Date.now(),keys={};
+    for(const k of SYNC_KEYS){const v=lsGet(k);if(v!==undefined){m.t[k]=now;keys[k]={v,t:now}}}sySaveMeta();
+    if(Object.keys(keys).length)await syPost(keys);
+    await sySongs({songs:{},dels:[]},'reg');SY.st='ok';SY.last=Date.now();return 'reg'}
+  await acctSync('login');
+  if(SY.st==='err')throw{msg:SY.err||'Deine Daten konnten nicht geladen werden.'};
+  return 'login';
+}
+function acctLogout(){
+  ACCT=null;try{localStorage.removeItem('schach-acct');localStorage.removeItem('schach-sync')}catch(e){}
+  SY.meta=null;SY.st='off';SY.upQ=[];SY.dlQ=[];SY.remote=null;clearTimeout(SY.pushT);
+  for(let i=TRACKS.length-1;i>=0;i--)if(TRACKS[i].remote)TRACKS.splice(i,1);
+  mpRefresh();renderAcct();friendToast('Abgemeldet');
+}
+
+/* ---------- Oberfläche ---------- */
+const IC_CLOUD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.7 4.7 0 0 0 7 18.5z"/></svg>';
+const IC_CLOUDOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.7 4.7 0 0 0 7 18.5z"/><path d="M9.3 13.4l2 2 3.6-3.8"/></svg>';
+function agoTxt(t){const s=Math.round((Date.now()-t)/1000);return s<45?'gerade eben':s<3600?'vor '+Math.max(1,Math.round(s/60))+' Min.':'vor '+Math.round(s/3600)+' Std.'}
+function acctStatus(){
+  if(SY.st==='sync'||SY.st==='idle')return['wait','Synchronisiere …'];
+  if(SY.st==='wake')return['wait','Server wird geweckt … (bis zu 1 Minute)'];
+  if(SY.st==='err')return['err','Server gerade nicht erreichbar · wird später gespeichert'];
+  if(SY.st==='auth')return['err','Bitte melde dich neu an'];
+  const x=[];if(SY.up)x.push(SY.up+(SY.up>1?' Lieder werden':' Lied wird')+' hochgeladen');if(SY.dl)x.push(SY.dl+(SY.dl>1?' Lieder werden':' Lied wird')+' geladen');
+  return['on',x.length?x.join(' · ')+' …':'Alles gespeichert · '+agoTxt(SY.last||Date.now())];
+}
+function renderAcct(){
+  const el=$('#acctSec');if(!el)return;
+  if(!ACCT){
+    const can=!!serverUrl();
+    el.innerHTML='<div class="acc"><span class="acc-ic">'+IC_CLOUD+'</span><div class="acc-t"><b>Mit Konto auf allen Geräten</b><span>Farbe, Design, Musik, Playlists, Freunde, Partien und Fortschritt werden in deinem Konto gespeichert und auf jedem Gerät geladen.</span></div></div>'+
+      (can?'<div class="acc-b"><button class="btn" data-ac="login">Anmelden</button><button class="btn pri" data-ac="reg">Konto erstellen</button></div>'
+          :'<p class="acc-hint">Dafür braucht die App einen Online-Server. Trag ihn unten unter <b>Profil → Online-Server</b> ein (siehe Anleitung).</p>');
+    return;
+  }
+  const [c,txt]=acctStatus();
+  el.innerHTML='<div class="acc in"><span class="acc-ic '+c+'">'+(c==='on'?IC_CLOUDOK:IC_CLOUD)+'</span><div class="acc-t"><b>Angemeldet als '+esc(ACCT.u)+'</b><span class="acc-st '+c+'">'+(c==='wait'?'<i class="acc-spin"></i>':'')+esc(txt)+'</span></div></div>'+
+    '<div class="acc-b">'+(SY.st==='auth'?'<button class="btn pri" data-ac="relog">Neu anmelden</button>':'<button class="btn sm" data-ac="sync">Jetzt synchronisieren</button><button class="btn sm" data-ac="pw">Passwort ändern</button>')+'<button class="btn sm" data-ac="out">Abmelden</button></div>';
+}
+setInterval(()=>{if(ACCT&&curView==='design'&&SY.st==='ok'&&!document.hidden)renderAcct()},30000);
+
+function acctOpen(mode,pre){
+  let ov=$('#acctPop');if(ov)ov.remove();
+  ov=document.createElement('div');ov.id='acctPop';ov.className='welcome acpop';
+  const draw=()=>{
+    const reg=mode==='reg',pw=mode==='pw';
+    const title=pw?'Passwort ändern':reg?'Konto erstellen':'Willkommen zurück';
+    const sub=pw?'Gib dein altes und dein neues Passwort ein.':reg?'Wähle einen Benutzernamen und ein Passwort. Damit meldest du dich später auf jedem Gerät an.':'Melde dich an, dann lädt die App deine Farbe, dein Design, deine Lieder, Freunde und Partien.';
+    const fld=(id,lab,type,ac,ph,val)=>'<label class="acf"><span>'+lab+'</span><span class="acin"><input id="'+id+'" type="'+type+'" autocomplete="'+ac+'" placeholder="'+ph+'" spellcheck="false" autocapitalize="off"'+(val?' value="'+esc(val)+'"':'')+(id==='acU'?' maxlength="20"':' maxlength="200"')+'>'+(type==='password'?'<button type="button" class="aceye" data-eye="'+id+'" aria-label="Passwort zeigen">'+IC_EYE+'</button>':'')+'</span></label>';
+    ov.innerHTML='<form class="wbox acbox" novalidate><button type="button" class="acx" data-acx aria-label="Schließen">✕</button>'+
+      '<div class="wk acwk">'+(pw?IC_KEY:IC_CLOUD)+'</div>'+
+      (pw?'':'<div class="seg acseg"><button type="button" class="'+(!reg?'on':'')+'" data-am="login">Anmelden</button><button type="button" class="'+(reg?'on':'')+'" data-am="reg">Konto erstellen</button></div>')+
+      '<h2>'+title+'</h2><p>'+sub+'</p>'+
+      (pw?fld('acO','Altes Passwort','password','current-password','')+fld('acP','Neues Passwort','password','new-password','mindestens 6 Zeichen')+fld('acP2','Neues Passwort wiederholen','password','new-password','')
+         :fld('acU','Benutzername','text','username','z. B. max_2010',pre||(ACCT&&ACCT.u)||'')+fld('acP','Passwort','password',reg?'new-password':'current-password',reg?'mindestens 6 Zeichen':'')+(reg?fld('acP2','Passwort wiederholen','password','new-password',''):''))+
+      '<div class="onlerr" id="acErr" hidden></div><div class="acwait" id="acWait" hidden><i class="acc-spin"></i><span>Verbinde …</span></div>'+
+      '<button type="submit" class="btn pri acgo">'+(pw?'Passwort speichern':reg?'Konto erstellen':'Anmelden')+'</button>'+
+      (reg||pw?'<p class="acnote">Merk dir dein Passwort gut. Es kann nicht zurückgesetzt werden.</p>':'')+'</form>';
+    const f=ov.querySelector('form');f.onsubmit=e=>{e.preventDefault();submit()};
+    setTimeout(()=>{const i=ov.querySelector(pw?'#acO':(pre||ACCT)&&!reg?'#acP':'#acU');if(i&&matchMedia('(hover:hover)').matches)i.focus()},380);
+  };
+  const err=t=>{const e=$('#acErr');if(!e)return;e.textContent=t;e.hidden=!t;if(t){const b=ov.querySelector('.wbox');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}};
+  const close=()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),300);if(!ACCT&&!PROF&&CAN_STORE)setTimeout(showWelcome,350)};
+  let busy=false;
+  async function submit(){
+    if(busy)return;err('');
+    const v=id=>{const i=$('#'+id);return i?i.value:''};
+    const reg=mode==='reg',pw=mode==='pw';
+    const u=v('acU').trim(),p=v('acP');
+    if(!pw&&!/^[A-Za-z0-9_.-]{3,20}$/.test(u))return err('Der Benutzername braucht 3–20 Zeichen: Buchstaben, Zahlen, Punkt, Strich oder Unterstrich (keine Leerzeichen).');
+    if(p.length<6)return err('Das Passwort braucht mindestens 6 Zeichen.');
+    if((reg||pw)&&p!==v('acP2'))return err('Die beiden Passwörter sind nicht gleich.');
+    busy=true;const w=$('#acWait'),go=ov.querySelector('.acgo');w.hidden=false;go.disabled=true;
+    const slow=setTimeout(()=>{const s=w.querySelector('span');if(s)s.textContent='Server wird geweckt … das kann bis zu einer Minute dauern'},4500);
+    try{
+      if(pw){const r=await acApi('POST','/api/pass',{old:v('acO'),p});ACCT.tok=r.tok;store.set('schach-acct',ACCT);ov.remove();friendToast('Passwort geändert ✓');return}
+      const how=await acctLogin(mode,u,p);
+      if(how==='reg'){ov.remove();friendToast('Konto erstellt ✓ Alles wird jetzt gespeichert');renderAcct();if(curView==='design')renderDesign();return}
+      w.querySelector('span').textContent='Daten geladen ✓';sessionStorage.setItem('schach-justin','1');setTimeout(()=>location.reload(),450);
+    }catch(e){err(e&&e.msg||'Das hat nicht geklappt.');if(!pw&&mode==='login'&&ACCT&&SY.st==='err'){ACCT=null;try{localStorage.removeItem('schach-acct')}catch(_){}}}
+    finally{clearTimeout(slow);busy=false;const w2=$('#acWait'),g2=ov.querySelector('.acgo');if(w2)w2.hidden=true;if(g2)g2.disabled=false}
+  }
+  ov.addEventListener('click',e=>{
+    if(e.target===ov||e.target.closest('[data-acx]')){if(!busy)close();return}
+    const m=e.target.closest('[data-am]');if(m&&!busy&&m.dataset.am!==mode){const u=$('#acU');pre=u?u.value:pre;mode=m.dataset.am;draw();return}
+    const ey=e.target.closest('[data-eye]');if(ey){const i=$('#'+ey.dataset.eye);if(i){i.type=i.type==='password'?'text':'password';ey.classList.toggle('on',i.type==='text')}}
+  });
+  ov.addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy)close()});
+  document.body.appendChild(ov);draw();
+}
+const IC_EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const IC_KEY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></svg>';
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ac]');if(!b)return;const a=b.dataset.ac;initAudio();
+  if(a==='login'||a==='reg')acctOpen(a);
+  else if(a==='relog'){const u=ACCT&&ACCT.u;ACCT=null;try{localStorage.removeItem('schach-acct')}catch(e){}acctOpen('login',u)}
+  else if(a==='pw')acctOpen('pw');
+  else if(a==='sync')acctSync();
+  else if(a==='out'){if(b.classList.contains('sure'))acctLogout();else{b.classList.add('sure');b.textContent='Wirklich abmelden?';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='Abmelden'}},2600)}}
+});
+
+// beim Start, regelmäßig und beim Zurückkehren in die App abgleichen
+if(ACCT){
+  setTimeout(()=>acctSync(),600);
+  try{if(sessionStorage.getItem('schach-justin')){sessionStorage.removeItem('schach-justin');setTimeout(()=>friendToast('Angemeldet als '+ACCT.u+' ✓'),900)}}catch(e){}
+}
+setInterval(()=>{if(ACCT&&!document.hidden&&SY.st!=='auth'&&Date.now()-SY.last>90000)acctSync()},20000);
+document.addEventListener('visibilitychange',()=>{if(!ACCT)return;if(document.hidden)acctPush(true);else if(Date.now()-SY.last>20000)acctSync()});
+addEventListener('pagehide',()=>{if(ACCT)acctPush(true)});
+
+}
 </script>
 </body>
 </html>
