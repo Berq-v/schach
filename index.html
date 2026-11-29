@@ -929,6 +929,125 @@ details.sumt[open] .sh{margin-top:8px}
 .acwait[hidden],.onlerr[hidden]{display:none}
 .acnote{margin:12px 0 0;font-size:12px;font-weight:700;color:var(--mute);text-align:center}
 .whave{margin:14px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--mute)}
+
+/* ===== v2: Freunde, Fernschach, Turniere, Zuschauen, Rätsel des Tages, Eröffnungen, Abzeichen, Teilen ===== */
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+button.stat{border:1px solid var(--line);box-shadow:var(--sh);text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+button.stat:hover{transform:translateY(-2px)}button.stat b{color:var(--acc)}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabs a{position:relative}
+.tbadge{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font:900 11px/18px Nunito,system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg);animation:tbPop .5s cubic-bezier(.2,1.6,.4,1)}
+@media(min-width:761px){.tbadge{top:-4px;right:-4px}}
+@keyframes tbPop{from{transform:scale(0)}}
+.mutep{color:var(--mute);font-size:13px;font-weight:700;margin:0 0 10px}
+.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ph small{font-weight:800;opacity:.75}
+.phb{margin-left:auto;min-height:34px!important;font-size:13px!important;padding:4px 12px!important}.phb svg{width:16px;height:16px}
+#fernBox{display:grid;gap:14px;max-width:760px}
+.fneed{display:flex;gap:14px;align-items:flex-start;border:2px dashed color-mix(in srgb,var(--acc) 45%,var(--line))!important}
+.fneed b{font-size:16px}.fneed p{margin:4px 0 12px;color:var(--mute);font-size:13px;font-weight:700}
+.flist{display:flex;flex-direction:column;gap:8px}
+.frow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+div.frow{cursor:default}
+button.frow:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.frow.mine{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 16%,transparent);background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
+.frow .frn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.frow .frn b{font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frow .frn span{font-size:12.5px;color:var(--mute);font-weight:700;line-height:1.35}
+.frow .go{color:var(--mute);font-size:22px;font-weight:900}
+.fturn{color:var(--acc);font-weight:900}
+.ftag{font-size:11px;font-weight:800;color:var(--mute)}
+.fcol{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid var(--line)}.fcol.w{background:#fff}.fcol.b{background:#262421}
+.fempty{color:var(--mute);font-weight:700;font-size:14px;text-align:center;padding:16px 0 6px}
+.fdone{margin-top:12px}.fdone summary{cursor:pointer;font-weight:800;color:var(--mute);font-size:13px;margin-bottom:8px}
+.trnic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 15%,transparent);font-size:22px;flex:none}
+.fback{font-weight:900;text-decoration:none!important;justify-self:start;font-size:15px}
+.trnhead{display:flex;gap:14px;align-items:center}.trnhead h2{margin:0;font-size:24px;font-weight:900}.trnhead p{margin:2px 0 0;color:var(--mute);font-weight:700;font-size:13px}
+.trnbig{font-size:44px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.trnwin{display:flex;align-items:center;gap:16px;padding:18px;border-radius:18px;background:linear-gradient(135deg,#f0c24a,#a8730f);color:#2b1d00;box-shadow:0 14px 34px rgba(168,115,15,.35);animation:wUp .6s cubic-bezier(.2,1.3,.35,1)}
+.trnwin span{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;opacity:.75}.trnwin b{display:block;font-size:24px;font-weight:900}.trnwin em{font-style:normal;font-weight:800}
+.ttab{width:100%;border-collapse:collapse;font-size:14px}
+.ttab th{font-size:11px;color:var(--mute);font-weight:900;text-align:center;padding:4px 4px 8px}.ttab th:nth-child(2){text-align:left}
+.ttab td{padding:7px 4px;text-align:center;border-top:1px solid var(--line);font-weight:800}
+.ttab td:first-child{color:var(--mute)}.ttab tr.me td{background:color-mix(in srgb,var(--acc) 10%,transparent)}.ttab td b{color:var(--acc);font-size:16px}
+.tpl{display:flex;align-items:center;gap:8px;text-align:left}.tpl .pfav{width:28px;height:28px;font-size:16px;border-radius:8px}
+.tg .tres{font-style:normal;font-weight:900;color:var(--mute);white-space:nowrap}
+.rank .rkrow{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:12px}
+.rank .rkrow+.rkrow{border-top:1px solid var(--line)}
+.rank .rkrow.me{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.rkn{width:26px;text-align:center;font-weight:900;color:var(--mute);font-size:15px}
+.rke{font-size:18px;font-weight:900;color:var(--acc);min-width:46px;text-align:right}
+.rank .frav{position:relative}.rank .frdot{position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;background:#5fbf3a;border:2px solid var(--panel)}
+.rank .frn{flex:1;min-width:0;display:flex;flex-direction:column}.rank .frn b{font-weight:900}.rank .frn span{font-size:12px;color:var(--mute);font-weight:700}
+.rs{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;font-style:normal;font-size:9px;font-weight:900;color:#fff;margin-left:2px;vertical-align:1px}.rs.w{background:#5fbf3a}.rs.l{background:#e0473a}.rs.d{background:#8a867e}
+.shh{font-size:20px;font-weight:900;margin:0 0 12px}
+.fpick{display:flex;flex-wrap:wrap;gap:8px}
+.fpk{position:relative;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:800 14px Nunito,system-ui,sans-serif;cursor:pointer}
+.fpk .pfav{width:32px;height:32px;font-size:18px;border-radius:9px}
+.fpk.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg))}
+.fck{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}.fck svg{width:13px;height:13px}
+.tin{width:100%;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 12px;font:800 15px Nunito,system-ui,sans-serif;outline:none;box-sizing:border-box}
+.tin:focus{border-color:var(--acc)}
+/* Zuschauen */
+.specpop{z-index:185}
+.specbox{position:relative;width:min(440px,100%)}
+.spechd{display:flex;flex-direction:column;margin-bottom:10px}.specl{font-size:12px;font-weight:900;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}.spechd b{font-size:20px;font-weight:900}
+.specpl{display:flex;align-items:center;gap:10px;padding:8px 4px;font-weight:900}
+.specpl .pfav{width:32px;height:32px;font-size:18px;border-radius:9px}.specpl i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);margin-left:auto}.specpl i.w{background:#fff}.specpl i.b{background:#262421}
+.specpl.turn{color:var(--acc)}.specpl.turn i{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 40%,transparent)}
+.specbot svg{width:100%;height:100%}
+.specb{width:100%;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.specb .sq.hl{box-shadow:inset 0 0 0 999px var(--hl)}
+.specst{text-align:center;font-weight:800;margin:10px 0 6px;color:var(--mute)}.specst b{color:var(--ink)}
+.specmv{max-height:76px;overflow:auto;font-size:13px;font-weight:700;color:var(--mute);line-height:1.7}.specmv i{font-style:normal;opacity:.6;margin-right:2px}.specmv .cur{color:var(--acc);font-weight:900}
+.specn{margin-left:auto;padding:3px 9px;border-radius:12px;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);font-weight:900;font-size:13px}
+.pushopt{margin-top:14px}.pushtest{font-size:13px;font-weight:800;margin-top:6px}
+/* Rätsel des Tages */
+.daily{position:relative;overflow:hidden;grid-column:1/-1;border:2px solid color-mix(in srgb,#ff8a3d 55%,var(--line))!important;background:linear-gradient(120deg,color-mix(in srgb,#ff8a3d 13%,var(--panel)),var(--panel) 60%)}
+.daily.done{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))!important;background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 10%,var(--panel)),var(--panel) 60%)}
+.dyrow{display:flex;align-items:center;gap:14px}
+.dyfl{position:relative;font-size:34px;line-height:1;filter:grayscale(1) opacity(.5)}.dyfl.on{filter:none;animation:flick 2.2s ease-in-out infinite}
+.dyfl b{position:absolute;right:-6px;bottom:-4px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--ink);color:var(--bg);font:900 12px/20px Nunito,system-ui,sans-serif;text-align:center}
+@keyframes flick{50%{transform:scale(1.08) rotate(-4deg)}}
+.dyt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.dyt b{font-size:16px;font-weight:900}.dyt span{font-size:13px;color:var(--mute);font-weight:700}
+.dydots{display:flex;gap:6px;margin-top:12px}
+.dyd{flex:1;height:26px;border-radius:8px;background:var(--ctl);display:grid;place-items:center;font:900 11px Nunito,system-ui,sans-serif;font-style:normal;color:var(--mute)}
+.dyd.ok{background:#ff8a3d;color:#fff}.dyd.help{background:color-mix(in srgb,#ff8a3d 45%,var(--ctl));color:#fff}.dyd.today{outline:2px solid var(--ink);outline-offset:1px}
+/* Eröffnungen & Abzeichen */
+.opsum{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;max-width:760px;box-shadow:var(--sh)}
+.opsum b{font-size:28px;font-weight:900;color:var(--acc);grid-row:span 2}.opsum span{font-weight:800;color:var(--mute);font-size:14px}
+.meter em{display:block;height:100%;border-radius:5px;background:var(--acc);transition:width .6s cubic-bezier(.2,1,.3,1)}
+.oph{font-size:15px;font-weight:900;color:var(--mute);margin:20px 0 10px}
+.opgrid,.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.opcard{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--sh);transition:transform .18s,border-color .18s}
+.opcard:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.opcard b{font-size:16px;font-weight:900;padding-right:22px}.opd{font-size:13px;color:var(--mute);font-weight:700;line-height:1.4;flex:1}
+.opdot{position:absolute;top:16px;right:16px;width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}.opdot.w{background:#fff}.opdot.b{background:#262421}
+.opft{display:flex;align-items:center;justify-content:space-between;margin-top:4px}.opft em{font-style:normal;font-size:12px;font-weight:800;color:var(--mute)}
+.stars i{font-style:normal;font-size:18px;color:var(--ctl);-webkit-text-stroke:1px var(--line)}.stars i.on{color:#f5c542;-webkit-text-stroke:0;text-shadow:0 2px 6px rgba(245,197,66,.45)}
+.opprog{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:900;font-size:13px;color:var(--mute)}.opprog .meter{flex:1;margin:0}
+.opline{margin-top:8px;font-size:14px;font-weight:800;line-height:1.7;min-height:24px}.opline i{font-style:normal;color:var(--mute);margin-right:2px}
+.bdg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:18px 12px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--sh);opacity:.55}
+.bdg.on{opacity:1;border-color:color-mix(in srgb,#f5c542 50%,var(--line))}
+.bic{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:var(--ctl);margin-bottom:4px;color:var(--mute)}.bic svg{width:24px;height:24px}
+.bdg.on .bic{background:radial-gradient(circle at 35% 30%,#fff6cf,#f5c542 55%,#b47d12);box-shadow:0 6px 16px rgba(245,197,66,.4)}
+.bdg b{font-weight:900;font-size:15px}.bdg span{font-size:12px;color:var(--mute);font-weight:700;line-height:1.35}.bdg em{font-style:normal;font-size:11px;font-weight:800;color:var(--acc);margin-top:2px}
+.achpop{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));z-index:250;display:flex;align-items:center;gap:14px;padding:12px 20px 12px 12px;border-radius:20px;background:var(--panel);border:2px solid #f5c542;box-shadow:0 18px 50px rgba(0,0,0,.45);transform:translateX(-50%);cursor:pointer;animation:achIn .7s cubic-bezier(.2,1.5,.35,1) both}
+.achpop.out{animation:achOut .4s ease forwards}
+.achpop small{display:block;font-size:11px;font-weight:900;color:#d9a52b;text-transform:uppercase;letter-spacing:.07em}.achpop b{font-size:17px;font-weight:900}
+.achic{position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 35% 30%,#fff6cf,#f5c542 55%,#b47d12);animation:achSpin .9s cubic-bezier(.2,1.4,.4,1) .15s both}
+.achic i{position:absolute;inset:-6px;border-radius:50%;border:3px solid #f5c542;animation:achRing 1.1s ease-out .3s both}
+@keyframes achIn{from{opacity:0;transform:translate(-50%,-40px) scale(.8)}}
+@keyframes achOut{to{opacity:0;transform:translate(-50%,-30px) scale(.9)}}
+@keyframes achSpin{from{transform:rotateY(180deg) scale(.3)}}
+@keyframes achRing{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+/* Teilen */
+.shopts{display:grid;gap:10px}
+.shopt{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.shopt:hover{border-color:var(--acc)}.shi{grid-row:span 2;font-size:28px}.shopt b{font-weight:900}.shopt span:last-child{font-size:13px;color:var(--mute);font-weight:700}
+#shOut{margin-top:12px;display:grid;gap:10px}
+.gifprog span{font-weight:800;color:var(--mute);font-size:14px}
+.gifprev{width:100%;max-width:300px;justify-self:center;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1026,6 +1145,24 @@ details.sumt[open] .sh{margin-top:8px}
       <div class="qsum" id="qsum"></div>
       <div class="path" id="path"></div>
     </div>
+  </section>
+
+  <section class="view" id="v-fern">
+    <h2 class="pg">Freunde</h2>
+    <p class="lead">Fernschach ohne Zeitdruck, Turniere jeder gegen jeden und die Rangliste unter deinen Freunden.</p>
+    <div id="fernBox"></div>
+  </section>
+
+  <section class="view" id="v-open">
+    <h2 class="pg">Eröffnungen</h2>
+    <p class="lead">Lerne die ersten Züge berühmter Eröffnungen. Die App spielt die Gegenzüge, du findest deine. Fehlerfrei gibt es 3 Sterne.</p>
+    <div id="openBox"></div>
+  </section>
+
+  <section class="view" id="v-badges">
+    <h2 class="pg">Abzeichen</h2>
+    <p class="lead">Für besondere Erfolge bekommst du Abzeichen. Sie werden mit deinem Konto gespeichert.</p>
+    <div id="badgeBox"></div>
   </section>
 
   <section class="view" id="v-design">
@@ -2108,6 +2245,9 @@ const pickR=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ================= Icons & Bot-Gesichter ================= */
 const I={
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="18.5" r="2.8"/><path d="M8.5 10.7l7-3.9M8.5 13.3l7 3.9"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg>',
+  fire:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-7 0-3.5-2.5-6.5-4.5-8.5.2 2.4-.9 4-2.5 4.5C12.5 8 11 4.5 8 2c.5 3.5-3 6.5-3 11 0 4.6 3 9 7 9z"/></svg>',
   globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9z"/></svg>',
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
   robot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V3"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="12" r="1.3" fill="currentColor"/><circle cx="15" cy="12" r="1.3" fill="currentColor"/><path d="M9 16h6M2 12v3M22 12v3"/></svg>',
@@ -2379,7 +2519,7 @@ function doMove(m,o){
   sel=-1;selPre=false;targets=[];confirmKey=null;lastTick=Date.now();viewIdx=null;
   anim=CFG.anim?{from:m.from,to:m.to,castle:m.castle}:null;
   if(S.over){premoves=[];if(MODE!=='puzzle')showOver=true;overAt=Date.now();
-    if(S.over.t==='Schachmatt'&&MODE!=='puzzle'&&(MODE==='local'||S.over.w===HC))setTimeout(()=>confetti(),650)}
+    if(S.over.t==='Schachmatt'&&MODE!=='puzzle'&&!o.quiet&&!S.fromHist&&(MODE==='local'||S.over.w===HC))setTimeout(()=>confetti(),650)}
   if(!o.quiet)sound(S.over?'end':chk?'check':m.castle?'castle':m.cap?'cap':'move');
   if(MODE==='bot'){
     if(S.over)endBotGame();
@@ -2392,6 +2532,7 @@ function doMove(m,o){
   }
   if(MODE==='local'&&autoFlip&&!S.over)flip=S.turn==='b';
   saveGame();render();
+  try{specOnMove()}catch(e){}
   if(!S.over&&premoves.length&&premoves[0].c===S.turn)setTimeout(runPremove,90);
   maybeBot();
 }
@@ -2539,7 +2680,7 @@ function overHTML(){
     btns='<button class="btn pri" data-act="review">Analyse</button><button class="btn" data-act="rematch">Revanche</button>';
   }else if(MODE==='online'){
     title=o.w===HC?'Du hast gewonnen!':o.w?peerName()+' gewinnt':o.t==='Abgebrochen'?'Partie abgebrochen':'Remis';
-    btns='<button class="btn pri" data-act="review">Analyse</button>'+(ONL.lost?'':'<button class="btn" data-act="rematch">'+(ONL.rematch.them?'Revanche annehmen':ONL.rematch.me?'Warte …':'Revanche')+'</button>');
+    btns='<button class="btn pri" data-act="review">Analyse</button>'+(ONL.fern?'<button class="btn" data-act="fernagain">Neue Fernpartie</button>':ONL.lost?'':'<button class="btn" data-act="rematch">'+(ONL.rematch.them?'Revanche annehmen':ONL.rematch.me?'Warte …':'Revanche')+'</button>');
   }else{
     title=o.w?(o.w==='w'?'Weiß gewinnt':'Schwarz gewinnt'):'Remis';
     btns='<button class="btn pri" data-act="review">Analyse</button><button class="btn" data-act="new">Neue Partie</button>';
@@ -2568,8 +2709,8 @@ function renderBars(){
     if(MODE==='bot'&&c!==HC){name=esc(BOT.name)+' <small>('+BOT.elo+')</small>'+(thinking?'<span class="think"><i></i><i></i><i></i></span>':'');av='<div class="pav">'+AV[BOT.id](BOT.col)+'</div>'}
     else if(MODE==='bot'&&PROF&&!PROF._tmp){name=esc(profName());av='<div class="pav">'+avHTML(PROF.av)+'</div>'}
     else if(MODE==='bot'||MODE==='puzzle'){name=MODE==='puzzle'?(c==='w'?'Weiß':'Schwarz'):'Du';av='<div class="pav '+c+'">'+GL.k+'</div>'}
-    else if(MODE==='online'){const me=c===HC;name=me?esc(PROF&&!PROF._tmp?profName():'Du'):esc(peerName())+(ONL.lost?' <small>(getrennt)</small>':' <small class="onldot">online</small>');const a=me?(PROF&&PROF.av):(ONL.peer&&ONL.peer.av);av='<div class="pav'+(a?'':' '+c)+'">'+(a?avHTML(a):GL.k)+'</div>'}
-    else{name=c==='w'?'Weiß':'Schwarz';av='<div class="pav '+c+'">'+GL.k+'</div>'}
+    else if(MODE==='online'){const me=c===HC;name=me?esc(PROF&&!PROF._tmp?profName():'Du'):esc(peerName())+(ONL.fern?(RL.on.has(ONL.fern.peer)?' <small class="onldot">online</small>':' <small>Fernpartie</small>'):ONL.lost?' <small>(getrennt)</small>':' <small class="onldot">online</small>');const a=me?(PROF&&PROF.av):(ONL.peer&&ONL.peer.av);av='<div class="pav'+(a?'':' '+c)+'">'+(a?avHTML(a):GL.k)+'</div>'}
+    else{name=S.names?esc(S.names[c]):S.oppName&&S.meSide?(c===S.meSide?esc(profName()):esc(S.oppName)):c==='w'?'Weiß':'Schwarz';av='<div class="pav '+c+'">'+GL.k+'</div>'}
     const bub='';
     return bub+av+'<div class="who"><b>'+name+'</b><span class="caps">'+(MODE==='puzzle'?'':caps[c].map(p=>GL[p]).join('')+(d>0?'<i>+'+d+'</i>':''))+'</span></div>'+
       (premoves.length&&premoves[0].c===c?'<button class="prex" data-act="clrpre">Premoves ✕ ('+premoves.length+')</button>':'')+
@@ -2595,8 +2736,12 @@ function renderSide(){
   $('#status').textContent=statusText();
   let sh='';
   if(MODE==='bot')sh=AV[BOT.id](BOT.col)+'<div><b>'+esc(BOT.name)+'</b><span>'+BOT.elo+' Elo · '+STYLE_N[BOT.style]+(S.clock?' · '+fmtTc(S.tc):'')+'</span></div>';
+  else if(MODE==='local'&&S.names)sh='<span class="shic">'+I.share+'</span><div><b>Geteilte Partie</b><span>'+esc(S.names.w)+' gegen '+esc(S.names.b)+'</span></div>';
   else if(MODE==='local')sh='<span class="shic">'+I.two+'</span><div><b>Zwei Spieler</b><span>'+(S.clock?fmtTc(S.tc):'Ohne Uhr')+(autoFlip?' · Brett dreht mit':'')+'</span></div>';
+  else if(MODE==='online'&&ONL.fern)sh=(ONL.peer&&ONL.peer.av?avHTML(ONL.peer.av,'pfav shav'):'<span class="shic onl">'+I.globe+'</span>')+'<div><b>Fernpartie gegen '+esc(peerName())+'</b><span>'+(ONL.fern.trn?'Turnier · ':'')+ONL.fern.days+(ONL.fern.days>1?' Tage':' Tag')+' pro Zug · Du spielst '+(HC==='w'?'Weiß':'Schwarz')+'</span></div>';
   else if(MODE==='online')sh=(ONL.peer&&ONL.peer.av?avHTML(ONL.peer.av,'pfav shav'):'<span class="shic onl">'+I.globe+'</span>')+'<div><b>Online gegen '+esc(peerName())+'</b><span>'+(ONL.lost?'Verbindung getrennt':'Verbunden')+' · '+(S.clock?fmtTc(S.tc):'Ohne Uhr')+' · Du spielst '+(HC==='w'?'Weiß':'Schwarz')+'</span></div>';
+  else if(MODE==='puzzle'&&PZ&&PZ.open)sh='<span class="shic" style="background:#19b8a6">'+I.book+'</span><div><b>Eröffnungs-Trainer</b><span>'+esc(PZ.open.o.n)+'</span></div>';
+  else if(MODE==='puzzle'&&PZ&&PZ.daily)sh='<span class="shic" style="background:#ff8a3d">'+I.fire+'</span><div><b>Tägliches Rätsel</b><span>'+new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+'</span></div>';
   else if(MODE==='puzzle'&&PZ){const c=chapterOf(Math.floor(PZ.idx/PER_CH));sh='<span class="shic" style="background:'+c.col+'">'+I[c.ic]+'</span><div><b>Kapitel '+(c.i+1)+' · '+esc(c.n)+'</b><span>Rätsel '+(PZ.idx%PER_CH+1)+' von '+PER_CH+'</span></div>'}
   $('#sideHead').innerHTML=sh;
   const isPz=MODE==='puzzle';
@@ -2607,13 +2752,14 @@ function renderSide(){
   if(MODE==='local')c=B_('new','plus','Neue Partie','pri')+B_('undo','undo','Zurück')+B_('flip','swap','Drehen')+B_('draw','half',confirmKey==='draw'?'Annehmen?':'Remis',confirmKey==='draw'?'warn':'')+B_('resign','flag',confirmKey==='resign'?'Wirklich?':'Aufgeben',confirmKey==='resign'?'warn':'');
   else if(MODE==='bot')c=B_('rematch','plus','Neue Partie','pri')+B_('undo','undo','Zurück')+B_('flip','swap','Drehen')+B_('draw','half','Remis')+B_('resign','flag',confirmKey==='resign'?'Wirklich?':'Aufgeben',confirmKey==='resign'?'warn':'')+B_('bots','users','Gegner');
   else if(MODE==='online'){
-    if(S.over)c=B_('rematch','plus',ONL.rematch.them?'Revanche annehmen':ONL.rematch.me?'Warte auf Freund …':'Revanche',ONL.rematch.them?'pri':'')+B_('flip','swap','Drehen');
+    if(ONL.fern)c=S.over?B_('fernagain','plus','Neue Fernpartie')+B_('fernlist','users','Übersicht')+B_('flip','swap','Drehen'):B_('draw','half',ONL.drawOffer==='them'?'Remis annehmen':ONL.drawOffer==='me'?'Angeboten …':'Remis anbieten',ONL.drawOffer==='them'?'warn':'')+B_('resign','flag',confirmKey==='resign'?'Wirklich?':'Aufgeben',confirmKey==='resign'?'warn':'')+B_('flip','swap','Drehen')+B_('fernlist','users','Übersicht');
+    else if(S.over)c=B_('rematch','plus',ONL.rematch.them?'Revanche annehmen':ONL.rematch.me?'Warte auf Freund …':'Revanche',ONL.rematch.them?'pri':'')+B_('flip','swap','Drehen');
     else c=B_('draw','half',ONL.drawOffer==='them'?'Remis annehmen':ONL.drawOffer==='me'?'Angeboten …':'Remis anbieten',ONL.drawOffer==='them'?'warn':'')+B_('resign','flag',confirmKey==='resign'?'Wirklich?':'Aufgeben',confirmKey==='resign'?'warn':'')+B_('flip','swap','Drehen');
   }
-  if(S.over&&(MODE==='bot'||MODE==='local'||MODE==='online')&&S.moves.length)c=B_('review','chart','Analyse','pri')+c.replace(' pri"','"');
+  if(S.over&&(MODE==='bot'||MODE==='local'||MODE==='online')&&S.moves.length)c=B_('review','chart','Analyse','pri')+c.replace(' pri"','"')+B_('share','share','Teilen');
   if(premoves.length)c+='<button class="btn warn" data-act="clrpre">Premoves löschen</button>';
   $('#ctl').innerHTML=c;
-  renderOnlChat();
+  renderOnlChat();try{renderSpecCount()}catch(e){}
   $$('#ctl [data-act="undo"]').forEach(b=>b.disabled=!S.hist.length||S.over&&MODE==='bot'&&false);
   {const pp=$('#pzPanel'),ph=isPz?pzPanel():'';if(pp.dataset.k!==ph){pp.innerHTML=ph;pp.dataset.k=ph}}
   if(isPz)return;
@@ -2801,10 +2947,17 @@ function startLocal(){
 let HIST=store.get('schach-history',[]);
 function recordGame(){
   if(!S||!S.over||S.recorded||S.fromHist||!S.moves.length||(MODE!=='bot'&&MODE!=='local'&&MODE!=='online'))return;
-  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const fernG=MODE==='online'&&ONL.fern;
+  const id=fernG?'f'+ONL.fern.gid:Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   S.recorded=id;S.histId=id;
+  PROG.games=(PROG.games||0)+1;
+  if((MODE==='bot'||MODE==='online')&&S.over.w&&S.over.w===HC&&S.over.t==='Schachmatt'){const lm_=S.moves[S.moves.length-1];if(lm_&&/^[a-h]/.test(lm_.s.replace(/<[^>]*>/g,'')))PROG.pawnMate=1;if(S.moves.length<=40)PROG.quickWin=1}
+  const oid=MODE==='online'?(fernG?ONL.fern.peer:ONL.peerId||(ONL.peer&&ONL.peer.fid)||null):null;
+  if(MODE==='online'&&oid&&S.over.t!=='Abgebrochen'){PROG.fernSeen=PROG.fernSeen||{};if(!fernG||!PROG.fernSeen[ONL.fern.gid]){if(fernG)PROG.fernSeen[ONL.fern.gid]=1;statsRecord(oid,peerName(),!S.over.w?'d':S.over.w===HC?'w':'l',!!fernG)}}
+  saveProg();setTimeout(achCheck,1200);
+  if(HIST.some(x=>x.id===id))return;
   const bot=MODE==='bot'&&BOT?{id:BOT.id,name:BOT.name,elo:BOT.elo,col:BOT.col,style:BOT.style,tag:BOT.tag}:null;
-  HIST.unshift({id,t:Date.now(),mode:MODE,bot,hc:HC,opp:MODE==='online'?peerName():null,tc:S.tc||'0',over:S.over,moves:S.moves.map(m=>({s:m.s,from:m.from,to:m.to,cap:m.cap,c:m.c,b:m.b})),acc:null});
+  HIST.unshift({id,t:Date.now(),mode:MODE,bot,hc:HC,opp:MODE==='online'?peerName():null,oid,fern:fernG?1:0,tc:S.tc||'0',over:S.over,moves:S.moves.map(m=>({s:m.s,from:m.from,to:m.to,cap:m.cap,c:m.c,b:m.b})),acc:null});
   HIST=HIST.slice(0,20);store.set('schach-history',HIST);
 }
 function setHistAcc(id,acc){const g=HIST.find(x=>x.id===id);if(g){g.acc=acc;store.set('schach-history',HIST)}}
@@ -2850,9 +3003,9 @@ function loadGame(){
 /* ================= Rätsel ================= */
 const catOf=id=>CATS.find(c=>c.id===id);
 function m2ok(st,m){const s2=after(st,m),rep=legal(s2);if(!rep.length)return false;for(const r of rep)if(!hasMate1(after(s2,r)))return false;return true}
-function openPuzzle(cat){
-  MODE='puzzle';BOT=null;const idx=prog(cat).n;
-  PZ={cat,idx,doneAt:0,li:0,onLine:true,p:null,phase:0,failed:false,done:false,busy:false,hintSq:-1,badge:null,msg:null};
+function openPuzzle(cat,opt){
+  opt=opt||{};MODE='puzzle';BOT=null;const idx=opt.idx!=null?opt.idx:prog(cat).n;
+  PZ={daily:opt.daily||null,cat,idx,doneAt:0,li:0,onLine:true,p:null,phase:0,failed:false,done:false,busy:false,hintSq:-1,badge:null,msg:null};
   S={b:Array(64).fill(null),turn:'w',cr:{K:0,Q:0,k:0,q:0},ep:-1,half:0,moves:[],hist:[],rep:{},over:null,clock:null};
   resetUi();loadingPz=true;go('game');render();
   const tok=gameTok;
@@ -2863,7 +3016,7 @@ function openPuzzle(cat){
     PZ.p=p;
     S={b:parseB(p.b),turn:p.turn,cr:{K:0,Q:0,k:0,q:0},ep:-1,half:0,moves:[],hist:[],rep:{},over:null,clock:null,start:p.b,startTurn:p.turn};
     HC=p.turn;flip=p.turn==='b';render();
-    getPuzzle(cat,idx+1).then(()=>getPuzzle(cat,idx+2));
+    if(!PZ.daily)getPuzzle(cat,idx+1).then(()=>getPuzzle(cat,idx+2));
   });
 }
 const isLong=p=>p&&p.n>=3;
@@ -2903,6 +3056,7 @@ async function puzzleMoveLong(m){
 }
 function puzzleMove(m){
   if(!PZ||!PZ.p||PZ.done||PZ.busy)return;
+  if(PZ.open)return openMove(m);
   if(isLong(PZ.p))return puzzleMoveLong(m);
   const sol=PZ.p.sol;
   const ok=PZ.p.cat==='best'?(m.from===sol.from&&m.to===sol.to):(PZ.p.cat==='m2'&&PZ.phase===0)?m2ok(S,m):isMate(after(S,m));
@@ -2922,7 +3076,8 @@ function puzzleMove(m){
 }
 function finishPuzzle(){
   PZ.done=true;const pr=prog(PZ.cat);
-  if(PZ.idx===pr.n){pr.r+=PZ.failed?'e':'s';pr.n++;PROG.streak=PZ.failed?0:PROG.streak+1;PROG.total=(PROG.total||0)+1;saveProg()}
+  if(PZ.daily)dailyDone(PZ.failed);
+  else if(PZ.idx===pr.n){pr.r+=PZ.failed?'e':'s';pr.n++;PROG.streak=PZ.failed?0:PROG.streak+1;PROG.total=(PROG.total||0)+1;saveProg()}
   PZ.msg=PZ.failed?{k:'info',t:'Geschafft – mit etwas Hilfe. Weiter geht’s!'}:{k:'good',t:pickR(['Richtig! Stark gesehen.','Perfekt gelöst!','Genau so! Sauber.','Volltreffer!'])+(PZ.p.cat==='best'&&PZ.p.gain>0?' Du gewinnst etwa '+PZ.p.gain+' Bauerneinheiten.':'')};
   PZ.doneAt=Date.now();justSolved={cat:PZ.cat,idx:PZ.idx};
   sound(PZ.failed?'move':'win');render();
@@ -2930,6 +3085,7 @@ function finishPuzzle(){
   setTimeout(()=>boardEl.classList.remove('solved','help'),1300);
   if(!PZ.failed)setTimeout(()=>confetti(),150);
   setTimeout(()=>{if(MODE==='puzzle'&&PZ&&PZ.doneAt)render()},1650);
+  setTimeout(achCheck,1800);
 }
 function confetti(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -2993,14 +3149,16 @@ function showHint(){
 const TYPE_N={m1w:'Matt in 1',m1b:'Matt in 1',best:'Bester Zug',m2:'Matt in 2',m3:'Matt in 3',m4:'Matt in 4',m5:'Matt in 5'};
 function pzPanel(){
   if(!PZ)return'';
+  if(PZ.open)return openPanel();
   const c=chapterOf(Math.floor(PZ.idx/PER_CH)),ty=PZ.p?PZ.p.cat:null;
   const sideTxt=PZ.p?(PZ.p.turn==='w'?'Weiß':'Schwarz'):'';
   const task=!PZ.p?'Rätsel wird vorbereitet…':ty==='best'?sideTxt+' zieht und gewinnt Material.':isLong(PZ.p)?sideTxt+' setzt in '+PZ.p.n+' Zügen matt – nur die besten Züge zählen. (Zug '+Math.min(PZ.p.n,PZ.phase+1)+' von '+PZ.p.n+')':ty==='m2'?sideTxt+' setzt in 2 Zügen matt.':sideTxt+' setzt in 1 Zug matt.';
   const fbIc=k=>k==='good'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':k==='bad'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
-  let h='<div class="pzbox"><div class="k">'+(ty?TYPE_N[ty]+' · ':'')+'Schwierigkeit '+Math.min(20,c.lvl)+'/20</div><h3>Rätsel #'+(PZ.idx+1)+'</h3><div class="task"><i style="background:'+(PZ.p&&PZ.p.turn==='b'?'#262421':'#fff')+'"></i>'+esc(task)+'</div>';
+  let h='<div class="pzbox"><div class="k">'+(ty?TYPE_N[ty]+' · ':'')+'Schwierigkeit '+Math.min(20,c.lvl)+'/20</div><h3>'+(PZ.daily?'Rätsel des Tages':'Rätsel #'+(PZ.idx+1))+'</h3><div class="task"><i style="background:'+(PZ.p&&PZ.p.turn==='b'?'#262421':'#fff')+'"></i>'+esc(task)+'</div>';
   if(PZ.msg)h+='<div class="fb '+PZ.msg.k+'">'+fbIc(PZ.msg.k)+'<span>'+esc(PZ.msg.t)+'</span></div>';
   h+='</div><div class="ctl" style="margin-top:12px">';
-  if(PZ.done)h+='<button class="btn pri" data-act="pznext">Nächstes Rätsel</button><button class="btn" data-act="pzpath">Zum Pfad</button>';
+  if(PZ.done&&PZ.daily)h+='<button class="btn pri" data-go="home">Zur Startseite</button><button class="btn" data-act="share">Teilen</button>';
+  else if(PZ.done)h+='<button class="btn pri" data-act="pznext">Nächstes Rätsel</button><button class="btn" data-act="pzpath">Zum Pfad</button>';
   else h+='<button class="btn" data-act="pzhint"'+(PZ.p?'':' disabled')+'>Tipp</button><button class="btn" data-act="pzsol"'+(PZ.p?'':' disabled')+'>Lösung zeigen</button><button class="btn" data-act="pzpath">Zum Pfad</button>';
   return h+'</div>';
 }
@@ -3217,17 +3375,17 @@ setInterval(()=>{if(curView==='home'&&!document.hidden&&!HB.auto&&!HB.anim&&!HB.
 function renderHome(){
   heroRender();
   $('#heroAv').innerHTML='<span class="fl a1">'+AV.bert('#f5c542')+'</span><span class="fl a2">'+AV.draco('#e0473a')+'</span><span class="fl a3">'+AV.kosmo('#14b8a6')+'</span>';
-  const tiles=[['bots','Gegen Computer','10 Gegner von 400 bis 3000 Elo','var(--acc)',I.robot],['local','Zwei Spieler','Am selben Gerät oder online','#6c8cff',I.two],['quiz','Rätsel','Unendlicher Rätselpfad mit Kapiteln','#f08a4b',I.puzzle],['design','Einstellungen','Design, Engine und Spieloptionen','#a07cf0',I.gear]];
+  const tiles=[['bots','Gegen Computer','10 Gegner von 400 bis 3000 Elo','var(--acc)',I.robot],['local','Zwei Spieler','Am selben Gerät oder online','#6c8cff',I.two],['quiz','Rätsel','Unendlicher Rätselpfad mit Kapiteln','#f08a4b',I.puzzle],['fern','Freunde','Fernschach, Turniere, Rangliste','#e5484d',I.users],['open','Eröffnungen','Lerne 12 berühmte Eröffnungen','#19b8a6',I.book],['design','Einstellungen','Design, Engine und Spieloptionen','#a07cf0',I.gear]];
   $('#tiles').innerHTML=tiles.map(t=>'<button class="tile" data-go="'+t[0]+'" style="color:'+t[3]+'"><span class="ic" style="background:'+t[3]+';color:#fff">'+t[4]+'</span><span class="go">›</span><b style="color:var(--ink)">'+t[1]+'</b><span>'+t[2]+'</span></button>').join('');
   const total=CATS.reduce((a,c)=>a+prog(c.id).n,0)+prog('path').n,beaten=BOTS.filter(b=>PROG.wins[b.id]).length;
-  $('#homeStats').innerHTML='<div class="stat"><b>'+total+'</b><span>Rätsel gelöst</span></div><div class="stat"><b>'+beaten+'/'+BOTS.length+'</b><span>Gegner besiegt</span></div><div class="stat"><b>'+(PROG.streak||0)+'</b><span>Rätsel-Serie</span></div>';
+  $('#homeStats').innerHTML='<div class="stat"><b>'+total+'</b><span>Rätsel gelöst</span></div><div class="stat"><b>'+beaten+'/'+BOTS.length+'</b><span>Gegner besiegt</span></div><div class="stat"><b>'+(PROG.streak||0)+'</b><span>Rätsel-Serie</span></div><button class="stat" data-go="badges"><b>'+Object.keys(PROG.ach||{}).length+'/'+(()=>{try{return BADGES.length}catch(e){return 24}})()+'</b><span>Abzeichen</span></button>';
   const g=store.get('schach-game',null);let r='';
   if(g&&g.s){try{const s=JSON.parse(g.s);if(!s.over&&s.moves.length){const who=g.mode==='bot'&&g.bot?'gegen '+esc(g.bot.name):'Zwei Spieler';
     r='<div class="resume">'+(g.mode==='bot'&&g.bot&&AV[g.bot.id]?AV[g.bot.id](g.bot.col):'<span class="ic" style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#6c8cff;color:#fff">'+I.two+'</span>')+'<div class="t"><b>Partie fortsetzen</b><span>'+who+' · Zug '+Math.ceil(s.moves.length/2)+'</span></div><button class="btn pri" data-act="resume">Weiter</button></div>'}}catch(e){}}
   $('#resume').innerHTML=r;
   $('#history').innerHTML=histHTML();
   const nb=BOTS.find(b=>!PROG.wins[b.id])||BOTS[BOTS.length-1];
-  $('#homeMore').innerHTML='<div class="panel next"><div class="ph">Nächster Gegner</div><div class="nextb">'+AV[nb.id](nb.col)+'<div><b>'+nb.name+'</b><span>'+nb.elo+' Elo · '+nb.tag+'</span></div><button class="btn pri sm" data-botplay="'+nb.id+'">Spielen</button></div><p>'+esc(pickR(nb.L.start))+'</p></div>'+
+  $('#homeMore').innerHTML=(()=>{try{return dailyHTML()}catch(e){return''}})()+'<div class="panel next"><div class="ph">Nächster Gegner</div><div class="nextb">'+AV[nb.id](nb.col)+'<div><b>'+nb.name+'</b><span>'+nb.elo+' Elo · '+nb.tag+'</span></div><button class="btn pri sm" data-botplay="'+nb.id+'">Spielen</button></div><p>'+esc(pickR(nb.L.start))+'</p></div>'+
     (()=>{const n=prog('path').n,k=Math.floor(n/PER_CH);let h='<div class="panel"><div class="ph">Rätselpfad</div>';
       for(let j=Math.max(0,k-1);j<=k+1;j++){const c=chapterOf(j),done=j<k?PER_CH:j===k?n%PER_CH:0;
         h+='<button class="pbar" data-qcat="path"><span class="ci" style="background:'+c.col+'">'+(j<k?I.check:j>k?I.lock:I[c.ic])+'</span><span class="pt"><b>Kapitel '+(j+1)+' <small>'+esc(c.n)+'</small></b><span class="meter"><i style="width:'+(done/PER_CH*100)+'%;background:'+c.col+'"></i></span></span><em>'+done+'/'+PER_CH+'</em></button>'}
@@ -3305,7 +3463,7 @@ async function unpackCode(code,kind){
 }
 const waitIce=pc=>new Promise(res=>{if(pc.iceGatheringState==='complete')return res();const t=setTimeout(res,4000);
   pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);res()}})});
-function onlClose(){try{if(ONL.dc)ONL.dc.close()}catch(e){}try{if(ONL.pc)ONL.pc.close()}catch(e){}ONL.dc=null;ONL.pc=null;ONL.tx=null;ONL.peerId=null;ONL.gid=null}
+function onlClose(){try{if(ONL.dc)ONL.dc.close()}catch(e){}try{if(ONL.pc)ONL.pc.close()}catch(e){}ONL.dc=null;ONL.pc=null;ONL.tx=null;ONL.peerId=null;ONL.gid=null;ONL.fern=null}
 function onlNewPc(){
   onlClose();
   if(!window.RTCPeerConnection){ONL.err='Dein Browser unterstützt keine direkten Verbindungen.';return null}
@@ -3453,7 +3611,7 @@ function avHTML(av,cls){
   return '<span class="'+cls+' em" style="--c:'+c+'">'+esc(e)+'</span>';
 }
 function saveProf(){if(!PROF||PROF._tmp)return;store.set('schach-profile',PROF);if(typeof RL!=='undefined'){if(RL.ok)for(const id of RL.on)rlHelloTo(id);else if(serverUrl()&&!RL.ws)rlConnect()}if(MODE==='online'&&ONL.dc)onlSend({t:'prof',p:profPublic()});if(S&&curView==='game')renderBars();renderHomeHi()}
-const profPublic=()=>({name:profName(),av:PROF&&PROF.av||null});
+const profPublic=()=>({name:profName(),av:PROF&&PROF.av||null,fid:(()=>{try{return myFid()}catch(e){return null}})(),elo:Math.round(PROG.felo||1000),play:(()=>{try{return playState()}catch(e){return null}})()});
 function imgToAv(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();
   im.onload=()=>{const S0=112,c=document.createElement('canvas');c.width=c.height=S0;const x=c.getContext('2d'),m=Math.min(im.width,im.height);
     x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S0,S0);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.8))};
@@ -3516,7 +3674,7 @@ ONL.peer=null;ONL.chat=[];ONL.unread=0;ONL.chatOpen=false;ONL.qOpen=false;ONL.qL
 function peerName(){return ONL.peer&&ONL.peer.name?ONL.peer.name:'Freund'}
 function onlProf(p){if(!p||typeof p!=='object')return;const name=String(p.name||'Freund').replace(/[\u0000-\u001f]/g,'').trim().slice(0,18)||'Freund';
   let av=null;if(p.av&&p.av.t==='img'&&safeImg(p.av.d))av={t:'img',d:p.av.d};else if(p.av&&typeof p.av.e==='string')av={t:'em',e:p.av.e.slice(0,8),c:safeCol(p.av.c)?p.av.c:'#5b6b8a'};
-  ONL.peer={name,av};if(S&&MODE==='online'){renderBars();renderSide()}}
+  ONL.peer={name,av,elo:typeof p.elo==='number'&&p.elo>=100&&p.elo<4000?Math.round(p.elo):undefined,fid:typeof p.fid==='string'&&/^[A-Z0-9]{8}$/.test(p.fid)?p.fid:undefined};if(S&&MODE==='online'){renderBars();renderSide()}}
 function showMeBubble(text){
   const el=$('#bubbleMe');if(!el||curView!=='game')return;
   const meTop=(flip?'w':'b')===HC,bar=meTop?$('#barTop'):$('#barBot'),g=el.parentNode;
@@ -3571,7 +3729,7 @@ document.addEventListener('click',e=>{
 const FID_AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const RL={ws:null,ok:false,state:'off',retry:0,rt:null,pt:null,on:new Set(),friends:store.get('schach-friends',[]),reqs:[],out:null,inv:null,lostT:null};
 if(!Array.isArray(RL.friends))RL.friends=[];
-const saveFriends=()=>store.set('schach-friends',RL.friends.map(f=>({id:f.id,name:f.name,av:f.av&&f.av.t==='img'&&f.av.d&&f.av.d.length>40000?null:f.av,ok:f.ok})));
+const saveFriends=()=>store.set('schach-friends',RL.friends.map(f=>({id:f.id,name:f.name,av:f.av&&f.av.t==='img'&&f.av.d&&f.av.d.length>40000?null:f.av,ok:f.ok,elo:f.elo||undefined})));
 const fmtFid=id=>id?id.slice(0,4)+'-'+id.slice(4):'';
 const normFid=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 function myFid(){
@@ -3594,11 +3752,11 @@ function rlConnect(){
   const slow=setTimeout(()=>{if(RL.ws===ws&&ws.readyState===0){RL.state='wake';renderFriends()}},4000);
   ws.onopen=()=>{clearTimeout(slow);RL.ok=true;RL.state='ok';RL.retry=0;rlWatch();renderFriends();
     clearInterval(RL.pt);RL.pt=setInterval(()=>{if(ws.readyState===1)ws.send('{"t":"ping"}')},25000);
-    if(ONL.tx&&MODE==='online'&&S&&!S.over){clearTimeout(RL.lostT);ONL.tx({t:'resync',ply:S.moves.length})}};
+    if(ONL.fern&&MODE==='online')fernSync();else if(ONL.tx&&MODE==='online'&&S&&!S.over){clearTimeout(RL.lostT);ONL.tx({t:'resync',ply:S.moves.length})}};
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}rlMsg(m)};
   ws.onclose=()=>{clearTimeout(slow);clearInterval(RL.pt);if(RL.ws!==ws)return;RL.ws=null;RL.ok=false;RL.on.clear();
     RL.state=RL.state==='ok'?'conn':'err';renderFriends();
-    if(ONL.tx&&MODE==='online'&&S&&!S.over){clearTimeout(RL.lostT);RL.lostT=setTimeout(()=>{if(!RL.ok&&ONL.tx)onlLost()},15000)}
+    if(ONL.tx&&!ONL.fern&&MODE==='online'&&S&&!S.over){clearTimeout(RL.lostT);RL.lostT=setTimeout(()=>{if(!RL.ok&&ONL.tx)onlLost()},15000)}
     RL.retry=Math.min(RL.retry+1,6);RL.rt=setTimeout(rlConnect,[1,2,4,8,15,30,30][RL.retry]*1000)};
 }
 function rlMsg(m){
@@ -3607,14 +3765,17 @@ function rlMsg(m){
   if(m.t==='offline'){if(m.k==='inv'&&RL.out&&RL.out.to===m.to)outFail('ist gerade offline');return}
   if(m.t!=='msg'||!m.d||typeof m.d.k!=='string')return;
   const from=String(m.from||''),d=m.d,f=friendOf(from);
-  const upd=p=>{if(!p)return;const tmpPeer=ONL.peer;onlProf(p);const pr=ONL.peer;ONL.peer=tmpPeer;if(f&&pr){f.name=pr.name;f.av=pr.av;saveFriends()}return pr};
+  if(from==='SERVER00'){if(d.k==='fern')fernNote(d);return}
+  if(/^spec/.test(d.k)){specMsg(from,d);return}
+  if(d.k==='fx'){if(MODE==='online'&&ONL.fern&&ONL.fern.gid===d.gid&&ONL.fern.peer===from&&d.m&&['q','chat','prof'].includes(d.m.t))onlMsg(d.m);return}
+  const upd=p=>{if(!p)return;const tmpPeer=ONL.peer;onlProf(p);const pr=ONL.peer;ONL.peer=tmpPeer;RL.play[from]=p.play&&typeof p.play==='object'?{k:String(p.play.k||''),vs:String(p.play.vs||'').slice(0,40)}:null;if(f&&pr){f.name=pr.name;f.av=pr.av;if(pr.elo)f.elo=pr.elo;saveFriends()}if(curView==='fern')renderFern();return pr};
   switch(d.k){
     case 'hi':upd(d.prof);if(f&&!f.ok){f.ok=true;saveFriends()}renderFriends();break;
     case 'freq':{const pr=upd(d.prof);if(f){f.ok=true;saveFriends();rlSend(from,{k:'facc',prof:profPublic()});renderFriends();break}
       if(!RL.reqs.some(r=>r.id===from))RL.reqs.push({id:from,name:pr?pr.name:'Spieler',av:pr?pr.av:null});sound('check');renderFriends();friendToast((pr?pr.name:'Jemand')+' möchte dein Freund sein');break}
     case 'facc':{const pr=upd(d.prof);if(f){f.ok=true;saveFriends()}else{RL.friends.push({id:from,name:pr?pr.name:'Freund',av:pr?pr.av:null,ok:true});saveFriends();rlWatch()}friendToast((pr?pr.name:'Dein Freund')+' hat deine Anfrage angenommen 🎉');renderFriends();break}
     case 'inv':{const pr=upd(d.prof);
-      if(MODE==='online'&&S&&!S.over&&ONL.tx||RL.inv){rlSend(from,{k:'dec',gid:d.gid,busy:1});break}
+      if(MODE==='online'&&S&&!S.over&&ONL.tx&&!ONL.fern||RL.inv){rlSend(from,{k:'dec',gid:d.gid,busy:1});break}
       RL.inv={from,gid:String(d.gid||''),tc:/^\d+(,\d+)?$/.test(String(d.tc))?String(d.tc):'0',col:d.col==='b'?'b':'w',name:pr?pr.name:(f?f.name:'Spieler'),av:pr?pr.av:(f?f.av:null),t:Date.now()};
       showInvite();break}
     case 'cancel':if(RL.inv&&RL.inv.gid===d.gid){RL.inv=null;showInvite()}break;
@@ -3700,8 +3861,8 @@ function friendsHTML(){
   if(sorted.length){
     h+='<div class="frset"><span class="lab">Herausforderung</span><div>'+tcChips('online',ONL.tc,TCS)+'</div>'+seg('col',[['w','Ich: Weiß'],['z','Zufall'],['b','Ich: Schwarz']],ONL.col)+'</div>';
     h+='<div class="frlist">'+sorted.map(f=>{const on=RL.on.has(f.id),wait=RL.out&&RL.out.to===f.id;
-      return '<div class="frrow'+(on?' on':'')+'">'+'<span class="frav">'+avHTML(f.av,'pfav')+'<i class="frdot"></i></span><div class="frn"><b>'+esc(f.name)+'</b><span>'+(wait?'Warte auf Antwort …':on?'Online':(f.ok?'Offline':'Anfrage gesendet · '+fmtFid(f.id)))+'</span></div>'+
-        (wait?'<button class="btn sm" data-fr="cancel">Abbrechen</button>':'<button class="btn sm pri" data-fr="ch" data-id="'+f.id+'"'+(on&&RL.ok&&!RL.out?'':' disabled')+'>Herausfordern</button>')+
+      return '<div class="frrow'+(on?' on':'')+'">'+'<span class="frav">'+avHTML(f.av,'pfav')+'<i class="frdot"></i></span><div class="frn"><b>'+esc(f.name)+'</b><span>'+(wait?'Warte auf Antwort …':on?(RL.play[f.id]?'Spielt gegen '+esc(RL.play[f.id].vs):'Online'):(f.ok?'Offline':'Anfrage gesendet · '+fmtFid(f.id)))+(f.elo?' · '+f.elo+' Elo':'')+'</span></div>'+
+        (on&&RL.play[f.id]?'<button class="btn sm" data-spec="'+f.id+'">👁</button>':'')+(wait?'<button class="btn sm" data-fr="cancel">Abbrechen</button>':'<button class="btn sm pri" data-fr="ch" data-id="'+f.id+'"'+(on&&RL.ok&&!RL.out?'':' disabled')+'>Herausfordern</button>')+
         '<button class="frdel" data-fr="del" data-id="'+f.id+'" aria-label="Freund entfernen">✕</button></div>'}).join('')+'</div>';
   }else h+='<p class="frhint">Noch keine Freunde. Schick deinem Freund deinen Code oder gib seinen oben ein.</p>';
   return h+'</div><div class="ordiv"><span>oder ohne Server per Code verbinden</span></div>';
@@ -4105,28 +4266,30 @@ function updateIntro(){
 }
 
 /* ================= Navigation ================= */
-const VIEWS=['home','bots','local','game','quiz','design'];
-$('#tabs').innerHTML=[['home','Start',I.home],['bots','Computer',I.robot],['quiz','Rätsel',I.puzzle],['design','Einstellungen',I.gear]].map(([v,n,ic])=>'<a href="#'+v+'" data-v="'+v+'">'+ic+'<span>'+n+'</span></a>').join('');
+const VIEWS=['home','bots','local','game','quiz','design','fern','open','badges'];
+$('#tabs').innerHTML=[['home','Start',I.home],['bots','Computer',I.robot],['quiz','Rätsel',I.puzzle],['fern','Freunde',I.users],['design','Einstellungen',I.gear]].map(([v,n,ic])=>'<a href="#'+v+'" data-v="'+v+'">'+ic+'<span>'+n+'</span></a>').join('');
 let curView='home';
 function go(v){if(location.hash!=='#'+v)location.hash=v;show(v)}
 function show(v){
+  if(v&&v.startsWith('replay=')){const c=v.slice(7);setTimeout(()=>openReplay(c),0);v='home'}
+  else if(v&&v.includes('/')){const [a,b]=v.split('/');if(a==='fern'&&b){setTimeout(()=>openFern(b),0);v='fern'}else if(a==='trn'&&b){setTimeout(()=>openTrn(b),0);v='fern'}else v=a}
   if(v!=='game')hideBubble();
   if(!VIEWS.includes(v))v='home';
   if(v==='game'&&!S){if(!loadGame()){v='home'}}
   curView=v;
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
-  const tab=v==='local'?'home':v==='game'?(MODE==='bot'?'bots':MODE==='puzzle'?'quiz':'home'):v;
+  const tab=v==='local'||v==='badges'?'home':v==='open'?'quiz':v==='game'?(MODE==='bot'?'bots':MODE==='puzzle'?(PZ&&PZ.daily?'home':'quiz'):MODE==='online'&&ONL.fern?'fern':'home'):v;
   $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===tab));
   document.body.classList.toggle('sub',v!=='home');
   document.body.classList.toggle('ingame',v==='game');
   if(v==='local')renderLocal();
-  if(v==='home')renderHome();if(v==='bots')renderBots();if(v==='quiz')renderQuiz();if(v==='design')renderDesign();
+  if(v==='home')renderHome();if(v==='bots')renderBots();if(v==='quiz')renderQuiz();if(v==='design')renderDesign();if(v==='fern'||v==='open'||v==='badges')setTimeout(()=>{if(curView!==v)return;if(v==='fern')renderFernView();if(v==='open')renderOpen();if(v==='badges')renderBadges()},0);
   if(v==='game'){render();maybeBot()}
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'home';if(v!==curView)show(v)});
 $('#brand').onclick=()=>go('home');
-$('#back').onclick=()=>{if(curView==='game')go(MODE==='bot'?'bots':MODE==='puzzle'?'quiz':'home');else go('home')};
+$('#back').onclick=()=>{if(curView==='game')go(MODE==='bot'?'bots':MODE==='puzzle'?(PZ&&PZ.open?'open':PZ&&PZ.daily?'home':'quiz'):MODE==='online'&&ONL.fern?'fern':'home');else if(curView==='fern'&&FERN.view==='trn'){FERN.view='list';renderFern()}else go('home')};
 
 /* ================= Klicks (delegiert) ================= */
 document.addEventListener('click',e=>{
@@ -4197,11 +4360,15 @@ document.addEventListener('click',e=>{
     S.hist.push(snapshot());S.over={t:'Remis',w:null,why:'Remis vereinbart'};confirmKey=null;showOver=true;sound('end');saveGame();render();
   }
   else if(act==='clrpre')clearPre();
+  else if(act==='fernagain')fernAgain();
+  else if(act==='fernlist'){if(ONL.fern&&ONL.fern.trn)openTrn(ONL.fern.trn);else{FERN.view='list';go('fern')}}
+  else if(act==='share')shareSheet();
+  else if(act==='daily')dailyStart();
   else if(act==='pzgo')openPuzzle('path');
-  else if(act==='pznext')openPuzzle('path');
-  else if(act==='pzpath')go('quiz');
-  else if(act==='pzhint')showHint();
-  else if(act==='pzsol')showSolution();
+  else if(act==='pznext'){if(PZ&&PZ.daily)go('home');else openPuzzle('path')}
+  else if(act==='pzpath')go(PZ&&PZ.daily?'home':'quiz');
+  else if(act==='pzhint'){if(PZ&&PZ.open)openHint();else showHint()}
+  else if(act==='pzsol'){if(PZ&&PZ.open)openShow();else showSolution()}
 });
 document.addEventListener('change',e=>{const o=e.target.closest('[data-opt]');if(o){CFG[o.dataset.opt]=o.checked;applyCfg();renderDesign();if(o.dataset.opt==='music'){if(CFG.music)musicStart();else musicStop()}}});
 /* ================= Hintergrundmusik (live erzeugt) ================= */
@@ -4871,7 +5038,7 @@ async function acctSync(mode){
     sySaveMeta();
     if(Object.keys(push).length)await syPost(push);
     await sySongs(R,mode);
-    SY.st='ok';SY.last=Date.now();SY.err='';
+    SY.st='ok';SY.last=Date.now();SY.err='';try{pushRefresh()}catch(e){}
     if(changed&&mode!=='login')friendToast('Daten vom anderen Gerät geladen ✓');
   }catch(e){if(SY.st!=='auth'){SY.st='err';SY.err=e&&e.msg||''}}
   finally{clearTimeout(wk);SY.busy=false;renderAcct();if(SY.again){SY.again=false;setTimeout(()=>acctSync(),300)}}
@@ -4994,7 +5161,7 @@ function renderAcct(){
   }
   const [c,txt]=acctStatus();
   el.innerHTML='<div class="acc in"><span class="acc-ic '+c+'">'+(c==='on'?IC_CLOUDOK:IC_CLOUD)+'</span><div class="acc-t"><b>Angemeldet als '+esc(ACCT.u)+'</b><span class="acc-st '+c+'">'+(c==='wait'?'<i class="acc-spin"></i>':'')+esc(txt)+'</span></div></div>'+
-    '<div class="acc-b">'+(SY.st==='auth'?'<button class="btn pri" data-ac="relog">Neu anmelden</button>':'<button class="btn sm" data-ac="sync">Jetzt synchronisieren</button><button class="btn sm" data-ac="pw">Passwort ändern</button>')+'<button class="btn sm" data-ac="out">Abmelden</button></div>';
+    (()=>{try{return pushHTML()}catch(e){return''}})()+'<div class="acc-b">'+(SY.st==='auth'?'<button class="btn pri" data-ac="relog">Neu anmelden</button>':'<button class="btn sm" data-ac="sync">Jetzt synchronisieren</button><button class="btn sm" data-ac="pw">Passwort ändern</button>')+'<button class="btn sm" data-ac="out">Abmelden</button></div>';
 }
 setInterval(()=>{if(ACCT&&curView==='design'&&SY.st==='ok'&&!document.hidden)renderAcct()},30000);
 
@@ -5055,6 +5222,7 @@ document.addEventListener('click',e=>{
   else if(a==='relog'){const u=ACCT&&ACCT.u;ACCT=null;try{localStorage.removeItem('schach-acct')}catch(e){}acctOpen('login',u)}
   else if(a==='pw')acctOpen('pw');
   else if(a==='sync')acctSync();
+  else if(a==='pushtest')acApi('POST','/api/push/test',{}).then(()=>friendToast('Test gesendet – gleich sollte eine Benachrichtigung kommen'),e=>friendToast(e&&e.msg||'Fehler'));
   else if(a==='out'){if(b.classList.contains('sure'))acctLogout();else{b.classList.add('sure');b.textContent='Wirklich abmelden?';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='Abmelden'}},2600)}}
 });
 
@@ -5066,6 +5234,607 @@ if(ACCT){
 setInterval(()=>{if(ACCT&&!document.hidden&&SY.st!=='auth'&&Date.now()-SY.last>90000)acctSync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!ACCT)return;if(document.hidden)acctPush(true);else if(Date.now()-SY.last>20000)acctSync()});
 addEventListener('pagehide',()=>{if(ACCT)acctPush(true)});
+
+/* ================= Freunde-Bereich: Rangliste, Fernschach, Turniere, Zuschauen, Push ================= */
+const FERN={list:null,trns:[],me:null,busy:false,err:'',view:'list',trn:null,trnData:null,loadedAt:0,myTurn:0,q:[],sending:false};
+const relTime=t=>{const s=Math.round((Date.now()-t)/1000);if(s<60)return'gerade eben';if(s<3600)return'vor '+Math.round(s/60)+' Min.';if(s<86400)return'vor '+Math.round(s/3600)+' Std.';const d=Math.round(s/86400);return d===1?'gestern':'vor '+d+' Tagen'};
+const sanTxt=s=>String(s||'').replace(/<[^>]*>/g,'');
+const resOf=(o,my)=>!o?null:!o.w?'d':o.w===my?'w':'l';
+
+/* ---------- Freundes-Elo & Statistik ---------- */
+function felo(){return Math.round(PROG.felo||1000)}
+function statsRecord(oid,name,res,isFern){
+  if(!oid)return;
+  PROG.vs=PROG.vs||{};const v=PROG.vs[oid]||(PROG.vs[oid]={name,w:0,d:0,l:0,last:''});
+  v.name=name||v.name;v[res]++;v.last=(res.toUpperCase()+v.last).slice(0,10);
+  const f=friendOf(oid),oe=f&&f.elo?f.elo:(ONL.peer&&ONL.peer.elo)||1000,me=PROG.felo||1000;
+  const E=1/(1+Math.pow(10,(oe-me)/400)),sc=res==='w'?1:res==='d'?.5:0;
+  PROG.felo=Math.max(100,Math.round(me+32*(sc-E)));
+  PROG.online=(PROG.online||0)+1;if(res==='w')PROG.onlineWins=(PROG.onlineWins||0)+1;
+  if(isFern){PROG.fern=(PROG.fern||0)+1;if(res==='w')PROG.fernWins=(PROG.fernWins||0)+1}
+  saveProg();if(RL.ok)for(const id of RL.on)rlHelloTo(id);
+}
+function rankHTML(){
+  const rows=[{me:1,name:profName(),av:PROF&&PROF.av,elo:felo()}].concat(RL.friends.filter(f=>f.ok).map(f=>({f,name:f.name,av:f.av,elo:f.elo||null,on:RL.on.has(f.id)})));
+  rows.sort((a,b)=>(b.elo||1000)-(a.elo||1000));
+  return '<div class="panel rank"><div class="ph">Rangliste unter Freunden <small>Freundes-Elo</small></div>'+(rows.length<2?'<p class="mutep">Füge Freunde hinzu (Zwei Spieler → Online mit Freund), dann siehst du hier, wer vorne liegt.</p>':'')+
+    rows.map((r,i)=>{const v=r.f&&PROG.vs&&PROG.vs[r.f.id],pl=r.f&&RL.play[r.f.id];
+      const sub=r.me?'Du':v?v.w+' S · '+v.d+' R · '+v.l+' N gegen dich'+(v.last?' · '+v.last.slice(0,5).split('').map(c=>'<i class="rs '+c.toLowerCase()+'">'+(c==='W'?'S':c==='D'?'R':'N')+'</i>').join(''):''):'Noch keine Partie gegeneinander';
+      return '<div class="rkrow'+(r.me?' me':'')+'"><span class="rkn">'+(i<3?['🥇','🥈','🥉'][i]:i+1)+'</span><span class="frav">'+avHTML(r.av,'pfav')+(r.on?'<i class="frdot"></i>':'')+'</span><div class="frn"><b>'+esc(r.name)+'</b><span>'+sub+'</span></div>'+
+        (pl&&r.on?'<button class="btn sm" data-spec="'+r.f.id+'">👁 Zuschauen</button>':'')+'<b class="rke">'+(r.elo||'–')+'</b></div>'}).join('')+'</div>';
+}
+
+/* ---------- Fernschach: Liste ---------- */
+async function fernLoad(silent){
+  if(!ACCT)return;
+  if(!silent){FERN.busy=true;renderFern()}
+  try{const r=await acApi('GET','/api/fern');FERN.list=r.games||[];FERN.trns=r.trns||[];FERN.me=r.me;FERN.err='';FERN.loadedAt=Date.now();fernBadge();fernSeenStats()}
+  catch(e){FERN.err=e&&e.msg||'Fehler beim Laden';if(e&&e.err==='noprof')FERN.err='Lege zuerst unter Einstellungen → Profil deinen Namen fest.'}
+  FERN.busy=false;renderFern();
+}
+function fernSeenStats(){
+  PROG.fernSeen=PROG.fernSeen||{};let ch=false;
+  for(const g of FERN.list||[])if(g.over&&!PROG.fernSeen[g.id]&&g.over.t!=='Abgebrochen'){PROG.fernSeen[g.id]=1;ch=true;statsRecord(g.opp.fid,g.opp.name,resOf(g.over,g.my),true)}
+  const ks=Object.keys(PROG.fernSeen);if(ks.length>600)ks.slice(0,ks.length-600).forEach(k=>delete PROG.fernSeen[k]);
+  if(ch){saveProg();achCheck()}
+}
+function fernBadge(){
+  const n=(FERN.list||[]).filter(g=>!g.over&&g.turn===g.my).length;FERN.myTurn=n;
+  const a=document.querySelector('#tabs a[data-v="fern"]');if(a){let b=a.querySelector('.tbadge');if(n){if(!b){b=document.createElement('i');b.className='tbadge';a.appendChild(b)}b.textContent=n}else if(b)b.remove()}
+}
+function fernRow(g){
+  const res=resOf(g.over,g.my),mine=!g.over&&g.turn===g.my;
+  const st=g.over?(res==='w'?'<em class="res w">Sieg</em>':res==='l'?'<em class="res l">Niederlage</em>':'<em class="res d">Remis</em>')+esc(g.over.t||''):
+    mine?'<b class="fturn">Du bist am Zug</b>':esc(g.opp.name)+' ist am Zug';
+  const tr=g.trn?FERN.trns.find(t=>t.id===g.trn):null;
+  return '<button class="frow'+(mine?' mine':'')+'" data-fopen="'+g.id+'">'+avHTML(g.opp.av,'pfav')+'<div class="frn"><b>gegen '+esc(g.opp.name)+(tr?' <small class="ftag">🏆 '+esc(tr.name)+'</small>':'')+'</b><span>'+st+' · '+(g.n?Math.ceil(g.n/2)+'. Zug':'noch kein Zug')+' · '+relTime(g.upd)+(g.draw&&!g.over&&g.draw!==g.my?' · <b class="fturn">Remis-Angebot</b>':'')+'</span></div><span class="fcol '+g.my+'"></span><span class="go">›</span></button>';
+}
+function renderFern(){
+  const el=$('#fernBox');if(!el||curView!=='fern')return;
+  if(FERN.view==='trn')return renderTrn();
+  let h='';
+  if(!ACCT){
+    h+='<div class="panel fneed"><span class="acc-ic">'+IC_CLOUD+'</span><div><b>Fernschach und Turniere brauchen ein Konto</b><p>Damit eure Partien gespeichert bleiben, auch wenn keiner online ist. Dein Freund braucht auch eins.</p><button class="btn pri sm" data-fx="acct">Konto erstellen oder anmelden</button></div></div>';
+  }else{
+    const L=FERN.list||[],act=L.filter(g=>!g.over),done=L.filter(g=>g.over);
+    act.sort((a,b)=>((b.turn===b.my)-(a.turn===a.my))||b.upd-a.upd);
+    h+='<div class="panel"><div class="ph">Deine Fernpartien'+(FERN.busy?' <span class="spin sm"></span>':'')+'<button class="btn pri sm phb" data-fx="new">'+I.plus+'<span>Neue Fernpartie</span></button></div>'+
+      '<p class="mutep">Jeder zieht, wann er Zeit hat. Die Partie kann über Tage laufen.</p>'+(FERN.err?'<div class="onlerr">'+esc(FERN.err)+'</div>':'')+
+      (FERN.list===null?'<div class="onlgen"><span class="spin"></span>Lade …</div>':!act.length?'<p class="fempty">Keine laufenden Fernpartien. Fordere einen Freund heraus!</p>':'<div class="flist">'+act.map(fernRow).join('')+'</div>')+
+      (done.length?'<details class="fdone"><summary>Beendet ('+done.length+')</summary><div class="flist">'+done.slice(0,20).map(fernRow).join('')+'</div></details>':'')+'</div>';
+    h+='<div class="panel"><div class="ph">Turniere<button class="btn sm phb" data-fx="trnnew">'+I.trophy+'<span>Turnier starten</span></button></div>'+
+      (!FERN.trns.length?'<p class="mutep">Jeder gegen jeden mit 3–8 Freunden. Alle Partien laufen als Fernpartien.</p>':'<div class="flist">'+FERN.trns.map(t=>{
+        const mine=(FERN.list||[]).filter(g=>g.trn===t.id),open=mine.filter(g=>!g.over&&g.turn===g.my).length;
+        return '<button class="frow" data-trn="'+t.id+'"><span class="trnic">'+(t.done?'🏆':'⚔️')+'</span><div class="frn"><b>'+esc(t.name)+'</b><span>'+t.players.length+' Spieler · '+(t.done?'beendet':open?'<b class="fturn">'+open+'× am Zug</b>':'läuft')+' · '+relTime(t.created)+'</span></div><span class="go">›</span></button>'}).join('')+'</div>')+'</div>';
+  }
+  h+=rankHTML();
+  el.innerHTML=h;
+}
+function fernNewSheet(pre){
+  const fr=RL.friends.filter(f=>f.ok);
+  if(!fr.length){friendToast('Füge zuerst Freunde hinzu (Zwei Spieler → Online mit Freund)');return}
+  FERN.nf={to:pre||fr[0].id,col:'z',days:3};
+  const draw=()=>{const v=FERN.nf;
+    $('#sheetBox').innerHTML='<h3 class="shh">Neue Fernpartie</h3><div class="field"><span class="lab">Gegen</span><div class="fpick">'+fr.map(f=>'<button class="fpk'+(v.to===f.id?' on':'')+'" data-nf="to" data-v="'+f.id+'">'+avHTML(f.av,'pfav')+'<span>'+esc(f.name)+'</span></button>').join('')+'</div></div>'+
+      '<div class="field"><span class="lab">Du spielst</span><div class="seg">'+[['w','Weiß'],['z','Zufall'],['b','Schwarz']].map(([k,n])=>'<button class="'+(v.col===k?'on':'')+'" data-nf="col" data-v="'+k+'">'+n+'</button>').join('')+'</div></div>'+
+      '<div class="field"><span class="lab">Zeit pro Zug (Erinnerung)</span><div class="seg">'+[[1,'1 Tag'],[3,'3 Tage'],[7,'7 Tage']].map(([k,n])=>'<button class="'+(v.days===k?'on':'')+'" data-nf="days" data-v="'+k+'">'+n+'</button>').join('')+'</div></div>'+
+      '<div class="onlerr" id="nfErr" hidden></div><div class="row" style="margin-top:14px"><button class="btn" data-act="closesheet">Abbrechen</button><button class="btn pri" data-fx="create">Herausfordern</button></div>';
+  };
+  draw();$('#sheet').classList.add('on');FERN.nfDraw=draw;
+}
+async function fernCreate(){
+  const v=FERN.nf,b=$('[data-fx="create"]'),er=$('#nfErr');if(b){b.disabled=true;b.innerHTML='<span class="spin sm"></span>Erstelle …'}
+  try{const r=await acApi('POST','/api/fern/new',{to:v.to,col:v.col,days:v.days});closeSheet();friendToast('Fernpartie erstellt ✓');FERN.list=[r.game].concat(FERN.list||[]);openFern(r.game.id);achCheck()}
+  catch(e){if(er){er.textContent=e&&e.msg||'Fehler';er.hidden=false}if(b){b.disabled=false;b.textContent='Herausfordern'}}
+}
+function trnNewSheet(){
+  const fr=RL.friends.filter(f=>f.ok);
+  if(fr.length<2){friendToast('Für ein Turnier brauchst du mindestens 2 Freunde');return}
+  FERN.nt={sel:new Set(),days:3,name:''};
+  const draw=()=>{const v=FERN.nt;
+    $('#sheetBox').innerHTML='<h3 class="shh">Turnier starten</h3><div class="field"><span class="lab">Name</span><input class="tin" id="ntName" maxlength="40" placeholder="z. B. Wintercup" value="'+esc(v.name)+'"></div>'+
+      '<div class="field"><span class="lab">Mitspieler <small>('+v.sel.size+' von max. 7)</small></span><div class="fpick">'+fr.map(f=>'<button class="fpk'+(v.sel.has(f.id)?' on':'')+'" data-nt="p" data-v="'+f.id+'">'+avHTML(f.av,'pfav')+'<span>'+esc(f.name)+'</span>'+(v.sel.has(f.id)?'<i class="fck">'+I.check+'</i>':'')+'</button>').join('')+'</div></div>'+
+      '<div class="field"><span class="lab">Zeit pro Zug (Erinnerung)</span><div class="seg">'+[[1,'1 Tag'],[3,'3 Tage'],[7,'7 Tage']].map(([k,n])=>'<button class="'+(v.days===k?'on':'')+'" data-nt="days" data-v="'+k+'">'+n+'</button>').join('')+'</div></div>'+
+      '<p class="mutep">Jeder spielt einmal gegen jeden. Sieg = 1 Punkt, Remis = ½. Alle Spieler brauchen ein Konto.</p>'+
+      '<div class="onlerr" id="ntErr" hidden></div><div class="row" style="margin-top:14px"><button class="btn" data-act="closesheet">Abbrechen</button><button class="btn pri" data-fx="trncreate"'+(v.sel.size<2?' disabled':'')+'>Turnier starten</button></div>';
+  };
+  draw();$('#sheet').classList.add('on');FERN.ntDraw=draw;
+}
+async function trnCreate(){
+  const v=FERN.nt,b=$('[data-fx="trncreate"]'),er=$('#ntErr');v.name=($('#ntName')||{}).value||'';
+  if(b){b.disabled=true;b.innerHTML='<span class="spin sm"></span>Lege Partien an …'}
+  try{const r=await acApi('POST','/api/trn/new',{fids:[...v.sel],days:v.days,name:v.name},{timeout:180000});closeSheet();friendToast('Turnier gestartet 🏆');await fernLoad(true);openTrn(r.trn.id)}
+  catch(e){if(er){er.textContent=e&&e.msg||'Fehler';er.hidden=false}if(b){b.disabled=false;b.textContent='Turnier starten'}}
+}
+
+/* ---------- Turnier-Seite ---------- */
+async function openTrn(id){
+  FERN.view='trn';FERN.trn=id;if(curView!=='fern')go('fern');renderTrn();
+  try{const r=await acApi('GET','/api/trn/'+id);if(FERN.trn===id){FERN.trnData=r;renderTrn()}}
+  catch(e){FERN.trnData={err:e&&e.msg||'Fehler'};renderTrn()}
+}
+function trnTable(t,games){
+  const P={};t.players.forEach(p=>P[p.fid]={p,pts:0,w:0,d:0,l:0,n:0,sb:0});
+  for(const g of games){if(!g.over)continue;const W=P[g.w.fid],B=P[g.b.fid];if(!W||!B)continue;W.n++;B.n++;
+    if(!g.over.w){W.pts+=.5;B.pts+=.5;W.d++;B.d++}else if(g.over.w==='w'){W.pts++;W.w++;B.l++}else{B.pts++;B.w++;W.l++}}
+  // Feinwertung (Sonneborn-Berger)
+  for(const g of games){if(!g.over)continue;const W=P[g.w.fid],B=P[g.b.fid];if(!W||!B)continue;if(!g.over.w){W.sb+=B.pts/2;B.sb+=W.pts/2}else if(g.over.w==='w')W.sb+=B.pts;else B.sb+=W.pts}
+  return Object.values(P).sort((a,b)=>b.pts-a.pts||b.sb-a.sb||b.w-a.w);
+}
+const ptsTxt=x=>(Math.floor(x)||(x%1?'':'0'))+(x%1?'½':'');
+function renderTrn(){
+  const el=$('#fernBox');if(!el)return;const D=FERN.trnData;
+  let h='<button class="lnk fback" data-fx="back">‹ Alle Partien</button>';
+  if(!D||D.trn&&D.trn.id!==FERN.trn){el.innerHTML=h+'<div class="onlgen"><span class="spin"></span>Lade Turnier …</div>';return}
+  if(D.err){el.innerHTML=h+'<div class="onlerr">'+esc(D.err)+'</div>';return}
+  const t=D.trn,games=D.games,tab=trnTable(t,games),done=games.every(g=>g.over),me=FERN.me||myFid();
+  if(done&&tab.length){PROG.trnSeen=PROG.trnSeen||{};if(!PROG.trnSeen[t.id]){PROG.trnSeen[t.id]=1;PROG.trnPlayed=(PROG.trnPlayed||0)+1;if(tab[0].p.fid===me&&tab[0].pts>(tab[1]?tab[1].pts:-1))PROG.trnWon=(PROG.trnWon||0)+1;saveProg();achCheck()}}
+  h+='<div class="trnhead"><span class="trnbig">'+(done?'🏆':'⚔️')+'</span><div><h2>'+esc(t.name)+'</h2><p>'+t.players.length+' Spieler · Jeder gegen jeden · '+games.filter(g=>g.over).length+' von '+games.length+' Partien fertig</p></div></div>';
+  if(done&&tab.length)h+='<div class="trnwin">'+avHTML(tab[0].p.av,'pfav big')+'<div><span>Turniersieger</span><b>'+esc(tab[0].p.name)+'</b><em>'+ptsTxt(tab[0].pts)+' Punkte</em></div></div>';
+  h+='<div class="panel"><div class="ph">Tabelle</div><table class="ttab"><thead><tr><th>#</th><th>Spieler</th><th>Pkt</th><th>S</th><th>R</th><th>N</th><th>Sp</th></tr></thead><tbody>'+
+    tab.map((r,i)=>'<tr class="'+(r.p.fid===me?'me':'')+'"><td>'+(i+1)+'</td><td><span class="tpl">'+avHTML(r.p.av,'pfav')+esc(r.p.name)+'</span></td><td><b>'+ptsTxt(r.pts)+'</b></td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+r.n+'/'+(t.players.length-1)+'</td></tr>').join('')+'</tbody></table></div>';
+  const mine=games.filter(g=>g.w.fid===me||g.b.fid===me),other=games.filter(g=>!(g.w.fid===me||g.b.fid===me));
+  const grow=g=>{const my=g.w.fid===me?'w':g.b.fid===me?'b':null,res=g.over?(!g.over.w?'½–½':g.over.w==='w'?'1–0':'0–1'):g.n?Math.ceil(g.n/2)+'. Zug':'–';
+    const turn=!g.over&&my&&(g.n%2?'b':'w')===my;
+    return '<'+(my?'button data-fopen="'+g.id+'"':'div')+' class="frow tg'+(turn?' mine':'')+'"><div class="frn"><b>'+esc(g.w.name)+' <small>–</small> '+esc(g.b.name)+'</b><span>'+(turn?'<b class="fturn">Du bist am Zug</b>':g.over?esc(g.over.t||'Remis'):'läuft')+'</span></div><em class="tres">'+res+'</em>'+(my?'<span class="go">›</span></button>':'</div>')};
+  h+='<div class="panel"><div class="ph">Deine Partien</div><div class="flist">'+mine.map(grow).join('')+'</div></div>';
+  if(other.length)h+='<div class="panel"><div class="ph">Andere Partien</div><div class="flist">'+other.map(grow).join('')+'</div></div>';
+  el.innerHTML=h;
+}
+
+/* ---------- Fernpartie spielen (nutzt die Online-Partie-Oberfläche) ---------- */
+async function openFern(gid){
+  if(!ACCT){go('fern');return}
+  let g;try{g=(await acApi('GET','/api/fern/'+gid)).game}catch(e){friendToast(e&&e.msg||'Partie konnte nicht geladen werden');go('fern');return}
+  onlClose();clearTimeout(RL.lostT);
+  ONL.chat=[];ONL.unread=0;ONL.chatOpen=false;ONL.qOpen=false;
+  ONL.role='fern';ONL.peerId=null;ONL.gid=null;
+  ONL.peer={name:g.opp.name,av:g.opp.av,elo:(friendOf(g.opp.fid)||{}).elo};
+  ONL.tx=fernTx;
+  onlStart(g.my,'0');
+  ONL.fern={gid,peer:g.opp.fid,days:g.days,trn:g.trn,g};
+  fernApply(g,true);
+  if(FERN.list){const i=FERN.list.findIndex(x=>x.id===gid);if(i>=0)FERN.list[i]=g;fernBadge()}
+}
+function fernApply(g,initial){
+  const F=ONL.fern;if(!F||MODE!=='online')return;F.g=g;
+  const mv=g.moves||[];
+  if(mv.length<S.moves.length){openFern(F.gid);return}   // eigener Zug kam nicht an -> neu laden
+  for(let i=S.moves.length;i<mv.length;i++){
+    const m=mv[i],pr=String(m.p||'q').toLowerCase();
+    const x=legal(S).find(y=>y.from===m.f&&y.to===m.t&&(!y.promo||y.promo.toLowerCase()===pr));if(!x)break;
+    viewIdx=null;doMove(x,{remote:true,quiet:initial});
+  }
+  if(initial){anim=null;showOver=false}
+  if(g.over&&!S.over){S.hist.push(snapshot());S.over={t:g.over.t,w:g.over.w,why:g.over.why||''};if(!initial){showOver=true;overAt=Date.now();sound('end')}saveGame()}
+  ONL.drawOffer=!g.over&&g.draw?(g.draw===g.my?'me':'them'):null;
+  render();
+}
+async function fernSync(){const F=ONL.fern;if(!F||MODE!=='online'||FERN.q.some(x=>x.gid===F.gid)||FERN.sending)return;try{const r=await acApi('GET','/api/fern/'+F.gid);if(ONL.fern===F)fernApply(r.game,false)}catch(e){}}
+function fernTx(o){
+  const F=ONL.fern;if(!F)return;
+  if(o.t==='mv'){const last=S.moves[S.moves.length-1];fernQueue('/move',{ply:o.ply,f:o.from,t:o.to,p:o.promo,s:last&&sanTxt(last.s),over:S.over?{t:S.over.t,w:S.over.w,why:S.over.why||''}:null})}
+  else if(o.t==='resign')fernQueue('/act',{a:'resign'});
+  else if(o.t==='draw?'||o.t==='draw!'||o.t==='draw-')fernQueue('/act',{a:o.t});
+  else if((o.t==='q'||o.t==='chat'||o.t==='prof')&&RL.on.has(F.peer))rlSend(F.peer,{k:'fx',gid:F.gid,m:o});
+}
+function fernQueue(path,body){FERN.q.push({gid:ONL.fern.gid,path,body});fernFlush()}
+async function fernFlush(){
+  if(FERN.sending||!FERN.q.length)return;FERN.sending=true;
+  while(FERN.q.length){const it=FERN.q[0];
+    try{const r=await acApi('POST','/api/fern/'+it.gid+it.path,it.body);FERN.q.shift();
+      if(ONL.fern&&ONL.fern.gid===it.gid)ONL.fern.g=r.game;
+      if(FERN.list){const i=FERN.list.findIndex(x=>x.id===it.gid);if(i>=0)FERN.list[i]=r.game;fernBadge()}}
+    catch(e){
+      if(e&&e.status&&e.status<500){FERN.q.shift();friendToast(e.msg||'Zug abgelehnt');if(ONL.fern&&ONL.fern.gid===it.gid)openFern(it.gid);continue}
+      friendToast('Keine Verbindung – dein Zug wird gleich nochmal gesendet');FERN.sending=false;setTimeout(fernFlush,8000);return}
+  }
+  FERN.sending=false;
+}
+function fernNote(d){
+  if(d.trn){fernLoad(true);if(d.why==='trn')friendToast('Du wurdest zu einem Turnier eingeladen 🏆');return}
+  if(MODE==='online'&&ONL.fern&&ONL.fern.gid===d.gid)fernSync();
+  else{const g=(FERN.list||[]).find(x=>x.id===d.gid);friendToast(d.why==='new'?'Neue Fernpartie für dich ♟️':(g?g.opp.name:'Dein Gegner')+(d.why==='move'?' hat in der Fernpartie gezogen':' hat in der Fernpartie etwas gemacht'))}
+  fernLoad(true);
+}
+
+/* ---------- Zuschauen ---------- */
+const SPEC={watchers:new Set(),key:'',view:null,fid:null,t:null};
+RL.play={};
+function playState(){
+  if(!S||S.over||curView!=='game'&&!(MODE==='online'))return null;
+  if(MODE==='bot'&&BOT)return{k:'bot',vs:BOT.name+' ('+BOT.elo+')'};
+  if(MODE==='online'&&ONL.tx&&!ONL.lost)return{k:ONL.fern?'fern':'online',vs:peerName()};
+  return null;
+}
+function specState(){
+  const me={name:profName(),av:PROF&&PROF.av||null},op=MODE==='bot'?{name:BOT.name+' ('+BOT.elo+')',bot:BOT.id,col:BOT.col}:{name:peerName(),av:ONL.peer&&ONL.peer.av||null};
+  return{w:HC==='w'?me:op,b:HC==='w'?op:me,k:MODE,moves:S.moves.map(m=>({from:m.from,to:m.to,s:m.s,c:m.c,b:m.b})),over:S.over||null};
+}
+function specOnMove(){
+  if(!SPEC.watchers.size||!S)return;const m=S.moves[S.moves.length-1];if(!m)return;
+  for(const id of SPEC.watchers)rlSend(id,{k:'specmv',n:S.moves.length,m:{from:m.from,to:m.to,s:m.s,c:m.c,b:m.b},over:S.over||null});
+}
+setInterval(()=>{
+  const ps=playState(),k=JSON.stringify(ps)+'|'+(S?S.moves.length===0:'');
+  if(k!==SPEC.key){const was=SPEC.key;SPEC.key=k;
+    if(was&&RL.ok)for(const id of RL.on)rlHelloTo(id);
+    if(ps&&S)for(const id of SPEC.watchers)rlSend(id,{k:'specst',st:specState()});
+    else if(!ps&&S&&S.over)for(const id of SPEC.watchers)rlSend(id,{k:'specmv',n:S.moves.length,m:null,over:S.over})}
+},2500);
+function specMsg(from,d){
+  if(d.k==='spec'){if(!friendOf(from)||!playState())return;SPEC.watchers.add(from);rlSend(from,{k:'specst',st:specState()});friendToast((friendOf(from).name||'Ein Freund')+' schaut dir zu 👁');renderSpecCount()}
+  else if(d.k==='specoff'){SPEC.watchers.delete(from);renderSpecCount()}
+  else if(d.k==='specst'&&SPEC.fid===from&&d.st&&Array.isArray(d.st.moves)){SPEC.view=d.st;renderSpec()}
+  else if(d.k==='specmv'&&SPEC.fid===from&&SPEC.view){const V=SPEC.view;
+    if(d.m&&d.n===V.moves.length+1){V.moves.push(d.m);sound(d.m.s&&String(d.m.s).includes('x')?'cap':'move')}else if(d.m&&d.n!==V.moves.length)rlSend(from,{k:'spec'});
+    if(d.over){V.over=d.over;sound('end')}renderSpec()}
+}
+function renderSpecCount(){const h=$('#sideHead');if(!h||curView!=='game')return;let e=h.querySelector('.specn');if(!SPEC.watchers.size){if(e)e.remove();return}if(!e){e=document.createElement('span');e.className='specn';h.appendChild(e)}e.textContent='👁 '+SPEC.watchers.size}
+function specOpen(fid){
+  const f=friendOf(fid);if(!f)return;
+  SPEC.fid=fid;SPEC.view=null;rlSend(fid,{k:'spec'});
+  let ov=$('#specPop');if(!ov){ov=document.createElement('div');ov.id='specPop';ov.className='welcome specpop';document.body.appendChild(ov)}
+  ov.classList.remove('out');renderSpec();
+  clearTimeout(SPEC.t);SPEC.t=setTimeout(()=>{if(SPEC.fid===fid&&!SPEC.view){SPEC.view={err:1};renderSpec()}},9000);
+}
+function specClose(){if(SPEC.fid)rlSend(SPEC.fid,{k:'specoff'});SPEC.fid=null;SPEC.view=null;const ov=$('#specPop');if(ov){ov.classList.add('out');setTimeout(()=>ov.remove(),300)}}
+function renderSpec(){
+  const ov=$('#specPop');if(!ov)return;const V=SPEC.view,f=friendOf(SPEC.fid);
+  let h='<div class="wbox specbox"><button class="acx" data-specx aria-label="Schließen">✕</button><div class="spechd"><span class="specl">👁 Zuschauen</span><b>'+esc(f?f.name:'')+'</b></div>';
+  if(!V)h+='<div class="onlgen"><span class="spin"></span>Verbinde mit der Partie …</div>';
+  else if(V.err)h+='<div class="onlerr">Die Partie ist gerade nicht erreichbar. Vielleicht ist sie schon vorbei.</div>';
+  else{
+    const flipS=V.b&&f&&V.b.name===f.name&&!(V.w&&V.w.name===f.name),last=V.moves[V.moves.length-1],b=parseB(last?last.b:INIT);
+    const pl=(p,c)=>'<div class="specpl'+(!V.over&&(V.moves.length%2?'b':'w')===c?' turn':'')+'">'+(p.bot&&AV[p.bot]?'<span class="pfav specbot">'+AV[p.bot](p.col)+'</span>':avHTML(p.av,'pfav'))+'<b>'+esc(p.name)+'</b><i class="'+c+'"></i></div>';
+    let sq=miniHTML(flipS?b.slice().reverse():b,last?[last.from,last.to].map(x=>flipS?63-x:x):[]);
+    h+=pl(flipS?V.w:V.b,flipS?'w':'b')+'<div class="mini specb">'+sq+'</div>'+pl(flipS?V.b:V.w,flipS?'b':'w');
+    h+='<div class="specst">'+(V.over?'<b>'+esc(V.over.w?(V.over.w==='w'?V.w.name:V.b.name)+' gewinnt – '+V.over.t:'Remis – '+(V.over.why||V.over.t))+'</b>':(V.moves.length%2?esc(V.b.name):esc(V.w.name))+' ist am Zug')+'</div>';
+    h+='<div class="specmv">'+V.moves.map((m,i)=>(i%2?'':'<i>'+(i/2+1)+'.</i>')+'<span'+(i===V.moves.length-1?' class="cur"':'')+'>'+esc(sanTxt(m.s))+'</span>').join(' ')+'</div>';
+  }
+  ov.innerHTML=h+'</div>';
+  const mv=ov.querySelector('.specmv');if(mv)mv.scrollTop=mv.scrollHeight;
+}
+
+/* ---------- Push-Benachrichtigungen ---------- */
+const PUSH={ok:'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&/^https?:$/.test(location.protocol),on:false,busy:false};
+try{PUSH.on=localStorage.getItem('schach-push')==='1'}catch(e){}
+function pushHTML(){
+  if(!ACCT)return'';
+  const why=!PUSH.ok?(location.hostname==='appassets.androidplatform.net'?'In der Android-App gehen leider keine Benachrichtigungen. Öffne dafür die Website in Chrome.':/iPhone|iPad/.test(navigator.userAgent)?'Auf dem iPhone gehen Benachrichtigungen nur, wenn du die Website über „Teilen → Zum Home-Bildschirm“ hinzufügst und von dort öffnest.':'Dieser Browser unterstützt keine Benachrichtigungen.'):
+    Notification.permission==='denied'?'Benachrichtigungen sind im Browser blockiert. Erlaube sie in den Website-Einstellungen (Schloss-Symbol neben der Adresse).':'';
+  return '<label class="opt pushopt"><span class="t"><b>Benachrichtigungen</b><span>'+(why?esc(why):'Wenn ein Freund dich herausfordert oder in einer Fernpartie zieht – auch wenn die App zu ist.')+'</span></span><input type="checkbox" class="sw" id="pushSw"'+(PUSH.on&&!why?' checked':'')+(why||PUSH.busy?' disabled':'')+'></label>'+
+    (PUSH.on&&!why?'<button class="lnk pushtest" data-ac="pushtest">Test-Benachrichtigung senden</button>':'');
+}
+const b64uToBytes=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const r=atob(s),a=new Uint8Array(r.length);for(let i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a};
+async function pushReg(){return navigator.serviceWorker.register('sw.js')}
+async function pushEnable(){
+  if(!PUSH.ok||!ACCT)return;PUSH.busy=true;renderAcct();
+  try{
+    const perm=await Notification.requestPermission();if(perm!=='granted')throw{msg:'Du hast die Benachrichtigungen nicht erlaubt.'};
+    const reg=await pushReg();await navigator.serviceWorker.ready;
+    const k=await acApi('GET','/api/push/key');
+    let sub=await reg.pushManager.getSubscription();
+    if(sub&&sub.options&&sub.options.applicationServerKey){const a=new Uint8Array(sub.options.applicationServerKey),b=b64uToBytes(k.key);if(a.length!==b.length||a.some((x,i)=>x!==b[i])){await sub.unsubscribe();sub=null}}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(k.key)});
+    await acApi('POST','/api/push/sub',{sub:sub.toJSON()});
+    PUSH.on=true;localStorage.setItem('schach-push','1');friendToast('Benachrichtigungen an ✓');
+  }catch(e){PUSH.on=false;try{localStorage.removeItem('schach-push')}catch(_){}friendToast(e&&e.msg||'Benachrichtigungen konnten nicht eingeschaltet werden')}
+  PUSH.busy=false;renderAcct();
+}
+async function pushDisable(){
+  PUSH.busy=true;renderAcct();
+  try{const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();if(sub){acApi('POST','/api/push/unsub',{endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}}catch(e){}
+  PUSH.on=false;try{localStorage.removeItem('schach-push')}catch(e){}PUSH.busy=false;renderAcct();
+}
+// nach dem Anmelden das Abo am Server auffrischen (z. B. neues Konto auf diesem Gerät)
+async function pushRefresh(){
+  if(!PUSH.ok||!PUSH.on||!ACCT||Notification.permission!=='granted'||PUSH.refreshed)return;PUSH.refreshed=true;
+  try{const reg=await pushReg();const sub=await reg.pushManager.getSubscription();if(sub)await acApi('POST','/api/push/sub',{sub:sub.toJSON()});else{PUSH.on=false;localStorage.removeItem('schach-push')}}catch(e){PUSH.refreshed=false}
+}
+if(PUSH.ok)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.t==='open'&&typeof d.url==='string'){const h=d.url.split('#')[1];if(h)location.hash=h}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='pushSw'){if(e.target.checked)pushEnable();else pushDisable()}});
+
+/* ---------- Klicks im Freunde-Bereich ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const sp=t.closest('[data-spec]');if(sp){specOpen(sp.dataset.spec);return}
+  if(t.closest('[data-specx]')||t.id==='specPop'){specClose();return}
+  const fo=t.closest('[data-fopen]');if(fo){openFern(fo.dataset.fopen);return}
+  const tr=t.closest('[data-trn]');if(tr){openTrn(tr.dataset.trn);return}
+  const nf=t.closest('[data-nf]');if(nf&&FERN.nf){const k=nf.dataset.nf;FERN.nf[k]=k==='days'?+nf.dataset.v:nf.dataset.v;FERN.nfDraw();return}
+  const nt=t.closest('[data-nt]');if(nt&&FERN.nt){const nm=$('#ntName');if(nm)FERN.nt.name=nm.value;if(nt.dataset.nt==='days')FERN.nt.days=+nt.dataset.v;else{const s=FERN.nt.sel,v=nt.dataset.v;if(s.has(v))s.delete(v);else if(s.size<7)s.add(v)}FERN.ntDraw();return}
+  const fx=t.closest('[data-fx]');if(!fx)return;const a=fx.dataset.fx;initAudio();
+  if(a==='new')fernNewSheet();
+  else if(a==='create')fernCreate();
+  else if(a==='trnnew')trnNewSheet();
+  else if(a==='trncreate')trnCreate();
+  else if(a==='back'){FERN.view='list';FERN.trn=null;renderFern();fernLoad(true)}
+  else if(a==='acct'){go('design');setTimeout(()=>acctOpen('reg'),300)}
+  else if(a==='overview'){FERN.view=ONL.fern&&ONL.fern.trn?'trn':'list';if(FERN.view==='trn')openTrn(ONL.fern.trn);else go('fern')}
+});
+function fernAgain(){const F=ONL.fern;if(!F)return;acApi('POST','/api/fern/new',{to:F.peer,col:HC==='w'?'b':'w',days:F.days}).then(r=>{friendToast('Neue Fernpartie erstellt ✓');openFern(r.game.id)},er=>friendToast(er&&er.msg||'Fehler'))}
+function renderFernView(){if(ACCT&&(!FERN.loadedAt||Date.now()-FERN.loadedAt>15000))fernLoad(FERN.list!==null);renderFern()}
+setInterval(()=>{if(ACCT&&!document.hidden&&(curView==='fern'||Date.now()-FERN.loadedAt>120000))fernLoad(true)},60000);
+if(ACCT)setTimeout(()=>fernLoad(true),2500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ACCT){if(MODE==='online'&&ONL.fern)fernSync();if(Date.now()-FERN.loadedAt>20000)fernLoad(true)}});
+
+/* ================= Tägliches Rätsel ================= */
+function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayNum(d){d=d||new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function dailyIdx(){return 30+(dayNum()*37)%150}
+function dailyInfo(){
+  const D=PROG.daily||{},today=dayKey(),y=new Date();y.setDate(y.getDate()-1);
+  const alive=D.last===today||D.last===dayKey(y);
+  return{done:D.last===today,streak:alive?D.streak||0:0,best:D.best||0,days:D.days||{}};
+}
+function dailyStart(){openPuzzle('path',{idx:dailyIdx(),daily:dayKey()})}
+function dailyDone(help){
+  const today=dayKey();PROG.daily=PROG.daily||{};const D=PROG.daily;
+  if(D.last===today)return;
+  const y=new Date();y.setDate(y.getDate()-1);
+  D.streak=D.last===dayKey(y)?(D.streak||0)+1:1;D.last=today;D.best=Math.max(D.best||0,D.streak);
+  D.days=D.days||{};D.days[today]=help?2:1;const ks=Object.keys(D.days).sort();while(ks.length>60)delete D.days[ks.shift()];
+  saveProg();achCheck();
+}
+function dailyHTML(){
+  const I_=dailyInfo(),now=new Date(),mid=new Date(now);mid.setHours(24,0,0,0);const hrs=Math.max(1,Math.round((mid-now)/36e5));
+  let dots='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dayKey(d),v=I_.days[k];dots+='<i class="dyd'+(v===1?' ok':v===2?' help':'')+(i===0?' today':'')+'" title="'+k+'">'+'MDMDFSS'[(d.getDay()+6)%7]+'</i>'}
+  return '<div class="panel daily'+(I_.done?' done':'')+'"><div class="ph">Tägliches Rätsel <small>'+now.toLocaleDateString('de-DE',{day:'numeric',month:'long'})+'</small></div>'+
+    '<div class="dyrow"><span class="dyfl'+(I_.streak?' on':'')+'">🔥<b>'+I_.streak+'</b></span><div class="dyt"><b>'+(I_.done?'Heute gelöst ✓':I_.streak?'Halte deine Serie!':'Starte eine Serie')+'</b><span>'+(I_.done?'Das nächste Rätsel kommt in '+hrs+' Std.':'Jeden Tag ein neues Rätsel – für alle dasselbe.')+(I_.best?' · Bestwert '+I_.best:'')+'</span></div>'+
+    (I_.done?'':'<button class="btn pri sm" data-act="daily">Lösen</button>')+'</div><div class="dydots">'+dots+'</div></div>';
+}
+
+/* ================= Eröffnungs-Trainer ================= */
+const OPENINGS=[
+ {id:'ital',n:'Italienische Partie',col:'w',d:'Schnelle Entwicklung und Druck auf f7 – der Klassiker für den Einstieg.',l:'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4 c3d4 c5b4'},
+ {id:'span',n:'Spanische Partie',col:'w',d:'Der Läufer greift den Springer an, der e5 verteidigt. Seit 500 Jahren beliebt.',l:'e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6'},
+ {id:'scot',n:'Schottische Partie',col:'w',d:'Weiß öffnet sofort das Zentrum mit d4. Klar und aktiv.',l:'e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5 d8e7'},
+ {id:'qgd',n:'Damengambit',col:'w',d:'Weiß bietet den c-Bauern an, um das Zentrum zu beherrschen.',l:'d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 b8d7'},
+ {id:'lond',n:'Londoner System',col:'w',d:'Immer derselbe Aufbau mit Lf4 – leicht zu lernen und solide.',l:'d2d4 d7d5 c1f4 g8f6 e2e3 e7e6 g1f3 c7c5 c2c3 b8c6 b1d2 f8d6'},
+ {id:'engl',n:'Englische Eröffnung',col:'w',d:'Weiß beginnt am Flügel mit c4 und spielt wie ein umgedrehter Sizilianer.',l:'c2c4 e7e5 b1c3 g8f6 g2g3 d7d5 c4d5 f6d5 f1g2 d5b6'},
+ {id:'sici',n:'Sizilianisch (Najdorf)',col:'b',d:'Die schärfste Antwort auf 1.e4. Schwarz kämpft von Anfang an um den Sieg.',l:'e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6'},
+ {id:'fran',n:'Französische Verteidigung',col:'b',d:'Schwarz baut eine feste Bauernkette und greift dann das Zentrum an.',l:'e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 c1g5 f8e7 e4e5 f6d7'},
+ {id:'caro',n:'Caro-Kann',col:'b',d:'Solide wie ein Fels: Schwarz bekommt einen guten Läufer und wenig Schwächen.',l:'e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 e4g3 f5g6'},
+ {id:'scan',n:'Skandinavisch',col:'b',d:'Schwarz schlägt sofort auf e4 zurück und holt dann die Dame nach a5.',l:'e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 g8f6 g1f3 c8f5'},
+ {id:'kid',n:'Königsindisch',col:'b',d:'Schwarz lässt Weiß das Zentrum und schlägt später mit e5 zurück.',l:'d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5'},
+ {id:'slav',n:'Slawische Verteidigung',col:'b',d:'Die stabile Antwort auf das Damengambit: c6 stützt d5.',l:'d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 a2a4 c8f5'}
+];
+const uciSq=s=>(8-(+s[1]))*8+(s.charCodeAt(0)-97);
+const openLine=o=>o.l.split(' ').map(u=>({from:uciSq(u.slice(0,2)),to:uciSq(u.slice(2,4))}));
+function openStars(id){return(PROG.open&&PROG.open[id])||0}
+function renderOpen(){
+  const el=$('#openBox');if(!el)return;
+  const n3=OPENINGS.filter(o=>openStars(o.id)===3).length;
+  el.innerHTML='<div class="opsum"><b>'+n3+' / '+OPENINGS.length+'</b><span>Eröffnungen gemeistert</span><i class="meter"><em style="width:'+(n3/OPENINGS.length*100)+'%"></em></i></div>'+
+    ['w','b'].map(c=>'<h3 class="oph">'+(c==='w'?'Mit Weiß':'Mit Schwarz')+'</h3><div class="opgrid">'+OPENINGS.filter(o=>o.col===c).map(o=>{const st=openStars(o.id);
+      return '<button class="opcard" data-open="'+o.id+'"><span class="opdot '+c+'"></span><b>'+esc(o.n)+'</b><span class="opd">'+esc(o.d)+'</span><span class="opft"><span class="stars">'+[1,2,3].map(i=>'<i class="'+(i<=st?'on':'')+'">★</i>').join('')+'</span><em>'+Math.ceil(o.l.split(' ').length/2)+' Züge</em></span></button>'}).join('')+'</div>').join('');
+}
+function openTrainer(id){
+  const o=OPENINGS.find(x=>x.id===id);if(!o)return;
+  MODE='puzzle';BOT=null;HC=o.col;
+  PZ={open:{o,line:openLine(o),ply:0,err:0},p:{turn:o.col,cat:'open',idx:0},idx:0,doneAt:0,phase:0,failed:false,done:false,busy:false,hintSq:-1,badge:null,msg:null};
+  S={b:parseB(INIT),turn:'w',cr:{K:1,Q:1,k:1,q:1},ep:-1,half:0,moves:[],hist:[],rep:{},over:null,clock:null};
+  resetUi();flip=o.col==='b';go('game');
+  PZ.msg={k:'info',t:o.col==='w'?'Du spielst Weiß. Mach den ersten Zug der '+o.n+'.':'Du spielst Schwarz. Weiß beginnt …'};render();
+  if(o.col==='b'){PZ.busy=true;setTimeout(()=>openReply(PZ),700)}
+}
+function openReply(P){
+  if(PZ!==P||MODE!=='puzzle')return;const O=P.open,x=lm(S,O.line[O.ply]);
+  if(x){doMove(x);O.ply++}
+  P.busy=false;
+  if(O.ply>=O.line.length){openFinish();return}
+  if(!P.msg||P.msg.k!=='bad')P.msg={k:'info',t:'Dein Zug.'};render();
+}
+function openMove(m){
+  const P=PZ,O=P.open,exp=O.line[O.ply];
+  if(exp&&m.from===exp.from&&m.to===exp.to){
+    doMove(m);O.ply++;P.badge={sq:m.to,k:'good'};P.hintSq=-1;
+    if(O.ply>=O.line.length){openFinish();return}
+    P.busy=true;P.msg={k:'good',t:pickR(['Richtig!','Genau so!','Stark!','Sitzt!'])+' Zug '+Math.ceil(O.ply/2)+' von '+Math.ceil(O.line.length/2)+'.'};render();
+    setTimeout(()=>{P.badge=null;openReply(P)},650);return;
+  }
+  O.err++;P.failed=true;doMove(m,{quiet:true});P.busy=true;P.badge={sq:m.to,k:'bad'};
+  P.msg={k:'bad',t:'In dieser Eröffnung spielt man hier etwas anderes. Versuch es nochmal oder nimm den Tipp.'};sound('bad');render();
+  setTimeout(()=>{undoOne();P.badge=null;P.busy=false;render()},750);
+}
+function openHint(){const P=PZ,O=P.open,exp=O.line[O.ply];if(!exp||P.busy)return;O.err++;P.hintSq=exp.from;P.msg={k:'info',t:'Diese Figur zieht.'};render()}
+function openShow(){const P=PZ,O=P.open;if(P.busy||P.done)return;const x=lm(S,O.line[O.ply]);if(!x)return;O.err+=2;P.hintSq=-1;openMove(x)}
+function openFinish(){
+  const P=PZ,O=P.open;P.done=true;P.busy=false;const st=O.err===0?3:O.err<=2?2:1;
+  PROG.open=PROG.open||{};const before=PROG.open[O.o.id]||0;PROG.open[O.o.id]=Math.max(before,st);saveProg();
+  P.msg={k:'good',t:'Geschafft! '+st+' von 3 Sternen.'+(st===3?' Fehlerfrei – du kennst diese Eröffnung.':' Ohne Fehler und Tipps gibt es 3 Sterne.')};
+  P.doneAt=Date.now();sound('win');render();if(st===3)setTimeout(()=>confetti(),150);
+  setTimeout(()=>{if(MODE==='puzzle'&&PZ===P)render()},1650);achCheck();
+}
+function openPanel(){
+  const P=PZ,O=P.open,o=O.o,tot=Math.ceil(O.line.length/2);
+  const fbIc=k=>k==='good'?I.check:k==='bad'?I.cross:I.target;
+  let h='<div class="pzbox"><div class="k">Eröffnung · Du spielst '+(o.col==='w'?'Weiß':'Schwarz')+'</div><h3>'+esc(o.n)+'</h3><div class="task"><i style="background:'+(o.col==='b'?'#262421':'#fff')+'"></i>'+esc(o.d)+'</div>'+
+    '<div class="opprog"><i class="meter"><em style="width:'+(Math.min(O.ply,O.line.length)/O.line.length*100)+'%"></em></i><span>'+Math.min(tot,Math.ceil(O.ply/2))+' / '+tot+'</span></div>'+
+    '<div class="opline">'+S.moves.map((m,i)=>(m.c==='w'?'<i>'+(Math.floor(i/2)+1)+'.</i>':'')+'<span>'+m.s+'</span>').join(' ')+'</div>';
+  if(P.msg)h+='<div class="fb '+P.msg.k+'">'+fbIc(P.msg.k)+'<span>'+esc(P.msg.t)+'</span></div>';
+  h+='</div><div class="ctl" style="margin-top:12px">';
+  if(P.done)h+='<button class="btn pri" data-open="'+o.id+'">Nochmal</button><button class="btn" data-go="open">Andere Eröffnung</button>';
+  else h+='<button class="btn" data-act="pzhint">Tipp</button><button class="btn" data-act="pzsol">Zug zeigen</button><button class="btn" data-go="open">Übersicht</button>';
+  return h+'</div>';
+}
+
+/* ================= Abzeichen ================= */
+const BADGES=[
+ ['first','♟️','Erste Partie','Spiel deine erste Partie zu Ende.',P=>(P.games||0)>=1],
+ ['botw','🤖','Erster Sieg','Besiege einen Computer-Gegner.',()=>BOTS.some(b=>PROG.wins[b.id])],
+ ['b1000','🥉','Aufsteiger','Besiege einen Gegner mit 1000+ Elo.',()=>maxBeat()>=1000],
+ ['b1500','🥈','Fortgeschritten','Besiege einen Gegner mit 1500+ Elo.',()=>maxBeat()>=1500],
+ ['b2000','🥇','Experte','Besiege einen Gegner mit 2000+ Elo.',()=>maxBeat()>=2000],
+ ['b2500','👑','Großmeister-Jäger','Besiege einen Gegner mit 2500+ Elo.',()=>maxBeat()>=2500],
+ ['ball','🏰','Alle besiegt','Besiege alle Computer-Gegner.',()=>BOTS.every(b=>PROG.wins[b.id])],
+ ['quick','⏱️','Kurzer Prozess','Gewinne in höchstens 20 Zügen.',P=>!!P.quickWin],
+ ['pawn','🎯','Bauernmatt','Setz matt mit einem Bauern.',P=>!!P.pawnMate],
+ ['pz10','🧩','Rätselfan','Löse 10 Rätsel.',()=>pzTotal()>=10],
+ ['pz100','🧠','Rätselprofi','Löse 100 Rätsel.',()=>pzTotal()>=100],
+ ['pzs10','⚡','Blitzmerker','10 Rätsel hintereinander ohne Hilfe.',P=>Math.max(P.streak||0,P.streakBest||0)>=10],
+ ['d3','🔥','Dranbleiben','Tägliches Rätsel 3 Tage in Folge.',P=>((P.daily||{}).best||0)>=3],
+ ['d7','📅','Eine ganze Woche','Tägliches Rätsel 7 Tage in Folge.',P=>((P.daily||{}).best||0)>=7],
+ ['d30','🌟','Ein ganzer Monat','Tägliches Rätsel 30 Tage in Folge.',P=>((P.daily||{}).best||0)>=30],
+ ['op1','📖','Theoretiker','Meistere eine Eröffnung mit 3 Sternen.',()=>OPENINGS.some(o=>openStars(o.id)===3)],
+ ['op5','📚','Bücherwurm','Meistere 5 Eröffnungen mit 3 Sternen.',()=>OPENINGS.filter(o=>openStars(o.id)===3).length>=5],
+ ['opall','🎓','Eröffnungs-Meister','Meistere alle Eröffnungen.',()=>OPENINGS.every(o=>openStars(o.id)===3)],
+ ['on1','🤝','Freundschaftsspiel','Gewinne gegen einen Freund.',P=>(P.onlineWins||0)>=1],
+ ['on10','🌍','Stammspieler','Spiel 10 Partien gegen Freunde.',P=>(P.online||0)>=10],
+ ['e1200','📈','Klassenbester','Erreiche 1200 Freundes-Elo.',P=>(P.felo||0)>=1200],
+ ['fern1','✉️','Fernschachspieler','Beende eine Fernpartie.',P=>(P.fern||0)>=1],
+ ['trn1','⚔️','Turnierspieler','Spiel ein Turnier zu Ende.',P=>(P.trnPlayed||0)>=1],
+ ['trnw','🏆','Turniersieger','Gewinne ein Turnier.',P=>(P.trnWon||0)>=1]
+];
+function maxBeat(){let m=0;for(const b of BOTS)if(PROG.wins[b.id])m=Math.max(m,b.elo);return m}
+function pzTotal(){return CATS.reduce((a,c)=>a+prog(c.id).n,0)+prog('path').n}
+const achQ=[];
+function achCheck(){
+  PROG.ach=PROG.ach||{};PROG.streakBest=Math.max(PROG.streakBest||0,PROG.streak||0);let ch=false;
+  for(const [id,ic,n,d,f] of BADGES){if(PROG.ach[id])continue;let ok=false;try{ok=f(PROG)}catch(e){}if(ok){PROG.ach[id]=Date.now();ch=true;achQ.push([ic,n])}}
+  if(ch){saveProg();if(curView==='home')renderHome();if(curView==='badges')renderBadges();achShow()}
+}
+function achShow(){
+  if(achShow.on||!achQ.length)return;achShow.on=true;const [ic,n]=achQ.shift();
+  const el=document.createElement('div');el.className='achpop';el.innerHTML='<span class="achic">'+ic+'<i></i></span><div><small>Abzeichen freigeschaltet</small><b>'+esc(n)+'</b></div>';
+  el.onclick=()=>go('badges');document.body.appendChild(el);try{sound('win')}catch(e){}
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();achShow.on=false;achShow()},420)},3400);
+}
+function renderBadges(){
+  const el=$('#badgeBox');if(!el)return;const A=PROG.ach||{},n=BADGES.filter(b=>A[b[0]]).length;
+  el.innerHTML='<div class="opsum"><b>'+n+' / '+BADGES.length+'</b><span>Abzeichen gesammelt</span><i class="meter"><em style="width:'+(n/BADGES.length*100)+'%"></em></i></div><div class="bgrid">'+
+    BADGES.map(([id,ic,nm,d])=>{const t=A[id];return '<div class="bdg'+(t?' on':'')+'"><span class="bic">'+(t?ic:I.lock)+'</span><b>'+esc(nm)+'</b><span>'+esc(d)+'</span>'+(t?'<em>'+new Date(t).toLocaleDateString('de-DE')+'</em>':'')+'</div>'}).join('')+'</div>';
+}
+setTimeout(achCheck,3000);
+if(curView==='home')renderHome();
+
+/* ================= Partie teilen: Link und GIF ================= */
+const SITE_URL=()=>/^https?:$/.test(location.protocol)&&location.hostname!=='appassets.androidplatform.net'&&!/claude/.test(location.hostname)?location.origin+location.pathname:(window.SCHACH_SITE||'https://berq-v.github.io/schach/');
+function shareNames(){
+  const me=PROF&&!PROF._tmp?profName():'Du';
+  if(MODE==='bot'&&BOT)return HC==='w'?{w:me,b:BOT.name}:{w:BOT.name,b:me};
+  if(MODE==='online')return HC==='w'?{w:me,b:peerName()}:{w:peerName(),b:me};
+  if(S&&S.names)return S.names;
+  if(S&&S.oppName&&S.meSide)return S.meSide==='w'?{w:me,b:S.oppName}:{w:S.oppName,b:me};
+  return{w:'Weiß',b:'Schwarz'};
+}
+const resTxt=o=>!o?'*':!o.w?'½–½':o.w==='w'?'1–0':'0–1';
+function shareLink(){
+  const bytes=[];const PR='qrbn';
+  for(const m of S.moves)bytes.push(m.from,m.to);
+  // Umwandlungen: Figur aus der Stellung danach ablesen
+  for(let i=0;i<S.moves.length;i++){const m=S.moves[i],b=parseB(m.b),p=b[m.to];if(p&&/[qrbn]/i.test(p)&&(m.to<8||m.to>55)&&/^[a-h]/.test(m.s))bytes[i*2+1]|=(PR.indexOf(p.toLowerCase())+1)<<6}
+  const bin=String.fromCharCode(...bytes),nm=shareNames();
+  const data={w:nm.w,b:nm.b,o:S.over?{t:S.over.t,w:S.over.w||null,why:S.over.why||''}:null,m:btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+  const j=btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return SITE_URL()+'#replay='+j;
+}
+function openReplay(code){
+  let d;try{let s=code.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';d=JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){friendToast('Der Link ist kaputt');go('home');return}
+  let s=d.m.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s),PR='qrbn';
+  MODE='local';BOT=null;HC=null;PZ=null;autoFlip=false;fresh('0');S.fromHist=true;S.recorded='shared';
+  S.names={w:String(d.w||'Weiß').slice(0,24),b:String(d.b||'Schwarz').slice(0,24)};
+  for(let i=0;i+1<bin.length;i+=2){const f=bin.charCodeAt(i),t2=bin.charCodeAt(i+1),to=t2&63,pr=t2>>6;
+    const m=legal(S).find(x=>x.from===f&&x.to===to&&(!x.promo||x.promo.toLowerCase()===PR[(pr||1)-1]));if(!m||S.over)break;doMove(m,{quiet:true})}
+  if(d.o&&!S.over)S.over={t:String(d.o.t||'').slice(0,40),w:d.o.w==='w'||d.o.w==='b'?d.o.w:null,why:String(d.o.why||'').slice(0,60)};
+  anim=null;showOver=false;flip=false;go('game');render();
+  setTimeout(()=>friendToast('Geteilte Partie: '+S.names.w+' gegen '+S.names.b),400);
+}
+function shareSheet(){
+  if(!S||!S.moves.length)return;
+  $('#sheetBox').innerHTML='<h3 class="shh">Partie teilen</h3><p class="mutep">'+esc(shareNames().w)+' gegen '+esc(shareNames().b)+' · '+resTxt(S.over)+' · '+Math.ceil(S.moves.length/2)+' Züge</p>'+
+    '<div class="shopts"><button class="shopt" data-sh="link"><span class="shi">🔗</span><b>Link teilen</b><span>Dein Freund öffnet die Partie in der App und kann sie nachspielen.</span></button>'+
+    '<button class="shopt" data-sh="gif"><span class="shi">🎞️</span><b>Als GIF</b><span>Animiertes Bild der ganzen Partie in deinem Brett-Design.</span></button></div>'+
+    '<div id="shOut"></div><div class="row" style="margin-top:12px"><button class="btn" data-act="closesheet">Schließen</button></div>';
+  $('#sheet').classList.add('on');
+}
+async function shareDo(kind){
+  const out=$('#shOut');
+  if(kind==='link'){const url=shareLink(),txt='Schau dir meine Schachpartie an: '+shareNames().w+' gegen '+shareNames().b+' ('+resTxt(S.over)+')';
+    if(navigator.share){try{await navigator.share({title:'Schachpartie',text:txt,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+    out.innerHTML='<textarea class="onlcode" readonly rows="3">'+esc(url)+'</textarea><button class="btn pri" data-sh="copy">Link kopieren</button>';out.dataset.url=url;return}
+  if(kind==='copy'){const u=out.dataset.url;if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{const b=out.querySelector('[data-sh="copy"]');if(b)b.textContent='Kopiert ✓'});return}
+  if(kind==='gif'){
+    out.innerHTML='<div class="gifprog"><span>GIF wird erstellt …</span><i class="meter"><em style="width:0%"></em></i></div>';
+    try{const blob=await makeGif(p=>{const e=out.querySelector('.gifprog em');if(e)e.style.width=Math.round(p*100)+'%'});
+      const nm=shareNames(),file=new File([blob],'schach-'+nm.w.replace(/\W+/g,'')+'-'+nm.b.replace(/\W+/g,'')+'.gif',{type:'image/gif'}),url=URL.createObjectURL(blob);
+      out.innerHTML='<img class="gifprev" src="'+url+'" alt="Partie als GIF"><div class="row"><a class="btn" href="'+url+'" download="'+file.name+'">Speichern</a>'+(navigator.canShare&&navigator.canShare({files:[file]})?'<button class="btn pri" data-sh="gifshare">Teilen</button>':'')+'</div><p class="mutep">'+(blob.size/1024/1024).toFixed(1)+' MB</p>';
+      shareDo.file=file;achCheck()}
+    catch(e){console.warn(e);out.innerHTML='<div class="onlerr">Das GIF konnte nicht erstellt werden.</div>'}
+    return}
+  if(kind==='gifshare'&&shareDo.file){try{await navigator.share({files:[shareDo.file],title:'Schachpartie'})}catch(e){}}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b){shareDo(b.dataset.sh);return}
+  const o=e.target.closest('[data-open]');if(o){openTrainer(o.dataset.open);return}});
+
+// --- GIF: Brett zeichnen ---
+const GRAD={gGold:'#f0c24a',gSilver:'#a7b0ba',gRuby:'#d0203f',gSapph:'#5b9cff',gMarble:'#efeae0',gBronze:'#ae6f37',gVerd:'#4f8f7d',gWoodL:'#e0b878',gWoodD:'#5e3519',gObs:'#1f232b'};
+const solidCol=(c,def)=>{c=String(c||'').trim();const m=c.match(/url\(#(\w+)\)/);if(m)return GRAD[m[1]]||def;return c||def};
+async function makeGif(onProg){
+  const SQ=44,BW=SQ*8,HD=34,W=BW,H=BW+HD*2;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{willReadFrequently:true});
+  const cs=getComputedStyle(root),Bd=BOARDS[CFG.board]||BOARDS.gruen,Pc=PIECES[CFG.pieces]||PIECES.klassisch;
+  const L=solidCol(Bd.l,'#eeeed2'),D=solidCol(Bd.d,'#769656'),HL=solidCol(cs.getPropertyValue('--hl'),'rgba(255,255,0,.4)'),ACC=solidCol(cs.getPropertyValue('--acc'),'#81b64c');
+  const nm=shareNames(),font="'Noto Sans Symbols 2','Segoe UI Symbol','DejaVu Sans',sans-serif";
+  const fl=MODE!=='local'&&HC==='b'||S.meSide==='b';
+  const frames=[],delays=[];
+  const draw=(b,last,ply)=>{
+    x.fillStyle='#1d1c1a';x.fillRect(0,0,W,H);
+    const bar=(y,name,col,turn)=>{x.fillStyle=turn?'#2f2d29':'#262421';x.fillRect(0,y,W,HD);x.fillStyle=col==='w'?'#fff':'#111';x.strokeStyle='#888';x.lineWidth=1;x.beginPath();x.arc(17,y+HD/2,7,0,7);x.fill();x.stroke();
+      x.fillStyle='#fff';x.font='bold 15px Nunito,system-ui,sans-serif';x.textBaseline='middle';x.fillText(name.slice(0,26),32,y+HD/2+1);if(turn){x.fillStyle=ACC;x.fillRect(0,y,4,HD)}};
+    const top=fl?'w':'b',bot=fl?'b':'w',turn=ply%2?'b':'w';
+    bar(0,nm[top],top,turn===top);bar(HD+BW,nm[bot],bot,turn===bot);
+    for(let i=0;i<64;i++){const r=i>>3,c=i&7,sq=fl?63-i:i,X=c*SQ,Y=HD+r*SQ;
+      x.fillStyle=(r+c)%2?D:L;x.fillRect(X,Y,SQ,SQ);
+      if(last&&(sq===last.from||sq===last.to)){x.fillStyle=HL;x.fillRect(X,Y,SQ,SQ)}
+      const p=b[sq];if(!p)continue;const t=p.toLowerCase(),g=GM[t],w=isW(p);
+      x.font=(g.fs/100*SQ).toFixed(1)+'px '+font;x.textBaseline='alphabetic';x.lineJoin='round';
+      x.strokeStyle=solidCol(w?Pc.ws:Pc.bs,w?'#333':'#ddd');x.lineWidth=(w?Pc.ww:Pc.bw)/100*SQ*1.2;
+      x.strokeText(GL[t],X+g.x/100*SQ,Y+g.y/100*SQ);x.fillStyle=solidCol(w?Pc.wf:Pc.bf,w?'#fff':'#222');x.fillText(GL[t],X+g.x/100*SQ,Y+g.y/100*SQ)}
+    return x.getImageData(0,0,W,H).data;
+  };
+  const N=S.moves.length,step=N>160?2:1;
+  const plies=[0];for(let i=step;i<N;i+=step)plies.push(i);plies.push(N);
+  for(const k of plies){frames.push(draw(parseB(k?S.moves[k-1].b:(S.start||INIT)),k?S.moves[k-1]:null,k));delays.push(k===0?100:k===N?400:N>80?45:70);if(frames.length%6===0){onProg(frames.length/plies.length*.5);await new Promise(r=>setTimeout(r,0))}}
+  if(S.over){const last=frames[frames.length-1];x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,HD+BW/2-30,W,60);x.fillStyle='#fff';x.font='bold 22px Nunito,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';
+    x.fillText(S.over.w?(nm[S.over.w]+' gewinnt'):'Remis',W/2,HD+BW/2-8);x.font='14px Nunito,system-ui,sans-serif';x.fillText(resTxt(S.over)+' · '+(S.over.w?S.over.t:S.over.why||S.over.t),W/2,HD+BW/2+14);x.textAlign='left';
+    frames.push(x.getImageData(0,0,W,H).data);delays.push(500);void last}
+  // Palette: die 256 häufigsten Farben
+  const cnt=new Map();for(let f=0;f<frames.length;f+=Math.max(1,Math.floor(frames.length/12))){const d=frames[f];for(let i=0;i<d.length;i+=8){const k=(d[i]>>3)<<10|(d[i+1]>>3)<<5|(d[i+2]>>3);cnt.set(k,(cnt.get(k)||0)+1)}}
+  const top=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).slice(0,256).map(e=>e[0]);
+  const pal=top.map(k=>[(k>>10&31)*8+4,(k>>5&31)*8+4,(k&31)*8+4]);while(pal.length<256)pal.push([0,0,0]);
+  const map=new Int16Array(32768).fill(-1);top.forEach((k,i)=>map[k]=i);
+  const near=k=>{let r=(k>>10&31)*8+4,g=(k>>5&31)*8+4,b=(k&31)*8+4,bi=0,bd=1e9;for(let i=0;i<top.length;i++){const p=pal[i],dd=(p[0]-r)**2*2+(p[1]-g)**2*4+(p[2]-b)**2*3;if(dd<bd){bd=dd;bi=i}}return map[k]=bi};
+  const idx=[];
+  for(let f=0;f<frames.length;f++){const d=frames[f],o=new Uint8Array(W*H);for(let i=0,j=0;i<d.length;i+=4,j++){const k=(d[i]>>3)<<10|(d[i+1]>>3)<<5|(d[i+2]>>3);const v=map[k];o[j]=v>=0?v:near(k)}idx.push(o);
+    if(f%6===0){onProg(.5+f/frames.length*.25);await new Promise(r=>setTimeout(r,0))}}
+  const bytes=await gifEncode(W,H,idx,delays,pal,p=>onProg(.75+p*.25));
+  return new Blob([bytes],{type:'image/gif'});
+}
+async function gifEncode(w,h,frames,delays,pal,onProg){
+  let out=new Uint8Array(1<<20),n=0;
+  const B=v=>{if(n>=out.length){const o=new Uint8Array(out.length*2);o.set(out);out=o}out[n++]=v&255};
+  const W2=v=>{B(v);B(v>>8)},STR=s=>{for(const c of s)B(c.charCodeAt(0))};
+  STR('GIF89a');W2(w);W2(h);B(0xF7);B(0);B(0);for(const c of pal){B(c[0]);B(c[1]);B(c[2])}
+  B(0x21);B(0xFF);B(11);STR('NETSCAPE2.0');B(3);B(1);W2(0);B(0);
+  for(let f=0;f<frames.length;f++){
+    B(0x21);B(0xF9);B(4);B(0);W2(delays[f]);B(0);B(0);
+    B(0x2C);W2(0);W2(0);W2(w);W2(h);B(0);
+    const px=frames[f],minC=8,clear=256,eoi=257;let cs=9,next=258,dict=new Map(),buf=0,bits=0,blk=[];
+    B(minC);
+    const flush=()=>{B(blk.length);for(const v of blk)B(v);blk=[]};
+    const emit=c=>{buf|=c<<bits;bits+=cs;while(bits>=8){blk.push(buf&255);buf>>>=8;bits-=8;if(blk.length===255)flush()}};
+    emit(clear);let pre=px[0];
+    for(let i=1;i<px.length;i++){const k=px[i],key=pre*256+k,v=dict.get(key);if(v!==undefined){pre=v;continue}
+      emit(pre);
+      if(next===4096){emit(clear);dict=new Map();cs=9;next=258}else{if(next>=(1<<cs))cs++;dict.set(key,next++)}
+      pre=k}
+    emit(pre);emit(eoi);if(bits>0){blk.push(buf&255)}if(blk.length)flush();B(0);
+    if(f%5===0){onProg(f/frames.length);await new Promise(r=>setTimeout(r,0))}
+  }
+  B(0x3B);return out.slice(0,n);
+}
 
 }
 </script>
