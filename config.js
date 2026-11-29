@@ -4,4 +4,4 @@
 //  die dir Render anzeigt, z. B.:
 //  window.SCHACH_SERVER = "https://schach-server-ab12.onrender.com";
 // ===============================================================
-window.SCHACH_SERVER = "";
+window.SCHACH_SERVER = "https://schach-server-tahy.onrender.com";
