@@ -1419,6 +1419,12 @@ body.chatting .chattoast{display:none}
 #coachArr .ca.p path{stroke:rgba(255,154,77,.85);stroke-dasharray:.22 .14}#coachArr .ca.p polygon{fill:rgba(255,154,77,.85)}
 #coachArr .ca.w path{stroke:rgba(129,182,76,.95);stroke-dasharray:none}#coachArr .ca.w polygon{fill:rgba(129,182,76,.95)}
 .cobub b{display:inline!important}
+
+.cobm{position:relative;padding-right:46px!important}
+.cotg{position:absolute;right:10px;top:50%;width:26px;height:15px;margin-top:-7.5px;border-radius:8px;background:var(--line);transition:background .2s}
+.cotg::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.cobm.on{background:color-mix(in srgb,#81b64c 18%,var(--ctl));color:var(--ink)}.cobm.on .cotg{background:#81b64c}.cobm.on .cotg::after{transform:translateX(11px)}
+.cobub.bm{border-left-color:#81b64c}.cobub.bm .spin{vertical-align:-2px;margin-right:4px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -6559,7 +6565,7 @@ function coachEval(key,st){
     const r=await ask('search',{type:'search',st:{b:st.b,turn:st.turn,cr:st.cr,ep:st.ep},opt:{depth:16,time:450,style:'ausgewogen',noise:0,full:true}});
     return{move:r&&r.move?r.move:null,score:r&&typeof r.score==='number'&&isFinite(r.score)?r.score:0};
   })();
-  CO.cache[key]=p;p.catch(()=>{delete CO.cache[key]});return p;
+  CO.cache[key]=p;p.then(r=>{CO.res=CO.res||{};CO.res[key]=r},()=>{delete CO.cache[key]});return p;
 }
 const COACH_TX={
   brilliant:['Brillant!! Ein mutiges Opfer – das findet nicht jeder.','Wow, brillant! Dieses Opfer funktioniert wirklich.'],
@@ -6610,7 +6616,7 @@ function coachJudge(i,A,B){
   let mySan=sanTxt(m.s);try{const fm=stA&&legal(stA).find(x=>x.from===m.from&&x.to===m.to&&(!x.promo||!m.promo||x.promo.toLowerCase()===String(m.promo).toLowerCase()));if(fm){mySan=sanDe(stA,fm);if(!/[+#]$/.test(mySan))mySan+=(S.moves[i].s.includes('#')?'#':S.moves[i].s.includes('+')?'+':'')}}catch(e){}
   if(!bestSan)try{if(A.move&&stA)bestSan=sanDe(stA,A.move)}catch(e){}
   CO.fb={k:c,t,ply:i,san:mySan,to:m.to,played:{from:m.from,to:m.to},best:A.move?{from:A.move.from,to:A.move.to}:null,isBest:isBest||mate,better:!isBest&&A.move?{from:A.move.from,to:A.move.to}:null,loss,bestSan};
-  CO.view=false;coachBubble(c,t);
+  coachBubble(c,t);
   CO.cls=CO.cls||{};CO.cls[keyAt(i+1)]=c;
   PROG.coach=PROG.coach||{n:0,best:0};PROG.coach.n++;if(c==='best'||c==='brilliant'||c==='book')PROG.coach.best++;
   renderCoach();coachDecor();
@@ -6619,16 +6625,16 @@ function coachJudge(i,A,B){
 function renderCoach(){
   const el=$('#coachBox');if(!el)return;
   if(!coachOn()||curView!=='game'){el.hidden=true;el.innerHTML='';return}
-  el.hidden=false;const F=CO.fb&&CO.fb.k!=='wait'?CO.fb:null,ev=CO.eval,C=F?CLS[F.k]:null;
+  el.hidden=false;const F=CO.fb&&CO.fb.k!=='wait'?CO.fb:null,ev=CO.eval,C=F?CLS[F.k]:null,B=CO.bmInfo;
   const evTxt=ev===null||ev===undefined?'…':Math.abs(ev)>20000?(ev>0?'M':'-M')+Math.max(1,Math.ceil((30000-Math.abs(ev))/2)):(ev>0?'+':'')+(ev/100).toFixed(1);
   const wpW=ev===null||ev===undefined?50:Math.max(3,Math.min(97,wpOf(ev)));
   let mid='';
-  if(CO.view&&F)mid='<div class="cobub" style="--cc:'+C.c+'"><span>'+(F.isBest?'Dein Zug <b>'+esc(F.san)+'</b> war schon der beste Zug. Stark! ✓':'Du hast <b class="cpl">'+esc(F.san)+'</b> gespielt. Perfekt wäre <b class="cbe">'+esc(F.bestSan||'?')+'</b> gewesen.')+'</span></div>';
+  if(CO.bm&&B)mid='<div class="cobub bm"><span>'+B.html+'</span></div>';
   else if(CO.fb&&CO.fb.k==='wait')mid='<div class="cobub wait"><span class="spin sm"></span><span>Lumi schaut sich deinen Zug an …</span></div>';
   else if(F)mid='<div class="corow" style="--cc:'+C.c+'"><span class="coic">'+clsIcon(F.k)+'</span><span>Letzter Zug <b>'+esc(F.san)+'</b> · <em>'+C.n+'</em></span></div>';
   else mid='<div class="corow"><span>'+(S.moves.length?'Lumi bewertet deinen nächsten Zug.':'Mach deinen ersten Zug – Lumi sagt dir, wie gut er war.')+'</span></div>';
-  const acts=F?'<div class="coact"><button class="btn sm'+(CO.view?' pri':'')+'" data-co="show">'+(CO.view?I.undo+'<span>Zurück zur Partie</span>':I.target+'<span>Bester Zug</span>')+'</button>'+
-    ((F.k==='mistake'||F.k==='blunder'||F.k==='inaccuracy')&&!S.over&&!CO.view?'<button class="btn sm" data-co="undo">'+I.undo+'<span>Nochmal versuchen</span></button>':'')+'</div>':'';
+  const acts='<div class="coact"><button class="btn sm cobm'+(CO.bm?' on':'')+'" data-co="bm" aria-pressed="'+(CO.bm?'true':'false')+'">'+I.target+'<span>Bester Zug</span><i class="cotg"></i></button>'+
+    (F&&(F.k==='mistake'||F.k==='blunder'||F.k==='inaccuracy')&&!S.over&&viewIdx===null&&F.ply===S.moves.length-(S.turn===HC?2:1)?'<button class="btn sm" data-co="undo">'+I.undo+'<span>Nochmal versuchen</span></button>':'')+'</div>';
   el.innerHTML='<div class="cohead">'+AV.lumi(LUMI_COL)+'<div><b>Coach Lumi</b><span>'+(PROG.coach&&PROG.coach.n?Math.round(PROG.coach.best/PROG.coach.n*100)+' % beste Züge bisher':'bewertet jeden deiner Züge')+'</span></div></div>'+mid+acts+
     '<div class="coeval"><span>Stellung</span><i><em style="width:'+wpW+'%"></em></i><b>'+evTxt+'</b></div>';
 }
@@ -6643,24 +6649,54 @@ function coachBubble(c,text){
   bT=setInterval(()=>{i+=text[i]===' '?2:1;if(i>=text.length){fin();return}tx.textContent=text.slice(0,i);rest.textContent=text.slice(i)},28);
 }
 // Pfeil für den besten Zug + Bewertungs-Symbol am gezogenen Feld
+// Welche Stellung zeigt das Brett gerade? Live: aktuelle Stellung. Zurückgespult: der Zug, der zu dieser Stellung geführt hat.
+function bmTarget(){
+  const n=S.moves.length;
+  if(viewIdx===null||viewIdx>=n)return{pos:n,kind:'live'};
+  if(viewIdx===0)return{pos:0,kind:'live'};
+  return{pos:viewIdx-1,kind:'hist',mv:S.moves[viewIdx-1],ply:viewIdx-1};
+}
+function stateAt(k){
+  const key=keyAt(k);if(CO.sts&&CO.sts[key])return CO.sts[key];
+  let st={b:parseB(S.start||INIT),turn:S.startTurn||'w',cr:S.start?{K:0,Q:0,k:0,q:0}:{K:1,Q:1,k:1,q:1},ep:-1,half:0};
+  for(let i=0;i<k;i++){const m=S.moves[i],x=legal(st).find(y=>y.from===m.from&&y.to===m.to&&(!y.promo||!m.promo||y.promo.toLowerCase()===String(m.promo).toLowerCase()));if(!x)return null;st=after(st,x)}
+  CO.sts=CO.sts||{};CO.sts[key]=st;return st;
+}
+const bmKey=()=>{const T=bmTarget();return T.kind+':'+keyAt(T.pos)+':'+viewIdx};
+const whoTxt=c=>c===HC?'dich':'Lumi';
 function coachDecor(){
   let el=boardEl.querySelector('#coachArr');
-  const F=CO.fb,on=coachOn()&&curView==='game'&&CO.view&&F&&F.best&&viewIdx===F.ply;
-  if(!on){if(el)el.remove();CO.svgH='';return}
-  const arrows=F.isBest?[[F.best.from,F.best.to,'w']]:[[F.played.from,F.played.to,'p'],[F.best.from,F.best.to,'w']];
+  const on=coachOn()&&curView==='game'&&CO.bm;
+  if(!on){if(el)el.remove();CO.svgH='';CO.bmInfo=null;return}
+  const T=bmTarget(),key=keyAt(T.pos),st=stateAt(T.pos),res=CO.res&&CO.res[key];
+  let arrows=[],html='';
+  if(!st){html='Für diese Stellung kann ich gerade keinen Zug berechnen.'}
+  else if(!res){html='<span class="spin sm"></span> Lumi sucht den besten Zug …';if(CO.bmPending!==key){CO.bmPending=key;coachEval(key,st).then(()=>{if(CO.bmPending===key)CO.bmPending=null;coachDecor();renderCoach()},()=>{CO.bmPending=null})}}
+  else if(!res.move){html=T.kind==='live'&&S.over?'Die Partie ist vorbei.':'In dieser Stellung gibt es keinen Zug mehr.'}
+  else{
+    let bs='';try{const fm=legal(st).find(x=>x.from===res.move.from&&x.to===res.move.to&&(!x.promo||!res.move.promo||x.promo===res.move.promo));bs=fm?sanDe(st,fm):''}catch(e){}
+    if(T.kind==='live'){arrows=[[res.move.from,res.move.to,'w']];html=(S.over?'':'Bester Zug für <b>'+whoTxt(st.turn)+'</b> jetzt: ')+'<b class="cbe">'+esc(bs)+'</b>'}
+    else{const m=T.mv,same=m.from===res.move.from&&m.to===res.move.to;
+      let ms='';try{const fm=legal(st).find(x=>x.from===m.from&&x.to===m.to);ms=fm?sanDe(st,fm):sanTxt(m.s)}catch(e){ms=sanTxt(m.s)}
+      const who=st.turn===HC?'Du hast':'Lumi hat';
+      if(same){arrows=[[m.from,m.to,'w']];html=who+' <b class="cbe">'+esc(ms)+'</b> gespielt – das war der beste Zug ✓'}
+      else{arrows=[[m.from,m.to,'p'],[res.move.from,res.move.to,'w']];html=who+' <b class="cpl">'+esc(ms)+'</b> gespielt. Der beste Zug wäre <b class="cbe">'+esc(bs)+'</b> gewesen.'}}
+  }
+  CO.bmInfo={html,key:bmKey()};
   const P=i=>{const r=i>>3,c=i&7;return[(flip?7-c:c)+.5,(flip?7-r:r)+.5]},f=v=>v.toFixed(3);
   let h='';
   for(const [a,b,k] of arrows){const[x1,y1]=P(a),[x2,y2]=P(b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,tx=x2-ux*.15,ty=y2-uy*.15,bx=tx-ux*.42,by=ty-uy*.42,sx=x1+ux*.3,sy=y1+uy*.3;
     h+='<g class="ca '+k+'"><path d="M'+f(sx)+' '+f(sy)+' L'+f(bx)+' '+f(by)+'" stroke-width=".16"/><polygon points="'+f(tx)+','+f(ty)+' '+f(bx-uy*.32)+','+f(by+ux*.32)+' '+f(bx+uy*.32)+','+f(by-ux*.32)+'"/></g>'}
+  if(!h){if(el)el.remove();CO.svgH='';return}
   if(!el){el=CO.svg||(CO.svg=document.createElementNS('http://www.w3.org/2000/svg','svg'));el.id='coachArr';el.setAttribute('viewBox','0 0 8 8');el.setAttribute('aria-hidden','true')}
   if(CO.svgH!==h){el.innerHTML=h;CO.svgH=h;el.classList.remove('still')}else el.classList.add('still');   // nur bei neuem Inhalt animieren
   if(el.parentNode!==boardEl||boardEl.lastChild!==el)boardEl.appendChild(el);
 }
-new MutationObserver(()=>{if(coachOn()&&CO.view&&!boardEl.querySelector('#coachArr'))coachDecor()}).observe(boardEl,{childList:true});
+new MutationObserver(()=>{if(coachOn()&&CO.bm){const k=bmKey();if(!boardEl.querySelector('#coachArr')||!CO.bmInfo||CO.bmInfo.key!==k){coachDecor();if(CO.bmInfo&&CO.bmInfo.key!==CO.bmShown){CO.bmShown=CO.bmInfo.key;renderCoach()}}}}).observe(boardEl,{childList:true});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-co]');if(!b)return;const a=b.dataset.co;
-  if(a==='undo'){CO.fb=null;CO.view=false;CO.lastKey=null;viewIdx=null;hideBubble();const u=document.querySelector('#ctl [data-act="undo"]');if(u)u.click();setTimeout(()=>{renderCoach();coachTick()},50)}
-  else if(a==='show'){if(!CO.fb||!CO.fb.best)return;CO.view=!CO.view;viewIdx=CO.view?CO.fb.ply:null;render();coachDecor()}
+  if(a==='undo'){CO.fb=null;CO.lastKey=null;viewIdx=null;hideBubble();const u=document.querySelector('#ctl [data-act="undo"]');if(u)u.click();setTimeout(()=>{renderCoach();coachTick()},50)}
+  else if(a==='bm'){CO.bm=!CO.bm;coachDecor();renderCoach()}
 });
 setInterval(()=>{if(coachOn()&&curView==='game'&&CO.lastKey!==keyAt(S.moves.length))coachTick()},400);
 
@@ -6679,7 +6715,7 @@ function lumiSheet(){
   $('#lElo').oninput=e=>{coachCfg.elo=+e.target.value;$('#lEloV').textContent=coachCfg.elo+' Elo';$('#shElo').textContent=coachCfg.elo+' Elo';$('#lNear').textContent=near()};
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-co2]');if(!b)return;
-  store.set('schach-coach',coachCfg);closeSheet();CO.cache={};CO.fb=null;CO.eval=null;CO.lastKey=null;CO.view=false;
+  store.set('schach-coach',coachCfg);closeSheet();CO.cache={};CO.fb=null;CO.eval=null;CO.lastKey=null;CO.bm=false;CO.res={};CO.sts={};
   startBot(coachBot(),sheetColor,'0');setTimeout(coachTick,300)});
 renderBots=function(){
   const won=BOTS.filter(b=>PROG.wins[b.id]).length,next=BOTS.find(b=>!PROG.wins[b.id]);
