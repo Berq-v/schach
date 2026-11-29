@@ -1249,6 +1249,98 @@ button.fline{cursor:pointer}button.fline:hover,.fline:hover{background:color-mix
 #openBox .oph:first-of-type{margin-top:4px}
 .bgrid{margin-top:0;gap:14px}
 .bdg{transition:transform .2s,opacity .2s}.bdg:hover{opacity:.8;transform:translateY(-2px)}.bdg.on:hover{opacity:1}
+
+/* ===================== Chat ===================== */
+.chatpop{position:fixed;z-index:170;right:20px;top:76px;bottom:20px;width:min(420px,calc(100vw - 40px));display:flex;animation:chIn .45s cubic-bezier(.2,1.15,.35,1) both}
+.chatpop.out{animation:chOut .3s ease forwards}
+@keyframes chIn{from{opacity:0;transform:translateX(40px) scale(.97)}}@keyframes chOut{to{opacity:0;transform:translateX(40px) scale(.97)}}
+@media(max-width:760px){.chatpop{inset:0;width:auto;top:0;bottom:0;right:0;animation-name:chInM}.chatpop.out{animation-name:chOutM}
+  @keyframes chInM{from{transform:translateY(100%)}}@keyframes chOutM{to{transform:translateY(100%)}}}
+.chatwin{position:relative;flex:1;display:flex;flex-direction:column;min-height:0;border-radius:24px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+@media(max-width:760px){.chatwin{border-radius:0;border:0;padding-top:env(safe-area-inset-top)}}
+.chathd{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 10%,var(--panel)),var(--panel))}
+.chathd .frav{position:relative;flex:none}.chathd .frav .pfav{width:42px;height:42px;font-size:24px;border-radius:13px}
+.chathd .frdot{position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;border-radius:50%;background:#5fbf3a;border:2px solid var(--panel)}
+.cht{flex:1;min-width:0;display:flex;flex-direction:column}.cht b{font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cht span{font-size:12.5px;font-weight:800;color:var(--mute)}.cht span.on{color:#5fbf3a}.cht span.typ{color:var(--acc);animation:typBlink 1.2s ease-in-out infinite}
+@keyframes typBlink{50%{opacity:.5}}
+.chatbody{flex:1;min-height:0;overflow-y:auto;padding:14px 14px 8px;scroll-behavior:smooth;overscroll-behavior:contain;
+  background:radial-gradient(70% 50% at 100% 0%,color-mix(in srgb,var(--acc) 7%,transparent),transparent),conic-gradient(from 90deg at 1px 1px,transparent 90deg,color-mix(in srgb,var(--ink) 3.5%,transparent) 0) 0 0/28px 28px,var(--bg)}
+.chatmsgs{display:flex;flex-direction:column;gap:2px;min-height:100%}
+.cday{align-self:center;margin:12px 0 8px}.cday span{display:inline-block;padding:3px 12px;border-radius:12px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);font-size:11.5px;font-weight:900;color:var(--mute)}
+.cmsg{display:flex;flex-direction:column;max-width:82%;margin-top:6px}.cmsg.grp{margin-top:2px}
+.cmsg.me{align-self:flex-end;align-items:flex-end}.cmsg.them{align-self:flex-start;align-items:flex-start}
+.cbub{position:relative;padding:8px 12px 7px;border-radius:18px;font-size:15px;font-weight:700;line-height:1.4;word-wrap:break-word;overflow-wrap:anywhere;white-space:normal}
+.me .cbub{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 80%,#000));color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 25%,transparent)}
+.them .cbub{background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.me.tail .cbub{border-bottom-right-radius:6px}.them.tail .cbub{border-bottom-left-radius:6px}
+.ctime{display:inline-flex;align-items:center;gap:3px;float:right;margin:6px 0 -3px 10px;font-size:10.5px;font-weight:800;opacity:.7;white-space:nowrap}
+.cemo .ctime,.cg .ctime{float:none;margin:3px 4px 0;color:var(--mute)}
+.cst{font-style:normal;font-weight:900;letter-spacing:-2px}.cst.rd{color:#bdf0ff;letter-spacing:-3px}.cst svg{width:11px;height:11px}.cst.err{width:15px;height:15px;border-radius:50%;background:#e5484d;color:#fff;display:inline-grid;place-items:center;letter-spacing:0}
+.them .cst.rd{color:var(--acc)}.cemo .cst.rd,.cg .cst.rd{color:var(--acc)}
+.cmsg.fresh.me{animation:bubMe .35s cubic-bezier(.2,1.4,.4,1)}.cmsg.fresh.them{animation:bubThem .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes bubMe{from{opacity:0;transform:translate(18px,10px) scale(.85)}}@keyframes bubThem{from{opacity:0;transform:translate(-18px,10px) scale(.85)}}
+.cbig{font-size:42px;line-height:1.1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}.cemo.fresh .cbig{display:inline-block;animation:emoPop .6s cubic-bezier(.2,1.8,.4,1)}
+@keyframes emoPop{0%{transform:scale(.2) rotate(-20deg)}60%{transform:scale(1.25) rotate(8deg)}}
+.cgame{width:min(250px,64vw);padding:10px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px}
+.me .cgame{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.cgb{width:100%;border-radius:10px}.cgt{display:flex;flex-direction:column}.cgt b{font-weight:900;font-size:14.5px}.cgt b small{color:var(--mute);font-weight:800}.cgt span{font-size:12px;color:var(--mute);font-weight:800}
+.cgame .btn svg{width:15px;height:15px}
+.ctypb{display:flex;gap:4px;padding:12px 14px}.ctypb i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:typDot 1.2s ease-in-out infinite}.ctypb i:nth-child(2){animation-delay:.15s}.ctypb i:nth-child(3){animation-delay:.3s}
+@keyframes typDot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.chempty{margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px}
+.chempty b{font-size:18px;font-weight:900}.chempty p{margin:0 0 8px;color:var(--mute);font-weight:700;font-size:13.5px;max-width:30ch}
+.chq{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.chq button{padding:8px 13px;border:1.5px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);font:800 13.5px Nunito,system-ui,sans-serif;cursor:pointer;transition:border-color .15s,transform .15s}
+.chq button:hover{border-color:var(--acc);transform:translateY(-2px)}
+.chatin{display:flex;align-items:flex-end;gap:6px;padding:10px;border-top:1px solid var(--line);background:var(--panel)}
+@media(max-width:760px){.chatin{padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
+.cib{width:40px;height:40px;flex:none;border:0;border-radius:12px;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:color .15s,background .15s,transform .2s}
+.cib:hover{color:var(--acc);background:var(--ctl)}.cib svg{width:22px;height:22px}
+.chatin textarea{flex:1;min-width:0;min-height:40px;max-height:120px;resize:none;padding:9px 14px;border:1.5px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);font:700 15px/1.35 Nunito,system-ui,sans-serif;outline:none;transition:border-color .15s}
+.chatin textarea:focus{border-color:var(--acc)}
+.csend{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:var(--ctl);color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .25s cubic-bezier(.2,1.6,.4,1)}
+.csend svg{width:20px;height:20px;margin:2px 2px 0 0}.csend.ready{background:var(--acc);color:#fff;transform:rotate(-8deg) scale(1.05);box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 40%,transparent)}
+.csend.ready:active{transform:scale(.9)}
+.chatpick{position:absolute;left:10px;right:10px;bottom:64px;z-index:2;max-height:0;overflow:hidden;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .25s cubic-bezier(.2,1.3,.4,1);pointer-events:none}
+.chatpick.on{max-height:320px;opacity:1;transform:none;pointer-events:auto;overflow-y:auto;padding:10px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.cpgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.cpgrid button{aspect-ratio:1;border:0;border-radius:10px;background:none;font-size:24px;cursor:pointer;animation:vIn .3s var(--d) both;transition:transform .15s,background .15s}
+.cpgrid button:hover{background:var(--ctl);transform:scale(1.2)}
+.cpl{display:flex;flex-direction:column;gap:4px}.cph{font-size:13px;font-weight:900;color:var(--mute);margin:0 4px 6px}
+.cpi{display:flex;align-items:center;gap:10px;padding:6px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;animation:vIn .3s var(--d) both}
+.cpi:hover{background:var(--ctl)}.cpb{width:46px;flex:none;border-radius:6px}.cpi>span:last-child{display:flex;flex-direction:column;min-width:0}.cpi b{font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cpi small{font-size:12px;color:var(--mute);font-weight:700}
+.chattoast{position:fixed;z-index:210;right:20px;top:80px;display:flex;align-items:center;gap:10px;max-width:min(340px,calc(100vw - 24px));padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,.45);opacity:0;transform:translateY(-14px) scale(.96);pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.chattoast.on{opacity:1;transform:none;pointer-events:auto}
+.chattoast span{display:flex;flex-direction:column;min-width:0}.chattoast b{font-weight:900}.chattoast small{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){.chattoast{left:12px;right:12px;top:calc(64px + env(safe-area-inset-top));max-width:none}}
+body.chatting .chattoast{display:none}
+.chatlist .fline .pfav{width:46px;height:46px;font-size:26px;border-radius:14px}
+.fline.unread .flt b,.fline.unread .flt span{color:var(--ink)}
+.cmeta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}.cmeta small{font-size:11.5px;color:var(--mute);font-weight:800}
+.cbadge,.ibd{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:#fff;font:900 11.5px/20px Nunito,system-ui,sans-serif;font-style:normal;text-align:center;animation:tbPop .4s cubic-bezier(.2,1.6,.4,1)}
+.ibtn{position:relative}.ibd{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;line-height:17px;font-size:10px;padding:0 4px;background:#e5484d}
+.ctyp{color:var(--acc);font-style:normal;font-weight:900}
+.cstart{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px}
+.cfr{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:72px;border:0;background:none;color:var(--ink);font:800 13px Nunito,system-ui,sans-serif;cursor:pointer;transition:transform .2s}
+.cfr:hover{transform:translateY(-3px)}.cfr .pfav{width:56px;height:56px;font-size:30px;border-radius:18px;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+/* Verlassen-Dialog */
+.leavepop{z-index:240}
+.lvbox{width:min(400px,100%);text-align:center;display:flex;flex-direction:column;align-items:center}
+.lvic{width:68px;height:68px;border-radius:22px;display:grid;place-items:center;margin-bottom:12px;background:rgba(229,72,77,.15);color:#ff7a7e;animation:lvWave 1.4s ease-in-out infinite}
+.lvic svg{width:34px;height:34px}@keyframes lvWave{50%{transform:rotate(-8deg) translateY(-2px)}}
+.lvbox h2{font-size:24px}.lvbox>p{margin:6px 0 6px!important}
+.lvbox .wbtns{width:100%}
+.btn.warn{background:#e5484d;color:#fff}
+/* Eröffnungen: Filter und Gruppen */
+.opfilt{max-width:520px;margin:0 0 6px}.opfilt small{font-weight:800;opacity:.65;margin-left:4px}
+.oph{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--ink);margin:26px 0 4px}.oph .opdot{position:static;width:18px;height:18px}.oph small{font-size:13px;color:var(--mute);font-weight:800;padding:1px 9px;border-radius:12px;background:var(--ctl)}
+.opsub{font-size:13px;font-weight:900;color:var(--mute);margin:14px 0 10px;text-transform:uppercase;letter-spacing:.06em}
+.opgrid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.opcard{animation:vIn .45s cubic-bezier(.2,.9,.25,1) var(--d,0ms) both}
+.oplv{align-self:flex-start;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:900;background:color-mix(in srgb,#5fbf3a 18%,transparent);color:#7fd85a}
+.lv2 .oplv{background:color-mix(in srgb,#f0a23a 18%,transparent);color:#f5b25a}.lv3 .oplv{background:rgba(229,72,77,.16);color:#ff8a8d}
+@media(prefers-reduced-motion:reduce){.chatpop,.cmsg.fresh,.cemo.fresh .cbig,.cpgrid button,.cpi,.opcard,.lvic{animation:none!important}}
+@media(min-width:1100px){body.chatting main{padding-right:470px;transition:padding .35s ease}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -2451,6 +2543,10 @@ const pickR=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ================= Icons & Bot-Gesichter ================= */
 const I={
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5a7.5 7.5 0 0 1-11 6.6L4 20.5l1.4-4.6A7.5 7.5 0 1 1 20 12.5z"/><path d="M8.5 11h.01M12.5 11h.01M16.5 11h.01" stroke-width="3"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg>',
+  smile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14.5s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg>',
+  board:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M3.5 12h17M12 3.5v17" /><path d="M3.5 3.5h8.5v8.5H3.5zM12 12h8.5v8.5H12z" fill="currentColor" opacity=".35" stroke="none"/></svg>',
   eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>',
   link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
@@ -3981,7 +4077,8 @@ function rlMsg(m){
   if(m.t==='offline'){if(m.k==='inv'&&RL.out&&RL.out.to===m.to)outFail('ist gerade offline');return}
   if(m.t!=='msg'||!m.d||typeof m.d.k!=='string')return;
   const from=String(m.from||''),d=m.d,f=friendOf(from);
-  if(from==='SERVER00'){if(d.k==='fern')fernNote(d);return}
+  if(from==='SERVER00'){if(d.k==='fern')fernNote(d);else if(d.k==='chat'||d.k==='chatread')chatNote(d);return}
+  if(d.k==='typ'){if(f)chatTyping(from);return}
   if(/^spec/.test(d.k)){specMsg(from,d);return}
   if(d.k==='fx'){if(MODE==='online'&&ONL.fern&&ONL.fern.gid===d.gid&&ONL.fern.peer===from&&d.m&&['q','chat','prof'].includes(d.m.t))onlMsg(d.m);return}
   const upd=p=>{if(!p)return;const tmpPeer=ONL.peer;onlProf(p);const pr=ONL.peer;ONL.peer=tmpPeer;RL.play[from]=p.play&&typeof p.play==='object'?{k:String(p.play.k||''),vs:String(p.play.vs||'').slice(0,40)}:null;if(f&&pr){f.name=pr.name;f.av=pr.av;if(pr.elo)f.elo=pr.elo;saveFriends()}if(curView==='fern')renderFern();return pr};
@@ -4486,11 +4583,14 @@ const VIEWS=['home','bots','local','game','quiz','design','fern','open','badges'
 $('#tabs').innerHTML=[['home','Start',I.home],['bots','Computer',I.robot],['quiz','Rätsel',I.puzzle],['fern','Freunde',I.users],['design','Einstellungen',I.gear]].map(([v,n,ic])=>'<a href="#'+v+'" data-v="'+v+'">'+ic+'<span>'+n+'</span></a>').join('');
 let curView='home';
 function go(v){if(location.hash!=='#'+v)location.hash=v;show(v)}
+var LEAVE={ok:false};
+function needLeaveAsk(){return !!(S&&!S.over&&S.moves&&S.moves.length&&!S.fromHist&&(MODE==='bot'||MODE==='local'||(MODE==='online'&&!ONL.fern&&!ONL.lost)))}
 function show(v){
   if(v&&v.startsWith('replay=')){const c=v.slice(7);setTimeout(()=>openReplay(c),0);v='home'}
-  else if(v&&v.includes('/')){const [a,b]=v.split('/');if(a==='fern'&&b){setTimeout(()=>openFern(b),0);v='fern'}else if(a==='trn'&&b){setTimeout(()=>openTrn(b),0);v='fern'}else v=a}
-  if(v!=='game')hideBubble();
+  else if(v&&v.includes('/')){const [a,b]=v.split('/');if(a==='fern'&&b){setTimeout(()=>openFern(b),0);v='fern'}else if(a==='trn'&&b){setTimeout(()=>openTrn(b),0);v='fern'}else if(a==='chat'&&b){setTimeout(()=>{FERN.tab='chats';if(curView==='fern')renderFern();chatOpen(b)},0);v='fern'}else v=a}
   if(!VIEWS.includes(v))v='home';
+  if(curView==='game'&&v!=='game'&&!LEAVE.ok&&needLeaveAsk()){try{history.replaceState(null,'','#game')}catch(e){}askLeave(v);return}
+  if(v!=='game')hideBubble();
   if(v==='game'&&!S){if(!loadGame()){v='home'}}
   curView=v;
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
@@ -5473,7 +5573,7 @@ function statsRecord(oid,name,res,isFern){
 }
 /* ---------- Freunde-Bereich: Kopf, Reiter, Spielkarten ---------- */
 FERN.tab='games';FERN.prevTab='games';
-const FTABS=[['games','Partien','swords'],['trns','Turniere','trophy'],['friends','Freunde','users'],['rank','Rangliste','podium']];
+const FTABS=[['games','Partien','swords'],['chats','Chats','chat'],['trns','Turniere','trophy'],['friends','Freunde','users'],['rank','Rangliste','podium']];
 function gThumb(g){
   let b=null;try{b=g.lb?parseB(g.lb):g.n?null:parseB(INIT)}catch(e){}
   if(!b)return '<div class="gthumb gnone">'+I.swords+'</div>';
@@ -5505,7 +5605,7 @@ function fernHero(){
 }
 function fernTabs(){
   const L=FERN.list||[],turn=L.filter(g=>!g.over&&g.turn===g.my).length,req=RL.reqs.length;
-  const cnt={games:turn,trns:0,friends:req,rank:0},idx=FTABS.findIndex(t=>t[0]===FERN.tab),pidx=Math.max(0,FTABS.findIndex(t=>t[0]===FERN.prevTab));
+  const cnt={games:turn,chats:(()=>{try{return CHAT.unread}catch(e){return 0}})(),trns:0,friends:req,rank:0},idx=FTABS.findIndex(t=>t[0]===FERN.tab),pidx=Math.max(0,FTABS.findIndex(t=>t[0]===FERN.prevTab));
   return '<div class="ftabs" style="--n:'+FTABS.length+';--i:'+pidx+'" data-to="'+idx+'">'+FTABS.map(([k,n,ic])=>'<button class="'+(FERN.tab===k?'on':'')+'" data-ftab="'+k+'">'+I[ic]+'<span>'+n+'</span>'+(cnt[k]?'<i>'+cnt[k]+'</i>':'')+'</button>').join('')+'<em class="ftind"></em></div>';
 }
 function paneGames(){
@@ -5547,7 +5647,7 @@ function paneFriends(){
     const sub=wait?'Warte auf Antwort …':!f.ok?'Anfrage gesendet · '+fmtFid(f.id):on?(pl?'spielt gegen '+esc(pl.vs):'online'):'offline';
     return '<div class="fline'+(on?' on':'')+'"><span class="frav">'+avHTML(f.av,'pfav sm')+'<i class="frdot"></i></span><div class="flt"><b>'+esc(f.name)+(f.elo?' <small>'+f.elo+'</small>':'')+'</b><span>'+sub+'</span></div><div class="fact">'+
       (on&&pl?'<button class="ibtn" data-spec="'+f.id+'" title="Zuschauen">'+I.eye+'</button>':'')+
-      (f.ok&&ACCT?'<button class="ibtn" data-fx="ffern" data-id="'+f.id+'" title="Fernpartie">'+I.mail+'</button>':'')+
+      (f.ok&&ACCT?'<button class="ibtn" data-chat="'+f.id+'" title="Chat">'+I.chat+((()=>{try{const c=CHAT.list.find(x=>x.fid===f.id);return c&&c.unread?'<i class="ibd">'+c.unread+'</i>':''}catch(e){return''}})())+'</button><button class="ibtn" data-fx="ffern" data-id="'+f.id+'" title="Fernpartie">'+I.swords+'</button>':'')+
       (wait?'<button class="btn sm" data-fr="cancel">Abbrechen</button>':'<button class="btn sm pri" data-fr="ch" data-id="'+f.id+'"'+(on&&RL.ok&&!RL.out&&f.ok?'':' disabled')+'>'+I.bolt+'<span>Live</span></button>')+
       '<button class="ibtn del" data-fr="del" data-id="'+f.id+'" title="Freund entfernen">'+I.x+'</button></div></div>'}).join('')+'</div>';
   return h;
@@ -5578,13 +5678,13 @@ function fernSeenStats(){
   if(ch){saveProg();achCheck()}
 }
 function fernBadge(){
-  const n=(FERN.list||[]).filter(g=>!g.over&&g.turn===g.my).length;FERN.myTurn=n;
+  const n0=(FERN.list||[]).filter(g=>!g.over&&g.turn===g.my).length;FERN.myTurn=n0;let n=n0;try{n+=CHAT.unread}catch(e){}
   const a=document.querySelector('#tabs a[data-v="fern"]');if(a){let b=a.querySelector('.tbadge');if(n){if(!b){b=document.createElement('i');b.className='tbadge';a.appendChild(b)}b.textContent=n}else if(b)b.remove()}
 }
 function renderFern(){
   const el=$('#fernBox');if(!el||curView!=='fern')return;
   if(FERN.view==='trn')return renderTrn();
-  const P={games:paneGames,trns:paneTrns,friends:paneFriends,rank:paneRank}[FERN.tab]||paneGames;
+  const P={games:paneGames,chats:paneChats,trns:paneTrns,friends:paneFriends,rank:paneRank}[FERN.tab]||paneGames;
   const focus=document.activeElement&&document.activeElement.id==='frIn2'?$('#frIn2').value:null;
   if(focus!==null&&el.querySelector('#frIn2'))return;   // nicht beim Tippen neu zeichnen
   const html=fernHero()+fernTabs()+'<div class="fpane'+(FERN.anim?' enter':'')+'">'+P()+'</div>';
@@ -5887,29 +5987,58 @@ function dailyHTML(){
 
 /* ================= Eröffnungs-Trainer ================= */
 const OPENINGS=[
- {id:'ital',n:'Italienische Partie',col:'w',d:'Schnelle Entwicklung und Druck auf f7 – der Klassiker für den Einstieg.',l:'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4 c3d4 c5b4'},
- {id:'span',n:'Spanische Partie',col:'w',d:'Der Läufer greift den Springer an, der e5 verteidigt. Seit 500 Jahren beliebt.',l:'e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6'},
- {id:'scot',n:'Schottische Partie',col:'w',d:'Weiß öffnet sofort das Zentrum mit d4. Klar und aktiv.',l:'e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5 d8e7'},
- {id:'qgd',n:'Damengambit',col:'w',d:'Weiß bietet den c-Bauern an, um das Zentrum zu beherrschen.',l:'d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 b8d7'},
- {id:'lond',n:'Londoner System',col:'w',d:'Immer derselbe Aufbau mit Lf4 – leicht zu lernen und solide.',l:'d2d4 d7d5 c1f4 g8f6 e2e3 e7e6 g1f3 c7c5 c2c3 b8c6 b1d2 f8d6'},
- {id:'engl',n:'Englische Eröffnung',col:'w',d:'Weiß beginnt am Flügel mit c4 und spielt wie ein umgedrehter Sizilianer.',l:'c2c4 e7e5 b1c3 g8f6 g2g3 d7d5 c4d5 f6d5 f1g2 d5b6'},
- {id:'sici',n:'Sizilianisch (Najdorf)',col:'b',d:'Die schärfste Antwort auf 1.e4. Schwarz kämpft von Anfang an um den Sieg.',l:'e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6'},
- {id:'fran',n:'Französische Verteidigung',col:'b',d:'Schwarz baut eine feste Bauernkette und greift dann das Zentrum an.',l:'e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 c1g5 f8e7 e4e5 f6d7'},
- {id:'caro',n:'Caro-Kann',col:'b',d:'Solide wie ein Fels: Schwarz bekommt einen guten Läufer und wenig Schwächen.',l:'e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 e4g3 f5g6'},
- {id:'scan',n:'Skandinavisch',col:'b',d:'Schwarz schlägt sofort auf e4 zurück und holt dann die Dame nach a5.',l:'e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 g8f6 g1f3 c8f5'},
- {id:'kid',n:'Königsindisch',col:'b',d:'Schwarz lässt Weiß das Zentrum und schlägt später mit e5 zurück.',l:'d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5'},
- {id:'slav',n:'Slawische Verteidigung',col:'b',d:'Die stabile Antwort auf das Damengambit: c6 stützt d5.',l:'d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 a2a4 c8f5'}
+ {id:'ital',n:'Italienische Partie',col:'w',lv:1,d:'Schnelle Entwicklung und Druck auf f7 – der Klassiker für den Einstieg.',l:'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4 c3d4 c5b4'},
+ {id:'span',n:'Spanische Partie',col:'w',lv:2,d:'Der Läufer greift den Springer an, der e5 verteidigt. Seit 500 Jahren beliebt.',l:'e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6'},
+ {id:'scot',n:'Schottische Partie',col:'w',lv:1,d:'Weiß öffnet sofort das Zentrum mit d4. Klar und aktiv.',l:'e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5 d8e7'},
+ {id:'four',n:'Vierspringerspiel',col:'w',lv:1,d:'Alle vier Springer kommen raus – ruhig, logisch und gut zum Lernen.',l:'e2e4 e7e5 g1f3 b8c6 b1c3 g8f6 f1b5 f8b4 e1g1 e8g8 d2d3 d7d6'},
+ {id:'wien',n:'Wiener Partie',col:'w',lv:2,d:'Erst Sc3, dann der Stoß f4: Weiß greift früh am Königsflügel an.',l:'e2e4 e7e5 b1c3 g8f6 f2f4 d7d5 f4e5 f6e4 g1f3 f8e7'},
+ {id:'kgam',n:'Königsgambit',col:'w',lv:3,d:'Romantisch und scharf: Weiß opfert einen Bauern für schnellen Angriff.',l:'e2e4 e7e5 f2f4 e5f4 g1f3 g7g5 h2h4 g5g4 f3e5 g8f6'},
+ {id:'evans',n:'Evans-Gambit',col:'w',lv:3,d:'Ein Bauernopfer in der Italienischen Partie für Tempo und Zentrum.',l:'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b2b4 c5b4 c2c3 b4a5 d2d4 e5d4 e1g1'},
+ {id:'morra',n:'Smith-Morra-Gambit',col:'w',lv:2,d:'Die Waffe gegen Sizilianisch: Bauer weg, dafür schnelle Entwicklung.',l:'e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 g1f3 d7d6 f1c4 e7e6 e1g1 g8f6'},
+ {id:'alap',n:'Alapin-Variante',col:'w',lv:2,d:'Mit c3 gegen Sizilianisch – Weiß baut in Ruhe ein starkes Zentrum.',l:'e2e4 c7c5 c2c3 g8f6 e4e5 f6d5 d2d4 c5d4 g1f3 b8c6 c3d4 d7d6'},
+ {id:'qgd',n:'Damengambit',col:'w',lv:1,d:'Weiß bietet den c-Bauern an, um das Zentrum zu beherrschen.',l:'d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 b8d7'},
+ {id:'lond',n:'Londoner System',col:'w',lv:1,d:'Immer derselbe Aufbau mit Lf4 – leicht zu lernen und solide.',l:'d2d4 d7d5 c1f4 g8f6 e2e3 e7e6 g1f3 c7c5 c2c3 b8c6 b1d2 f8d6'},
+ {id:'coll',n:'Colle-System',col:'w',lv:1,d:'Ein ruhiger Aufbau mit Ld3 und dem späteren Befreiungszug e4.',l:'d2d4 d7d5 g1f3 g8f6 e2e3 e7e6 f1d3 c7c5 c2c3 b8c6 b1d2 f8d6'},
+ {id:'cata',n:'Katalanisch',col:'w',lv:3,d:'Damengambit plus Läufer auf g2 – der Läufer drückt lange auf die Diagonale.',l:'d2d4 g8f6 c2c4 e7e6 g2g3 d7d5 f1g2 f8e7 g1f3 e8g8 e1g1 d5c4'},
+ {id:'engl',n:'Englische Eröffnung',col:'w',lv:2,d:'Weiß beginnt am Flügel mit c4 und spielt wie ein umgedrehter Sizilianer.',l:'c2c4 e7e5 b1c3 g8f6 g2g3 d7d5 c4d5 f6d5 f1g2 d5b6'},
+ {id:'reti',n:'Réti-Eröffnung',col:'w',lv:2,d:'Erst Springer, dann c4 und g3: flexibel und schwer zu durchschauen.',l:'g1f3 d7d5 c2c4 e7e6 g2g3 g8f6 f1g2 f8e7 e1g1 e8g8 b2b3 c7c5'},
+ {id:'sici',n:'Sizilianisch (Najdorf)',col:'b',lv:3,d:'Die schärfste Antwort auf 1.e4. Schwarz kämpft von Anfang an um den Sieg.',l:'e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6'},
+ {id:'drag',n:'Sizilianisch (Drachen)',col:'b',lv:3,d:'Der Läufer auf g7 speit Feuer auf der langen Diagonale.',l:'e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6 c1e3 f8g7 f2f3 e8g8'},
+ {id:'fran',n:'Französische Verteidigung',col:'b',lv:2,d:'Schwarz baut eine feste Bauernkette und greift dann das Zentrum an.',l:'e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 c1g5 f8e7 e4e5 f6d7'},
+ {id:'caro',n:'Caro-Kann',col:'b',lv:1,d:'Solide wie ein Fels: Schwarz bekommt einen guten Läufer und wenig Schwächen.',l:'e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 e4g3 f5g6'},
+ {id:'scan',n:'Skandinavisch',col:'b',lv:1,d:'Schwarz schlägt sofort auf e4 zurück und holt dann die Dame nach a5.',l:'e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 g8f6 g1f3 c8f5'},
+ {id:'twok',n:'Zweispringerspiel',col:'b',lv:1,d:'Gegen die Italienische Partie: Sf6 statt Lc5, aktiv und gesund.',l:'e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 d2d3 f8c5 c2c3 d7d6 e1g1 e8g8'},
+ {id:'petr',n:'Russische Verteidigung',col:'b',lv:2,d:'Auch Petrow genannt: Schwarz greift sofort zurück an. Sehr solide.',l:'e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 d6d5 f1d3 b8c6'},
+ {id:'phil',n:'Philidor-Verteidigung',col:'b',lv:1,d:'Schwarz stützt e5 mit d6 und baut sich in Ruhe auf.',l:'e2e4 e7e5 g1f3 d7d6 d2d4 g8f6 b1c3 b8d7 f1c4 f8e7 e1g1 e8g8'},
+ {id:'pirc',n:'Pirc-Verteidigung',col:'b',lv:2,d:'Schwarz lässt Weiß das Zentrum und greift es später mit Läufer g7 an.',l:'e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 g1f3 f8g7 f1e2 e8g8 e1g1 c7c6'},
+ {id:'alek',n:'Aljechin-Verteidigung',col:'b',lv:3,d:'Frech: Der Springer lockt die weißen Bauern nach vorne, um sie dann anzugreifen.',l:'e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 g1f3 c8g4 f1e2 e7e6 e1g1 f8e7'},
+ {id:'kid',n:'Königsindisch',col:'b',lv:2,d:'Schwarz lässt Weiß das Zentrum und schlägt später mit e5 zurück.',l:'d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5'},
+ {id:'slav',n:'Slawische Verteidigung',col:'b',lv:1,d:'Die stabile Antwort auf das Damengambit: c6 stützt d5.',l:'d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 a2a4 c8f5'},
+ {id:'nimz',n:'Nimzo-Indisch',col:'b',lv:2,d:'Der Läufer fesselt den Springer auf c3 – eine der besten Antworten auf 1.d4.',l:'d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 f1d3 d7d5 g1f3 c7c5'},
+ {id:'qid',n:'Damenindisch',col:'b',lv:2,d:'Der Läufer auf b7 kontrolliert das Feld e4 – ruhig und flexibel.',l:'d2d4 g8f6 c2c4 e7e6 g1f3 b7b6 g2g3 c8b7 f1g2 f8e7 e1g1 e8g8'},
+ {id:'grun',n:'Grünfeld-Indisch',col:'b',lv:3,d:'Schwarz tauscht das Zentrum weg und greift es danach von der Seite an.',l:'d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 b2c3 f8g7'},
+ {id:'dutc',n:'Holländische Verteidigung',col:'b',lv:2,d:'Mit f5 kämpft Schwarz von Anfang an um das Feld e4.',l:'d2d4 f7f5 g2g3 g8f6 f1g2 e7e6 g1f3 f8e7 e1g1 e8g8 c2c4 d7d6'},
+ {id:'beno',n:'Moderne Benoni',col:'b',lv:3,d:'Ungleiche Bauern, viel Spiel: für alle, die es scharf mögen.',l:'d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 e2e4 g7g6'},
+ {id:'buda',n:'Budapester Gambit',col:'b',lv:2,d:'Ein freches Bauernopfer gegen 1.d4 mit vielen Fallen.',l:'d2d4 g8f6 c2c4 e7e5 d4e5 f6g4 c1f4 b8c6 g1f3 f8b4 b1d2 d8e7'}
 ];
 const uciSq=s=>(8-(+s[1]))*8+(s.charCodeAt(0)-97);
 const openLine=o=>o.l.split(' ').map(u=>({from:uciSq(u.slice(0,2)),to:uciSq(u.slice(2,4))}));
 function openStars(id){return(PROG.open&&PROG.open[id])||0}
+let OPF='all';
+const LVN=['','Einsteiger','Fortgeschritten','Profi'];
 function renderOpen(){
   const el=$('#openBox');if(!el)return;
-  const n3=OPENINGS.filter(o=>openStars(o.id)===3).length;
+  const n3=OPENINGS.filter(o=>openStars(o.id)===3).length,cnt=c=>OPENINGS.filter(o=>c==='all'||o.col===c).length;
+  const card=(o,i)=>{const st=openStars(o.id);
+    return '<button class="opcard lv'+o.lv+'" data-open="'+o.id+'" style="--d:'+i*25+'ms"><span class="opdot '+o.col+'"></span><span class="oplv">'+LVN[o.lv]+'</span><b>'+esc(o.n)+'</b><span class="opd">'+esc(o.d)+'</span><span class="opft"><span class="stars">'+[1,2,3].map(k=>'<i class="'+(k<=st?'on':'')+'">★</i>').join('')+'</span><em>'+Math.ceil(o.l.split(' ').length/2)+' Züge</em></span></button>'};
+  const grp=(c,title)=>{const L=OPENINGS.filter(o=>o.col===c);const e4=L.filter(o=>o.l.startsWith('e2e4')),d4=L.filter(o=>o.l.startsWith('d2d4')),ot=L.filter(o=>!e4.includes(o)&&!d4.includes(o));let k=0;
+    const sub=(n,A)=>A.length?'<h4 class="opsub">'+n+'</h4><div class="opgrid">'+A.map(o=>card(o,k++)).join('')+'</div>':'';
+    return '<h3 class="oph"><span class="opdot '+c+'"></span>'+title+' <small>'+L.length+'</small></h3>'+(c==='w'?sub('Nach 1.e4',e4)+sub('Nach 1.d4',d4)+sub('Andere Züge',ot):sub('Gegen 1.e4',e4)+sub('Gegen 1.d4',d4)+sub('Andere',ot))};
   el.innerHTML='<div class="opsum"><b>'+n3+' / '+OPENINGS.length+'</b><span>Eröffnungen gemeistert</span><i class="meter"><em style="width:'+(n3/OPENINGS.length*100)+'%"></em></i></div>'+
-    ['w','b'].map(c=>'<h3 class="oph">'+(c==='w'?'Mit Weiß':'Mit Schwarz')+'</h3><div class="opgrid">'+OPENINGS.filter(o=>o.col===c).map(o=>{const st=openStars(o.id);
-      return '<button class="opcard" data-open="'+o.id+'"><span class="opdot '+c+'"></span><b>'+esc(o.n)+'</b><span class="opd">'+esc(o.d)+'</span><span class="opft"><span class="stars">'+[1,2,3].map(i=>'<i class="'+(i<=st?'on':'')+'">★</i>').join('')+'</span><em>'+Math.ceil(o.l.split(' ').length/2)+' Züge</em></span></button>'}).join('')+'</div>').join('');
+    '<div class="seg opfilt">'+[['all','Alle'],['w','Mit Weiß'],['b','Mit Schwarz']].map(([k,n])=>'<button class="'+(OPF===k?'on':'')+'" data-opf="'+k+'">'+n+' <small>'+cnt(k)+'</small></button>').join('')+'</div>'+
+    (OPF!=='b'?grp('w','Mit Weiß'):'')+(OPF!=='w'?grp('b','Mit Schwarz'):'');
 }
+document.addEventListener('click',e=>{const f=e.target.closest('[data-opf]');if(f){OPF=f.dataset.opf;renderOpen()}});
 function openTrainer(id){
   const o=OPENINGS.find(x=>x.id===id);if(!o)return;
   MODE='puzzle';BOT=null;HC=o.col;
@@ -5995,6 +6124,22 @@ function achCheck(){
   for(const [id,ic,n,d,f] of BADGES){if(PROG.ach[id])continue;let ok=false;try{ok=f(PROG)}catch(e){}if(ok){PROG.ach[id]=Date.now();ch=true;achQ.push([ic,n])}}
   if(ch){saveProg();if(curView==='home')renderHome();if(curView==='badges')renderBadges();achShow()}
 }
+function askLeave(v){
+  let ov=$('#leavePop');if(ov)ov.remove();
+  const onl=MODE==='online';
+  ov=document.createElement('div');ov.id='leavePop';ov.className='welcome leavepop';
+  ov.innerHTML='<div class="wbox lvbox" role="alertdialog" aria-label="Partie verlassen?"><span class="lvic">'+I.flag+'</span><h2>Partie verlassen?</h2><p>'+
+    (onl?'Die Online-Partie gegen '+esc(peerName())+' wird dann abgebrochen.':MODE==='bot'&&BOT?'Keine Sorge: Deine Partie gegen '+esc(BOT.name)+' wird gespeichert. Du kannst sie später auf der Startseite fortsetzen.':'Die Partie wird gespeichert. Du kannst sie später auf der Startseite fortsetzen.')+
+    '</p><div class="wbtns"><button class="btn'+(onl?' warn':'')+'" data-lv="go">Verlassen</button><button class="btn pri" data-lv="stay">Weiterspielen</button></div></div>';
+  document.body.appendChild(ov);
+  const close=()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),300)};
+  ov.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');
+    if(e.target===ov||b&&b.dataset.lv==='stay'){close();return}
+    if(b&&b.dataset.lv==='go'){close();if(onl){try{onlSend({t:'bye'})}catch(_){}onlLost()}LEAVE.ok=true;try{go(v)}finally{LEAVE.ok=false}}});
+  ov.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  setTimeout(()=>{const b=ov.querySelector('[data-lv="stay"]');if(b)b.focus()},60);
+}
+addEventListener('beforeunload',e=>{try{if(MODE==='online'&&S&&!S.over&&!ONL.fern&&!ONL.lost&&ONL.tx){e.preventDefault();e.returnValue=''}}catch(_){}});
 function achShow(){
   if(achShow.on||!achQ.length)return;achShow.on=true;const [ic,n]=achQ.shift();
   const el=document.createElement('div');el.className='achpop';el.innerHTML='<span class="achic">'+ic+'<i></i></span><div><small>Abzeichen freigeschaltet</small><b>'+esc(n)+'</b></div>';
@@ -6020,13 +6165,16 @@ function shareNames(){
   return{w:'Weiß',b:'Schwarz'};
 }
 const resTxt=o=>!o?'*':!o.w?'½–½':o.w==='w'?'1–0':'0–1';
-function shareLink(){
+function shareData(moves,nm,over){
   const bytes=[];const PR='qrbn';
-  for(const m of S.moves)bytes.push(m.from,m.to);
+  for(const m of moves)bytes.push(m.from,m.to);
   // Umwandlungen: Figur aus der Stellung danach ablesen
-  for(let i=0;i<S.moves.length;i++){const m=S.moves[i],b=parseB(m.b),p=b[m.to];if(p&&/[qrbn]/i.test(p)&&(m.to<8||m.to>55)&&/^[a-h]/.test(m.s))bytes[i*2+1]|=(PR.indexOf(p.toLowerCase())+1)<<6}
-  const bin=String.fromCharCode(...bytes),nm=shareNames();
-  const data={w:nm.w,b:nm.b,o:S.over?{t:S.over.t,w:S.over.w||null,why:S.over.why||''}:null,m:btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+  for(let i=0;i<moves.length;i++){const m=moves[i],b=parseB(m.b),p=b[m.to];if(p&&/[qrbn]/i.test(p)&&(m.to<8||m.to>55)&&/^[a-h]/.test(String(m.s).replace(/<[^>]*>/g,'')))bytes[i*2+1]|=(PR.indexOf(p.toLowerCase())+1)<<6}
+  let bin='';for(const x of bytes)bin+=String.fromCharCode(x);
+  return{w:nm.w,b:nm.b,o:over?{t:over.t,w:over.w||null,why:over.why||''}:null,m:btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),n:moves.length};
+}
+function shareLink(){
+  const data=shareData(S.moves,shareNames(),S.over);delete data.n;
   const j=btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   return SITE_URL()+'#replay='+j;
 }
@@ -6135,6 +6283,177 @@ async function gifEncode(w,h,frames,delays,pal,onProg){
   }
   B(0x3B);return out.slice(0,n);
 }
+
+/* ================= Chat mit Freunden ================= */
+const CHAT={list:[],open:null,msgs:{},read:{},typing:{},unread:0,loadedAt:0,lastTyp:0,pick:null,busy:false};
+const EMOJIS=['😀','😂','🤣','😅','😊','😍','😎','🤔','😮','😱','😭','😡','🥳','🤯','🙈','😴','👍','👎','👏','🙏','💪','🤝','✌️','👋','🔥','❤️','💯','⭐','🎉','🏆','👑','⚡','♟️','♞','♛','♚','🧠','🎯','⏱️','🍀'];
+const chatName=fid=>{const f=friendOf(fid);if(f)return f.name;const c=CHAT.list.find(x=>x.fid===fid);return c?c.name:'Freund'};
+const chatAv=fid=>{const f=friendOf(fid);if(f&&f.av)return f.av;const c=CHAT.list.find(x=>x.fid===fid);return c?c.av:null};
+const onlyEmoji=t=>{const s=String(t||'').trim();if(!s||s.length>16)return false;try{return /^(\p{Extended_Pictographic}|\p{Emoji_Component}|️|‍|[♟♞♛♚♜♝]|\s)+$/u.test(s)&&!/^[0-9#*\s]+$/.test(s)}catch(e){return false}};
+function chatPreview(m){if(!m)return'';if(m.k==='g')return '♟ Partie: '+m.g.w+' gegen '+m.g.b;return m.tx}
+async function chatLoadList(){
+  if(!ACCT)return;
+  try{const r=await acApi('GET','/api/chats');CHAT.list=r.chats||[];CHAT.loadedAt=Date.now()}catch(e){return}
+  CHAT.unread=CHAT.list.reduce((a,c)=>a+(c.fid===CHAT.open?0:c.unread),0);
+  try{fernBadge()}catch(e){}
+  if(curView==='fern')renderFern();
+}
+function paneChats(){
+  if(!ACCT)return needAcct();
+  let h='<div class="fpbar"><div><h3>Chats</h3><p>Schreib deinen Freunden, schick Emojis und Partien.</p></div></div>';
+  const L=CHAT.list;
+  const without=RL.friends.filter(f=>f.ok&&!L.some(c=>c.fid===f.id));
+  if(!L.length&&!without.length)return h+emptyState('chat','Noch keine Chats','Füge zuerst Freunde hinzu, dann kannst du ihnen hier schreiben.','<button class="btn pri" data-ftab="friends">Zu den Freunden</button>');
+  if(L.length)h+='<div class="flines chatlist">'+L.map(c=>{const on=RL.on.has(c.fid),me=c.last&&c.last.f!==c.fid;
+    return '<button class="fline'+(on?' on':'')+(c.unread?' unread':'')+'" data-chat="'+c.fid+'"><span class="frav">'+avHTML(chatAv(c.fid),'pfav')+'<i class="frdot"></i></span><div class="flt"><b>'+esc(chatName(c.fid))+'</b><span>'+(CHAT.typing[c.fid]>Date.now()?'<em class="ctyp">schreibt …</em>':(me?'Du: ':'')+esc(chatPreview(c.last)).slice(0,70))+'</span></div><div class="cmeta"><small>'+relShort(c.upd)+'</small>'+(c.unread?'<i class="cbadge">'+c.unread+'</i>':'')+'</div></button>'}).join('')+'</div>';
+  if(without.length)h+='<h4 class="fsec">'+I.chat+'Neuen Chat starten</h4><div class="cstart">'+without.map(f=>'<button class="cfr" data-chat="'+f.id+'">'+avHTML(f.av,'pfav')+'<span>'+esc(f.name)+'</span></button>').join('')+'</div>';
+  return h;
+}
+
+/* ---------- Chat-Fenster ---------- */
+async function chatOpen(fid){
+  if(!ACCT){friendToast('Für den Chat brauchst du ein Konto');go('design');setTimeout(()=>acctOpen('reg'),300);return}
+  CHAT.open=fid;CHAT.pick=null;
+  let ov=$('#chatPop');
+  if(!ov){ov=document.createElement('div');ov.id='chatPop';ov.className='chatpop';document.body.appendChild(ov)}
+  ov.classList.remove('out');document.body.classList.add('chatting');
+  ov.innerHTML='<div class="chatwin" role="dialog" aria-label="Chat"><div class="chathd"></div><div class="chatbody"><div class="chatmsgs"></div></div><div class="chatpick"></div>'+
+    '<form class="chatin"><button type="button" class="cib" data-cx="emoji" aria-label="Emojis">'+I.smile+'</button><button type="button" class="cib" data-cx="game" aria-label="Partie schicken">'+I.board+'</button>'+
+    '<textarea id="chatTx" rows="1" maxlength="1000" placeholder="Nachricht schreiben …" aria-label="Nachricht"></textarea><button type="submit" class="csend" aria-label="Senden" disabled>'+I.send+'</button></form></div>';
+  const tx=$('#chatTx'),sb=ov.querySelector('.csend');
+  tx.value=CHAT.draft&&CHAT.draft[fid]||'';
+  const fit=()=>{tx.style.height='auto';tx.style.height=Math.min(120,tx.scrollHeight)+'px';sb.disabled=!tx.value.trim();sb.classList.toggle('ready',!!tx.value.trim())};
+  tx.addEventListener('input',()=>{fit();CHAT.draft=CHAT.draft||{};CHAT.draft[fid]=tx.value;
+    if(RL.on.has(fid)&&Date.now()-CHAT.lastTyp>2500){CHAT.lastTyp=Date.now();rlSend(fid,{k:'typ'})}});
+  tx.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();ov.querySelector('.chatin').requestSubmit()}});
+  ov.querySelector('.chatin').onsubmit=e=>{e.preventDefault();const t=tx.value.trim();if(!t)return;tx.value='';CHAT.draft[fid]='';fit();chatSend({k:'t',tx:t})};
+  fit();chatHead();chatRender(true);
+  if(matchMedia('(hover:hover)').matches)setTimeout(()=>tx.focus(),300);
+  await chatFetch(fid,true);
+}
+function chatClose(){
+  const ov=$('#chatPop');CHAT.open=null;document.body.classList.remove('chatting');
+  if(ov){ov.classList.add('out');setTimeout(()=>{if(!CHAT.open)ov.remove()},320)}
+  if(curView==='fern')renderFern();
+}
+function chatHead(){
+  const fid=CHAT.open,el=$('#chatPop .chathd');if(!el||!fid)return;
+  const on=RL.on.has(fid),typ=CHAT.typing[fid]>Date.now(),pl=RL.play[fid];
+  el.innerHTML='<span class="frav">'+avHTML(chatAv(fid),'pfav')+(on?'<i class="frdot"></i>':'')+'</span><div class="cht"><b>'+esc(chatName(fid))+'</b><span class="'+(typ?'typ':on?'on':'')+'">'+(typ?'schreibt …':on?(pl?'spielt gerade':'online'):'offline')+'</span></div>'+
+    (on&&pl?'<button class="ibtn" data-spec="'+fid+'" title="Zuschauen">'+I.eye+'</button>':'')+
+    '<button class="ibtn" data-fx="ffern" data-id="'+fid+'" title="Fernpartie starten">'+I.swords+'</button><button class="ibtn" data-cx="close" title="Schließen">'+I.x+'</button>';
+}
+async function chatFetch(fid,first){
+  const L=CHAT.msgs[fid]||[],since=first?0:(L.filter(m=>!m.tmp).slice(-1)[0]||{}).ts||0;
+  if(first&&!L.length)CHAT.loading=true;
+  try{const r=await acApi('GET','/api/chat/'+fid+(since?'?since='+since:''));
+    const have=new Set((CHAT.msgs[fid]||[]).map(m=>m.id));
+    const add=(r.msgs||[]).filter(m=>!have.has(m.id));
+    CHAT.msgs[fid]=(first?[]:(CHAT.msgs[fid]||[]).filter(m=>!m.tmp||m.err)).concat(first?r.msgs||[]:add).concat(first?(CHAT.msgs[fid]||[]).filter(m=>m.tmp):[]);
+    CHAT.read[fid]=r.read||{};
+    if(!first&&add.some(m=>m.f===fid))sound('move');
+  }catch(e){if(first)friendToast(e&&e.msg||'Chat konnte nicht geladen werden')}
+  CHAT.loading=false;
+  if(CHAT.open===fid){chatRender(first);chatMarkRead(fid)}
+}
+function chatMarkRead(fid){
+  const L=CHAT.msgs[fid]||[],last=L.filter(m=>m.f===fid).slice(-1)[0];
+  const c=CHAT.list.find(x=>x.fid===fid);if(c&&c.unread){c.unread=0;CHAT.unread=CHAT.list.reduce((a,x)=>a+x.unread,0);try{fernBadge()}catch(e){}}
+  if(!last)return;const me=myFid(),r=CHAT.read[fid]||{};if((r[me]||0)>=last.ts)return;
+  r[me]=last.ts;CHAT.read[fid]=r;acApi('POST','/api/chat/'+fid+'/read',{ts:last.ts}).catch(()=>{});
+}
+async function chatSend(body){
+  const fid=CHAT.open;if(!fid)return;
+  if(CHAT.pick)chatPicker(CHAT.pick);
+  const tmp=Object.assign({id:'tmp'+Date.now(),f:myFid(),ts:Date.now(),tmp:1,fresh:1},body);
+  (CHAT.msgs[fid]=CHAT.msgs[fid]||[]).push(tmp);chatRender();sound('move');
+  try{const r=await acApi('POST','/api/chat/'+fid,body);
+    const L=CHAT.msgs[fid],i=L.indexOf(tmp);if(i>=0)L[i]=Object.assign(r.msg,{fresh:0});
+    const c=CHAT.list.find(x=>x.fid===fid);if(c){c.last=r.msg;c.upd=r.msg.ts}else CHAT.list.unshift({fid,name:chatName(fid),av:chatAv(fid),last:r.msg,unread:0,upd:r.msg.ts});
+    CHAT.list.sort((a,b)=>b.upd-a.upd);achCheck();
+  }catch(e){tmp.err=e&&e.msg||'Nicht gesendet';friendToast(tmp.err)}
+  if(CHAT.open===fid)chatRender();
+}
+const dayLabel=t=>{const d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return'Heute';const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return'Gestern';return d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'})};
+const hm=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+function shareCode(g){return btoa(unescape(encodeURIComponent(JSON.stringify({w:g.w,b:g.b,o:g.o||null,m:g.m})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function gameBubble(g){
+  let b=null;try{b=g.fb?parseB(g.fb):null}catch(e){}
+  return '<div class="cgame">'+(b?'<div class="mini cgb">'+miniHTML(b,[])+'</div>':'')+'<div class="cgt"><b>'+esc(g.w)+' <small>gegen</small> '+esc(g.b)+'</b><span>'+(g.o?resTxt(g.o)+(g.o.why||g.o.t?' · '+esc(g.o.w?g.o.t:g.o.why||g.o.t):''):'Partie läuft noch')+(g.n?' · '+Math.ceil(g.n/2)+(Math.ceil(g.n/2)===1?' Zug':' Züge'):'')+'</span></div><button class="btn sm pri" data-cx="replay" data-code="'+shareCode(g)+'">'+I.play+'<span>Nachspielen</span></button></div>';
+}
+function chatRender(jump){
+  const fid=CHAT.open,box=$('#chatPop .chatmsgs');if(!box||!fid)return;
+  const body=box.parentNode,atEnd=body.scrollHeight-body.scrollTop-body.clientHeight<80;
+  const L=CHAT.msgs[fid]||[],me=myFid(),theirRead=(CHAT.read[fid]||{})[fid]||0;
+  let h='',lastDay='',lastF='',lastTs=0;
+  if(CHAT.loading)h='<div class="onlgen"><span class="spin"></span>Lade Nachrichten …</div>';
+  else if(!L.length)h='<div class="chempty"><span class="fei">'+I.chat+'</span><b>Sag Hallo zu '+esc(chatName(fid))+'!</b><p>Schreib eine Nachricht, schick ein Emoji oder eine deiner Partien.</p><div class="chq">'+['Hi! 👋','Lust auf eine Partie? ♟️','Gut gespielt! 🤝'].map(q=>'<button data-cq="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div></div>';
+  const lastMine=L.filter(m=>m.f===me&&!m.tmp).slice(-1)[0];
+  L.forEach((m,i)=>{
+    const day=dayLabel(m.ts);if(day!==lastDay){h+='<div class="cday"><span>'+day+'</span></div>';lastDay=day;lastF=''}
+    const mine=m.f===me,grp=lastF===m.f&&m.ts-lastTs<300000,nx=L[i+1],tail=!nx||nx.f!==m.f||nx.ts-m.ts>=300000||dayLabel(nx.ts)!==day;
+    lastF=m.f;lastTs=m.ts;
+    const st=mine?(m.err?'<i class="cst err" title="'+esc(m.err)+'">!</i>':m.tmp?'<i class="cst">'+I.clock+'</i>':m===lastMine?'<i class="cst'+(theirRead>=m.ts?' rd':'')+'">'+(theirRead>=m.ts?'✓✓':'✓')+'</i>':''):'';
+    const cls='cmsg '+(mine?'me':'them')+(grp?' grp':'')+(tail?' tail':'')+(m.fresh?' fresh':'');
+    if(m.k==='g')h+='<div class="'+cls+' cg">'+gameBubble(m.g)+'<span class="ctime">'+hm(m.ts)+st+'</span></div>';
+    else if(onlyEmoji(m.tx))h+='<div class="'+cls+' cemo"><span class="cbig">'+esc(m.tx)+'</span><span class="ctime">'+hm(m.ts)+st+'</span></div>';
+    else h+='<div class="'+cls+'"><div class="cbub">'+esc(m.tx).replace(/\n/g,'<br>')+'<span class="ctime">'+hm(m.ts)+st+'</span></div></div>';
+    m.fresh=0;
+  });
+  if(CHAT.typing[fid]>Date.now())h+='<div class="cmsg them tail ctypw"><div class="cbub ctypb"><i></i><i></i><i></i></div></div>';
+  box.innerHTML=h;
+  if(jump||atEnd)requestAnimationFrame(()=>{body.scrollTop=body.scrollHeight});
+}
+function chatPicker(kind){
+  const el=$('#chatPop .chatpick');if(!el)return;
+  if(CHAT.pick===kind){CHAT.pick=null;el.className='chatpick';el.innerHTML='';return}
+  CHAT.pick=kind;el.className='chatpick on '+kind;
+  if(kind==='emoji'){el.innerHTML='<div class="cpgrid">'+EMOJIS.map((e,i)=>'<button data-ce="'+e+'" style="--d:'+i*8+'ms">'+e+'</button>').join('')+'</div>';return}
+  const items=[];
+  if(S&&S.moves&&S.moves.length&&!S.fromHist&&(MODE==='bot'||MODE==='local'||MODE==='online'))items.push({lbl:'Aktuelle Partie',sub:shareNames().w+' gegen '+shareNames().b+' · '+Math.ceil(S.moves.length/2)+' Züge',data:shareData(S.moves,shareNames(),S.over),fb:S.moves[S.moves.length-1].b});
+  for(const g of HIST.slice(0,12)){const nm=histNames(g);items.push({lbl:nm.w+' gegen '+nm.b,sub:resTxt(g.over)+' · '+Math.ceil(g.moves.length/2)+' Züge · '+new Date(g.t).toLocaleDateString('de-DE'),data:shareData(g.moves,nm,g.over),fb:g.moves.length?g.moves[g.moves.length-1].b:null})}
+  CHAT.pickItems=items;
+  el.innerHTML=items.length?'<div class="cpl"><b class="cph">Partie schicken</b>'+items.map((it,i)=>'<button class="cpi" data-cg="'+i+'" style="--d:'+i*30+'ms">'+(it.fb?'<span class="mini cpb">'+miniHTML(parseB(it.fb),[])+'</span>':'')+'<span><b>'+esc(it.lbl)+'</b><small>'+esc(it.sub)+'</small></span></button>').join('')+'</div>':'<div class="cpl"><p class="mutep">Noch keine Partien. Spiel eine Runde, dann kannst du sie hier verschicken.</p></div>';
+}
+function histNames(g){
+  const me=PROF&&!PROF._tmp?profName():'Du';
+  if(g.mode==='bot'&&g.bot)return g.hc==='w'?{w:me,b:g.bot.name}:{w:g.bot.name,b:me};
+  if(g.mode==='online')return g.hc==='w'?{w:me,b:g.opp||'Freund'}:{w:g.opp||'Freund',b:me};
+  return{w:'Weiß',b:'Schwarz'};
+}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const ch=t.closest('[data-chat]');if(ch){chatOpen(ch.dataset.chat);return}
+  if(!t.closest('#chatPop'))return;
+  const cx=t.closest('[data-cx]');
+  if(cx){const a=cx.dataset.cx;
+    if(a==='close')chatClose();
+    else if(a==='emoji'||a==='game')chatPicker(a);
+    else if(a==='replay'){chatClose();openReplay(cx.dataset.code)}
+    return}
+  const ce=t.closest('[data-ce]');if(ce){const tx=$('#chatTx');if(tx){const s=tx.selectionStart||tx.value.length;tx.value=tx.value.slice(0,s)+ce.dataset.ce+tx.value.slice(s);tx.dispatchEvent(new Event('input'));tx.focus()}return}
+  const cg=t.closest('[data-cg]');if(cg){const it=CHAT.pickItems[+cg.dataset.cg];if(it){chatPicker('game');chatSend({k:'g',g:Object.assign({},it.data,{fb:it.fb})})}return}
+  const cq=t.closest('[data-cq]');if(cq){chatSend({k:'t',tx:cq.dataset.cq});return}
+  if(CHAT.pick&&!t.closest('.chatpick')&&!t.closest('[data-cx]'))chatPicker(CHAT.pick);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&CHAT.open){if(CHAT.pick)chatPicker(CHAT.pick);else chatClose()}});
+// Nachrichten vom Server / Freund
+function chatNote(d){
+  const from=d.from;
+  if(d.k==='chatread'){if(CHAT.open===from)chatFetch(from,false);return}
+  if(CHAT.open===from){delete CHAT.typing[from];chatFetch(from,false);chatHead();return}
+  chatLoadList().then(()=>{const c=CHAT.list.find(x=>x.fid===from);if(!c)return;
+    sound('check');chatToast(from,c.last)});
+}
+function chatToast(fid,m){
+  let el=$('#chatToast');if(!el){el=document.createElement('button');el.id='chatToast';el.className='chattoast';document.body.appendChild(el)}
+  el.dataset.chat=fid;el.innerHTML=avHTML(chatAv(fid),'pfav sm')+'<span><b>'+esc(chatName(fid))+'</b><small>'+esc(chatPreview(m)).slice(0,60)+'</small></span>';
+  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(chatToast.t);chatToast.t=setTimeout(()=>el.classList.remove('on'),4200);
+}
+function chatTyping(from){CHAT.typing[from]=Date.now()+4500;if(CHAT.open===from){chatHead();chatRender()}else if(curView==='fern'&&FERN.tab==='chats')renderFern();
+  clearTimeout(chatTyping['t'+from]);chatTyping['t'+from]=setTimeout(()=>{if(CHAT.open===from){chatHead();chatRender()}},4600)}
+setInterval(()=>{if(ACCT&&!document.hidden&&Date.now()-CHAT.loadedAt>60000)chatLoadList();if(CHAT.open&&!document.hidden)chatFetch(CHAT.open,false)},30000);
+if(ACCT)setTimeout(chatLoadList,3000);
 
 }
 </script>
