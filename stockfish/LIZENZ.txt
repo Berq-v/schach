@@ -1,0 +1,4 @@
+Stockfish.js 19 Lite (stockfish-19-lite-single.js / .wasm)
+Quelle: https://github.com/nmrugg/stockfish.js  (basiert auf https://github.com/official-stockfish/Stockfish)
+Lizenz: GNU General Public License v3 (GPLv3) – https://www.gnu.org/licenses/gpl-3.0.html
+Wer diese App weitergibt, muss den Quellcode der App unter der GPLv3 mitliefern bzw. zugänglich machen.
