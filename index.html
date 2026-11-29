@@ -3730,7 +3730,7 @@ function openBotSheet(id){
 }
 const closeSheet=()=>$('#sheet').classList.remove('on');
 function renderDesign(){
-  renderAcct();renderProfileSec();
+  try{renderAcct()}catch(e){}renderProfileSec();
   const prev=parseB('r...k..r'+'pp...ppp'+'..n.b...'+'...qp...'+'.B..P...'+'..N..N..'+'PP...PPP'+'..RQ.RK.');
   $('#prevBoard').innerHTML=miniHTML(prev,[19,27]);
   $('#prevBoard').classList.toggle('nocoords',!CFG.coords);
@@ -5550,6 +5550,7 @@ if(ACCT){
 setInterval(()=>{if(ACCT&&!document.hidden&&SY.st!=='auth'&&Date.now()-SY.last>90000)acctSync()},20000);
 document.addEventListener('visibilitychange',()=>{if(!ACCT)return;if(document.hidden)acctPush(true);else if(Date.now()-SY.last>20000)acctSync()});
 addEventListener('pagehide',()=>{if(ACCT)acctPush(true)});
+if(curView==='design')renderAcct();
 
 /* ================= Freunde-Bereich: Rangliste, Fernschach, Turniere, Zuschauen, Push ================= */
 const FERN={list:null,trns:[],me:null,busy:false,err:'',view:'list',trn:null,trnData:null,loadedAt:0,myTurn:0,q:[],sending:false};
