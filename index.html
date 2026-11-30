@@ -78,7 +78,6 @@ h2.pg{font-size:30px;font-weight:900;margin-bottom:4px}
 .bot{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:16px;border:0;border-radius:16px;background:var(--panel);color:var(--ink);cursor:pointer;position:relative;transition:transform .12s}
 .bot:hover{transform:translateY(-3px)}
 .av{flex:none;width:64px;height:64px;border-radius:50%;display:block}
-svg.av{border-radius:0!important;overflow:visible}
 .bot .t{flex:1}
 .bot b{font-size:18px;font-weight:900;display:block;line-height:1.2}
 .bot .meta{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 6px}
@@ -328,7 +327,7 @@ canvas.fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
 .sheet .box{position:relative;overflow-x:hidden;overflow-y:auto;padding-top:0;max-height:calc(100dvh - 24px)}
 .sheet .band{height:64px;margin:0 -22px 0;opacity:.9}
 .sheet .head{margin-top:-34px}
-.sheet .head .av{box-sizing:content-box;filter:drop-shadow(4px 0 0 var(--panel)) drop-shadow(-4px 0 0 var(--panel)) drop-shadow(0 4px 0 var(--panel)) drop-shadow(0 -4px 0 var(--panel))}
+.sheet .head .av{border:4px solid var(--panel);box-sizing:content-box;background:var(--panel)}
 .sheet .head h3{margin-top:30px}
 .tcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .tc{border:2px solid transparent;background:var(--ctl);color:var(--ink);border-radius:12px;padding:9px 8px;cursor:pointer;text-align:center;font-family:inherit}
@@ -1379,14 +1378,14 @@ body.chatting .chattoast{display:none}
 .ladder{margin-bottom:26px;padding:18px 20px;border-radius:22px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh)}
 .ldh{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}.ldh>div{flex:1;min-width:200px}.ldh h3{margin:0;font-size:19px;font-weight:900}.ldh span{font-size:13px;color:var(--mute);font-weight:700}.ldh span b{color:var(--acc)}
 .ldp{width:min(240px,40%);height:8px;border-radius:5px;background:var(--ctl);overflow:hidden}.ldp i{display:block;height:100%;background:var(--acc);border-radius:5px}.ldn{font-size:18px;font-weight:900;color:var(--acc)}
-.ldrow{position:relative;display:grid;grid-template-columns:repeat(10,minmax(54px,1fr));gap:8px;overflow-x:auto;padding:6px 2px 4px}
-.ldrow::before{content:"";position:absolute;left:30px;right:30px;top:34px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--line) 60%);opacity:.5}
+.ldrow{position:relative;display:grid;grid-template-columns:repeat(10,minmax(54px,1fr));gap:8px;overflow-x:auto;padding:16px 12px 8px;margin:-10px -10px 0}
+.ldrow::before{content:"";position:absolute;left:40px;right:40px;top:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--line) 60%);opacity:.5}
 .ldb{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--mute);font:900 12px Nunito,system-ui,sans-serif;cursor:pointer;animation:vIn .45s var(--d) both}
-.ldb .av{width:56px;height:56px;border-radius:50%;filter:grayscale(.85) brightness(.8);transition:filter .25s,transform .25s cubic-bezier(.2,1.4,.4,1);}
+.ldb .av{width:56px;height:56px;border-radius:50%;filter:grayscale(.85) brightness(.8);transition:filter .25s,transform .25s cubic-bezier(.2,1.4,.4,1);box-shadow:0 0 0 3px var(--panel)}
 .ldb:hover .av{filter:none;transform:translateY(-4px) scale(1.06)}
 .ldb.won .av{filter:none}.ldb.won span{color:var(--ink)}
-.ldb.next .av{filter:drop-shadow(0 0 4px var(--bc));animation:ldPulse 2s ease-in-out infinite}.ldb.next span{color:var(--bc)}
-@keyframes ldPulse{50%{filter:drop-shadow(0 0 11px var(--bc))}}
+.ldb.next .av{filter:none;box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--bc);animation:ldPulse 2s ease-in-out infinite}.ldb.next span{color:var(--bc)}
+@keyframes ldPulse{50%{box-shadow:0 0 0 3px var(--panel),0 0 0 10px color-mix(in srgb,var(--bc) 30%,transparent)}}
 .ldc{position:absolute;top:-2px;right:calc(50% - 32px);width:22px;height:22px;border-radius:50%;background:#5fbf3a;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--panel)}.ldc svg{width:14px;height:14px}
 .tier2{margin-bottom:24px}
 .t2h{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}.t2h h3{margin:0;font-size:20px;font-weight:900}.t2h>span{color:var(--mute);font-weight:700;font-size:14px}
