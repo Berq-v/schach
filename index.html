@@ -1424,6 +1424,70 @@ body.chatting .chattoast{display:none}
 .cobm.on{background:color-mix(in srgb,#81b64c 20%,var(--ctl));color:var(--ink);box-shadow:inset 0 0 0 1.5px #81b64c}
 .coic.ok{color:#81b64c}
 .cobub.bm{border-left-color:#81b64c}.cobub.bm .spin{vertical-align:-2px;margin-right:4px}
+
+/* ===== Live-Herausforderung ===== */
+.sheet .head.lvh{display:flex;align-items:flex-end;gap:14px;margin-top:-34px;margin-bottom:12px}
+.sheet .head.lvh .pfav.lg{width:76px;height:76px;border-radius:22px;font-size:42px;border:4px solid var(--panel);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.sheet .head.lvh .meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.sheet .head.lvh .pill svg{width:12px;height:12px;vertical-align:-2px;margin-right:3px}
+.sheet .head.lvh h3{margin:0;font-size:20px}
+#sheetBox .acts .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}#sheetBox .acts .btn svg{width:18px;height:18px;flex:none}
+/* ===== Spielerprofil ===== */
+[data-pf]{cursor:pointer}
+.frav[data-pf],span[data-pf]>.pfav{transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
+.frav[data-pf]:hover,span[data-pf]:hover>.pfav{transform:scale(1.08)}
+.flt[data-pf]:hover b,.cht[data-pf]:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.sheet .box.pfwide{width:min(660px,100%);padding:0 22px 22px}
+.pfhero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 0 6px;margin:0 -22px}
+.pfbg{position:absolute;inset:0 0 auto;height:96px;background:radial-gradient(120% 140% at 50% 0,color-mix(in srgb,var(--pc) 75%,transparent),transparent 72%),linear-gradient(135deg,color-mix(in srgb,var(--pc) 45%,var(--panel)),var(--panel));opacity:.9}
+.pfx{position:absolute;right:12px;top:12px;z-index:2}
+.pfav2{position:relative;z-index:1;margin-top:10px;animation:avPop .6s cubic-bezier(.2,1.5,.4,1) both}
+.pfav.xl{width:112px;height:112px;border-radius:32px;font-size:64px;border:5px solid var(--panel);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.pfav2 .frdot{position:absolute;right:4px;bottom:4px;width:20px;height:20px;border:4px solid var(--panel)}
+.pfhero h3{position:relative;margin:12px 0 4px;font-size:26px;line-height:1.1}.pfhero h3 small{font-size:14px;color:var(--mute)}
+.pfcode{position:relative;display:inline-flex;align-items:center;gap:6px;border:0;background:var(--ctl);color:var(--mute);font:900 13px/1 Nunito,system-ui,sans-serif;letter-spacing:.08em;padding:7px 12px;border-radius:20px;cursor:pointer;transition:background .2s,color .2s}
+.pfcode:hover{background:color-mix(in srgb,var(--acc) 22%,var(--ctl));color:var(--ink)}.pfcode svg{width:14px;height:14px}
+.pfbadges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}.pfbadges .pill{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:4px 10px}.pfbadges svg{width:13px;height:13px}
+.pill.fire{background:linear-gradient(135deg,#ff8a3d,#e5484d);color:#fff}
+.pfacts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}.pfacts .btn{display:inline-flex;align-items:center;gap:6px}.pfacts svg{width:16px;height:16px}
+.pfload{display:flex;align-items:center;justify-content:center;gap:10px;padding:28px 10px;color:var(--mute);font-weight:800;text-align:center}
+.pftiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.pft{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:12px;border-radius:16px;background:var(--ctl);animation:vIn .5s cubic-bezier(.2,.9,.25,1) var(--d) both}
+.pft svg{grid-row:1/3;width:22px;height:22px;color:var(--acc)}.pft b{font-size:20px;line-height:1.05}.pft span{font-size:11.5px;font-weight:800;color:var(--mute)}
+.pfrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.pfchart,.pfdonut,.pfchance,.pfgames,.pfh2h{padding:14px;border-radius:16px;background:var(--ctl);animation:vIn .55s cubic-bezier(.2,.9,.25,1) .15s both}
+.pfch{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}.pfch b{font-size:14px}.pfch span{font-size:12px;font-weight:800;color:var(--mute)}
+.pfch span.up{color:#81b64c}.pfch span.dn{color:#e5484d}
+.pfchart{position:relative}.pfline{display:block;width:100%;height:96px;overflow:visible}
+.pfline .ln{stroke-dasharray:1200;stroke-dashoffset:1200;animation:pfDraw 1.2s .25s cubic-bezier(.3,.7,.2,1) forwards}@keyframes pfDraw{to{stroke-dashoffset:0}}
+.pfax{position:absolute;right:16px;top:38px;bottom:16px;display:flex;flex-direction:column;justify-content:space-between;font-size:10.5px;font-weight:800;color:var(--mute);pointer-events:none;opacity:.8}
+.pfnote{display:block;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--mute)}
+.pfdonut{display:flex;align-items:center;gap:12px}.pfdonut svg{width:88px;height:88px;flex:none}
+.pfdonut circle{transition:stroke-dasharray .8s}.pfdonut text{font:900 15px Nunito,system-ui,sans-serif;fill:var(--ink)}
+.pfdonut b{font-size:14px}.pfdonut ul{list-style:none;margin:6px 0 0;padding:0;font-size:12px;font-weight:800;color:var(--mute)}.pfdonut li{display:flex;align-items:center;gap:6px;margin-top:3px}.pfdonut li i{width:9px;height:9px;border-radius:3px}
+.pfdonut.pfnone span{display:block;font-size:12px;font-weight:800;color:var(--mute)}
+.pfchance,.pfh2h,.pfgames{margin-top:8px}
+.pfgauge{display:flex;height:30px;border-radius:12px;overflow:hidden;font-size:12px;font-weight:900}
+.pfgauge i,.pfgauge u,.pfgauge em{font-style:normal}.pfgauge i,.pfgauge u{display:flex;align-items:center;min-width:0;text-decoration:none;white-space:nowrap;overflow:hidden}
+.pfgauge i{background:linear-gradient(90deg,#5fa83a,#81b64c);color:#fff;padding-left:10px;animation:pfGrow 1s cubic-bezier(.2,.9,.25,1) both;transform-origin:left}
+.pfgauge u{flex:1;justify-content:flex-end;background:color-mix(in srgb,#e5484d 70%,var(--ctl));color:#fff;padding-right:10px}
+@keyframes pfGrow{from{transform:scaleX(.05)}}
+.pfh2b{display:flex;align-items:center;gap:12px}.pfh2b span{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:800;color:var(--mute);min-width:44px}.pfh2b span b{font-size:20px;color:var(--ink)}.pfh2b .wdl{flex:1;width:auto;height:10px;margin:0;border-radius:6px}
+.pfstrip{display:flex;gap:4px;flex-wrap:wrap}
+.pr{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;font:900 11px/1 Nunito,system-ui,sans-serif;font-style:normal;color:#fff;flex:none}
+.pfstrip .pr{animation:pfPopIn .4s cubic-bezier(.2,1.5,.4,1) var(--d) both}@keyframes pfPopIn{from{transform:scale(.3);opacity:0}}
+.pr.w{background:#81b64c}.pr.l{background:#e5484d}.pr.d{background:#8a867e}.pr.o{background:var(--line);color:var(--mute)}
+.pfacc{margin-top:14px}.pfbars{display:flex;align-items:flex-end;gap:5px;height:70px}
+.pfbars i{position:relative;flex:1;height:var(--h);min-width:0;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 45%,transparent));transform-origin:bottom;animation:pfBar .7s cubic-bezier(.2,1.2,.4,1) var(--d) both}
+.pfbars em{position:absolute;left:0;right:0;top:-15px;text-align:center;font:900 10px/1 Nunito,system-ui,sans-serif;font-style:normal;color:var(--mute)}
+@keyframes pfBar{from{transform:scaleY(0)}}
+.pflist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+.pfg{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--panel) 60%,var(--ctl))}
+.pfg b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfg small{font-size:11.5px;font-weight:700;color:var(--mute)}.pfg>div{min-width:0}
+.rkseg{flex:none}.rkseg button{display:inline-flex;align-items:center;gap:6px}.rkseg svg{width:15px;height:15px}
+.rkb{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:900 13px/1 Nunito,system-ui,sans-serif;font-style:normal}.rkb.t1{background:#e9b949}.rkb.t2{background:#a8b0b8}.rkb.t3{background:#c47f45}
+.rlist.mine{margin-bottom:10px}.lbme{text-align:center;margin:12px 0 0}
+@media(max-width:600px){.sheet .box.pfwide{padding:0 14px 16px}.pfhero{margin:0 -14px}.pftiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pfrow{grid-template-columns:1fr}.pflist{grid-template-columns:1fr}.pfav.xl{width:96px;height:96px;font-size:54px;border-radius:28px}}
+@media(prefers-reduced-motion:reduce){.pfav2,.pft,.pfchart,.pfdonut,.pfchance,.pfgames,.pfh2h,.pfstrip .pr,.pfbars i,.pfgauge i{animation:none!important}.pfline .ln{stroke-dashoffset:0;animation:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -5728,26 +5792,27 @@ function paneFriends(){
   const fr=RL.friends.slice().sort((a,b)=>(RL.on.has(b.id)-RL.on.has(a.id))||String(a.name).localeCompare(b.name));
   let h='<div class="fpbar"><div><h3>Deine Freunde</h3><p><span class="frst '+st[0]+'">'+st[1]+(st[0]==='err'?' <button class="lnk" data-fr="retry">Nochmal</button>':'')+'</span></p></div></div>';
   h+='<div class="fadd2">'+I.userplus+'<input id="frIn2" placeholder="Freundes-Code eingeben, z. B. K7QX-M2PA" maxlength="12" autocomplete="off" spellcheck="false"><button class="btn pri" data-fx="fadd">Hinzufügen</button></div>'+(FERN.addErr?'<div class="onlerr">'+esc(FERN.addErr)+'</div>':'');
-  if(RL.reqs.length)h+='<h4 class="fsec hot">'+I.userplus+'Anfragen <small>'+RL.reqs.length+'</small></h4><div class="flines">'+RL.reqs.map(r=>'<div class="fline">'+avHTML(r.av,'pfav sm')+'<div class="flt"><b>'+esc(r.name)+'</b><span>möchte dein Freund sein</span></div><button class="btn sm" data-fr="rdec" data-id="'+r.id+'">Ablehnen</button><button class="btn sm pri" data-fr="racc" data-id="'+r.id+'">Annehmen</button></div>').join('')+'</div>';
+  if(RL.reqs.length)h+='<h4 class="fsec hot">'+I.userplus+'Anfragen <small>'+RL.reqs.length+'</small></h4><div class="flines">'+RL.reqs.map(r=>'<div class="fline"><span data-pf="'+r.id+'">'+avHTML(r.av,'pfav sm')+'</span><div class="flt" data-pf="'+r.id+'"><b>'+esc(r.name)+'</b><span>möchte dein Freund sein</span></div><button class="btn sm" data-fr="rdec" data-id="'+r.id+'">Ablehnen</button><button class="btn sm pri" data-fr="racc" data-id="'+r.id+'">Annehmen</button></div>').join('')+'</div>';
   if(!fr.length)return h+emptyState('users','Noch keine Freunde','Schick deinen Code oben an einen Freund oder gib seinen Code ein.','');
-  h+='<div class="flive"><span>'+I.bolt+'Live-Partie:</span><select data-fsel="tc">'+TCS.map(t=>'<option value="'+t[0]+'"'+(ONL.tc===t[0]?' selected':'')+'>'+t[1]+'</option>').join('')+'</select><div class="seg sm">'+[['w','Weiß'],['z','Zufall'],['b','Schwarz']].map(([v,n])=>'<button class="'+(ONL.col===v?'on':'')+'" data-fcol="'+v+'">'+n+'</button>').join('')+'</div></div>';
   h+='<div class="flines">'+fr.map(f=>{const on=RL.on.has(f.id),pl=RL.play[f.id],wait=RL.out&&RL.out.to===f.id;
     const sub=wait?'Warte auf Antwort …':!f.ok?'Anfrage gesendet · '+fmtFid(f.id):on?(pl?'spielt gegen '+esc(pl.vs):'online'):'offline';
-    return '<div class="fline'+(on?' on':'')+'"><span class="frav">'+avHTML(f.av,'pfav sm')+'<i class="frdot"></i></span><div class="flt"><b>'+esc(f.name)+(f.elo?' <small>'+f.elo+'</small>':'')+'</b><span>'+sub+'</span></div><div class="fact">'+
+    return '<div class="fline'+(on?' on':'')+'"><span class="frav" data-pf="'+f.id+'">'+avHTML(f.av,'pfav sm')+'<i class="frdot"></i></span><div class="flt" data-pf="'+f.id+'"><b>'+esc(f.name)+(f.elo?' <small>'+f.elo+'</small>':'')+'</b><span>'+sub+'</span></div><div class="fact">'+
       (on&&pl?'<button class="ibtn" data-spec="'+f.id+'" title="Zuschauen">'+I.eye+'</button>':'')+
       (f.ok&&ACCT?'<button class="ibtn" data-chat="'+f.id+'" title="Chat">'+I.chat+((()=>{try{const c=CHAT.list.find(x=>x.fid===f.id);return c&&c.unread?'<i class="ibd">'+c.unread+'</i>':''}catch(e){return''}})())+'</button><button class="ibtn" data-fx="ffern" data-id="'+f.id+'" title="Fernpartie">'+I.swords+'</button>':'')+
-      (wait?'<button class="btn sm" data-fr="cancel">Abbrechen</button>':'<button class="btn sm pri" data-fr="ch" data-id="'+f.id+'"'+(on&&RL.ok&&!RL.out&&f.ok?'':' disabled')+'>'+I.bolt+'<span>Live</span></button>')+
+      (wait?'<button class="btn sm" data-fr="cancel">Abbrechen</button>':'<button class="btn sm pri" data-fx="flive" data-id="'+f.id+'"'+(on&&RL.ok&&!RL.out&&f.ok?'':' disabled')+'>'+I.bolt+'<span>Live</span></button>')+
       '<button class="ibtn del" data-fr="del" data-id="'+f.id+'" title="Freund entfernen">'+I.x+'</button></div></div>'}).join('')+'</div>';
   return h;
 }
 function paneRank(){
   const rows=[{me:1,name:profName(),av:PROF&&PROF.av,elo:felo()}].concat(RL.friends.filter(f=>f.ok).map(f=>({f,name:f.name,av:f.av,elo:f.elo||1000,on:RL.on.has(f.id)})));
   rows.sort((a,b)=>b.elo-a.elo);
-  let h='<div class="fpbar"><div><h3>Rangliste</h3><p>Freundes-Elo: Jede Partie gegen einen Freund zählt, Start bei 1000.</p></div></div>';
+  const W=FERN.rk==='world';
+  let h='<div class="fpbar"><div><h3>Rangliste</h3><p>'+(W?'Alle Spieler auf der Website, sortiert nach Freundes-Elo.':'Freundes-Elo: Jede Partie gegen einen Freund zählt, Start bei 1000.')+'</p></div><div class="seg sm rkseg"><button class="'+(W?'':'on')+'" data-rk="fr">'+I.users+'Freunde</button><button class="'+(W?'on':'')+'" data-rk="world">'+I.globe+'Weltweit</button></div></div>';
+  if(W)return h+paneWorld();
   if(rows.length<2)return h+emptyState('podium','Noch niemand zum Vergleichen','Füge Freunde hinzu und spielt gegeneinander – dann siehst du hier, wer vorne liegt.','<button class="btn pri" data-ftab="friends">Freunde hinzufügen</button>');
-  const pod=[rows[1],rows[0],rows[2]].map((r,k)=>r?'<div class="pod p'+[2,1,3][k]+(r.me?' me':'')+'" style="--d:'+[1,0,2][k]*90+'ms">'+avHTML(r.av,'pfav')+'<b>'+esc(r.name)+'</b><span>'+r.elo+'</span><div class="pblk">'+[2,1,3][k]+'</div></div>':'<div class="pod empty"></div>').join('');
+  const pod=[rows[1],rows[0],rows[2]].map((r,k)=>r?'<div class="pod p'+[2,1,3][k]+(r.me?' me':'')+'" data-pf="'+(r.me?myFid():r.f.id)+'" style="--d:'+[1,0,2][k]*90+'ms">'+avHTML(r.av,'pfav')+'<b>'+esc(r.name)+'</b><span>'+r.elo+'</span><div class="pblk">'+[2,1,3][k]+'</div></div>':'<div class="pod empty"></div>').join('');
   h+='<div class="podium">'+pod+'</div><div class="flines rlist">'+rows.map((r,i)=>{const v=r.f&&PROG.vs&&PROG.vs[r.f.id],n=v?v.w+v.d+v.l:0;
-    return '<div class="fline'+(r.me?' me':'')+'"><span class="rkn">'+(i+1)+'</span>'+avHTML(r.av,'pfav sm')+'<div class="flt"><b>'+esc(r.name)+(r.me?' <small>(du)</small>':'')+'</b><span>'+(r.me?'':v?v.w+' S · '+v.d+' R · '+v.l+' N gegen dich':'noch keine Partie gegeneinander')+'</span>'+
+    return '<div class="fline'+(r.me?' me':'')+'" data-pf="'+(r.me?myFid():r.f.id)+'"><span class="rkn">'+(i+1)+'</span>'+avHTML(r.av,'pfav sm')+'<div class="flt"><b>'+esc(r.name)+(r.me?' <small>(du)</small>':'')+'</b><span>'+(r.me?'':v?v.w+' S · '+v.d+' R · '+v.l+' N gegen dich':'noch keine Partie gegeneinander')+'</span>'+
       (n?'<i class="wdl"><em class="w" style="flex:'+v.w+'"></em><em class="d" style="flex:'+v.d+'"></em><em class="l" style="flex:'+v.l+'"></em></i>':'')+'</div>'+
       (r.f&&RL.play[r.f.id]&&r.on?'<button class="ibtn" data-spec="'+r.f.id+'" title="Zuschauen">'+I.eye+'</button>':'')+'<b class="rke">'+r.elo+'</b></div>'}).join('')+'</div>';
   return h;
@@ -5792,6 +5857,18 @@ function renderHomeFern(){
   el.classList.toggle('fx',!was);
 }
 
+// Live-Herausforderung: erst Farbe und Bedenkzeit wählen
+function liveSheet(id){
+  const f=friendOf(id);if(!f)return;
+  if(!ONL.col)ONL.col='z';
+  const draw=()=>{$('#sheetBox').innerHTML='<div class="band" style="background:linear-gradient(90deg,#e5484d,#ff8a3d)"></div><div class="head lvh">'+avHTML(f.av,'pfav lg')+'<div><h3>'+esc(f.name)+' herausfordern</h3><div class="meta"><span class="pill">'+I.bolt+'Live-Partie</span>'+(f.elo?'<span class="pill elo">'+f.elo+' Freundes-Elo</span>':'')+'</div></div></div>'+
+    '<div class="field"><span class="lab">Du spielst</span><div class="seg" id="lvCol">'+[['w','<span class="k">♔</span>Weiß'],['z','Zufall'],['b','<span class="k">♚</span>Schwarz']].map(([k,n])=>'<button class="'+(ONL.col===k?'on':'')+'" data-lvc="'+k+'">'+n+'</button>').join('')+'</div></div>'+
+    '<div class="field"><span class="lab">Bedenkzeit</span>'+tcChips('online',ONL.tc,TCS)+'</div>'+
+    '<div class="acts"><button class="btn" data-act="closesheet">Abbrechen</button><button class="btn pri" data-fx="livego" data-id="'+id+'"'+(RL.on.has(id)&&RL.ok&&!RL.out?'':' disabled')+'>'+I.bolt+'<span>Herausfordern</span></button></div>'+
+    (RL.on.has(id)?'':'<p class="mutep" style="margin-top:10px;text-align:center">'+esc(f.name)+' ist gerade nicht online.</p>')};
+  draw();$('#sheet').classList.add('on');
+  $('#lvCol').onclick=e=>{const x=e.target.closest('[data-lvc]');if(!x)return;ONL.col=x.dataset.lvc;$$('#lvCol button').forEach(y=>y.classList.toggle('on',y===x))};
+}
 function fernNewSheet(pre){
   const fr=RL.friends.filter(f=>f.ok);
   if(!fr.length){friendToast('Füge zuerst Freunde hinzu (Zwei Spieler → Online mit Freund)');return}
@@ -6038,6 +6115,8 @@ document.addEventListener('click',e=>{
   else if(a==='back'){FERN.view='list';FERN.trn=null;FERN.tab='trns';FERN.anim=true;renderFern();fernLoad(true)}
   else if(a==='fadd'){const i=$('#frIn2');const err=addFriend(i?i.value:'');FERN.addErr=err;if(!err){if(i)i.value='';friendToast('Anfrage gesendet ✓')}if(i)i.blur();renderFern()}
   else if(a==='ffern')fernNewSheet(fx.dataset.id);
+  else if(a==='flive')liveSheet(fx.dataset.id);
+  else if(a==='livego'){closeSheet();challenge(fx.dataset.id);if(RL.out)friendToast('Herausforderung gesendet – warte auf Antwort …')}
   else if(a==='acct'){go('design');setTimeout(()=>acctOpen('reg'),300)}
   else if(a==='overview'){FERN.view=ONL.fern&&ONL.fern.trn?'trn':'list';if(FERN.view==='trn')openTrn(ONL.fern.trn);else go('fern')}
 });
@@ -6427,7 +6506,7 @@ function chatClose(){
 function chatHead(){
   const fid=CHAT.open,el=$('#chatPop .chathd');if(!el||!fid)return;
   const on=RL.on.has(fid),typ=CHAT.typing[fid]>Date.now(),pl=RL.play[fid];
-  el.innerHTML='<span class="frav">'+avHTML(chatAv(fid),'pfav')+(on?'<i class="frdot"></i>':'')+'</span><div class="cht"><b>'+esc(chatName(fid))+'</b><span class="'+(typ?'typ':on?'on':'')+'">'+(typ?'schreibt …':on?(pl?'spielt gerade':'online'):'offline')+'</span></div>'+
+  el.innerHTML='<span class="frav" data-pf="'+fid+'">'+avHTML(chatAv(fid),'pfav')+(on?'<i class="frdot"></i>':'')+'</span><div class="cht" data-pf="'+fid+'"><b>'+esc(chatName(fid))+'</b><span class="'+(typ?'typ':on?'on':'')+'">'+(typ?'schreibt …':on?(pl?'spielt gerade':'online'):'offline')+'</span></div>'+
     (on&&pl?'<button class="ibtn" data-spec="'+fid+'" title="Zuschauen">'+I.eye+'</button>':'')+
     '<button class="ibtn" data-fx="ffern" data-id="'+fid+'" title="Fernpartie starten">'+I.swords+'</button><button class="ibtn" data-cx="close" title="Schließen">'+I.x+'</button>';
 }
@@ -6569,16 +6648,6 @@ function coachEval(key,st){
   })();
   CO.cache[key]=p;p.then(r=>{CO.res=CO.res||{};CO.res[key]=r},()=>{delete CO.cache[key]});return p;
 }
-const COACH_TX={
-  brilliant:['Brillant!! Ein mutiges Opfer – das findet nicht jeder.','Wow, brillant! Dieses Opfer funktioniert wirklich.'],
-  best:['Bester Zug! Genau das hätte ich auch gespielt.','Perfekt – das ist der stärkste Zug.','Volltreffer! Bester Zug.'],
-  book:['Theorie! So spielen das auch die Profis.','Sauber, ein bekannter Eröffnungszug.'],
-  excellent:['Exzellent! Fast so stark wie der beste Zug.','Sehr gut gespielt.'],
-  good:['Gut! Es gab aber noch einen etwas stärkeren Zug.','Ordentlicher Zug.'],
-  inaccuracy:['Ungenau. Da ging mehr.','Hmm, nicht ganz optimal.'],
-  mistake:['Das war ein Fehler.','Vorsicht, das kostet dich etwas.'],
-  blunder:['Autsch, ein Patzer!','Oh nein, das war ein grober Fehler.']
-};
 /* ---------- Lumi erklärt Züge ---------- */
 const PVAL={p:1,n:3,b:3,r:5,q:9,k:100};
 const CENTER=[27,28,35,36];
@@ -6665,17 +6734,17 @@ function coachJudge(i,A,B){
   if(mate)t='Schachmatt! Stark gespielt! 🎉';
   else if(c==='brilliant')t='Wow, ein mutiges Opfer – und es funktioniert! '+first;
   else if(c==='best'||c==='book')t=(first||pickR(['Starker Zug.','Genau so.','Sehr gut.']))+(c==='book'&&!first?' Ein bekannter Eröffnungszug.':'');
-  else if(c==='excellent'||c==='good')t=(first?first+' ':'')+(bestSan?pickR(['Gut! Noch etwas genauer war ','Ordentlich. Noch stärker war '])+bestSan+'.'+why:'Gut gespielt.');
+  else if(c==='excellent'||c==='good')t=(first?first+' ':'')+(bestSan?'Noch etwas stärker war '+bestSan+'.'+why:'');
   else{
-    const lead={inaccuracy:'Nicht ganz optimal.',mistake:'Das war ein Fehler.',blunder:'Das war ein schwerer Fehler!'}[c];
     let reason='';
-    if(idea.hang)reason=' '+PNOMDu[idea.hang.t].replace(/^d/,'D')+' auf '+sqN(idea.hang.sq)+' steht ungedeckt.';
+    if(idea.hang)reason=PNOMDu[idea.hang.t].replace(/^d/,'D')+' auf '+sqN(idea.hang.sq)+' steht ungedeckt.';
     else if(threat&&c!=='inaccuracy')reason='';
-    else if(tac)reason=' Du hast eine Chance verpasst.';
-    else if(idea.txt.length)reason=' '+idea.txt[0];
-    t=lead+reason+(c!=='inaccuracy'?threat:'')+(c==='blunder'&&Math.abs(B.score)>20000&&!threat?' Ich sehe jetzt ein Matt!':'')+(bestSan?' Besser war '+bestSan+'.'+why:'');
+    else if(tac)reason=pickR(['Da hast du eine Chance verpasst.','Schau nochmal genau hin – da war mehr drin.']);
+    else if(idea.txt.length)reason=idea.txt[0];
+    else reason=pickR(['Hmm, da gab es etwas Besseres.','Das geht noch besser.']);
+    t=reason+(c!=='inaccuracy'?threat:'')+(c==='blunder'&&Math.abs(B.score)>20000&&!threat?' Pass auf, jetzt droht Matt!':'')+(bestSan?' Besser war '+bestSan+'.'+why:'');
   }
-  t=t.replace(/\s+/g,' ').trim();
+  t=t.replace(/\s+/g,' ').trim()||pickR(['Mal sehen, was ich darauf antworte …','Weiter geht’s – ich bin dran.']);
   let mySan=sanTxt(m.s);try{const fm=stA&&legal(stA).find(x=>x.from===m.from&&x.to===m.to&&(!x.promo||!m.promo||x.promo.toLowerCase()===String(m.promo).toLowerCase()));if(fm){mySan=sanDe(stA,fm);if(!/[+#]$/.test(mySan))mySan+=(S.moves[i].s.includes('#')?'#':S.moves[i].s.includes('+')?'+':'')}}catch(e){}
   if(!bestSan)try{if(A.move&&stA)bestSan=sanDe(stA,A.move)}catch(e){}
   CO.fb={k:c,t,ply:i,san:mySan,to:m.to,played:{from:m.from,to:m.to},best:A.move?{from:A.move.from,to:A.move.to}:null,isBest:isBest||mate,better:!isBest&&A.move?{from:A.move.from,to:A.move.to}:null,loss,bestSan};
@@ -6694,7 +6763,7 @@ function renderCoach(){
   let mid='';
   if(CO.bm&&B)mid='<div class="cobub bm"><span>'+B.html+'</span></div>';
   else if(CO.fb&&CO.fb.k==='wait')mid='<div class="cobub wait"><span class="spin sm"></span><span>Lumi schaut sich deinen Zug an …</span></div>';
-  else if(F){const bad=F.k==='inaccuracy'||F.k==='mistake'||F.k==='blunder';mid='<div class="corow" style="--cc:'+(bad?C.c:'#81b64c')+'">'+(bad?'<span class="coic">'+clsIcon(F.k)+'</span>':'<span class="coic ok">'+I.check+'</span>')+'<span>Letzter Zug <b>'+esc(F.san)+'</b>'+(bad?' · <em>'+C.n+'</em>':' · <em>Bewertung in der Analyse</em>')+'</span></div>'}
+  else if(F)mid='<div class="corow"><span class="coic ok">'+I.check+'</span><span>Letzter Zug <b>'+esc(F.san)+'</b> · <em>Bewertung in der Analyse</em></span></div>';
   else mid='<div class="corow"><span>'+(S.moves.length?'Lumi bewertet deinen nächsten Zug.':'Mach deinen ersten Zug – Lumi sagt dir, wie gut er war.')+'</span></div>';
   const acts='<div class="coact"><button class="btn sm cobm'+(CO.bm?' on':'')+'" data-co="bm" aria-pressed="'+(CO.bm?'true':'false')+'">'+I.target+'<span>Bester Zug</span><i class="cotg"></i></button>'+
     (F&&(F.k==='mistake'||F.k==='blunder'||F.k==='inaccuracy')&&!S.over&&viewIdx===null&&F.ply===S.moves.length-(S.turn===HC?2:1)?'<button class="btn sm" data-co="undo">'+I.undo+'<span>Nochmal versuchen</span></button>':'')+'</div>';
@@ -6705,8 +6774,7 @@ function renderCoach(){
 function coachBubble(c,text){
   const el=$('#bubble');if(!el||curView!=='game')return;const C=CLS[c]||{n:'',c:'#6c8cff'};
   clearInterval(bT);clearTimeout(bH);el.classList.remove('on','done');
-  const bad=c==='inaccuracy'||c==='mistake'||c==='blunder';
-  el.innerHTML=(bad?'<span class="cbchip" style="--cc:'+C.c+'">'+clsIcon(c)+C.n+'</span>':'')+'<span class="tx"></span><span class="rest"></span>';
+  el.innerHTML='<span class="tx"></span><span class="rest"></span>';
   const tx=el.querySelector('.tx'),rest=el.querySelector('.rest');let i=0;rest.textContent=text;placeBubble();void el.offsetWidth;el.classList.add('on','coachb');
   const fin=()=>{clearInterval(bT);tx.textContent=text;rest.textContent='';el.classList.add('done');bH=setTimeout(hideBubble,Math.max(7000,text.length*90))};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){fin();return}
@@ -6795,6 +6863,140 @@ renderBots=function(){
   $('#botList').innerHTML=h;
 };
 if(curView==='bots')renderBots();
+
+/* ================= Spielerprofile & weltweite Rangliste ================= */
+const PF={cache:{},fid:null,lb:null,lbAt:0,lbBusy:false,lbErr:''};
+const pfNum=x=>Number.isFinite(+x)?+x:0;
+// eigene Statistik direkt aus den Daten auf dem Gerät (gleiche Form wie vom Server)
+function pfLocal(){
+  let w=0,d=0,l=0;for(const v of Object.values(PROG.vs||{})){if(v){w+=pfNum(v.w);d+=pfNum(v.d);l+=pfNum(v.l)}}
+  const games=HIST.slice(0,15).map(g=>{const o=g.over,me=g.hc==='b'?'b':'w';const r=g.mode==='local'||!o?'-':!o.w?'d':o.w===me?'w':'l';
+    return{m:g.mode,o:g.mode==='bot'&&g.bot?g.bot.name:g.mode==='online'?(g.opp||'Freund'):'Zu zweit',b:g.mode==='bot'&&g.bot?g.bot.id:null,r,n:g.moves.length,t:g.t,a:g.acc&&(g.mode==='bot'||g.mode==='online')?pfNum(g.acc[me])||null:null}});
+  return{elo:felo(),fw:w,fd:d,fl:l,pz:pfNum(PROG.total),ps:pfNum(PROG.streak),psb:pfNum(PROG.streakBest),dl:PROG.daily||null,
+    bots:Object.keys(PROG.wins||{}).length,ach:Object.keys(PROG.ach||{}).length,on:pfNum(PROG.online),onw:pfNum(PROG.onlineWins),fern:pfNum(PROG.fern),fernw:pfNum(PROG.fernWins),tw:pfNum(PROG.trnWon),games};
+}
+async function pfLoad(fid,force){
+  const c=PF.cache[fid];if(c&&!force&&Date.now()-c.at<60000)return c.p;
+  const r=await acApi('GET','/api/prof/'+fid,undefined,{noAuth:true,timeout:25000});
+  PF.cache[fid]={at:Date.now(),p:r.p};return r.p;
+}
+function pfFlame(dl){if(!dl||!dl.last)return 0;const y=new Date();y.setDate(y.getDate()-1);return dl.last===dayKey()||dl.last===dayKey(y)?pfNum(dl.streak):0}
+const pfDate=t=>{if(!t)return'';const d=new Date(t),n=new Date(),days=Math.floor((new Date(n.toDateString())-new Date(d.toDateString()))/864e5);return days<=0?'heute':days===1?'gestern':days<7?'vor '+days+' Tagen':d.toLocaleDateString('de-DE',{day:'numeric',month:'short'})};
+
+/* ---------- kleine Diagramme (SVG) ---------- */
+function pfEloChart(eh,cur){
+  let pts=(eh||[]).map(x=>[pfNum(x[0]),pfNum(x[1])]).filter(x=>x[1]>0);
+  if(!pts.length||pts[pts.length-1][1]!==cur)pts.push([Date.now(),cur]);
+  if(pts.length<2)pts=[[0,cur],[1,cur]];
+  const W=320,H=96,P=6,ys=pts.map(p=>p[1]);let lo=Math.min(...ys),hi=Math.max(...ys);if(hi-lo<40){const m=(hi+lo)/2;lo=m-20;hi=m+20}
+  const X=i=>P+i*(W-2*P)/(pts.length-1),Y=v=>H-P-(v-lo)/(hi-lo)*(H-2*P-10);
+  const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+  const up=pts[pts.length-1][1]-pts[0][1],has=eh&&eh.length>1;
+  return '<div class="pfchart"><div class="pfch"><b>Elo-Verlauf</b>'+(has?'<span class="'+(up>0?'up':up<0?'dn':'')+'">'+(up>0?'+':'')+up+'</span>':'')+'</div>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" class="pfline"><defs><linearGradient id="pfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>'+
+    '<path d="'+line+' L'+X(pts.length-1).toFixed(1)+' '+H+' L'+X(0).toFixed(1)+' '+H+'Z" fill="url(#pfg)"/><path class="ln" d="'+line+'" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'+
+    '<circle cx="'+X(pts.length-1).toFixed(1)+'" cy="'+Y(cur).toFixed(1)+'" r="4" fill="var(--acc)"/></svg>'+
+    (has?'<div class="pfax"><span>'+Math.round(hi)+'</span><span>'+Math.round(lo)+'</span></div>':'')+(has?'':'<small class="pfnote">Der Verlauf füllt sich mit jeder Partie gegen Freunde.</small>')+'</div>';
+}
+function pfDonut(w,d,l){
+  const n=w+d+l,R=30,C=2*Math.PI*R;
+  if(!n)return '<div class="pfdonut pfnone"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="11"/></svg><div><b>–</b><span>noch keine Freundes-Partie</span></div></div>';
+  let off=0;const seg=(v,c)=>{const len=v/n*C;const s='<circle cx="40" cy="40" r="'+R+'" fill="none" stroke="'+c+'" stroke-width="11" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 40 40)"/>';off+=len;return v?s:''};
+  return '<div class="pfdonut"><svg viewBox="0 0 80 80">'+seg(w,'#81b64c')+seg(d,'#9a9a9a')+seg(l,'#e5484d')+'<text x="40" y="45" text-anchor="middle">'+Math.round(w/n*100)+'%</text></svg>'+
+    '<div><b>Siegquote</b><ul><li><i style="background:#81b64c"></i>'+w+' Siege</li><li><i style="background:#9a9a9a"></i>'+d+' Remis</li><li><i style="background:#e5484d"></i>'+l+' Niederlagen</li></ul></div></div>';
+}
+function pfChance(mine,theirs,name){
+  const p=Math.round(100/(1+Math.pow(10,(theirs-mine)/400)));
+  return '<div class="pfchance"><div class="pfch"><b>Deine Gewinnchance</b><span>laut Freundes-Elo</span></div><div class="pfgauge"><i style="width:'+p+'%"><em>Du '+p+'%</em></i><u><em>'+esc(name)+' '+(100-p)+'%</em></u></div></div>';
+}
+function pfGames(G){
+  if(!G||!G.length)return '<div class="pfgames"><div class="pfch"><b>Letzte Partien</b></div><p class="mutep">Noch keine Partien gespielt.</p></div>';
+  const R={w:['S','Sieg'],l:['N','Niederlage'],d:['R','Remis'],'-':['·','Offen']};
+  const strip=G.slice(0,15).slice().reverse().map((g,i)=>'<i class="pr '+(g.r==='-'?'o':g.r)+'" style="--d:'+i*35+'ms" title="'+esc(g.o)+' · '+R[g.r][1]+'">'+R[g.r][0]+'</i>').join('');
+  const acc=G.filter(g=>g.a).slice(0,10).reverse();
+  const bars=acc.length>1?'<div class="pfacc"><div class="pfch"><b>Genauigkeit</b><span>Ø '+Math.round(acc.reduce((a,g)=>a+g.a,0)/acc.length)+' %</span></div><div class="pfbars">'+acc.map((g,i)=>'<i style="--h:'+Math.max(6,g.a)+'%;--d:'+i*40+'ms" title="'+g.a+' % gegen '+esc(g.o)+'"><em>'+g.a+'</em></i>').join('')+'</div></div>':'';
+  const list=G.slice(0,6).map(g=>'<div class="pfg"><span class="pr '+(g.r==='-'?'o':g.r)+'">'+R[g.r][0]+'</span><div><b>'+(g.m==='bot'?'gegen '+esc(g.o):g.m==='online'?'gegen '+esc(g.o):'Partie zu zweit')+'</b><small>'+Math.ceil(g.n/2)+' Züge · '+pfDate(g.t)+(g.a?' · '+g.a+' % genau':'')+'</small></div></div>').join('');
+  return '<div class="pfgames"><div class="pfch"><b>Letzte Partien</b><span>alt → neu</span></div><div class="pfstrip">'+strip+'</div>'+bars+'<div class="pflist">'+list+'</div></div>';
+}
+
+/* ---------- Profil-Fenster ---------- */
+function openProfile(fid){
+  if(!fid||!/^[A-Z0-9]{8}$/.test(fid))return;
+  try{if(CHAT.open)chatClose()}catch(e){}
+  PF.fid=fid;const me=fid===myFid();
+  const f=friendOf(fid)||{},lbE=PF.lb&&PF.lb.top?PF.lb.top.find(x=>x.f===fid):null;
+  const base={fid,name:me?profName():f.name||(lbE&&lbE.n)||'Spieler',av:me?PROF&&PROF.av:f.av||(lbE&&lbE.av)||null,st:me?pfLocal():null,eh:[],rank:null};
+  pfRender(base,me||!serverUrl()?'':'load');
+  $('#sheet').classList.add('on');$('#sheetBox').classList.add('pfwide');
+  if(!serverUrl())return;
+  pfLoad(fid).then(p=>{if(PF.fid!==fid)return;const v=Object.assign({},base,p);if(me){v.st=pfLocal();v.name=profName();v.av=PROF&&PROF.av}if(!me&&f.id&&!v.av)v.av=f.av;pfRender(v,'')},
+    e=>{if(PF.fid!==fid)return;pfRender(base,me?'':(e&&e.err==='noprof'?'Für '+base.name+' gibt es noch keine Statistik – dafür braucht es ein Konto.':'Statistik konnte nicht geladen werden.'))});
+}
+function pfRender(v,state){
+  const el=$('#sheetBox');if(!el||PF.fid!==v.fid)return;
+  const me=v.fid===myFid(),f=friendOf(v.fid),st=v.st,col=v.av&&v.av.c&&safeCol(v.av.c)?v.av.c:'var(--acc)';
+  const flame=st?pfFlame(st.dl):0;
+  let h='<div class="pfhero" style="--pc:'+col+'"><div class="pfbg"></div><button class="ibtn pfx" data-act="closesheet" title="Schließen">'+I.x+'</button>'+
+    '<div class="pfav2">'+avHTML(v.av,'pfav xl')+(RL.on.has(v.fid)&&!me?'<i class="frdot"></i>':'')+'</div>'+
+    '<h3>'+esc(v.name)+(me?' <small>(du)</small>':'')+'</h3>'+
+    '<button class="pfcode" data-pfcopy="'+v.fid+'" title="Code kopieren">'+I.copy+'<span>'+fmtFid(v.fid)+'</span></button>'+
+    '<div class="pfbadges"><span class="pill elo">'+I.podium+(st?st.elo:(f&&f.elo)||1000)+' Elo</span>'+(v.rank?'<span class="pill">#'+v.rank+' weltweit</span>':'')+(flame?'<span class="pill fire">🔥 '+flame+' Tage</span>':'')+'</div></div>';
+  if(!me){
+    h+='<div class="pfacts">'+(f&&f.ok?'<button class="btn sm pri" data-fx="flive" data-id="'+v.fid+'"'+(RL.on.has(v.fid)?'':' disabled')+'>'+I.bolt+'<span>Live</span></button>'+(ACCT?'<button class="btn sm" data-pfchat="'+v.fid+'">'+I.chat+'<span>Chat</span></button><button class="btn sm" data-fx="ffern" data-id="'+v.fid+'">'+I.swords+'<span>Fernpartie</span></button>':'')
+      :f?'<span class="mutep">Freundschaftsanfrage gesendet</span>':'<button class="btn sm pri" data-pfadd="'+v.fid+'">'+I.userplus+'<span>Als Freund hinzufügen</span></button>')+'</div>';
+  }else h+='<div class="pfacts"><button class="btn sm" data-act="closesheet" data-go="design">'+I.gear+'<span>Profil bearbeiten</span></button></div>';
+  if(state==='load'&&!st)h+='<div class="pfload"><span class="spin"></span>Lade Statistik …</div>';
+  else if(!st)h+='<div class="pfload">'+esc(state||'Noch keine Statistik.')+'</div>';
+  else{
+    h+='<div class="pftiles">'+[
+      ['podium',st.elo,'Freundes-Elo'],['puzzle',st.pz,'Rätsel gelöst'],['fire',flame,'Tage-Flamme'],['trophy',st.ach+'/'+BADGES.length,'Abzeichen'],['robot',st.bots+'/'+BOTS.length,'Bots besiegt'],['globe',st.onw+st.fernw,'Online-Siege']
+    ].map((t,i)=>'<div class="pft" style="--d:'+i*40+'ms">'+(I[t[0]]||'')+'<b>'+t[1]+'</b><span>'+t[2]+'</span></div>').join('')+'</div>';
+    h+='<div class="pfrow">'+pfEloChart(v.eh,st.elo)+pfDonut(st.fw,st.fd,st.fl)+'</div>';
+    if(!me)h+=pfChance(felo(),st.elo,v.name);
+    if(!me){const vs=PROG.vs&&PROG.vs[v.fid];if(vs&&vs.w+vs.d+vs.l)h+='<div class="pfh2h"><div class="pfch"><b>Ihr beide</b><span>'+(vs.w+vs.d+vs.l)+' Partien</span></div><div class="pfh2b"><span><b>'+vs.w+'</b>Du</span><i class="wdl"><em class="w" style="flex:'+vs.w+'"></em><em class="d" style="flex:'+vs.d+'"></em><em class="l" style="flex:'+vs.l+'"></em></i><span><b>'+vs.l+'</b>'+esc(v.name)+'</span></div></div>'}
+    h+=pfGames(st.games);
+  }
+  el.innerHTML=h;
+}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const pf=t.closest('[data-pf]');if(pf&&!t.closest('button:not([data-pf])')){e.preventDefault();openProfile(pf.dataset.pf);return}
+  const cp=t.closest('[data-pfcopy]');if(cp){const c=fmtFid(cp.dataset.pfcopy);const sp=cp.querySelector('span');const ok=()=>{if(sp){sp.textContent='Kopiert ✓';setTimeout(()=>{sp.textContent=c},1400)}};if(navigator.clipboard)navigator.clipboard.writeText(c).then(ok,()=>{});return}
+  const ad=t.closest('[data-pfadd]');if(ad){const err=addFriend(ad.dataset.pfadd);friendToast(err||'Anfrage gesendet ✓');try{renderFriends()}catch(x){}openProfile(ad.dataset.pfadd);return}
+  const ch=t.closest('[data-pfchat]');if(ch){closeSheet();chatOpen(ch.dataset.pfchat);return}
+});
+// beim Schließen breite Ansicht zurücksetzen
+new MutationObserver(()=>{if(!$('#sheet').classList.contains('on')){$('#sheetBox').classList.remove('pfwide');PF.fid=null}}).observe($('#sheet'),{attributes:true,attributeFilter:['class']});
+// andere Fenster im Sheet (z. B. Live) sollen nicht breit sein
+document.addEventListener('click',e=>{const x=e.target.closest('[data-fx="flive"],[data-fx="ffern"]');if(x&&$('#sheetBox').classList.contains('pfwide')){$('#sheetBox').classList.remove('pfwide');PF.fid=null}},true);
+
+/* ---------- weltweite Rangliste ---------- */
+async function lbLoad(force){
+  if(PF.lbBusy||(!force&&PF.lb&&Date.now()-PF.lbAt<60000))return;
+  if(!serverUrl()){PF.lbErr='Es ist kein Online-Server eingestellt.';return}
+  PF.lbBusy=true;PF.lbErr='';if(FERN.tab==='rank')renderFern();
+  try{const r=await acApi('GET','/api/lb?me='+(myFid()||''),undefined,{noAuth:true,timeout:60000});PF.lb=r;PF.lbAt=Date.now()}
+  catch(e){PF.lbErr=e&&e.msg||'Rangliste konnte nicht geladen werden.'}
+  PF.lbBusy=false;if(FERN.tab==='rank')renderFern();
+}
+function paneWorld(){
+  const me=myFid();
+  if(!PF.lb){if(!PF.lbBusy&&!PF.lbErr)setTimeout(()=>lbLoad(),0);return PF.lbErr?emptyState('globe','Rangliste nicht erreichbar',esc(PF.lbErr),'<button class="btn" data-lbre="1">Nochmal</button>'):'<div class="pfload"><span class="spin"></span>Lade weltweite Rangliste …</div>'}
+  if(Date.now()-PF.lbAt>60000)setTimeout(()=>lbLoad(),0);
+  const L=PF.lb.top||[];
+  if(!L.length)return emptyState('globe','Noch leer','Sobald Spieler mit Konto die App öffnen, erscheinen sie hier.','');
+  const row=(r,i)=>'<div class="fline'+(r.f===me?' me':'')+'" data-pf="'+r.f+'"><span class="rkn'+(i<3?' top t'+(i+1):'')+'">'+(i+1)+'</span>'+avHTML(r.av,'pfav sm')+'<div class="flt"><b>'+esc(r.n)+(r.f===me?' <small>(du)</small>':'')+'</b><span>'+(r.g?r.g+' Freundes-Partien':'noch keine Freundes-Partie')+(r.p?' · '+r.p+' Rätsel':'')+'</span></div><b class="rke">'+r.e+'</b></div>';
+  const pod=[L[1],L[0],L[2]].map((r,k)=>r?'<div class="pod p'+[2,1,3][k]+(r.f===me?' me':'')+'" data-pf="'+r.f+'" style="--d:'+[1,0,2][k]*90+'ms">'+avHTML(r.av,'pfav')+'<b>'+esc(r.n)+'</b><span>'+r.e+'</span><div class="pblk">'+[2,1,3][k]+'</div></div>':'<div class="pod empty"></div>').join('');
+  let h='<div class="podium">'+pod+'</div>';
+  const M=PF.lb.me;
+  if(M&&M.rank>L.length)h+='<div class="flines rlist mine">'+row(M.e,M.rank-1)+'</div>';
+  else if(!M&&me)h+='<p class="mutep lbme">'+(ACCT?'Du erscheinst hier, sobald deine Daten synchronisiert sind.':'Melde dich unter Einstellungen → Konto an, um in der weltweiten Rangliste aufzutauchen.')+'</p>';
+  return h+'<div class="flines rlist">'+L.map(row).join('')+'</div><p class="mutep lbme">'+PF.lb.total+' Spieler insgesamt · Rangfolge nach Freundes-Elo</p>';
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-rk]');if(s){FERN.rk=s.dataset.rk;FERN.anim=true;renderFern();return}
+  if(e.target.closest('[data-lbre]')){PF.lbErr='';lbLoad(true)}
+});
 
 }
 </script>
