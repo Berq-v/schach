@@ -78,6 +78,7 @@ h2.pg{font-size:30px;font-weight:900;margin-bottom:4px}
 .bot{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:16px;border:0;border-radius:16px;background:var(--panel);color:var(--ink);cursor:pointer;position:relative;transition:transform .12s}
 .bot:hover{transform:translateY(-3px)}
 .av{flex:none;width:64px;height:64px;border-radius:50%;display:block}
+svg.av{border-radius:0!important;overflow:visible}
 .bot .t{flex:1}
 .bot b{font-size:18px;font-weight:900;display:block;line-height:1.2}
 .bot .meta{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 6px}
@@ -327,7 +328,7 @@ canvas.fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
 .sheet .box{position:relative;overflow-x:hidden;overflow-y:auto;padding-top:0;max-height:calc(100dvh - 24px)}
 .sheet .band{height:64px;margin:0 -22px 0;opacity:.9}
 .sheet .head{margin-top:-34px}
-.sheet .head .av{border:4px solid var(--panel);box-sizing:content-box;background:var(--panel)}
+.sheet .head .av{box-sizing:content-box;filter:drop-shadow(4px 0 0 var(--panel)) drop-shadow(-4px 0 0 var(--panel)) drop-shadow(0 4px 0 var(--panel)) drop-shadow(0 -4px 0 var(--panel))}
 .sheet .head h3{margin-top:30px}
 .tcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .tc{border:2px solid transparent;background:var(--ctl);color:var(--ink);border-radius:12px;padding:9px 8px;cursor:pointer;text-align:center;font-family:inherit}
@@ -1381,11 +1382,11 @@ body.chatting .chattoast{display:none}
 .ldrow{position:relative;display:grid;grid-template-columns:repeat(10,minmax(54px,1fr));gap:8px;overflow-x:auto;padding:6px 2px 4px}
 .ldrow::before{content:"";position:absolute;left:30px;right:30px;top:34px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--line) 60%);opacity:.5}
 .ldb{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--mute);font:900 12px Nunito,system-ui,sans-serif;cursor:pointer;animation:vIn .45s var(--d) both}
-.ldb .av{width:56px;height:56px;border-radius:50%;filter:grayscale(.85) brightness(.8);transition:filter .25s,transform .25s cubic-bezier(.2,1.4,.4,1);box-shadow:0 0 0 3px var(--panel)}
+.ldb .av{width:56px;height:56px;border-radius:50%;filter:grayscale(.85) brightness(.8);transition:filter .25s,transform .25s cubic-bezier(.2,1.4,.4,1);}
 .ldb:hover .av{filter:none;transform:translateY(-4px) scale(1.06)}
 .ldb.won .av{filter:none}.ldb.won span{color:var(--ink)}
-.ldb.next .av{filter:none;box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--bc);animation:ldPulse 2s ease-in-out infinite}.ldb.next span{color:var(--bc)}
-@keyframes ldPulse{50%{box-shadow:0 0 0 3px var(--panel),0 0 0 10px color-mix(in srgb,var(--bc) 30%,transparent)}}
+.ldb.next .av{filter:drop-shadow(0 0 4px var(--bc));animation:ldPulse 2s ease-in-out infinite}.ldb.next span{color:var(--bc)}
+@keyframes ldPulse{50%{filter:drop-shadow(0 0 11px var(--bc))}}
 .ldc{position:absolute;top:-2px;right:calc(50% - 32px);width:22px;height:22px;border-radius:50%;background:#5fbf3a;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--panel)}.ldc svg{width:14px;height:14px}
 .tier2{margin-bottom:24px}
 .t2h{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}.t2h h3{margin:0;font-size:20px;font-weight:900}.t2h>span{color:var(--mute);font-weight:700;font-size:14px}
@@ -1420,10 +1421,9 @@ body.chatting .chattoast{display:none}
 #coachArr .ca.w path{stroke:rgba(129,182,76,.95);stroke-dasharray:none}#coachArr .ca.w polygon{fill:rgba(129,182,76,.95)}
 .cobub b{display:inline!important}
 
-.cobm{position:relative;padding-right:46px!important}
-.cotg{position:absolute;right:10px;top:50%;width:26px;height:15px;margin-top:-7.5px;border-radius:8px;background:var(--line);transition:background .2s}
-.cotg::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
-.cobm.on{background:color-mix(in srgb,#81b64c 18%,var(--ctl));color:var(--ink)}.cobm.on .cotg{background:#81b64c}.cobm.on .cotg::after{transform:translateX(11px)}
+.cobm{transition:background .2s,color .2s}
+.cobm.on{background:color-mix(in srgb,#81b64c 20%,var(--ctl));color:var(--ink);box-shadow:inset 0 0 0 1.5px #81b64c}
+.coic.ok{color:#81b64c}
 .cobub.bm{border-left-color:#81b64c}.cobub.bm .spin{vertical-align:-2px;margin-right:4px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1471,9 +1471,9 @@ body.chatting .chattoast{display:none}
     <div id="resume"></div>
     <div class="tiles" id="tiles"></div>
     <div class="stats" id="homeStats"></div>
+    <div id="homeFern"></div>
     </div>
     <aside class="hside">
-    <div id="homeFern"></div>
     <div class="homemore" id="homeMore"></div>
     <div id="history"></div>
     </aside>
@@ -3341,7 +3341,8 @@ function startLocal(){
   MODE='local';BOT=null;HC=null;PZ=null;autoFlip=$('#localFlip').checked;store.set('schach-tc-local',tcLocal);fresh(tcLocal);flip=false;go('game');saveGame();render();
 }
 /* ---------- Letzte Partien ---------- */
-let HIST=store.get('schach-history',[]);
+const histOk=a=>(Array.isArray(a)?a:[]).filter(g=>g&&Array.isArray(g.moves)&&g.moves.every(m=>m&&typeof m.from==='number'&&typeof m.to==='number'));
+let HIST=histOk(store.get('schach-history',[]));
 function recordGame(){
   if(!S||!S.over||S.recorded||S.fromHist||!S.moves.length||(MODE!=='bot'&&MODE!=='local'&&MODE!=='online'))return;
   const fernG=MODE==='online'&&ONL.fern;
@@ -5397,7 +5398,7 @@ const SY_APPLY={
   'schach-profile':v=>{const old=PROF&&PROF.fid;PROF=v&&typeof v==='object'?v:PROF;renderHomeHi();if(curView==='design')renderProfileSec();
     if(PROF&&PROF.fid&&PROF.fid!==old){try{if(RL.ws)RL.ws.close()}catch(e){}RL.ws=null;RL.ok=false;RL.on.clear();if(serverUrl())rlConnect()}else if(RL.ok)for(const id of RL.on)rlHelloTo(id)},
   'schach-friends':v=>{RL.friends=Array.isArray(v)?v:[];rlWatch();renderFriends()},
-  'schach-history':v=>{HIST=Array.isArray(v)?v:[];if(curView==='home')renderHome()},
+  'schach-history':v=>{HIST=histOk(v);if(curView==='home')renderHome()},
   'schach-pl':v=>{PL=Array.isArray(v)?v:[];mpRefresh()},
   'schach-trn':v=>{if(!v||typeof v!=='object')return;Object.assign(TRN,v);TRACKS.forEach(t=>{if(!t.user&&TRN[t.id])t.n=TRN[t.id]});mpRefresh()},
   'schach-prog':v=>{if(!v||typeof v!=='object')return;PROG=v;PROG.wins=PROG.wins||{};PROG.streak=PROG.streak||0;if(curView==='home')renderHome()},
@@ -6257,7 +6258,7 @@ function shareData(moves,nm,over){
   const bytes=[];const PR='qrbn';
   for(const m of moves)bytes.push(m.from,m.to);
   // Umwandlungen: Figur aus der Stellung danach ablesen
-  for(let i=0;i<moves.length;i++){const m=moves[i],b=parseB(m.b),p=b[m.to];if(p&&/[qrbn]/i.test(p)&&(m.to<8||m.to>55)&&/^[a-h]/.test(String(m.s).replace(/<[^>]*>/g,'')))bytes[i*2+1]|=(PR.indexOf(p.toLowerCase())+1)<<6}
+  for(let i=0;i<moves.length;i++){const m=moves[i];if(typeof m.b!=='string')continue;const b=parseB(m.b),p=b[m.to];if(p&&/[qrbn]/i.test(p)&&(m.to<8||m.to>55)&&/^[a-h]/.test(String(m.s).replace(/<[^>]*>/g,'')))bytes[i*2+1]|=((PR.indexOf(p.toLowerCase())+1)&3)<<6}   // Dame=1 Turm=2 Läufer=3 Springer=0
   let bin='';for(const x of bytes)bin+=String.fromCharCode(x);
   return{w:nm.w,b:nm.b,o:over?{t:over.t,w:over.w||null,why:over.why||''}:null,m:btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),n:moves.length};
 }
@@ -6272,7 +6273,7 @@ function openReplay(code){
   MODE='local';BOT=null;HC=null;PZ=null;autoFlip=false;fresh('0');S.fromHist=true;S.recorded='shared';
   S.names={w:String(d.w||'Weiß').slice(0,24),b:String(d.b||'Schwarz').slice(0,24)};
   for(let i=0;i+1<bin.length;i+=2){const f=bin.charCodeAt(i),t2=bin.charCodeAt(i+1),to=t2&63,pr=t2>>6;
-    const m=legal(S).find(x=>x.from===f&&x.to===to&&(!x.promo||x.promo.toLowerCase()===PR[(pr||1)-1]));if(!m||S.over)break;doMove(m,{quiet:true})}
+    const m=legal(S).find(x=>x.from===f&&x.to===to&&(!x.promo||x.promo.toLowerCase()==='nqrb'[pr]));if(!m||S.over)break;doMove(m,{quiet:true})}
   if(d.o&&!S.over)S.over={t:String(d.o.t||'').slice(0,40),w:d.o.w==='w'||d.o.w==='b'?d.o.w:null,why:String(d.o.why||'').slice(0,60)};
   anim=null;showOver=false;flip=false;go('game');render();
   setTimeout(()=>friendToast('Geteilte Partie: '+S.names.w+' gegen '+S.names.b),400);
@@ -6498,8 +6499,10 @@ function chatPicker(kind){
   CHAT.pick=kind;el.className='chatpick on '+kind;
   if(kind==='emoji'){el.innerHTML='<div class="cpgrid">'+EMOJIS.map((e,i)=>'<button data-ce="'+e+'" style="--d:'+i*8+'ms">'+e+'</button>').join('')+'</div>';return}
   const items=[];
-  if(S&&S.moves&&S.moves.length&&!S.fromHist&&(MODE==='bot'||MODE==='local'||MODE==='online'))items.push({lbl:'Aktuelle Partie',sub:shareNames().w+' gegen '+shareNames().b+' · '+Math.ceil(S.moves.length/2)+' Züge',data:shareData(S.moves,shareNames(),S.over),fb:S.moves[S.moves.length-1].b});
-  for(const g of HIST.slice(0,12)){const nm=histNames(g);items.push({lbl:nm.w+' gegen '+nm.b,sub:resTxt(g.over)+' · '+Math.ceil(g.moves.length/2)+' Züge · '+new Date(g.t).toLocaleDateString('de-DE'),data:shareData(g.moves,nm,g.over),fb:g.moves.length?g.moves[g.moves.length-1].b:null})}
+  if(S&&S.moves&&S.moves.length&&!S.fromHist&&!S.recorded&&(MODE==='bot'||MODE==='local'||MODE==='online'))try{items.push({lbl:'Aktuelle Partie',sub:shareNames().w+' gegen '+shareNames().b+' · '+Math.ceil(S.moves.length/2)+' Züge',data:shareData(S.moves,shareNames(),S.over),fb:S.moves[S.moves.length-1].b})}catch(e){}
+  // die letzten 20 Partien – egal gegen wen und wann der Freund dazukam
+  for(const g of HIST.slice(0,20)){try{if(!g.moves.length)continue;const nm=histNames(g),lb=g.moves[g.moves.length-1].b;
+    items.push({lbl:nm.w+' gegen '+nm.b,sub:(g.over?resTxt(g.over):'Nicht beendet')+' · '+Math.ceil(g.moves.length/2)+' Züge · '+new Date(g.t||Date.now()).toLocaleDateString('de-DE'),data:shareData(g.moves,nm,g.over),fb:typeof lb==='string'&&lb.length===64?lb:null})}catch(e){}}
   CHAT.pickItems=items;
   el.innerHTML=items.length?'<div class="cpl"><b class="cph">Partie schicken</b>'+items.map((it,i)=>'<button class="cpi" data-cg="'+i+'" style="--d:'+i*30+'ms">'+(it.fb?'<span class="mini cpb">'+miniHTML(parseB(it.fb),[])+'</span>':'')+'<span><b>'+esc(it.lbl)+'</b><small>'+esc(it.sub)+'</small></span></button>').join('')+'</div>':'<div class="cpl"><p class="mutep">Noch keine Partien. Spiel eine Runde, dann kannst du sie hier verschicken.</p></div>';
 }
@@ -6577,6 +6580,52 @@ const COACH_TX={
   mistake:['Das war ein Fehler.','Vorsicht, das kostet dich etwas.'],
   blunder:['Autsch, ein Patzer!','Oh nein, das war ein grober Fehler.']
 };
+/* ---------- Lumi erklärt Züge ---------- */
+const PVAL={p:1,n:3,b:3,r:5,q:9,k:100};
+const CENTER=[27,28,35,36];
+const PDAT={p:'Bauern',n:'Springer',b:'Läufer',r:'Turm',q:'Dame',k:'König'};
+const PNOMD={p:'der Bauer',n:'der Springer',b:'der Läufer',r:'der Turm',q:'die Dame',k:'der König'};
+const PNOMDu={p:'dein Bauer',n:'dein Springer',b:'dein Läufer',r:'dein Turm',q:'deine Dame',k:'dein König'};
+const listDe=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1];
+// was macht ein Zug? Liefert kurze deutsche Sätze
+function moveIdea(st,mv,ply){
+  const b=st.b,p=b[mv.from];if(!p)return{txt:[],hang:null};
+  const t=p.toLowerCase(),w=isW(p),A=after(st,mv),out=[];
+  const capP=b[mv.to]||(t==='p'&&mv.to===st.ep?(w?'p':'P'):null);
+  const castle=t==='k'&&Math.abs(mv.to-mv.from)===2;
+  const chk=inCheck(A),opening=ply<20;
+  // was greift die gezogene Figur an? (Brett nur mit dieser eigenen Figur)
+  const solo=A.b.map((x,k)=>x&&isW(x)===w&&k!==mv.to?'X':x);
+  const hits=sq=>attacked(solo,sq,w);
+  const targets=[];for(let k=0;k<64;k++){const x=A.b[k];if(x&&isW(x)!==w&&x.toLowerCase()!=='k'&&hits(k))targets.push(k)}
+  const good=targets.filter(sq=>{const v=PVAL[A.b[sq].toLowerCase()];return v>PVAL[(mv.promo||p).toLowerCase()]||!attacked(A.b,sq,!w)});
+  const centerHits=CENTER.filter(hits).map(sqN);
+  if(castle)out.push(pickR(['Rochade! Dein König steht jetzt sicher und der Turm kommt ins Spiel.','Gute Idee: Mit der Rochade bringst du den König in Sicherheit und aktivierst den Turm.']));
+  else if(mv.promo)out.push('Umwandlung – aus dem Bauern wird eine neue '+(PN[String(mv.promo).toLowerCase()]||'Dame')+'!');
+  if(capP&&!castle)out.push('Du schlägst '+(PACC[capP.toLowerCase()]||'eine Figur')+'.');
+  if(chk)out.push('Du gibst Schach – der König muss reagieren.');
+  if(good.length>=2&&!chk)out.push('Eine Gabel! '+(PNOMD[t]||'die Figur').replace(/^d/,'D')+' greift '+listDe(good.slice(0,2).map(sq=>PACC[A.b[sq].toLowerCase()]))+' gleichzeitig an.');
+  else if(good.length===1&&!capP)out.push('Du greifst '+PACC[A.b[good[0]].toLowerCase()]+' auf '+sqN(good[0])+' an.');
+  if(opening&&!capP&&!castle){
+    const fromBack=w?mv.from>=56:mv.from<8;
+    if(t==='p'&&CENTER.includes(mv.to)){const f=sqN(mv.to)[0],ctl=[mv.to+(w?-9:7),mv.to+(w?-7:9)].map(sqN);out.push('Der Bauer auf '+sqN(mv.to)+' besetzt das Zentrum und kontrolliert '+listDe(ctl)+'.'+(ply<4?(f==='e'?' Außerdem bekommen Läufer und Dame freie Bahn.':' Außerdem bekommt dein Läufer freie Bahn.'):''))}
+    else if(t==='p'&&[34,37,26,29].includes(mv.to)&&'cf'.includes(sqN(mv.to)[0]))out.push('Ein Flügelbauer, der trotzdem um das Zentrum kämpft.');
+    else if(t==='p'&&'ah'.includes(sqN(mv.to)[0])&&ply<12)out.push('Randbauern-Züge bringen in der Eröffnung meistens wenig – entwickle lieber deine Figuren.');
+    else if((t==='n'||t==='b')&&fromBack)out.push('Du entwickelst '+(t==='n'?'deinen Springer':'deinen Läufer')+(centerHits.length?', er kontrolliert jetzt '+listDe(centerHits)+'.':'.'));
+    else if(t==='q'&&ply<10)out.push('Vorsicht: Die Dame so früh rauszubringen ist riskant – sie kann leicht angegriffen werden.');
+    else if(t==='k')out.push('Der König sollte in der Eröffnung lieber per Rochade in Sicherheit.');
+    else if((t==='n'||t==='b')&&!fromBack&&ply<14)out.push('Dieselbe Figur zweimal zu ziehen kostet in der Eröffnung Zeit.');
+  }
+  // hängt die gezogene Figur?
+  let hang=null;
+  if(!castle&&t!=='k'&&attacked(A.b,mv.to,!w)){
+    let low=99;try{for(const x of legal(A))if(x.to===mv.to)low=Math.min(low,PVAL[A.b[x.from].toLowerCase()])}catch(e){}
+    const def=attacked(A.b,mv.to,w);
+    if(low<99&&(!def||low<PVAL[t])&&PVAL[t]>=3)hang={t,sq:mv.to};
+  }
+  return{txt:out,hang,center:centerHits,targets:good};
+}
+
 async function coachTick(){
   if(!coachOn())return;
   const i=S.moves.length,key=keyAt(i),tok=gameTok,st=stNow();
@@ -6604,15 +6653,30 @@ function coachJudge(i,A,B){
   let c=book?'book':isBest||mate?'best':loss<2?'excellent':loss<5?'good':loss<10?'inaccuracy':loss<20?'mistake':'blunder';
   try{if(!book&&(isBest||loss<2)&&wa>=45&&wb<97&&stA&&sacrifice(stA,m))c='brilliant'}catch(e){}
   let bestSan='';try{if(A.move&&!isBest&&stA)bestSan=sanDe(stA,A.move)}catch(e){}
-  let t=pickR(COACH_TX[c]);
+  const mv=stA&&legal(stA).find(x=>x.from===m.from&&x.to===m.to&&(!x.promo||!m.promo||x.promo.toLowerCase()===String(m.promo).toLowerCase()));
+  let idea={txt:[],hang:null};try{if(mv)idea=moveIdea(stA,mv,i)}catch(e){}
+  let bidea={txt:[]};try{if(A.move&&!isBest&&stA){const bm=legal(stA).find(x=>x.from===A.move.from&&x.to===A.move.to);if(bm)bidea=moveIdea(stA,bm,i)}}catch(e){}
+  const bt=(bidea.txt||[]).filter(x=>!/^(Vorsicht|Randbauern|Dieselbe|Der König sollte)/.test(x))[0];
+  const tac=bt&&/^(Eine Gabel|Du schlägst|Du gibst Schach|Du greifst)/.test(bt);
+  const why=bt?' '+bt.replace(' jetzt ',' ').replace(/^Du (\S+)/,'Damit $1 du').replace(/^Der Bauer auf \S+ besetzt das Zentrum und kontrolliert (.+?)\./,'Damit hättest du das Zentrum besetzt und $1 kontrolliert.').replace(/^Damit (\S+) du /,'Damit $1 du '):'';
+  const th=B.move,bS=parseB(m.b),tp=th&&bS[th.to];
+  const threat=th&&tp&&isW(tp)===(HC==='w')?' Jetzt kann ich '+(PACC[tp.toLowerCase()]||'eine Figur')+' auf '+sqN(th.to)+' schlagen.':'';
+  let t='';
+  const first=idea.txt.slice(0,2).join(' ');
   if(mate)t='Schachmatt! Stark gespielt! 🎉';
-  else if(c==='good'||c==='excellent')t+=bestSan?' Noch etwas stärker war '+bestSan+'.':'';
-  else if(c==='inaccuracy'||c==='mistake'||c==='blunder'){
-    t+=bestSan?' Besser war '+bestSan+'.':'';
-    const th=B.move,bS=parseB(m.b),tp=th&&bS[th.to];
-    if(th&&tp&&c!=='inaccuracy')t+=' Jetzt kann ich '+(PACC[tp.toLowerCase()]||'eine Figur')+' auf '+sqN(th.to)+' schlagen.';
-    else if(c==='blunder'&&Math.abs(B.score)>20000)t+=' Ich sehe jetzt ein Matt!';
+  else if(c==='brilliant')t='Wow, ein mutiges Opfer – und es funktioniert! '+first;
+  else if(c==='best'||c==='book')t=(first||pickR(['Starker Zug.','Genau so.','Sehr gut.']))+(c==='book'&&!first?' Ein bekannter Eröffnungszug.':'');
+  else if(c==='excellent'||c==='good')t=(first?first+' ':'')+(bestSan?pickR(['Gut! Noch etwas genauer war ','Ordentlich. Noch stärker war '])+bestSan+'.'+why:'Gut gespielt.');
+  else{
+    const lead={inaccuracy:'Nicht ganz optimal.',mistake:'Das war ein Fehler.',blunder:'Das war ein schwerer Fehler!'}[c];
+    let reason='';
+    if(idea.hang)reason=' '+PNOMDu[idea.hang.t].replace(/^d/,'D')+' auf '+sqN(idea.hang.sq)+' steht ungedeckt.';
+    else if(threat&&c!=='inaccuracy')reason='';
+    else if(tac)reason=' Du hast eine Chance verpasst.';
+    else if(idea.txt.length)reason=' '+idea.txt[0];
+    t=lead+reason+(c!=='inaccuracy'?threat:'')+(c==='blunder'&&Math.abs(B.score)>20000&&!threat?' Ich sehe jetzt ein Matt!':'')+(bestSan?' Besser war '+bestSan+'.'+why:'');
   }
+  t=t.replace(/\s+/g,' ').trim();
   let mySan=sanTxt(m.s);try{const fm=stA&&legal(stA).find(x=>x.from===m.from&&x.to===m.to&&(!x.promo||!m.promo||x.promo.toLowerCase()===String(m.promo).toLowerCase()));if(fm){mySan=sanDe(stA,fm);if(!/[+#]$/.test(mySan))mySan+=(S.moves[i].s.includes('#')?'#':S.moves[i].s.includes('+')?'+':'')}}catch(e){}
   if(!bestSan)try{if(A.move&&stA)bestSan=sanDe(stA,A.move)}catch(e){}
   CO.fb={k:c,t,ply:i,san:mySan,to:m.to,played:{from:m.from,to:m.to},best:A.move?{from:A.move.from,to:A.move.to}:null,isBest:isBest||mate,better:!isBest&&A.move?{from:A.move.from,to:A.move.to}:null,loss,bestSan};
@@ -6631,7 +6695,7 @@ function renderCoach(){
   let mid='';
   if(CO.bm&&B)mid='<div class="cobub bm"><span>'+B.html+'</span></div>';
   else if(CO.fb&&CO.fb.k==='wait')mid='<div class="cobub wait"><span class="spin sm"></span><span>Lumi schaut sich deinen Zug an …</span></div>';
-  else if(F)mid='<div class="corow" style="--cc:'+C.c+'"><span class="coic">'+clsIcon(F.k)+'</span><span>Letzter Zug <b>'+esc(F.san)+'</b> · <em>'+C.n+'</em></span></div>';
+  else if(F){const bad=F.k==='inaccuracy'||F.k==='mistake'||F.k==='blunder';mid='<div class="corow" style="--cc:'+(bad?C.c:'#81b64c')+'">'+(bad?'<span class="coic">'+clsIcon(F.k)+'</span>':'<span class="coic ok">'+I.check+'</span>')+'<span>Letzter Zug <b>'+esc(F.san)+'</b>'+(bad?' · <em>'+C.n+'</em>':' · <em>Bewertung in der Analyse</em>')+'</span></div>'}
   else mid='<div class="corow"><span>'+(S.moves.length?'Lumi bewertet deinen nächsten Zug.':'Mach deinen ersten Zug – Lumi sagt dir, wie gut er war.')+'</span></div>';
   const acts='<div class="coact"><button class="btn sm cobm'+(CO.bm?' on':'')+'" data-co="bm" aria-pressed="'+(CO.bm?'true':'false')+'">'+I.target+'<span>Bester Zug</span><i class="cotg"></i></button>'+
     (F&&(F.k==='mistake'||F.k==='blunder'||F.k==='inaccuracy')&&!S.over&&viewIdx===null&&F.ply===S.moves.length-(S.turn===HC?2:1)?'<button class="btn sm" data-co="undo">'+I.undo+'<span>Nochmal versuchen</span></button>':'')+'</div>';
@@ -6642,8 +6706,9 @@ function renderCoach(){
 function coachBubble(c,text){
   const el=$('#bubble');if(!el||curView!=='game')return;const C=CLS[c]||{n:'',c:'#6c8cff'};
   clearInterval(bT);clearTimeout(bH);el.classList.remove('on','done');
-  el.innerHTML='<span class="cbchip" style="--cc:'+C.c+'">'+clsIcon(c)+C.n+'</span><span class="tx"></span><span class="rest"></span>';
-  const tx=el.children[1],rest=el.children[2];let i=0;rest.textContent=text;placeBubble();void el.offsetWidth;el.classList.add('on','coachb');
+  const bad=c==='inaccuracy'||c==='mistake'||c==='blunder';
+  el.innerHTML=(bad?'<span class="cbchip" style="--cc:'+C.c+'">'+clsIcon(c)+C.n+'</span>':'')+'<span class="tx"></span><span class="rest"></span>';
+  const tx=el.querySelector('.tx'),rest=el.querySelector('.rest');let i=0;rest.textContent=text;placeBubble();void el.offsetWidth;el.classList.add('on','coachb');
   const fin=()=>{clearInterval(bT);tx.textContent=text;rest.textContent='';el.classList.add('done');bH=setTimeout(hideBubble,Math.max(7000,text.length*90))};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){fin();return}
   bT=setInterval(()=>{i+=text[i]===' '?2:1;if(i>=text.length){fin();return}tx.textContent=text.slice(0,i);rest.textContent=text.slice(i)},28);
@@ -6666,6 +6731,7 @@ const bmKey=()=>{const T=bmTarget();return T.kind+':'+keyAt(T.pos)+':'+viewIdx};
 const whoTxt=c=>c===HC?'dich':'Lumi';
 function coachDecor(){
   let el=boardEl.querySelector('#coachArr');
+  if(CO.bm&&CO.bm!==bmKey()){CO.bm=false;setTimeout(renderCoach,0)}   // Knopf gilt nur für die Stellung, in der er gedrückt wurde
   const on=coachOn()&&curView==='game'&&CO.bm;
   if(!on){if(el)el.remove();CO.svgH='';CO.bmInfo=null;return}
   const T=bmTarget(),key=keyAt(T.pos),st=stateAt(T.pos),res=CO.res&&CO.res[key];
@@ -6692,11 +6758,11 @@ function coachDecor(){
   if(CO.svgH!==h){el.innerHTML=h;CO.svgH=h;el.classList.remove('still')}else el.classList.add('still');   // nur bei neuem Inhalt animieren
   if(el.parentNode!==boardEl||boardEl.lastChild!==el)boardEl.appendChild(el);
 }
-new MutationObserver(()=>{if(coachOn()&&CO.bm){const k=bmKey();if(!boardEl.querySelector('#coachArr')||!CO.bmInfo||CO.bmInfo.key!==k){coachDecor();if(CO.bmInfo&&CO.bmInfo.key!==CO.bmShown){CO.bmShown=CO.bmInfo.key;renderCoach()}}}}).observe(boardEl,{childList:true});
+new MutationObserver(()=>{if(coachOn()&&CO.bm&&CO.bm!==bmKey()){coachDecor();return}if(coachOn()&&CO.bm){const k=bmKey();if(!boardEl.querySelector('#coachArr')||!CO.bmInfo||CO.bmInfo.key!==k){coachDecor();if(CO.bmInfo&&CO.bmInfo.key!==CO.bmShown){CO.bmShown=CO.bmInfo.key;renderCoach()}}}}).observe(boardEl,{childList:true});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-co]');if(!b)return;const a=b.dataset.co;
   if(a==='undo'){CO.fb=null;CO.lastKey=null;viewIdx=null;hideBubble();const u=document.querySelector('#ctl [data-act="undo"]');if(u)u.click();setTimeout(()=>{renderCoach();coachTick()},50)}
-  else if(a==='bm'){CO.bm=!CO.bm;coachDecor();renderCoach()}
+  else if(a==='bm'){CO.bm=CO.bm?false:bmKey();coachDecor();renderCoach()}
 });
 setInterval(()=>{if(coachOn()&&curView==='game'&&CO.lastKey!==keyAt(S.moves.length))coachTick()},400);
 
