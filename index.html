@@ -1741,6 +1741,8 @@ body.chatting .chattoast{display:none}
 @keyframes cheerHop{50%{transform:translateY(-6px) scale(1.15)}}
 @keyframes cheerGlow{30%{box-shadow:0 0 0 4px color-mix(in srgb,#f5c542 55%,transparent)}}
 #ctl [data-act="cheer"].pri{animation:pzNext .4s}
+
+.engwarn{font-style:normal;color:#f0b93a;font-weight:900}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -3669,18 +3671,19 @@ function sfGo(st,o){
   const run=()=>new Promise(res=>{
     if(!SF.ok||!SF.w){res(null);return}
     const w=SF.w,sc=[];let fin=false;
-    const tmo=setTimeout(()=>{w.postMessage('stop')},o.time+4000);
+    const tmo=setTimeout(()=>{w.postMessage('stop')},(o.nodes?30000:o.time)+4000);
     SF.on=l=>{
       if(l.startsWith('info ')&&l.includes(' score ')){
         const m=l.match(/ multipv (\d+)/),k=m?+m[1]:1,x=l.match(/ score (cp|mate) (-?\d+)/);
         if(x){const n=+x[2];sc[k]=x[1]==='cp'?n:n>0?30000-(2*n-1):-30000+(-2*n)}}
       else if(l.startsWith('bestmove')&&!fin){fin=true;clearTimeout(tmo);SF.on=null;const p=l.split(' ');
         res({move:sfMove(st,p[1]),score:typeof sc[1]==='number'?sc[1]:0,second:typeof sc[2]==='number'?sc[2]:undefined,ponder:p[3]||null,sf:true})}};
+    if(o.fresh)w.postMessage('ucinewgame');   // leerer Zwischenspeicher → immer dasselbe Ergebnis
     w.postMessage('setoption name MultiPV value '+(o.multipv||1));
     if(o.elo){w.postMessage('setoption name UCI_LimitStrength value true');w.postMessage('setoption name UCI_Elo value '+Math.max(1320,Math.min(3190,Math.round(o.elo))))}
     else w.postMessage('setoption name UCI_LimitStrength value false');
     w.postMessage('position fen '+fenOf(st));
-    w.postMessage('go movetime '+Math.max(30,Math.round(o.time)));
+    w.postMessage(o.nodes?'go nodes '+Math.round(o.nodes):'go movetime '+Math.max(30,Math.round(o.time)));
   });
   const p=SF.busy.then(run,run);SF.busy=p.catch(()=>{});return p;
 }
@@ -3772,6 +3775,7 @@ function openHistory(id,analyse){
   const last=g.moves[g.moves.length-1];
   Object.assign(S,{moves:g.moves,b:parseB(last.b),turn:last.c==='w'?'b':'w',over:g.over,clock:null,hist:[],recorded:g.id,histId:g.id,fromHist:true});
   if(g.mode==='online'){S.meSide=g.hc;S.oppName=g.opp||'Freund'}
+  if(!g.re){try{const f=g.oid&&friendOf(g.oid);g.re={me:PROG.felo!=null?felo():null,opp:f&&f.elo||null};store.set('schach-history',HIST)}catch(e){}}
   if(g.re)S.ratings=g.re;
   flip=MODE==='bot'||g.mode==='online'?HC==='b':false;showOver=false;REV=null;
   go('game');
@@ -4775,14 +4779,30 @@ let BOOKSET=null;
 function bookSet(){if(!BOOKSET){BOOKSET=new Set();for(const l of FE.book)for(let i=1;i<=l.length;i++)BOOKSET.add(l.slice(0,i).join(' '))}return BOOKSET}
 const uciOf=m=>sqN(m.from)+sqN(m.to);
 function findMove(st,mv){if(!mv)return null;return legal(st).find(x=>x.from===mv.from&&x.to===mv.to&&(!mv.promo||!x.promo||x.promo.toLowerCase()===mv.promo.toLowerCase()))||null}
-function sacrifice(st,m){
-  const t=m.piece.toLowerCase();if(t==='p'||t==='k')return false;
-  const capV=m.cap?VAL[m.cap.toLowerCase()]:0;if(VAL[t]-capV<2)return false;
-  const s2=after(st,m),w=isW(m.piece);
-  if(isMate(s2))return false;
-  const caps=legal(s2).filter(x=>x.to===m.to);if(!caps.length)return false;
+// Ist eine eigene Figur „en prise“? (Gegner kann sie schlagen und gewinnt dabei Material)
+function enPrise(s,sq,w,L){
+  const p=s.b[sq];if(!p||isW(p)!==w)return false;const v=VAL[p.toLowerCase()];
+  const caps=(L||legal(s)).filter(x=>x.to===sq);if(!caps.length)return false;
   const minAtt=Math.min(...caps.map(x=>VAL[x.piece.toLowerCase()]||0));
-  return !attacked(s2.b,m.to,w)||minAtt<VAL[t];
+  return !attacked(s.b,sq,w)||minAtt<v;
+}
+// Opfer: die gezogene Figur hängt danach – oder eine andere eigene Figur wird bewusst stehen gelassen
+function sacrifice(st,m){
+  const t=m.piece.toLowerCase(),w=isW(m.piece),capV=m.cap?VAL[m.cap.toLowerCase()]:0;
+  const s2=after(st,m);
+  if(isMate(s2))return false;
+  const L2=legal(s2);
+  if(t!=='p'&&t!=='k'&&VAL[t]-capV>=2&&enPrise(s2,m.to,w,L2))return true;
+  // andere Figuren (mind. Leichtfigur), die erst durch diesen Zug ungeschützt hängen
+  const before=Object.assign({},st,{turn:w?'b':'w',ep:-1});let L1=null;
+  for(let sq=0;sq<64;sq++){
+    if(sq===m.to)continue;const p=s2.b[sq];if(!p||isW(p)!==w)continue;const pt=p.toLowerCase();
+    if(pt==='p'||pt==='k'||VAL[pt]-capV<2)continue;
+    if(!enPrise(s2,sq,w,L2))continue;
+    if(st.b[sq]===p&&!inCheck(before)){if(!L1)L1=legal(before);if(enPrise(before,sq,w,L1))continue}
+    return true;
+  }
+  return false;
 }
 /* ---------- Zugbewertung (Expected-Points-Modell wie bei Chess.com) ----------
    Grundlage ist der Verlust an erwartetem Spielergebnis (Gewinn + ½ Remis) in
@@ -4840,6 +4860,21 @@ function classifyMove(o){
   }
   return{c,loss,wb,wa,isBest,w2};
 }
+// Analyse: feste Rechenmenge statt fester Zeit → dieselbe Partie ergibt immer dasselbe Ergebnis
+const AN_CFG={ver:'n1',sfNodes:110000,sfNodesLong:80000,ownDepth:5,ownTime:6000};
+const anEnc=m=>m?sqN(m.from)+sqN(m.to)+(m.promo?String(m.promo).toLowerCase():''):'';
+function anSave(R){
+  try{if(!R.src||!R.src.histId)return;const g=HIST.find(x=>x.id===R.src.histId);if(!g)return;
+    g.an={v:AN_CFG.ver,e:R.engine||'sf',n:R.an.length,d:R.an.map(a=>[anEnc(a.move),a.score,typeof a.second==='number'?a.second:null,a.term?1:0])};
+    store.set('schach-history',HIST)}catch(e){}
+}
+function anLoad(R){
+  try{if(!R.src||!R.src.histId)return false;const g=HIST.find(x=>x.id===R.src.histId),c=g&&g.an;
+    if(!c||c.v!==AN_CFG.ver||c.n!==R.states.length||!Array.isArray(c.d))return false;
+    if(c.e!=='sf'&&SF.ok)return false;                   // früher nur Ersatz-Engine → jetzt mit Stockfish neu
+    R.an=c.d.map((x,i)=>{const st=R.states[i],mv=x[0]?legal(st).find(y=>anEnc(y)===x[0])||null:null;const o={move:mv,score:x[1]};if(x[2]!==null)o.second=x[2];if(x[3])o.term=true;return o});
+    R.engine=c.e;R.cached=true;return true}catch(e){return false}
+}
 let REV=null;
 function buildRev(){
   let st=S.start?{b:parseB(S.start),turn:S.startTurn||'w',cr:{K:0,Q:0,k:0,q:0},ep:-1,half:0}:newState();
@@ -4873,7 +4908,10 @@ function exitReview(){if(!REV)return;{const lg=$('#bestLeg');if(lg)lg.style.disp
 async function analyze(){
   const R=REV;R.running=true;
   await sfInit();
-  const N=R.states.length,T=R.T||(N>90?220:N>60?280:350);
+  if(REV!==R)return;
+  if(!R.an.length&&anLoad(R)){for(let i=0;i<R.moves.length;i++)classify(i);if(MODE==='review'&&curView==='game')renderReview(true);updateIntro()}
+  const N=R.states.length,nodes=N>90?AN_CFG.sfNodesLong:AN_CFG.sfNodes;
+  if(!R.engine)R.engine=SF.ok?'sf':'own';
   for(let i=R.an.length;i<N;i++){
     if(REV!==R)return;
     const st=R.states[i];
@@ -4883,17 +4921,18 @@ async function analyze(){
     else{
       const pm0=i<R.moves.length?R.moves[i]:null;
       if(SF.ok){
-        const r=await sfGo(st,{time:T,multipv:legal(st).length>1?2:1});
+        const r=await sfGo(st,{nodes,fresh:true,multipv:legal(st).length>1?2:1});
         if(r&&r.move){res={move:r.move,score:r.score};
           if(pm0&&r.move.from===pm0.from&&r.move.to===pm0.to&&typeof r.second==='number'&&!(i<16&&bookSet().has(R.moves.slice(0,i+1).map(uciOf).join(' '))))res.second=r.second;
           if(REV!==R)return;R.an[i]=res;if(i>0)classify(i-1);if(MODE==='review'&&curView==='game')renderReview(true);updateIntro();continue}
       }
-      const r=await ask('search',{type:'search',st:{b:st.b,turn:st.turn,cr:st.cr,ep:st.ep},opt:{depth:16,time:T,style:'ausgewogen',noise:0,full:true}});
+      R.engine='own';
+      const r=await ask('search',{type:'search',st:{b:st.b,turn:st.turn,cr:st.cr,ep:st.ep},opt:{depth:AN_CFG.ownDepth,time:AN_CFG.ownTime,style:'ausgewogen',noise:0,full:true}});
       res={move:r&&r.move?r.move:null,score:r&&typeof r.score==='number'&&isFinite(r.score)?r.score:0};
-      // „Sehr gut“: War der gespielte Zug der einzige gute? Dafür den zweitbesten Zug bewerten
+      // „Großartig“: War der gespielte Zug der einzige gute? Dafür den zweitbesten Zug bewerten
       const pm=i<R.moves.length?R.moves[i]:null;
       if(pm&&res.move&&res.move.from===pm.from&&res.move.to===pm.to&&!(i<16&&bookSet().has(R.moves.slice(0,i+1).map(uciOf).join(' ')))&&legal(st).length>1){
-        const r2=await ask('search',{type:'search',st:{b:st.b,turn:st.turn,cr:st.cr,ep:st.ep},opt:{depth:16,time:Math.max(50,Math.round(T*.6)),style:'ausgewogen',noise:0,full:true,exclude:{from:pm.from,to:pm.to}}});
+        const r2=await ask('search',{type:'search',st:{b:st.b,turn:st.turn,cr:st.cr,ep:st.ep},opt:{depth:AN_CFG.ownDepth,time:AN_CFG.ownTime,style:'ausgewogen',noise:0,full:true,exclude:{from:pm.from,to:pm.to}}});
         if(r2&&typeof r2.score==='number'&&isFinite(r2.score))res.second=r2.score;
       }
     }
@@ -4904,6 +4943,7 @@ async function analyze(){
     updateIntro();
   }
   R.done=true;R.running=false;
+  if(!R.cached)anSave(R);
   if(R.src&&R.src.histId)setHistAcc(R.src.histId,{w:accuracy('w'),b:accuracy('b'),elo:{w:estElo('w'),b:estElo('b')}});
   for(let i=0;i<R.moves.length;i++)classify(i);
   if(REV===R&&MODE==='review')renderReview();
@@ -5198,7 +5238,7 @@ function renderReview(fromAnalysis){
   bb.innerHTML='<div class="evrow"><b class="mvl">'+(k===0?'Start':(Math.ceil(k/2)+(k%2?'. ':'… ')+esc(R.sans[k-1])))+'</b><div class="evbar"><i id="evFill"></i></div><b id="evNum">0.0</b></div>'+
     (accW!==null?'<div class="accs"><span><i class="kw"></i>'+esc(moverName('w'))+' <b>'+accW.toFixed(1)+'</b><em>~'+estElo('w')+' Elo</em></span><span><i class="kb"></i>'+esc(moverName('b'))+' <b>'+accB.toFixed(1)+'</b><em>~'+estElo('b')+' Elo</em></span></div>':'');
   // Seitenleiste
-  $('#sideHead').innerHTML=AV.lumi('#6c8cff')+'<div><b>Spielbericht</b><span>'+(revMe()?'Deine Partie gegen '+esc(oppName()):'Zwei Spieler')+'</span></div>';
+  $('#sideHead').innerHTML=AV.lumi('#6c8cff')+'<div><b>Spielbericht</b><span>'+(revMe()?'Deine Partie gegen '+esc(oppName()):'Zwei Spieler')+(REV&&REV.engine==='own'?' · <em class="engwarn" title="Stockfish konnte nicht geladen werden – die eingebaute Engine ist schwächer">Ersatz-Engine</em>':'')+'</span></div>';
   $('#status').textContent=k===0?'Ausgangsstellung':'Zug '+Math.ceil(k/2)+(k%2?'. ':'… ')+R.sans[k-1].replace(/^/,'');
   if(R.typed!==k||(k===0&&R.done&&!R.sumTyped)||(k>0&&R.cls[k-1]&&R.typedCls!==R.cls[k-1])){
     R.typed=k;R.typedCls=k>0?R.cls[k-1]:null;if(k===0&&R.done)R.sumTyped=true;
@@ -7331,7 +7371,7 @@ function coachEval(key,st){
   if(CO.cache[key])return CO.cache[key];
   const p=(async()=>{
     if(!hasLegal(st))return{move:null,score:inCheck(st)?-30000:0,term:true};
-    try{if(SF.ok||await sfInit()){const r=await sfGo(st,{time:450,multipv:legal(st).length>1?2:1});if(r&&r.move)return{move:r.move,score:r.score,second:r.second}}}catch(e){}
+    try{if(SF.ok||await sfInit()){const r=await sfGo(st,{nodes:AN_CFG.sfNodes,fresh:true,multipv:legal(st).length>1?2:1});if(r&&r.move)return{move:r.move,score:r.score,second:r.second}}}catch(e){}
     const r=await ask('search',{type:'search',st:{b:st.b,turn:st.turn,cr:st.cr,ep:st.ep},opt:{depth:16,time:450,style:'ausgewogen',noise:0,full:true}});
     return{move:r&&r.move?r.move:null,score:r&&typeof r.score==='number'&&isFinite(r.score)?r.score:0};
   })();
