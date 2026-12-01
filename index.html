@@ -1537,6 +1537,52 @@ body.chatting .chattoast{display:none}
 .cmenu button:hover{background:var(--ctl)}.cmenu svg{width:18px;height:18px;color:var(--mute)}
 .cmenu .danger,.cmenu .danger svg{color:#e5484d}.cmenu .danger.sure{background:#e5484d;color:#fff}.cmenu .danger.sure svg{color:#fff}
 @media(prefers-reduced-motion:reduce){.cmenu,.creplybar.on,.cmsg.flash .cbub{animation:none!important}}
+
+/* ===== Startseite auf dem Handy: kompakt, alles auf einen Blick ===== */
+.hshow{display:none}
+.hbtns .btn{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:600px){
+  .homegrid{gap:12px}
+  .homegrid .hero{grid-template-columns:minmax(0,1fr) 112px;grid-template-rows:auto auto auto;column-gap:14px;row-gap:0;padding:16px 16px 16px;border-radius:20px;align-items:start}
+  .homegrid .herotxt{display:contents}
+  .homegrid .hero .kicker{grid-column:1;grid-row:1;align-self:end;justify-self:start;margin:6px 0 2px}
+  .homegrid .hero h1{grid-column:1;grid-row:2;font-size:clamp(30px,9vw,36px);letter-spacing:-.5px;margin:0;align-self:start}
+  .homegrid .hero p{display:none}
+  .homegrid .heroart{grid-column:2;grid-row:1/3;order:0;max-width:112px;width:112px;margin:0;justify-self:end;align-self:center}
+  .homegrid .heroart .mini{border-width:3px;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+  .homegrid #heroAv{display:none}
+  .homegrid .hero .cta{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .homegrid .hero .cta .btn{width:100%;min-height:46px;padding:6px 8px;font-size:13.5px;white-space:nowrap;justify-content:center;margin:0;letter-spacing:-.1px}
+  .homegrid .resume{margin:0;padding:10px 12px;gap:10px}.homegrid .resume .av,.homegrid .resume .ic{width:42px!important;height:42px!important}
+  #tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+  #tiles .tile{align-items:center;text-align:center;gap:7px;padding:12px 4px 11px;min-height:0;border-radius:16px}
+  #tiles .tile .ic{width:44px;height:44px;border-radius:13px}#tiles .tile .ic svg{width:25px;height:25px}
+  #tiles .tile b{font-size:13px;line-height:1.15}
+  #tiles .tile .go,#tiles .tile>span:last-child{display:none}
+  #homeStats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px;width:100%}
+  #homeStats .stat{padding:10px 4px;text-align:center;border-radius:13px;min-width:0}
+  #homeStats .stat b{font-size:18px;line-height:1.1}
+  #homeStats .stat span{display:block;font-size:10.5px;line-height:1.15;margin-top:3px}
+  .homegrid .panel{padding:13px 14px;border-radius:16px}
+  .homegrid .ph{margin-bottom:8px}
+  .homegrid .panel.next p{display:none}
+  .homegrid .nextb{gap:10px}.homegrid .nextb .av{width:44px;height:44px}.homegrid .nextb b{font-size:16px}.homegrid .nextb span{font-size:12.5px}
+  .homegrid .pbar{padding:6px 0}
+  .hist{padding:12px 12px 6px}
+  .histh h3{font-size:18px}
+  .hrow{flex-wrap:nowrap;gap:10px;padding:9px 0}
+  .hrow .av,.hrow .hic{width:38px;height:38px}
+  .ht{flex-basis:auto}.ht b{font-size:14px}.ht>span{font-size:12px}
+  .hacc{margin-left:0;font-size:11px;padding:3px 6px}.hacc small{display:none}
+  .hbtns{width:auto;padding-left:0;gap:5px}
+  .hbtns .btn{flex:none;width:38px;min-height:38px;padding:0;justify-content:center}
+  .hbtns .btn span{display:none}.hbtns .btn svg{width:18px;height:18px}
+  .hist:not(.open) .hrow.hx{display:none}
+  .hshow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:4px 0 6px;padding:10px;border:0;border-radius:12px;background:var(--ctl);color:var(--ink);font:900 13.5px Nunito,system-ui,sans-serif;cursor:pointer}
+  .hshow svg{width:16px;height:16px}
+}
+@media(max-width:600px){#homeFern{padding:6px 0 0}#homeFern .gstrip{grid-auto-columns:126px;gap:10px;padding-bottom:8px}#homeFern .gcard{padding:8px;border-radius:14px}#homeFern .gcard .gpill{font-size:10.5px;padding:3px 7px}#homeFern .gcard b{font-size:13px}#homeFern .gcard small,#homeFern .gcard .gmeta span{font-size:11px}}
+@media(max-width:370px){.homegrid .hero{grid-template-columns:minmax(0,1fr) 96px}.homegrid .heroart{width:96px;max-width:96px}#homeStats .stat span{font-size:9.5px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -3491,21 +3537,22 @@ function openHistory(id,analyse){
   go('game');
   if(analyse)openRevIntro();else startReview();
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hshow]');if(b){const h=b.closest('.hist');h.classList.add('open');b.remove()}});
 function histHTML(){
   if(!HIST.length)return'<div class="panel hempty"><div class="ph">Letzte Partien</div><p>Hier erscheinen deine letzten 20 Partien. Spiel eine Runde, dann kannst du sie jederzeit ansehen und analysieren lassen.</p><button class="btn pri sm" data-go="bots">Partie starten</button></div>';
   const fmtD=t=>{const d=new Date(t),n=new Date(),hm=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
     if(d.toDateString()===n.toDateString())return'Heute, '+hm;const y=new Date(n-864e5);if(d.toDateString()===y.toDateString())return'Gestern, '+hm;
     return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+', '+hm};
-  return '<div class="hist"><div class="histh"><h3>Letzte Partien</h3><span>'+HIST.length+' von 20</span></div>'+HIST.map(g=>{
+  return '<div class="hist"><div class="histh"><h3>Letzte Partien</h3><span>'+HIST.length+' von 20</span></div>'+HIST.map((g,hi)=>{
     const o=g.over||{};let res,cls;
     if(g.mode==='bot'||g.mode==='online'){res=!o.w?(o.t==='Abgebrochen'?'Abbruch':'Remis'):o.w===g.hc?'Sieg':'Niederlage';cls=!o.w?'d':o.w===g.hc?'w':'l'}
     else{res=!o.w?'Remis':o.w==='w'?'Weiß gewinnt':'Schwarz gewinnt';cls=!o.w?'d':'n'}
     const av=g.bot&&AV[g.bot.id]?AV[g.bot.id](g.bot.col):'<span class="hic">'+(g.mode==='online'?I.globe:I.two)+'</span>';
-    const who=g.bot?'gegen '+esc(g.bot.name)+' <small>'+g.bot.elo+'</small>':g.mode==='online'?'Online gegen '+esc(g.opp||'Freund'):'Zwei Spieler';
+    const who=g.bot?'gegen '+esc(g.bot.name)+(g.bot.elo?' <small>'+g.bot.elo+'</small>':''):g.mode==='online'?'Online gegen '+esc(g.opp||'Freund'):'Zwei Spieler';
     const why=o.w?o.t:(o.why||'Remis');
     const acc=g.acc?(g.mode==='bot'||g.mode==='online'?'<span class="hacc">'+(g.acc[g.hc]??'–')+' %'+(g.acc.elo?'<small> · ~'+g.acc.elo[g.hc]+' Elo</small>':'')+'</span>':'<span class="hacc">'+(g.acc.w??'–')+' / '+(g.acc.b??'–')+' %</span>'):'';
-    return '<div class="hrow">'+av+'<div class="ht"><b>'+who+'</b><span><em class="res '+cls+'">'+res+'</em>'+esc(why)+' · '+Math.ceil(g.moves.length/2)+' Züge · '+fmtD(g.t)+'</span></div>'+acc+
-      '<div class="hbtns"><button class="btn sm" data-hview="'+g.id+'" aria-label="Partie ansehen">Ansehen</button><button class="btn pri sm" data-hana="'+g.id+'" aria-label="Partie analysieren">'+I.chart+'<span>Analyse</span></button></div></div>'}).join('')+'</div>';
+    return '<div class="hrow'+(hi>=4?' hx':'')+'">'+av+'<div class="ht"><b>'+who+'</b><span><em class="res '+cls+'">'+res+'</em>'+esc(why)+' · '+Math.ceil(g.moves.length/2)+' Züge · '+fmtD(g.t)+'</span></div>'+acc+
+      '<div class="hbtns"><button class="btn sm" data-hview="'+g.id+'" aria-label="Partie ansehen">'+I.eye+'<span>Ansehen</span></button><button class="btn pri sm" data-hana="'+g.id+'" aria-label="Partie analysieren">'+I.chart+'<span>Analyse</span></button></div></div>'}).join('')+(HIST.length>4?'<button class="hshow" data-hshow>'+I.down+'<span>Alle '+HIST.length+' Partien zeigen</span></button>':'')+'</div>';
 }
 function saveGame(){
   if(S&&S.over)recordGame();
