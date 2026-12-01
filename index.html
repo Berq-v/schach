@@ -1707,6 +1707,26 @@ body.chatting .chattoast{display:none}
 .sr[data-cd]{cursor:pointer;border-radius:8px;transition:background .15s}.sr[data-cd]:hover,.sr[data-cd].on{background:var(--ctl)}
 .srd{display:none;margin:2px 6px 6px;padding:8px 10px;border-radius:10px;background:var(--ctl);color:var(--mute);font-size:12.5px;font-weight:700;line-height:1.35;animation:pzIn .25s ease}
 .srhint{margin:8px 0 0;text-align:center;font-size:11.5px;font-weight:700;color:var(--faint)}
+
+/* ===== Sterne gegen Bots + Hilfe-Leiste ===== */
+.stars3{display:inline-flex;gap:1px;line-height:1}.stars3 i{font-style:normal;color:color-mix(in srgb,var(--mute) 40%,transparent);font-size:15px;text-shadow:none}
+.stars3 i.on{color:#f5c542;text-shadow:0 1px 0 #b8861b}
+.stars3.sm i{font-size:11px}.stars3.big{display:flex;justify-content:center;gap:6px;margin:8px 0 2px}.stars3.big i{font-size:34px}
+.stars3.big i.on{animation:starPop .5s cubic-bezier(.2,1.6,.4,1) both}.stars3.big i:nth-child(2){animation-delay:.15s}.stars3.big i:nth-child(3){animation-delay:.3s}
+@keyframes starPop{from{transform:scale(0) rotate(-40deg);opacity:0}}
+.bcw .stars3 i{font-size:14px}
+.ldb .stars3.sm{display:flex;justify-content:center;margin-top:3px}.ldb .stars3.sm i{font-size:13px}
+.ldb{position:relative}
+#coachBox.hbox{padding:12px 14px}
+.hhead{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:800;color:var(--mute);margin-bottom:8px}
+.hhead .stars3 i{font-size:19px}
+#coachBox.hbox .coact{display:flex;gap:8px;flex-wrap:wrap}
+#coachBox.hbox .coact .btn{display:inline-flex;align-items:center;gap:6px}#coachBox.hbox .coact .btn svg{width:17px;height:17px}
+#coachBox.hbox .coact .btn.on{box-shadow:inset 0 0 0 1.5px #81b64c}
+.hnote{margin:8px 0 0;font-size:11.5px;font-weight:700;color:var(--faint)}
+#coachArr .ca.tip circle{stroke:#f5c542;animation:tipPulse 1.2s ease-in-out infinite}
+@keyframes tipPulse{50%{stroke-width:.16;opacity:.6}}
+@media(prefers-reduced-motion:reduce){.stars3.big i.on,#coachArr .ca.tip circle{animation:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -3426,6 +3446,7 @@ function overHTML(){
   if(MODE==='bot'){
     av=AV[BOT.id](BOT.col);
     title=o.w===HC?'Du hast gewonnen!':o.w?BOT.name+' gewinnt':'Remis';
+    if(o.w===HC&&S.starsWon)try{const n=S.starsWon;av+=starRow(n,'stars3 big');why=(n===3?'Ohne Zurücknehmen – 3 Sterne!':n===2?'2 Sterne – ohne Zurücknehmen gibt es 3.':'1 Stern – nimm weniger Züge zurück für mehr Sterne.')+(S.starsNew&&n>1?' Neuer Rekord!':'')}catch(e){}
     btns='<button class="btn pri" data-act="review">Analyse</button><button class="btn" data-act="rematch">Revanche</button>';
   }else if(MODE==='online'){
     title=o.w===HC?'Du hast gewonnen!':o.w?peerName()+' gewinnt':o.t==='Abgebrochen'?'Partie abgebrochen':'Remis';
@@ -3685,9 +3706,13 @@ function maybeBot(){
   });
   renderBars();renderSide();
 }
+// Sterne gegen die Bots: ★★★ Sieg ohne Zurücknehmen · ★★ bis zu 2× zurück · ★ öfter (Tipps sind erlaubt)
+const botStars=id=>Math.max((PROG.bstars&&PROG.bstars[id])||0,PROG.wins&&PROG.wins[id]?1:0);
 function endBotGame(){
   if(!S.over)return;
-  if(S.over.w===HC){PROG.wins[BOT.id]=(PROG.wins[BOT.id]||0)+1;saveProg();say('lose')}
+  if(S.over.w===HC){PROG.wins[BOT.id]=(PROG.wins[BOT.id]||0)+1;
+    if(BOTS.some(b=>b.id===BOT.id)){const st=starsNow(),old=botStars(BOT.id);PROG.bstars=PROG.bstars||{};if(st>(PROG.bstars[BOT.id]||0))PROG.bstars[BOT.id]=st;S.starsWon=st;S.starsNew=st>old}
+    saveProg();say('lose')}
   else if(S.over.w)say('win');else say('draw');
 }
 function startBot(bot,color,tc){
@@ -5302,6 +5327,7 @@ document.addEventListener('click',e=>{
   else if(act==='view'){showOver=false;render()}
   else if(act==='undo'){
     if(!S.hist.length)return;
+    if(MODE==='bot')helpUse('undo');
     gameTok++;thinking=false;
     do{Object.assign(S,JSON.parse(S.hist.pop()))}while(MODE==='bot'&&S.turn!==HC&&S.hist.length);
     if(MODE==='bot'&&S.turn!==HC){render();maybeBot()}
@@ -6801,6 +6827,8 @@ const BADGES=[
  ['d3','🔥','Dranbleiben','Tägliches Rätsel 3 Tage in Folge.',P=>((P.daily||{}).best||0)>=3],
  ['d7','📅','Eine ganze Woche','Tägliches Rätsel 7 Tage in Folge.',P=>((P.daily||{}).best||0)>=7],
  ['d30','🌟','Ein ganzer Monat','Tägliches Rätsel 30 Tage in Folge.',P=>((P.daily||{}).best||0)>=30],
+ ['bs1','⭐','Sauberer Sieg','Besiege einen Bot mit 3 Sternen – ohne einen Zug zurückzunehmen.',()=>BOTS.some(b=>botStars(b.id)===3)],
+ ['bsall','🌟','Ehrensache','Hol dir gegen alle Bots der Leiter 3 Sterne.',()=>BOTS.every(b=>botStars(b.id)===3)],
  ['op1','📖','Theoretiker','Meistere eine Eröffnung mit 3 Sternen.',()=>OPENINGS.some(o=>openStars(o.id)===3)],
  ['op5','📚','Bücherwurm','Meistere 5 Eröffnungen mit 3 Sternen.',()=>OPENINGS.filter(o=>openStars(o.id)===3).length>=5],
  ['opall','🎓','Eröffnungs-Meister','Meistere alle Eröffnungen.',()=>OPENINGS.every(o=>openStars(o.id)===3)],
@@ -7246,6 +7274,11 @@ const LUMI_L=Object.assign({},GENERIC,{
 const coachBot=()=>({id:'lumi',name:'Coach Lumi',elo:coachCfg.elo,style:'ausgewogen',tag:'Coach',col:LUMI_COL,coach:true,L:LUMI_L,desc:'Spielt mit dir und bewertet jeden Zug.'});
 const CO={cache:{},fb:null,busy:false,tok:0,lastKey:null};
 const coachOn=()=>MODE==='bot'&&BOT&&BOT.id==='lumi'&&S&&!S.fromHist;
+const helpOn=()=>MODE==='bot'&&BOT&&S&&!S.fromHist;        // Tipp + Bester Zug gibt es gegen jeden Bot
+const starBot=()=>helpOn()&&BOTS.some(b=>b.id===BOT.id);     // Sterne nur gegen die Bots der Gegner-Leiter
+function helpUse(k){if(!S||S.over||!starBot())return;S.help=S.help||{};S.help[k]=(S.help[k]||0)+1;try{saveGame()}catch(e){}}
+function starsNow(){const u=(S&&S.help&&S.help.undo)||0;return u===0?3:u<=2?2:1}   // nur Zurücknehmen zählt
+const starRow=(n,cls)=>'<span class="'+(cls||'stars3')+'">'+[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'">★</i>').join('')+'</span>';
 const keyAt=i=>S.moves.slice(0,i).map(m=>m.from+'.'+m.to+(m.promo||'')).join(',');
 const stNow=()=>({b:S.b.slice(),turn:S.turn,cr:Object.assign({},S.cr),ep:S.ep,half:S.half});
 // Stellung bewerten: bester Zug + Bewertung aus Sicht des Ziehenden
@@ -7371,7 +7404,9 @@ function coachJudge(i,A,B){
 }
 function renderCoach(){
   const el=$('#coachBox');if(!el)return;
-  if(!coachOn()||curView!=='game'){el.hidden=true;el.innerHTML='';return}
+  if(!helpOn()||curView!=='game'){el.hidden=true;el.innerHTML='';el.classList.remove('hbox');return}
+  if(!coachOn()){renderHelp(el);return}
+  el.classList.remove('hbox');
   el.hidden=false;const F=CO.fb&&CO.fb.k!=='wait'?CO.fb:null,ev=CO.eval,C=F?CLS[F.k]:null,B=CO.bmInfo;
   const evTxt=ev===null||ev===undefined?'…':Math.abs(ev)>20000?(ev>0?'M':'-M')+Math.max(1,Math.ceil((30000-Math.abs(ev))/2)):(ev>0?'+':'')+(ev/100).toFixed(1);
   const wpW=ev===null||ev===undefined?50:Math.max(3,Math.min(97,wpOf(ev)));
@@ -7380,10 +7415,20 @@ function renderCoach(){
   else if(CO.fb&&CO.fb.k==='wait')mid='<div class="cobub wait"><span class="spin sm"></span><span>Lumi schaut sich deinen Zug an …</span></div>';
   else if(F)mid='<div class="corow"><span class="coic ok">'+I.check+'</span><span>Letzter Zug <b>'+esc(F.san)+'</b> · <em>Bewertung in der Analyse</em></span></div>';
   else mid='<div class="corow"><span>'+(S.moves.length?'Lumi bewertet deinen nächsten Zug.':'Mach deinen ersten Zug – Lumi sagt dir, wie gut er war.')+'</span></div>';
-  const acts='<div class="coact"><button class="btn sm cobm'+(CO.bm?' on':'')+'" data-co="bm" aria-pressed="'+(CO.bm?'true':'false')+'">'+I.target+'<span>Bester Zug</span><i class="cotg"></i></button>'+
+  const acts='<div class="coact"><button class="btn sm cobm'+(CO.bm?' on':'')+'" data-co="bm">'+(CO.bm?I.x+'<span>Ausblenden</span>':I.target+'<span>Bester Zug</span>')+'</button>'+
     (F&&(F.k==='mistake'||F.k==='blunder'||F.k==='inaccuracy')&&!S.over&&viewIdx===null&&F.ply===S.moves.length-(S.turn===HC?2:1)?'<button class="btn sm" data-co="undo">'+I.undo+'<span>Nochmal versuchen</span></button>':'')+'</div>';
   el.innerHTML='<div class="cohead">'+AV.lumi(LUMI_COL)+'<div><b>Coach Lumi</b><span>'+(PROG.coach&&PROG.coach.n?Math.round(PROG.coach.best/PROG.coach.n*100)+' % beste Züge bisher':'bewertet jeden deiner Züge')+'</span></div></div>'+mid+acts+
     '<div class="coeval"><span>Stellung</span><i><em style="width:'+wpW+'%"></em></i><b>'+evTxt+'</b></div>';
+}
+// Leiste gegen normale Bots: Sterne-Stand + Tipp (Tipp kostet keine Sterne)
+function renderHelp(el){
+  el.hidden=false;el.classList.add('hbox');
+  const sb=starBot(),st=starsNow(),B=CO.bmInfo,live=bmTarget().kind==='live',u=(S.help&&S.help.undo)||0;
+  let h='<div class="hhead">'+(sb?starRow(S.over&&S.over.w!==HC?0:st)+'<span>'+(S.over?(S.over.w===HC?st+' '+(st===1?'Stern':'Sterne')+' geholt':'Kein Sieg – keine Sterne'):u===0?'3 Sterne möglich – gewinne ohne Zurücknehmen':u+'× zurückgenommen – höchstens '+st+' '+(st===1?'Stern':'Sterne'))+'</span>':'<span>Hilfe</span>')+'</div>';
+  if(CO.tip&&B)h+='<div class="cobub bm"><span>'+B.html+'</span></div>';
+  h+='<div class="coact"><button class="btn sm'+(CO.tip?' on':'')+'" data-co="tip"'+(live&&!S.over&&S.turn===HC?'':' disabled')+'>'+(CO.tip?I.x+'<span>Ausblenden</span>':I.bulb+'<span>Tipp</span>')+'</button></div>';
+  if(sb&&!S.over)h+='<p class="hnote">★★★ ohne Zurücknehmen · ★★ bis zu 2× zurück · ★ öfter. Tipps sind erlaubt.</p>';
+  if(el.dataset.k!==h){el.innerHTML=h;el.dataset.k=h}
 }
 // Sprechblase oben mit Schreibmaschinen-Effekt
 function coachBubble(c,text){
@@ -7410,11 +7455,12 @@ function stateAt(k){
   CO.sts=CO.sts||{};CO.sts[key]=st;return st;
 }
 const bmKey=()=>{const T=bmTarget();return T.kind+':'+keyAt(T.pos)+':'+viewIdx};
-const whoTxt=c=>c===HC?'dich':'Lumi';
+const whoTxt=c=>c===HC?'dich':(BOT&&BOT.name||'den Gegner');
 function coachDecor(){
   let el=boardEl.querySelector('#coachArr');
   if(CO.bm&&CO.bm!==bmKey()){CO.bm=false;setTimeout(renderCoach,0)}   // Knopf gilt nur für die Stellung, in der er gedrückt wurde
-  const on=coachOn()&&curView==='game'&&CO.bm;
+  if(CO.tip&&CO.tip!==bmKey()){CO.tip=false;setTimeout(renderCoach,0)}
+  const on=helpOn()&&curView==='game'&&(CO.bm||CO.tip);
   if(!on){if(el)el.remove();CO.svgH='';CO.bmInfo=null;return}
   const T=bmTarget(),key=keyAt(T.pos),st=stateAt(T.pos),res=CO.res&&CO.res[key];
   let arrows=[],html='';
@@ -7423,28 +7469,33 @@ function coachDecor(){
   else if(!res.move){html=T.kind==='live'&&S.over?'Die Partie ist vorbei.':'In dieser Stellung gibt es keinen Zug mehr.'}
   else{
     let bs='';try{const fm=legal(st).find(x=>x.from===res.move.from&&x.to===res.move.to&&(!x.promo||!res.move.promo||x.promo===res.move.promo));bs=fm?sanDe(st,fm):''}catch(e){}
-    if(T.kind==='live'){arrows=[[res.move.from,res.move.to,'w']];html=(S.over?'':'Bester Zug für <b>'+whoTxt(st.turn)+'</b> jetzt: ')+'<b class="cbe">'+esc(bs)+'</b>'}
+    if(CO.tip&&!CO.bm){const pc=st.b[res.move.from];arrows=[[res.move.from,res.move.from,'tip']];html='Tipp: Schau dir '+(pc?({p:'deinen Bauern',n:'deinen Springer',b:'deinen Läufer',r:'deinen Turm',q:'deine Dame',k:'deinen König'}[pc.toLowerCase()]||'die Figur'):'die Figur')+' auf <b>'+sqN(res.move.from)+'</b> genau an.'}
+    else if(T.kind==='live'){arrows=[[res.move.from,res.move.to,'w']];html=(S.over?'':'Bester Zug für <b>'+whoTxt(st.turn)+'</b> jetzt: ')+'<b class="cbe">'+esc(bs)+'</b>'}
     else{const m=T.mv,same=m.from===res.move.from&&m.to===res.move.to;
       let ms='';try{const fm=legal(st).find(x=>x.from===m.from&&x.to===m.to);ms=fm?sanDe(st,fm):sanTxt(m.s)}catch(e){ms=sanTxt(m.s)}
-      const who=st.turn===HC?'Du hast':'Lumi hat';
+      const who=st.turn===HC?'Du hast':(BOT&&BOT.name||'Der Gegner')+' hat';
       if(same){arrows=[[m.from,m.to,'w']];html=who+' <b class="cbe">'+esc(ms)+'</b> gespielt – das war der beste Zug ✓'}
       else{arrows=[[m.from,m.to,'p'],[res.move.from,res.move.to,'w']];html=who+' <b class="cpl">'+esc(ms)+'</b> gespielt. Der beste Zug wäre <b class="cbe">'+esc(bs)+'</b> gewesen.'}}
   }
   CO.bmInfo={html,key:bmKey()};
   const P=i=>{const r=i>>3,c=i&7;return[(flip?7-c:c)+.5,(flip?7-r:r)+.5]},f=v=>v.toFixed(3);
   let h='';
-  for(const [a,b,k] of arrows){const[x1,y1]=P(a),[x2,y2]=P(b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,tx=x2-ux*.15,ty=y2-uy*.15,bx=tx-ux*.42,by=ty-uy*.42,sx=x1+ux*.3,sy=y1+uy*.3;
+  for(const [a,b,k] of arrows){if(k==='tip'){const[x,y]=P(a);h+='<g class="ca tip"><circle cx="'+f(x)+'" cy="'+f(y)+'" r=".46" fill="none" stroke-width=".09"/></g>';continue}const[x1,y1]=P(a),[x2,y2]=P(b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,tx=x2-ux*.15,ty=y2-uy*.15,bx=tx-ux*.42,by=ty-uy*.42,sx=x1+ux*.3,sy=y1+uy*.3;
     h+='<g class="ca '+k+'"><path d="M'+f(sx)+' '+f(sy)+' L'+f(bx)+' '+f(by)+'" stroke-width=".16"/><polygon points="'+f(tx)+','+f(ty)+' '+f(bx-uy*.32)+','+f(by+ux*.32)+' '+f(bx+uy*.32)+','+f(by-ux*.32)+'"/></g>'}
   if(!h){if(el)el.remove();CO.svgH='';return}
   if(!el){el=CO.svg||(CO.svg=document.createElementNS('http://www.w3.org/2000/svg','svg'));el.id='coachArr';el.setAttribute('viewBox','0 0 8 8');el.setAttribute('aria-hidden','true')}
   if(CO.svgH!==h){el.innerHTML=h;CO.svgH=h;el.classList.remove('still')}else el.classList.add('still');   // nur bei neuem Inhalt animieren
   if(el.parentNode!==boardEl||boardEl.lastChild!==el)boardEl.appendChild(el);
 }
-new MutationObserver(()=>{if(coachOn()&&CO.bm&&CO.bm!==bmKey()){coachDecor();return}if(coachOn()&&CO.bm){const k=bmKey();if(!boardEl.querySelector('#coachArr')||!CO.bmInfo||CO.bmInfo.key!==k){coachDecor();if(CO.bmInfo&&CO.bmInfo.key!==CO.bmShown){CO.bmShown=CO.bmInfo.key;renderCoach()}}}}).observe(boardEl,{childList:true});
+new MutationObserver(()=>{const any=CO.bm||CO.tip;if(helpOn()&&any&&any!==bmKey()){coachDecor();return}if(helpOn()&&any){const k=bmKey();if(!boardEl.querySelector('#coachArr')||!CO.bmInfo||CO.bmInfo.key!==k){coachDecor();if(CO.bmInfo&&CO.bmInfo.key!==CO.bmShown){CO.bmShown=CO.bmInfo.key;renderCoach()}}}}).observe(boardEl,{childList:true});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-co]');if(!b)return;const a=b.dataset.co;
   if(a==='undo'){CO.fb=null;CO.lastKey=null;viewIdx=null;hideBubble();const u=document.querySelector('#ctl [data-act="undo"]');if(u)u.click();setTimeout(()=>{renderCoach();coachTick()},50)}
-  else if(a==='bm'){CO.bm=CO.bm?false:bmKey();coachDecor();renderCoach()}
+  else if(a==='bm'||a==='tip'){
+    const on=a==='bm'?CO.bm:CO.tip;
+    if(a==='bm'){CO.bm=CO.bm?false:bmKey();if(CO.bm)CO.tip=false}
+    else{CO.tip=CO.tip?false:bmKey();if(CO.tip)CO.bm=false}
+    coachDecor();renderCoach()}
 });
 setInterval(()=>{if(coachOn()&&curView==='game'&&CO.lastKey!==keyAt(S.moves.length))coachTick()},400);
 
@@ -7470,10 +7521,10 @@ renderBots=function(){
   let h='<div class="bhero"><div class="bhl">'+AV.lumi(LUMI_COL)+'<span class="bhglow"></span></div><div class="bht"><span class="bhk">Neu · Trainer</span><h3>Coach Lumi</h3><p>Spiel gegen Lumi in der Stärke, die du willst. Nach jedem Zug sagt Lumi dir, wie gut er war – und auf Knopfdruck, was der beste Zug gewesen wäre.</p>'+
     '<div class="bhchips"><span>'+I.check+'Bewertet jeden Zug</span><span>'+I.target+'Bester Zug auf Knopfdruck</span><span>'+I.undo+'Nochmal versuchen</span></div><button class="btn pri" data-bot="lumi">'+I.play+'<span>Mit Lumi spielen</span></button></div></div>';
   h+='<div class="ladder"><div class="ldh"><div><h3>Die Gegner-Leiter</h3><span>'+(next?'Nächster Gegner: <b>'+esc(next.name)+'</b>':'Alle besiegt – du bist eine Legende! 👑')+'</span></div><em class="ldp"><i style="width:'+won/BOTS.length*100+'%"></i></em><b class="ldn">'+won+'/'+BOTS.length+'</b></div><div class="ldrow">'+
-    BOTS.map((b,k)=>'<button class="ldb'+(PROG.wins[b.id]?' won':'')+(next===b?' next':'')+'" data-bot="'+b.id+'" style="--bc:'+b.col+';--d:'+k*40+'ms" title="'+esc(b.name)+' · '+b.elo+' Elo">'+AV[b.id](b.col)+(PROG.wins[b.id]?'<i class="ldc">'+I.check+'</i>':'')+'<span>'+b.elo+'</span></button>').join('')+'</div></div>';
+    BOTS.map((b,k)=>'<button class="ldb'+(PROG.wins[b.id]?' won':'')+(next===b?' next':'')+'" data-bot="'+b.id+'" style="--bc:'+b.col+';--d:'+k*40+'ms" title="'+esc(b.name)+' · '+b.elo+' Elo">'+AV[b.id](b.col)+(PROG.wins[b.id]?'<i class="ldc">'+I.check+'</i>':'')+'<span>'+b.elo+'</span>'+(PROG.wins[b.id]?starRow(botStars(b.id),'stars3 sm'):'')+'</button>').join('')+'</div></div>';
   for(const [n,d,ids] of TIERS){const bs=ids.map(id=>BOTS.find(b=>b.id===id));const w=bs.filter(b=>PROG.wins[b.id]).length;
     h+='<div class="tier2"><div class="t2h"><h3>'+n+'</h3><span>'+d+'</span><em class="t2p"><i style="width:'+w/bs.length*100+'%"></i></em><small>'+w+'/'+bs.length+'</small></div><div class="bgrid2">'+bs.map((b,k)=>
-      '<button class="bc2'+(PROG.wins[b.id]?' won':'')+'" data-bot="'+b.id+'" style="--bc:'+b.col+';--d:'+k*50+'ms"><span class="bcav">'+AV[b.id](b.col)+'</span><span class="bct"><b>'+b.name+'</b><span class="bcm"><em>'+b.elo+'</em>'+esc(b.tag)+' · '+STYLE_N[b.style]+'</span><span class="bcd">'+esc(b.desc)+'</span></span>'+(PROG.wins[b.id]?'<span class="bcw" title="Besiegt">'+I.medal+'</span>':'<span class="bcgo">'+I.play+'</span>')+'</button>').join('')+'</div></div>'}
+      '<button class="bc2'+(PROG.wins[b.id]?' won':'')+'" data-bot="'+b.id+'" style="--bc:'+b.col+';--d:'+k*50+'ms"><span class="bcav">'+AV[b.id](b.col)+'</span><span class="bct"><b>'+b.name+'</b><span class="bcm"><em>'+b.elo+'</em>'+esc(b.tag)+' · '+STYLE_N[b.style]+'</span><span class="bcd">'+esc(b.desc)+'</span></span>'+(PROG.wins[b.id]?'<span class="bcw" title="'+botStars(b.id)+' von 3 Sternen">'+starRow(botStars(b.id))+'</span>':'<span class="bcgo">'+I.play+'</span>')+'</button>').join('')+'</div></div>'}
   h+='<div class="tier2"><div class="t2h"><h3>Freies Training</h3><span>Stärke und Stil selbst wählen</span></div><div class="bgrid2"><button class="bc2" data-bot="custom" style="--bc:#9aa4b1"><span class="bcav">'+AV.custom('#9aa4b1')+'</span><span class="bct"><b>Eigener Gegner</b><span class="bcm"><em>'+custom.elo+'</em>'+STYLE_N[custom.style]+'</span><span class="bcd">Stell Spielstärke von 200 bis 3000 Elo und den Spielstil selbst ein.</span></span><span class="bcgo">'+I.play+'</span></button></div></div>';
   $('#botList').innerHTML=h;
 };
