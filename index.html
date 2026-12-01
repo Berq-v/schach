@@ -432,7 +432,9 @@ details.sumt[open] .sh{margin-top:8px}
 .cico{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
 .cico svg{width:80%;height:80%}
 .cbadge{position:absolute;top:-6%;right:-6%;width:44%;height:44%;z-index:6;border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.4);animation:pop .22s cubic-bezier(.3,1.6,.5,1)}
-.cbadge svg{width:82%;height:82%}
+.cbadge svg{position:absolute;left:9%;top:9%;width:82%;height:82%}
+.cico{position:relative}.cico svg{position:absolute;left:10%;top:10%}
+@media(max-width:600px){.cbadge{width:52%;height:52%;top:1%;right:1%;border-width:2px}}
 @media(min-width:901px){body.reviewing .game{width:min(860px,calc(100vh - 340px),calc(min(100vw,1480px) - 2*max(3vw,12px) - 392px))}}
 @media(max-width:600px){.coachbar .cb{font-size:13.5px;min-height:76px}.bar.evbarrow{padding:8px 10px}}
 
@@ -4410,6 +4412,8 @@ const PACC={p:'einen Bauern',n:'einen Springer',b:'einen Läufer',r:'einen Turm'
 const PDE={p:'',n:'S',b:'L',r:'T',q:'D',k:'K'};
 const sqN=i=>FILES[i&7]+(8-(i>>3));
 const wpOf=cp=>Math.abs(cp)>20000?(cp>0?100:0):50+50*(2/(1+Math.exp(-0.00368208*cp))-1);
+// Patzer nur, wenn man mind. eine Leichtfigur (3 Punkte) hergibt oder ein Matt zulässt
+const blunderOk=(sb,sp)=>sb>20000?sp<-20000:sb<-20000?false:sp<-20000||sb-sp>=250;
 const accOf=loss=>Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*loss)-3.1669));
 function sanDe(st,m){
   if(m.castle)return m.castle==='K'?'O-O':'O-O-O';
@@ -4518,7 +4522,7 @@ function classify(i){
   else if(loss<5)c='good';
   else if(loss<10)c='inaccuracy';
   else if(loss<20)c='mistake';
-  else c='blunder';
+  else c=blunderOk(sb,sp)?'blunder':'mistake';
   if((c==='inaccuracy'||c==='mistake')&&i>0&&(R.cls[i-1]==='mistake'||R.cls[i-1]==='blunder')&&wb>=60)c='miss';
   if(!book&&(isBest||loss<2)&&wa>=45&&wb<97&&sacrifice(st,m))c='brilliant';
   else if(c==='best'&&!mate&&typeof A.second==='number'){
@@ -6877,7 +6881,7 @@ function coachJudge(i,A,B){
   const isBest=A.move&&A.move.from===m.from&&A.move.to===m.to;
   const mate=S.over&&S.over.t==='Schachmatt'&&S.over.w===HC;
   let book=false;try{book=i<16&&bookSet().has(S.moves.slice(0,i+1).map(uciOf).join(' '))}catch(e){}
-  let c=book?'book':isBest||mate?'best':loss<2?'excellent':loss<5?'good':loss<10?'inaccuracy':loss<20?'mistake':'blunder';
+  let c=book?'book':isBest||mate?'best':loss<2?'excellent':loss<5?'good':loss<10?'inaccuracy':loss<20?'mistake':blunderOk(sb,sp)?'blunder':'mistake';
   try{if(!book&&(isBest||loss<2)&&wa>=45&&wb<97&&stA&&sacrifice(stA,m))c='brilliant'}catch(e){}
   let bestSan='';try{if(A.move&&!isBest&&stA)bestSan=sanDe(stA,A.move)}catch(e){}
   const mv=stA&&legal(stA).find(x=>x.from===m.from&&x.to===m.to&&(!x.promo||!m.promo||x.promo.toLowerCase()===String(m.promo).toLowerCase()));
