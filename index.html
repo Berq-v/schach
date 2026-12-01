@@ -3709,11 +3709,13 @@ function recordGame(){
   PROG.games=(PROG.games||0)+1;
   if((MODE==='bot'||MODE==='online')&&S.over.w&&S.over.w===HC&&S.over.t==='Schachmatt'){const lm_=S.moves[S.moves.length-1];if(lm_&&/^[a-h]/.test(lm_.s.replace(/<[^>]*>/g,'')))PROG.pawnMate=1;if(S.moves.length<=40)PROG.quickWin=1}
   const oid=MODE==='online'?(fernG?ONL.fern.peer:ONL.peerId||(ONL.peer&&ONL.peer.fid)||null):null;
+  // Elo beider Seiten zum Zeitpunkt der Partie (für das Game Rating in der Analyse)
+  const rel={me:(()=>{try{return felo()}catch(e){return null}})(),opp:(()=>{try{const f=oid&&friendOf(oid);return f&&f.elo||null}catch(e){return null}})()};S.ratings=rel;
   if(MODE==='online'&&oid&&S.over.t!=='Abgebrochen'){PROG.fernSeen=PROG.fernSeen||{};if(!fernG||!PROG.fernSeen[ONL.fern.gid]){if(fernG)PROG.fernSeen[ONL.fern.gid]=1;statsRecord(oid,peerName(),!S.over.w?'d':S.over.w===HC?'w':'l',!!fernG)}}
   saveProg();setTimeout(achCheck,1200);
   if(HIST.some(x=>x.id===id))return;
   const bot=MODE==='bot'&&BOT?{id:BOT.id,name:BOT.name,elo:BOT.elo,col:BOT.col,style:BOT.style,tag:BOT.tag}:null;
-  HIST.unshift({id,t:Date.now(),mode:MODE,bot,hc:HC,opp:MODE==='online'?peerName():null,oid,fern:fernG?1:0,tc:S.tc||'0',over:S.over,moves:S.moves.map(m=>({s:m.s,from:m.from,to:m.to,cap:m.cap,c:m.c,b:m.b})),acc:null});
+  HIST.unshift({id,t:Date.now(),mode:MODE,bot,hc:HC,opp:MODE==='online'?peerName():null,oid,fern:fernG?1:0,tc:S.tc||'0',over:S.over,moves:S.moves.map(m=>({s:m.s,from:m.from,to:m.to,cap:m.cap,c:m.c,b:m.b})),acc:null,re:rel});
   HIST=HIST.slice(0,20);store.set('schach-history',HIST);
 }
 function setHistAcc(id,acc){const g=HIST.find(x=>x.id===id);if(g){g.acc=acc;store.set('schach-history',HIST)}}
@@ -3725,6 +3727,7 @@ function openHistory(id,analyse){
   const last=g.moves[g.moves.length-1];
   Object.assign(S,{moves:g.moves,b:parseB(last.b),turn:last.c==='w'?'b':'w',over:g.over,clock:null,hist:[],recorded:g.id,histId:g.id,fromHist:true});
   if(g.mode==='online'){S.meSide=g.hc;S.oppName=g.opp||'Freund'}
+  if(g.re)S.ratings=g.re;
   flip=MODE==='bot'||g.mode==='online'?HC==='b':false;showOver=false;REV=null;
   go('game');
   if(analyse)openRevIntro();else startReview();
@@ -4733,6 +4736,17 @@ function sacrifice(st,m){
   const minAtt=Math.min(...caps.map(x=>VAL[x.piece.toLowerCase()]||0));
   return !attacked(s2.b,m.to,w)||minAtt<VAL[t];
 }
+// Brillant: Man opfert eine Figur und gewinnt dadurch mehr Material zurück (z. B. eine
+// wertvollere Figur) oder setzt matt. Die Engine-Bewertung nach dem Zug muss also klar über
+// dem aktuellen Materialstand liegen – oder ein Matt anzeigen.
+function brilliantOk(st,m,prev,isBest,sb,sp,wb,wa){
+  if(!sacrifice(st,m))return false;
+  if(sp>20000)return true;                                  // Opfer führt zum Matt
+  if(!(isBest||(sb<20000&&sb-sp<=80)))return false;          // darf kein schlechter Zug sein
+  const w=isW(m.piece);let mat=0;
+  for(const p of after(st,m).b)if(p&&p.toLowerCase()!=='k')mat+=(isW(p)===w?1:-1)*VAL[p.toLowerCase()]*100;
+  return sp-mat>=250;                                        // holt mind. ~2,5 Bauern mehr zurück, als gerade weg ist
+}
 let REV=null;
 function buildRev(){
   let st=S.start?{b:parseB(S.start),turn:S.startTurn||'w',cr:{K:0,Q:0,k:0,q:0},ep:-1,half:0}:newState();
@@ -4818,7 +4832,7 @@ function classify(i){
   else if(loss<20)c='mistake';
   else c=blunderOk(sb,sp)?'blunder':'mistake';
   if((c==='inaccuracy'||c==='mistake')&&i>0&&(R.cls[i-1]==='mistake'||R.cls[i-1]==='blunder')&&wb>=60)c='miss';
-  if(!book&&(isBest||loss<2)&&wa>=45&&wb<97&&sacrifice(st,m))c='brilliant';
+  if(!book&&brilliantOk(st,m,i>0?R.moves[i-1]:null,isBest,sb,sp,wb,wa))c='brilliant';
   else if(c==='best'&&!mate&&typeof A.second==='number'){
     const w2=wpOf(A.second),gap=wb-w2,prev=i>0?R.moves[i-1]:null;
     const recapture=prev&&prev.cap&&m.cap&&prev.to===m.to;
@@ -4826,27 +4840,135 @@ function classify(i){
   }
   R.cls[i]=c;R.info[i]={loss,wb,wa,isBest,book,mate};
 }
-// Punkte pro Zug: 100 = bester Zug. Ein Brillant gleicht 3 Patzer aus (610 + 3·(−70) = 4·100).
-const ACC_PTS={brilliant:610,great:115,best:100,book:100,excellent:90,good:85,inaccuracy:30,mistake:-10,miss:-10,blunder:-70};
+/* =====================================================================
+   Genauigkeit & Game Rating (Leistungs-Elo einer einzelnen Partie)
+   ---------------------------------------------------------------------
+   Angelehnt an Chess.com Game Review. Die echte Chess.com-Formel ist
+   nicht öffentlich – das hier ist eine eigene, nachvollziehbare
+   Annäherung. Alle Stellschrauben stehen zentral in GR_CFG.
+   ===================================================================== */
+const GR_CFG={
+  // Expected Points (Gewinn + ½·Remis) aus Engine-Bewertung und Spielstärke:
+  //   EP(cp,R) = 1 / (1 + e^(−k(R)·cp)),  k(R) = k0 · 2^((R−1500)/kDouble)
+  // Stärkere Spieler verwerten Vorteile sicherer → steilere Kurve.
+  k0:0.00368208, kDouble:1000, kMin:0.0015, kMax:0.009, mateCp:3000,
+  // Erwarteter mittlerer EP-Verlust pro aussagekräftigem Zug für Spielstärke R:
+  //   μ(R) = mu1500 · e^(−(R−1500)/muScale)
+  mu1500:0.008, muScale:800,
+  // Erwarteter durchschnittlicher Centipawn-Verlust (ACPL):
+  //   ACPL(R) = acpl1500 · e^(−(R−1500)/acplScale)
+  acpl1500:27, acplScale:730, cpCap:600, acplFloor:3, epFloor:0.0015,
+  mixEP:0.75,                 // Anteil Expected-Points-Schätzung (Rest: ACPL-Schätzung)
+  // Gewicht pro Zug
+  bookW:0.15,                 // Theoriezüge zählen kaum
+  decidedEP:0.93, decidedW:0.3, // Züge in klar entschiedenen Stellungen (die es auch bleiben)
+  critMin:0.55,               // Gewicht in entschiedenen (0) bis ausgeglichenen (1) Stellungen: critMin…1
+  diffBase:0.75, diffSpan:0.5, diffLegal:35, // Schwierigkeit über Anzahl der Möglichkeiten
+  onlyMoveGap:0.12, onlyMoveW:1.35,          // einziger guter Zug gefunden → zählt stärker
+  // Zusammenführung der Schätzungen (Gewichte in „Zug-Äquivalenten“)
+  priorW:6,                   // Vorwissen: tatsächliche Elo des Spielers
+  priorWUnknown:2.5,          // …wenn keine echte Elo bekannt ist (z. B. Zwei Spieler am Gerät)
+  oppPull:0.15,               // Vorwissen rückt etwas Richtung Gegner-Elo
+  resultW:1.5, resultSpread:400, // Ergebnis gegen einen Gegner bekannter Stärke (klein, Niederlage bleibt möglich)
+  shortN:12,                  // unter so vielen aussagekräftigen Zügen wird vorsichtiger geschätzt
+  rMin:100, rMax:3000, round:10, defaultElo:1200
+};
+const grK=R=>Math.max(GR_CFG.kMin,Math.min(GR_CFG.kMax,GR_CFG.k0*Math.pow(2,(R-1500)/GR_CFG.kDouble)));
+const grCp=cp=>Math.abs(cp)>20000?Math.sign(cp)*GR_CFG.mateCp:Math.max(-GR_CFG.mateCp,Math.min(GR_CFG.mateCp,cp));
+const grEP=(cp,R)=>1/(1+Math.exp(-grK(R)*grCp(cp)));
+const grMu=R=>GR_CFG.mu1500*Math.exp(-(R-1500)/GR_CFG.muScale);
+const grClamp=r=>Math.max(GR_CFG.rMin,Math.min(GR_CFG.rMax,r));
+
+// Genauigkeit (öffentlich dokumentierte Lichess-Methode, da CAPS2 nicht öffentlich ist):
+// Zug-Genauigkeit aus dem Verlust an Gewinn-% (accOf), Partie-Genauigkeit =
+// Mittel aus volatilitätsgewichtetem und harmonischem Mittel. Erzwungene Züge zählen nicht.
 function accuracy(side){
-  const R=REV;let s=0,n=0;
-  let bl=0;
-  for(let i=0;i<R.moves.length;i++){if(R.states[i].turn!==side||!R.cls[i])continue;s+=ACC_PTS[R.cls[i]];n++;if(R.cls[i]==='blunder')bl++}
-  // Mit mindestens einem Patzer gibt es höchstens 96 %, auch wenn ein Brillant ihn ausgleicht
-  return n?Math.round(Math.max(0,Math.min(bl?96:100,s/n))*10)/10:null;
+  const R=REV;if(!R)return null;
+  const ck='acc:'+side+':'+R.an.length;R.grc=R.grc||{};if(R.grc[ck]!==undefined)return R.grc[ck];
+  return R.grc[ck]=accuracy0(side);
+}
+function accuracy0(side){
+  const R=REV,n=R.moves.length,wpW=[];
+  for(let k=0;k<=n;k++){const a=R.an[k];if(!a)break;wpW.push(wpOf(R.states[k].turn==='w'?a.score:-a.score))}
+  if(wpW.length<2)return null;
+  const win=Math.max(2,Math.min(8,Math.floor(n/10)));
+  const sd=xs=>{const m=xs.reduce((p,q)=>p+q,0)/xs.length;return Math.sqrt(xs.reduce((p,q)=>p+(q-m)*(q-m),0)/xs.length)};
+  let sw=0,swa=0,sh=0,nh=0;
+  for(let i=0;i<wpW.length-1;i++){
+    if(R.states[i].turn!==side)continue;
+    if(legal(R.states[i]).length<2)continue;                        // erzwungener Zug
+    const b=side==='w'?wpW[i]:100-wpW[i],a=side==='w'?wpW[i+1]:100-wpW[i+1];
+    const acc=accOf(Math.max(0,b-a));
+    const lo=Math.max(0,Math.min(i,wpW.length-win)),w=Math.max(.5,Math.min(12,sd(wpW.slice(lo,lo+win))));
+    sw+=w;swa+=w*acc;sh+=1/Math.max(acc,1);nh++;
+  }
+  if(!nh)return null;
+  return Math.round(Math.max(0,Math.min(100,(swa/sw+nh/sh)/2))*10)/10;
 }
 
-// Strenge Elo-Schätzung für eine einzelne Partie
-const ELO_PTS=[[0,100],[30,300],[45,500],[55,650],[65,850],[72,1000],[80,1250],[86,1500],[90,1700],[94,1950],[97,2250],[99,2550],[100,2700]];
-function estElo(side){
-  const R=REV,acc=accuracy(side);if(acc===null)return null;
-  let e=ELO_PTS[0][1];
-  for(let i=1;i<ELO_PTS.length;i++){const[a0,e0]=ELO_PTS[i-1],[a1,e1]=ELO_PTS[i];if(acc<=a1){e=e0+(e1-e0)*(acc-a0)/(a1-a0);break}}
-  let bl=0,mi=0,n=0;R.cls.forEach((c,j)=>{if(R.states[j].turn!==side)return;n++;if(c==='blunder')bl++;else if(c==='mistake'||c==='miss')mi++});
-  e-=bl*60+mi*25;
-  if(n<12)e=Math.min(e,1400);else if(n<20)e=Math.min(e,2000);
-  return Math.max(100,Math.min(2700,Math.round(e/50)*50));
+// Elo-Angaben zur Partie: tatsächliche Stärke beider Seiten, soweit bekannt
+function grRatings(side){
+  const R=REV,pm=R?R.prevMode:MODE,me=revMe(),src=S&&S.ratings||null,D=GR_CFG.defaultElo;
+  let my=null,op=null,myK=false;
+  try{myK=PROG.felo!=null;my=src&&src.me||(myK?felo():null)}catch(e){my=null}
+  if(pm==='bot'&&BOT){const bot=+BOT.elo||D;return side===me?{self:my||D,opp:bot,known:!!my}:{self:bot,opp:my||D,known:true}}
+  if(me){if(!op){op=src&&src.opp;if(!op)try{const id=ONL&&(ONL.fern?ONL.fern.peer:ONL.peerId||(ONL.peer&&ONL.peer.fid));const f=id&&friendOf(id);op=f&&f.elo}catch(e){}}
+    return side===me?{self:my||D,opp:op||D,known:!!my}:{self:op||D,opp:my||D,known:!!op}}
+  return{self:D,opp:D,known:false};
 }
+
+// Zugdaten für eine Seite einsammeln (nutzt nur die vorhandene Analyse – keine neue Engine-Rechnung)
+function grMoves(side,R0){
+  const R=REV,out=[];
+  for(let i=0;i<R.moves.length;i++){
+    if(R.states[i].turn!==side)continue;
+    const A=R.an[i],B=R.an[i+1];if(!A||!B)continue;
+    const nl=legal(R.states[i]).length;if(nl<2)continue;          // erzwungen: sagt nichts über die Stärke
+    const cb=A.score,ca=-B.score,eb=grEP(cb,R0),ea=grEP(ca,R0);
+    let w=R.cls[i]==='book'?GR_CFG.bookW:1;
+    const d=GR_CFG.decidedEP;
+    if((eb>=d&&ea>=d)||(eb<=1-d&&ea<=1-d))w*=GR_CFG.decidedW;      // war und blieb entschieden
+    const crit=Math.min(1,4*eb*(1-eb));
+    w*=GR_CFG.critMin+(1-GR_CFG.critMin)*crit;                     // kritische Stellungen zählen mehr
+    w*=GR_CFG.diffBase+GR_CFG.diffSpan*Math.min(1,(nl-1)/GR_CFG.diffLegal);
+    const isBest=A.move&&A.move.from===R.moves[i].from&&A.move.to===R.moves[i].to;
+    if(isBest&&typeof A.second==='number'&&grEP(cb,R0)-grEP(A.second,R0)>=GR_CFG.onlyMoveGap)w*=GR_CFG.onlyMoveW;
+    const cpl=Math.min(GR_CFG.cpCap,Math.max(0,grCp(cb)-grCp(ca)));
+    out.push({cb,ca,w,cpl});
+  }
+  return out;
+}
+
+// Game Rating einer Seite
+function gameRating(side){
+  const R=REV;if(!R)return null;
+  const ck=side+':'+R.an.length+':'+R.cls.join(',')+':'+(R.prevMode||'');
+  R.grc=R.grc||{};if(R.grc[ck]!==undefined)return R.grc[ck];
+  const C=GR_CFG,rt=grRatings(side);
+  const prior=rt.self+C.oppPull*(rt.opp-rt.self);
+  const mv=grMoves(side,rt.self);
+  const W=mv.reduce((p,m)=>p+m.w,0);
+  if(W<=0.01){return R.grc[ck]=null}
+  // 1) Expected-Points-Schätzung: Stärke r, bei der der beobachtete Verlust dem erwarteten entspricht
+  const lossAt=r=>Math.max(C.epFloor,mv.reduce((p,m)=>p+m.w*Math.max(0,grEP(m.cb,r)-grEP(m.ca,r)),0)/W);
+  let lo=C.rMin,hi=C.rMax;
+  if(lossAt(hi)<=grMu(hi))lo=hi;else if(lossAt(lo)>=grMu(lo))hi=lo;
+  else for(let it=0;it<40;it++){const mid=(lo+hi)/2;if(lossAt(mid)>grMu(mid))hi=mid;else lo=mid}
+  const rEP=(lo+hi)/2;
+  // 2) ACPL-Schätzung
+  const acpl=Math.max(C.acplFloor,mv.reduce((p,m)=>p+m.w*m.cpl,0)/W);
+  const rCPL=grClamp(1500-C.acplScale*Math.log(acpl/C.acpl1500));
+  const rObs=C.mixEP*rEP+(1-C.mixEP)*rCPL;
+  // 3) Ergebnis gegen bekannte Gegnerstärke (nur schwach gewichtet)
+  let rRes=null;const o=S&&S.over;
+  if(rt.known&&o&&o.t!=='Abgebrochen'){const sc=!o.w?.5:o.w===side?1:0;rRes=rt.opp+C.resultSpread*(2*sc-1)}
+  // 4) Bayes-artige Zusammenführung: wenige aussagekräftige Züge → näher an der echten Elo
+  const nEff=W*Math.min(1,W/C.shortN);                         // kurze Partien zählen überproportional weniger
+  const wp=rt.known?C.priorW:C.priorWUnknown,wr=rRes===null?0:C.resultW;
+  const g=(wp*prior+nEff*rObs+wr*(rRes||0))/(wp+nEff+wr);
+  return R.grc[ck]=Math.round(grClamp(g)/C.round)*C.round;
+}
+function estElo(side){const g=gameRating(side);return g===null?'–':g}
 function evalWhite(k){const a=REV.an[k];if(!a)return null;return REV.states[k].turn==='w'?a.score:-a.score}
 function fmtEval(cp){if(cp===null)return'…';if(Math.abs(cp)>20000){const n=Math.ceil((30000-Math.abs(cp))/2);return(cp>0?'M':'-M')+Math.max(1,n)}const v=cp/100;return(v>0?'+':'')+v.toFixed(1)}
 // Welche Seite hat „ich“ gespielt? (Computer- und Online-Partien, auch aus dem Verlauf)
@@ -7176,7 +7298,7 @@ function coachJudge(i,A,B){
   const mate=S.over&&S.over.t==='Schachmatt'&&S.over.w===HC;
   let book=false;try{book=i<16&&bookSet().has(S.moves.slice(0,i+1).map(uciOf).join(' '))}catch(e){}
   let c=book?'book':isBest||mate?'best':loss<2?'excellent':loss<5?'good':loss<10?'inaccuracy':loss<20?'mistake':blunderOk(sb,sp)?'blunder':'mistake';
-  try{if(!book&&(isBest||loss<2)&&wa>=45&&wb<97&&stA&&sacrifice(stA,m))c='brilliant'}catch(e){}
+  try{if(!book&&stA&&brilliantOk(stA,m,prev,isBest,sb,sp,wb,wa))c='brilliant'}catch(e){}
   let bestSan='';try{if(A.move&&!isBest&&stA)bestSan=sanDe(stA,A.move)}catch(e){}
   const mv=stA&&legal(stA).find(x=>x.from===m.from&&x.to===m.to&&(!x.promo||!m.promo||x.promo.toLowerCase()===String(m.promo).toLowerCase()));
   let idea={txt:[],hang:null};try{if(mv)idea=moveIdea(stA,mv,i)}catch(e){}
