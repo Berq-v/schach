@@ -1649,7 +1649,8 @@ body.chatting .chattoast{display:none}
 .qhead{display:flex;align-items:center;gap:16px}
 .qhead .ring2{width:104px;height:104px;margin:0;flex:none}
 .qhead .ring2 .rg{animation:rgIn 1s cubic-bezier(.2,.9,.25,1) both}@keyframes rgIn{from{stroke-dasharray:0 400}}
-.qhead .ring2 b{font-size:26px}.qhead .ring2 b small{font-size:14px;color:var(--mute)}
+.qhead .ring2>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
+.qhead .ring2 b{font-size:26px;line-height:1;display:flex;align-items:baseline;justify-content:center}.qhead .ring2 span{line-height:1}.qhead .ring2 b small{font-size:14px;color:var(--mute)}
 .qhtx{min-width:0}.qhtx em{font-style:normal;font-size:12.5px;font-weight:900}.qhtx h3{font-size:22px;font-weight:900;line-height:1.1;margin:2px 0 4px}
 .qhtx p{margin:0;color:var(--mute);font-size:13.5px;line-height:1.35}
 .qsum .qstats{margin:16px 0 14px}
