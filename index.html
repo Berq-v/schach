@@ -1583,6 +1583,124 @@ body.chatting .chattoast{display:none}
 }
 @media(max-width:600px){#homeFern{padding:6px 0 0}#homeFern .gstrip{grid-auto-columns:126px;gap:10px;padding-bottom:8px}#homeFern .gcard{padding:8px;border-radius:14px}#homeFern .gcard .gpill{font-size:10.5px;padding:3px 7px}#homeFern .gcard b{font-size:13px}#homeFern .gcard small,#homeFern .gcard .gmeta span{font-size:11px}}
 @media(max-width:370px){.homegrid .hero{grid-template-columns:minmax(0,1fr) 96px}.homegrid .heroart{width:96px;max-width:96px}#homeStats .stat span{font-size:9.5px}}
+
+/* ===================== Rätsel 2.0 ===================== */
+/* Leiste über dem Brett: Aufgabe */
+.bar.pzbar{gap:12px;padding:8px 12px}
+.pzic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--tc);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--tc) 60%,#000)}
+.pzic svg{width:23px;height:23px}
+.bar.pzbar .who b{display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:900}
+.bar.pzbar .who span{font-size:13px;font-weight:800;color:var(--mute)}
+.pzside{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--line)}.pzside.w{background:#f4f2ec}.pzside.b{background:#2b2926}
+.pzstep{display:flex;gap:4px;flex:none}.pzstep i{width:9px;height:9px;border-radius:50%;background:var(--ctl);transition:background .3s,transform .3s}
+.pzstep i.ok{background:#5fbf3a}.pzstep i.on{background:var(--ink);transform:scale(1.25)}
+.pznum{flex:none;padding:5px 10px;border-radius:20px;background:var(--ctl);font-size:12.5px;font-weight:900;color:var(--mute)}
+#barTop.pzbar{animation:pzIn .4s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pzIn{from{opacity:0;transform:translateY(-6px)}}
+/* Leiste unter dem Brett: Rückmeldung + Knöpfe */
+.bar.pzact{gap:10px;padding:7px 8px 7px 12px;transition:background .3s,border-color .3s}
+.pzfb{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+.pzfi{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--ctl);color:var(--ink)}
+.pzfi svg{width:17px;height:17px}
+.pzfb.good .pzfi{background:#5fbf3a;color:#fff}.pzfb.bad .pzfi{background:#e5484d;color:#fff}.pzfb.info .pzfi{background:#6c8cff;color:#fff}
+.pzdot{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 2px var(--line)}.pzdot.w{background:#f4f2ec}.pzdot.b{background:#2b2926}
+.pzft{font-size:14px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pzfb.good .pzft{color:#6fd04a}.pzfb.bad .pzft{color:#ff7a6e}
+:root.lightbg .pzfb.good .pzft{color:#2f8a14}:root.lightbg .pzfb.bad .pzft{color:#c0392b}
+.pzfb:not(.idle){animation:pzFb .35s cubic-bezier(.2,1.3,.4,1)}@keyframes pzFb{from{opacity:0;transform:translateX(-8px)}}
+.bar.pzact.bad{animation:pzShake .4s;border-color:color-mix(in srgb,#e5484d 60%,var(--line))}
+@keyframes pzShake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.bar.pzact.good{border-color:color-mix(in srgb,#5fbf3a 60%,var(--line));background:color-mix(in srgb,#5fbf3a 9%,var(--panel))}
+.pzbtns{display:flex;gap:6px;flex:none}
+.pzbtns .ibt{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.pzbtns .ibt svg{width:21px;height:21px}
+.pzbtns .pznext{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;font-size:16px;font-weight:900;animation:pzNext .5s cubic-bezier(.2,1.5,.4,1)}
+.pzbtns .pznext svg{width:20px;height:20px}
+.pzbtns .pznext.auto::after{content:"";position:absolute;left:0;bottom:0;height:4px;background:rgba(255,255,255,.75);animation:pzAuto 2.2s linear forwards}
+@keyframes pzAuto{from{width:0}to{width:100%}}
+@keyframes pzNext{from{transform:scale(.6);opacity:0}}
+/* Seitenkarte */
+.pzcard{border-radius:16px;padding:16px;background:var(--card);border:1px solid var(--line)}
+:root.lightbg .pzcard{background:var(--ctl)}
+.pzhead{display:flex;align-items:center;gap:12px}
+.pzic.big{width:48px;height:48px;border-radius:14px}.pzic.big svg{width:27px;height:27px}
+.pzhead em{display:block;font-style:normal;font-size:12.5px;font-weight:900;color:var(--tc)}
+.pzhead h3{font-size:21px;font-weight:900;line-height:1.1}
+.pzhead>div{flex:1;min-width:0}
+.pzlvl{flex:none;padding:5px 10px;border-radius:20px;background:color-mix(in srgb,var(--tc) 18%,transparent);color:var(--tc);font-size:12px;font-weight:900}
+.pztask{margin:12px 0 0;font-weight:800;font-size:15px;line-height:1.35}
+.pzmotif{display:flex;align-items:center;gap:8px;margin-top:12px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,#f5c542 16%,transparent);color:var(--ink);font-size:14px;font-weight:700;animation:pzIn .5s cubic-bezier(.2,1.3,.4,1)}
+.pzmotif svg{width:18px;height:18px;color:#f5c542;flex:none}
+.pzstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px;text-align:center}
+.pzstats div{padding:8px 4px;border-radius:11px;background:var(--panel)}
+.pzstats b{display:block;font-size:17px;font-weight:900}.pzstats span{font-size:11.5px;font-weight:800;color:var(--mute)}
+.pzauto{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13.5px;font-weight:800;color:var(--mute);cursor:pointer;user-select:none}
+.pzauto input{position:absolute;opacity:0;pointer-events:none}
+.pzauto i{position:relative;width:38px;height:22px;border-radius:12px;background:var(--ctl);flex:none;transition:background .2s}
+.pzauto i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.pzauto input:checked+i{background:var(--acc)}.pzauto input:checked+i::after{transform:translateX(16px)}
+#pzPanel .pzctl{margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#pzPanel .pzctl .btn{display:flex;flex-direction:column;align-items:center;gap:4px}
+#pzPanel .pzctl .btn svg{width:20px;height:20px}
+/* Übersichtsseite */
+.qtop{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.qside{display:flex;flex-direction:column;gap:14px;position:sticky;top:80px}
+.qgrid{grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+.qsum{position:static;padding:18px;background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--panel)}
+.qhead{display:flex;align-items:center;gap:16px}
+.qhead .ring2{width:104px;height:104px;margin:0;flex:none}
+.qhead .ring2 .rg{animation:rgIn 1s cubic-bezier(.2,.9,.25,1) both}@keyframes rgIn{from{stroke-dasharray:0 400}}
+.qhead .ring2 b{font-size:26px}.qhead .ring2 b small{font-size:14px;color:var(--mute)}
+.qhtx{min-width:0}.qhtx em{font-style:normal;font-size:12.5px;font-weight:900}.qhtx h3{font-size:22px;font-weight:900;line-height:1.1;margin:2px 0 4px}
+.qhtx p{margin:0;color:var(--mute);font-size:13.5px;line-height:1.35}
+.qsum .qstats{margin:16px 0 14px}
+.qgo{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px 12px 12px;border:0;border-radius:16px;background:var(--acc);color:#fff;cursor:pointer;box-shadow:0 5px 0 var(--accd);text-align:left;transition:transform .12s,box-shadow .12s}
+.qgo:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--accd)}.qgo:active{transform:translateY(3px);box-shadow:0 2px 0 var(--accd)}
+.qgi{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22);flex:none;animation:pulse 1.8s infinite}.qgi svg{width:22px;height:22px;margin-left:3px}
+.qgt{flex:1;min-width:0}.qgt b{display:block;font-size:17px;font-weight:900}.qgt span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;opacity:.92}.qgt span svg{width:15px;height:15px}
+.qgo>svg{width:22px;height:22px;flex:none}
+.qnext{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.qnext>span{font-size:12.5px;font-weight:900;color:var(--mute)}
+.qnext div{display:flex;gap:6px}
+.qnext i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--tc) 22%,var(--ctl));color:var(--tc);animation:pfPopIn .45s cubic-bezier(.2,1.5,.4,1) var(--d) both}
+.qnext i:first-child{background:var(--tc);color:#fff}
+.qnext i svg{width:17px;height:17px}
+.qtypes{background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh);border-radius:18px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qth{grid-column:1/-1;font-size:13px;font-weight:900;color:var(--mute);margin:0 0 2px 2px}
+.qtype{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--tc) 10%,var(--panel));min-width:0}
+.qtype .qti{color:#fff;display:grid}.qtype.lock .qti{color:var(--faint)}
+.qti{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--tc);color:#fff;flex:none}.qti svg{width:18px;height:18px}
+.qtype b{display:block;font-size:13.5px;font-weight:900;line-height:1.15}.qtype span{display:block;font-size:11.5px;font-weight:700;color:var(--mute);line-height:1.2}
+.qtype>div{min-width:0}
+.qtype.lock{background:var(--ctl);opacity:.6}.qtype.lock .qti{background:var(--line);color:var(--faint)}
+/* Pfad: Knoten in der Farbe der Rätsel-Art */
+.node{animation:vIn .5s cubic-bezier(.2,.9,.25,1) var(--d) both}
+.node .nd.done{background:var(--tc);box-shadow:0 5px 0 color-mix(in srgb,var(--tc) 60%,#000)}
+.node .nd.err{background:color-mix(in srgb,var(--tc) 45%,#e9a23b);box-shadow:0 5px 0 #b97a1f}
+.node .nd.lock{color:color-mix(in srgb,var(--tc) 55%,var(--faint))}
+.node .nd.lock svg{width:24px;height:24px;opacity:.75}
+.node .nd.ms:not(.lock){background:var(--gold);box-shadow:0 5px 0 #b8861b}
+.node button.cur{background:var(--tc);box-shadow:0 6px 0 color-mix(in srgb,var(--tc) 60%,#000),0 0 0 8px color-mix(in srgb,var(--tc) 30%,transparent);color:#fff}
+.node .lbl{top:22px;display:flex;flex-direction:column;line-height:1.15}.node .lbl b{font-size:15px}.node .lbl small{font-size:12.5px;font-weight:900}
+@media(max-width:900px){
+  .qgrid{grid-template-columns:minmax(0,1fr)}.qside{position:static}
+}
+@media(max-width:600px){
+  .qtop .lead{font-size:14px;margin-bottom:10px}
+  .qsum{padding:14px;border-radius:18px}
+  .qhead{gap:12px}.qhead .ring2{width:84px;height:84px}.qhead .ring2 b{font-size:21px}.qhead .ring2 span{font-size:10.5px}
+  .qhtx h3{font-size:19px}.qhtx p{font-size:12.5px}
+  .qsum .qstats{margin:12px 0}
+  .qtypes{padding:12px;gap:6px}.qtype{padding:7px}.qtype span{font-size:10.5px}
+  /* Rätsel spielen: alles Wichtige rund ums Brett, ohne Scrollen */
+  body.ingame .bar.pzbar{margin:6px 0;min-height:52px;padding:6px 8px 6px 10px}
+  .pzic{width:36px;height:36px;border-radius:11px}.pzic svg{width:21px;height:21px}
+  .bar.pzbar .who b{font-size:14.5px}.bar.pzbar .who span{font-size:12px}
+  .pznum{padding:4px 8px;font-size:11.5px}
+  .pzft{font-size:13px}
+  .pzbtns .pznext{padding:0 16px;font-size:15px}
+  #pzPanel .pzcard .pztask{display:none}
+}
+@media(prefers-reduced-motion:reduce){.node,.qnext i,#barTop.pzbar,.pzfb,.bar.pzact.bad,.pzbtns .pznext,.qgi,.qhead .ring2 .rg,.pzmotif{animation:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1681,11 +1799,9 @@ body.chatting .chattoast{display:none}
   </section>
 
   <section class="view" id="v-quiz">
-    <h2 class="pg">Rätsel</h2>
-    <p class="lead">Ein Pfad, viele Kapitel, unendlich viele Rätsel. Jedes kommt nur einmal, und es wird Kapitel für Kapitel schwerer.</p>
-    <div class="chips" id="chips"></div>
+    <div class="qtop"><div><h2 class="pg">Rätsel</h2><p class="lead">Bunt gemischt und unendlich: Matts, Gewinnzüge und Verteidigung – schwere Matts kommen erst später.</p></div></div>
     <div class="qgrid">
-      <div class="qsum" id="qsum"></div>
+      <div class="qside"><div class="qsum" id="qsum"></div><div class="qtypes" id="chips"></div></div>
       <div class="path" id="path"></div>
     </div>
   </section>
@@ -2053,32 +2169,96 @@ function genPuzzle(cat,idx,lvl0,seedKey){
     if(!sol)continue;
     let pst=st,ps={from:sol.from,to:sol.to,promo:sol.promo||null};
     if(flipSide){pst=mirror(st);ps=mm(sol)}
-    return{cat:flipSide&&cat==='m1w'?'m1b':cat,idx,b:strB(pst.b),turn:pst.turn,sol:ps,gain,tries,lvl};
+    const motif=base==='best'?motifOf(st,sol,'best'):base==='m1'?motifOf(st,sol,'mate'):null;
+    return{cat:flipSide&&cat==='m1w'?'m1b':cat,idx,b:strB(pst.b),turn:pst.turn,sol:ps,gain,tries,lvl,motif};
   }
   return null;
 }
 
+
+/* ---------- Motive erkennen (wird nach dem Lösen angezeigt) ---------- */
+function motifOf(st,m,kind){
+  try{
+    const p=st.b[m.from],w=isW(p),t=p.toLowerCase(),A=after(st,m),ek=A.b.indexOf(w?'k':'K');
+    if(kind==='mate'){
+      if(t==='n'){let full=true;for(let d=0;d<64;d++)if(dist(d,ek)===1&&!(A.b[d]&&isW(A.b[d])!==w)){full=false;break}if(full)return 'Ersticktes Matt'}
+      const er=ek>>3;if((er===0||er===7)&&(t==='r'||t==='q')&&(m.to>>3)===er)return 'Grundreihenmatt';
+      if(t==='q'&&dist(m.to,ek)===1)return 'Damenmatt';
+      if(m.promo)return 'Umwandlung mit Matt';
+      if(st.b[m.to])return 'Schlagen mit Matt';
+      return 'Mattangriff';
+    }
+    if(m.promo)return 'Umwandlung';
+    const solo=A.b.map((x,k)=>x&&isW(x)===w&&k!==m.to?'X':x);
+    let hits=0;for(let k=0;k<64;k++){const x=A.b[k];if(x&&isW(x)!==w&&(x.toLowerCase()==='k'||VAL[x.toLowerCase()]>=3)&&attacked(solo,k,w))hits++}
+    if(hits>=2)return 'Gabel';
+    const cap=st.b[m.to];
+    if(cap&&!attacked(st.b,m.to,!w))return 'Ungedeckte Figur';
+    if(cap&&VAL[cap.toLowerCase()]>VAL[t])return 'Günstiger Abtausch';
+    if(inCheck(A))return 'Schach mit Folgen';
+    return 'Doppelangriff';
+  }catch(e){return null}
+}
+// Verteidigung: Der Gegner droht Matt in 1 – finde einen Zug, der alles rettet
+function genDefense(idx,lvl){
+  const R=rng(hashStr('def#'+idx));
+  for(let tries=0;tries<60000;tries++){
+    const lv=Math.max(0,lvl-Math.floor(tries/8000));
+    const base=randPos(R,'m1',lv);if(!base)continue;
+    const st=Object.assign({},base,{turn:'b'});
+    if(inCheck(st))continue;
+    if(!hasMate1(Object.assign({},st,{turn:'w'})))continue;
+    const ms=legal(st);if(ms.length<6)continue;
+    const safe=ms.filter(m=>!hasMate1(after(st,m)));
+    if(!safe.length||safe.length>Math.max(2,Math.round(ms.length*.25)))continue;
+    // die rettenden Züge bewerten: nur die (fast) besten zählen
+    const sc=safe.map(m=>{const r=search(after(st,m),{depth:2,time:1e9,style:'gierig',full:true});return{m,s:r&&r.list&&r.list.length?-r.list[0].s:0}}).sort((a,b)=>b.s-a.s);
+    if(sc[0].s<-450)continue;                       // nichts zu retten – kein gutes Rätsel
+    const ok=sc.filter(x=>x.s>=sc[0].s-150).map(x=>({from:x.m.from,to:x.m.to,promo:x.m.promo||null}));
+    const threat=mates1(Object.assign({},st,{turn:'w'}))[0];
+    let pst=st,sol=ok[0],okl=ok,th=threat?{from:threat.from,to:threat.to}:null;
+    if(idx%2===1){pst=mirror(st);sol=mm(sol);okl=ok.map(mm);th=th?mm(th):null}
+    return{cat:'def',idx,b:strB(pst.b),turn:pst.turn,sol,ok:okl,threat:th,gain:0,tries,lvl:lv};
+  }
+  return genPuzzle('m1w',idx,lvl,'path');
+}
+
 const CHAPTERS=[
- {n:'Erste Schritte',d:'Weiß setzt in einem Zug matt. Schau dir jedes Schach an!',ic:'target',col:'#81b64c',mix:['m1w'],lvl:1},
- {n:'Mattmuster',d:'Matt in 1 für beide Farben – mit vielen Figuren auf dem Brett.',ic:'crown',col:'#a07cf0',mix:['m1w','m1b'],lvl:4},
- {n:'Figurenjagd',d:'Gabeln, Spieße und hängende Figuren: Gewinne Material!',ic:'bolt',col:'#f08a4b',mix:['best'],lvl:5},
- {n:'Zwei Züge voraus',d:'Matt in 2: ein Zug, eine Antwort, dann Matt.',ic:'crown',col:'#e0473a',mix:['m2','m2','best'],lvl:7},
- {n:'Mattnetz',d:'Matt in 3: Ab jetzt zählt nur noch der beste Zug.',ic:'target',col:'#4fc1c6',mix:['m3','m2','m3'],lvl:9},
+ {n:'Aufwärmen',d:'',ic:'target',col:'#81b64c',mix:['m1w'],lvl:1},
+ {n:'Scharfer Blick',d:'',ic:'crown',col:'#a07cf0',mix:['m1w','m1b'],lvl:4},
+ {n:'Figurenjagd',d:'',ic:'bolt',col:'#f08a4b',mix:['best'],lvl:5},
+ {n:'Zwei Züge voraus',d:'',ic:'crown',col:'#e0473a',mix:['m2','m2','best'],lvl:7},
+ {n:'Mattnetz',d:'',ic:'target',col:'#4fc1c6',mix:['m3','m2','m3'],lvl:9},
  {n:'Taktik-Sturm',d:'Matt in 2 und 3, dazu knifflige Gewinnzüge.',ic:'bolt',col:'#f5c542',mix:['m3','m2','best','m3'],lvl:11},
  {n:'Königsjagd',d:'Matt in 3 und 4 – jeder Zug muss sitzen.',ic:'crown',col:'#e0473a',mix:['m3','m4','m4'],lvl:13},
  {n:'Meisterprüfung',d:'Bis zu 5 Züge in Folge. Nur die besten Züge zählen.',ic:'trophy',col:'#2f7fd8',mix:['m4','m5','m3','best'],lvl:14}
 ];
 const ENDLESS=[['Königsjagd','#e0473a','crown'],['Materialschlacht','#f08a4b','bolt'],['Mattnetz','#a07cf0','target'],['Großmeister-Gasse','#14b8a6','trophy'],['Drachenhöhle','#3fae6a','puzzle']];
 const PER_CH=10;
+const MIX_N={m1:'Matt in 1',best:'Gewinnzüge',def:'Verteidigung',m2:'Matt in 2',m3:'Matt in 3',m4:'Matt in 4',m5:'Matt in 5'};
+const mixDesc=idx=>'Gemischt: '+Object.keys(mixOf(idx)).map(k=>MIX_N[k]).join(', ')+'.';
 function chapterOf(c){
-  if(c<CHAPTERS.length)return Object.assign({i:c},CHAPTERS[c]);
+  if(c<CHAPTERS.length)return Object.assign({i:c},CHAPTERS[c],{d:mixDesc(c*PER_CH),lvl:pathLvl(c*PER_CH+5)});
   const k=c-CHAPTERS.length,e=ENDLESS[k%ENDLESS.length],round=Math.floor(k/ENDLESS.length)+1;
-  return{i:c,lvl:14+k,n:e[0]+(round>1?' '+round:''),d:'Endlos-Kapitel: Matts in 3 bis 5 und harte Gewinnzüge.',ic:e[2],col:e[1],mix:['m3','m4','m5','m5','best','m4']};
+  return{i:c,lvl:14,n:e[0]+(round>1?' '+round:''),d:mixDesc(c*PER_CH),ic:e[2],col:e[1],mix:[]};
 }
-function pathType(idx){const C=chapterOf(Math.floor(idx/PER_CH)),R=rng(hashStr('type#'+idx));return C.mix[Math.floor(R()*C.mix.length)]}
-function genPath(idx){const C=chapterOf(Math.floor(idx/PER_CH)),t=pathType(idx);
-  if(/^m[345]$/.test(t))return genMateN(+t[1],idx,Math.min(C.lvl,16));
-  return genPuzzle(t,idx,Math.min(C.lvl,14),'path')}
+// Gemischter Rätselstrom: alles durcheinander, schwere Matts erst später
+const MIXW=[[8,{m1:75,best:25}],[20,{m1:45,best:35,def:20}],[35,{m1:30,best:30,def:15,m2:25}],[60,{m1:20,best:27,def:13,m2:30,m3:10}],[100,{m1:12,best:25,def:13,m2:25,m3:17,m4:8}],[1e9,{m1:8,best:22,def:12,m2:22,m3:18,m4:12,m5:6}]];
+function mixOf(idx){for(const [lim,w] of MIXW)if(idx<lim)return w;return MIXW[MIXW.length-1][1]}
+function pathType0(idx){const R=rng(hashStr('mix#'+idx)),W=mixOf(idx);let x=R()*Object.values(W).reduce((a,b)=>a+b,0);
+  for(const k in W){x-=W[k];if(x<0)return k==='m1'?(R()<.5?'m1w':'m1b'):k}return 'm1w'}
+const PTC=[],mixG=x=>x.startsWith('m1')?'m1':x;
+function pathType(idx){
+  // nicht dreimal hintereinander dieselbe Art (der Reihe nach berechnet, darum immer gleich)
+  for(let i=PTC.length;i<=idx;i++){let t=pathType0(i);
+    if(i>=2&&mixG(PTC[i-1])===mixG(t)&&mixG(PTC[i-2])===mixG(t)){const R=rng(hashStr('mix2#'+i)),W=Object.assign({},mixOf(i));delete W[mixG(t)];let x=R()*Object.values(W).reduce((p,q)=>p+q,0);for(const k in W){x-=W[k];if(x<0){t=k==='m1'?(R()<.5?'m1w':'m1b'):k;break}}}
+    PTC.push(t)}
+  return PTC[idx]}
+const pathLvl=idx=>Math.min(14,1+Math.floor(idx/7));
+function genPath(idx){const t=pathType(idx),lvl=pathLvl(idx);
+  if(/^m[345]$/.test(t))return genMateN(+t[1],idx,Math.min(16,lvl+2));
+  if(t==='def')return genDefense(idx,lvl);
+  return genPuzzle(t,idx,lvl,'path')}
 // Matt in N (3–5): Engine findet das kürzeste Matt, die Lösungslinie wird gespeichert
 function genMateN(N,idx,lvl){
   const R=rng(hashStr('mate#'+N+'#'+idx)),MT=30000;
@@ -2802,6 +2982,11 @@ const I={
   reply:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg>',
   edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
+  bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>',
+  arrowr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  shuffle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="18.5" r="2.8"/><path d="M8.5 10.7l7-3.9M8.5 13.3l7 3.9"/></svg>',
   book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg>',
@@ -3005,7 +3190,7 @@ const runSync=msg=>new Promise(r=>setTimeout(()=>r(msg.type==='search'?bestMove(
 function ask(kind,msg){return new Promise(res=>{const w=WK[kind];if(!w){runSync(msg).then(res);return}const id=++reqId;pend[id]={res,kind,msg};w.postMessage(Object.assign({id},msg));if(kind==='gen')setTimeout(()=>{const p=pend[id];if(p){delete pend[id];runSync(msg).then(p.res)}},12000)})}
 let PZC=store.get('schach-pzc',{});const pzWait={};
 function getPuzzle(cat,idx){
-  const k=cat+':'+idx;if(PZC[k])return Promise.resolve(PZC[k]);
+  const k=(cat==='path'?'p2':cat)+':'+idx;if(PZC[k])return Promise.resolve(PZC[k]);
   if(pzWait[k])return pzWait[k];
   return pzWait[k]=ask('gen',{type:'gen',cat,idx}).then(p=>{delete pzWait[k];
     if(p&&!p.error){PZC[k]=p;const ks=Object.keys(PZC);while(ks.length>40)delete PZC[ks.shift()];store.set('schach-pzc',PZC)}return p});
@@ -3276,6 +3461,12 @@ function renderBars(){
       (S.clock?'<div class="clk'+(on?' on':'')+(S.clock[c]<20000?' low':'')+'">'+fmt(S.clock[c])+'</div>':'');
   };
   const top=flip?'w':'b',bot=flip?'b':'w';
+  const pzb=MODE==='puzzle'&&PZ&&!PZ.open;
+  $('#barTop').classList.toggle('pzbar',pzb);$('#barBot').classList.toggle('pzbar',pzb);$('#barBot').classList.toggle('pzact',pzb);
+  if(pzb){const a=pzTopBar(),b=pzBotBar();if($('#barTop').dataset.k!==a){$('#barTop').innerHTML=a;$('#barTop').dataset.k=a}if($('#barBot').dataset.k!==b){$('#barBot').innerHTML=b;$('#barBot').dataset.k=b}
+    $('#barBot').classList.toggle('done',!!PZ.done);$('#barBot').classList.toggle('good',!!(PZ.msg&&PZ.msg.k==='good'));$('#barBot').classList.toggle('bad',!!(PZ.msg&&PZ.msg.k==='bad'));
+    $('#barTop').classList.remove('turn');$('#barBot').classList.remove('turn');return}
+  $('#barTop').dataset.k='';$('#barBot').dataset.k='';$('#barBot').classList.remove('done','good','bad');
   $('#barTop').innerHTML=bar(top);$('#barBot').innerHTML=bar(bot);
   $('#barTop').classList.toggle('turn',!S.over&&S.turn===top&&MODE!=='puzzle');
   $('#barBot').classList.toggle('turn',!S.over&&S.turn===bot&&MODE!=='puzzle');
@@ -3573,6 +3764,7 @@ function openPuzzle(cat,opt){
   PZ={daily:opt.daily||null,cat,idx,doneAt:0,li:0,onLine:true,p:null,phase:0,failed:false,done:false,busy:false,hintSq:-1,badge:null,msg:null};
   S={b:Array(64).fill(null),turn:'w',cr:{K:0,Q:0,k:0,q:0},ep:-1,half:0,moves:[],hist:[],rep:{},over:null,clock:null};
   resetUi();loadingPz=true;go('game');render();
+  if(innerWidth<=900)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
   const tok=gameTok;
   getPuzzle(cat,idx).then(p=>{
     if(tok!==gameTok||MODE!=='puzzle')return;
@@ -3619,22 +3811,49 @@ async function puzzleMoveLong(m){
     P.badge=null;doMove(rm);P.busy=false;render();
   },650);
 }
-function puzzleMove(m){
+// Lösungen prüfen: Jeder Zug, der genauso gut (oder besser) ist, zählt als richtig
+const sameMv=(a,b)=>a&&b&&a.from===b.from&&a.to===b.to;
+async function pzBestOk(m){
+  const P=PZ,s2=after(S,m);
+  if(isMate(s2))return{ok:true,bonus:'Sogar Matt – noch besser!'};
+  P.busy=true;P.msg={k:'info',t:'Ich prüfe deinen Zug …'};render();
+  if(P.solScore==null){const sm=lm(S,P.p.sol);const r0=sm?await engMove(after(S,sm),3,700):null;P.solScore=r0&&typeof r0.score==='number'?-r0.score:0}
+  const r=await engMove(s2,3,700);
+  if(PZ!==P)return{ok:false,gone:true};
+  P.busy=false;const my=r&&typeof r.score==='number'?-r.score:-1e9;
+  if(my>20000)return{ok:true,bonus:'Du hast sogar ein erzwungenes Matt gefunden!'};
+  return{ok:my>=P.solScore-80,bonus:my>=P.solScore-80?'Auch ein starker Weg – zählt als richtig!':null};
+}
+function pzWrong(m,txt,showMate){
+  const P=PZ;P.failed=true;P.busy=true;P.badge={sq:m.to,k:'bad'};P.msg={k:'bad',t:txt};sound('bad');render();
+  if(showMate){const mt=mates1(S)[0];if(mt)setTimeout(()=>{if(PZ!==P)return;P.badge=null;doMove(mt,{quiet:true});P.msg={k:'bad',t:'So setzt der Gegner dann matt. Versuch es nochmal!'};render();
+    setTimeout(()=>{if(PZ!==P)return;undoOne();undoOne();P.busy=false;render()},1500)},650);return}
+  setTimeout(()=>{if(PZ!==P)return;undoOne();P.badge=null;P.busy=false;render()},800);
+}
+async function puzzleMove(m){
   if(!PZ||!PZ.p||PZ.done||PZ.busy)return;
   if(PZ.open)return openMove(m);
   if(isLong(PZ.p))return puzzleMoveLong(m);
-  const sol=PZ.p.sol;
-  const ok=PZ.p.cat==='best'?(m.from===sol.from&&m.to===sol.to):(PZ.p.cat==='m2'&&PZ.phase===0)?m2ok(S,m):isMate(after(S,m));
+  const P=PZ,ty=P.p.cat,sol=P.p.sol;
+  let ok=false,bonus=null;
+  if(ty==='def'){
+    const s2=after(S,m);
+    if(isMate(s2)){ok=true;bonus='Gegenangriff mit Matt – genial!'}
+    else if(hasMate1(s2)){doMove(m,{quiet:true});pzWrong(m,'Das stoppt die Mattdrohung nicht.',true);return}
+    else ok=(P.p.ok||[sol]).some(x=>sameMv(x,m));
+    if(!ok){doMove(m,{quiet:true});pzWrong(m,'Kein Matt – aber du verlierst zu viel. Es gibt eine bessere Rettung!');return}
+  }else if(ty==='best'){
+    if(sameMv(m,sol))ok=true;
+    else{const r=await pzBestOk(m);if(r.gone||PZ!==P)return;ok=r.ok;bonus=r.bonus}
+  }else ok=(ty==='m2'&&P.phase===0)?(isMate(after(S,m))||m2ok(S,m)):isMate(after(S,m));
   doMove(m,{quiet:!ok});
-  if(!ok){
-    PZ.failed=true;PZ.busy=true;PZ.badge={sq:m.to,k:'bad'};PZ.msg={k:'bad',t:'Leider nicht. Versuch es nochmal!'};sound('bad');render();
-    setTimeout(()=>{undoOne();PZ.badge=null;PZ.busy=false;render()},700);return;
-  }
-  PZ.badge={sq:m.to,k:'good'};PZ.hintSq=-1;
-  if(PZ.p.cat==='m2'&&PZ.phase===0){
-    PZ.phase=1;PZ.busy=true;PZ.msg={k:'good',t:'Stark! Jetzt antwortet der Gegner…'};render();
-    setTimeout(()=>{if(!PZ||MODE!=='puzzle')return;const reps=legal(S);let best=reps[0],bc=1e9;for(const r of reps){const n=mates1(after(S,r)).length;if(n<bc){bc=n;best=r}}
-      PZ.badge=null;doMove(best);PZ.busy=false;PZ.msg={k:'info',t:'Und jetzt: Setz matt!'};render()},650);
+  if(!ok){pzWrong(m,ty==='best'?'Das gewinnt nicht genug. Schau nach Gabeln, Schachs und ungedeckten Figuren!':ty==='m2'&&P.phase===0?'Damit kann sich der Gegner noch retten. Nochmal!':'Das ist kein Matt. Versuch es nochmal!');return}
+  P.badge={sq:m.to,k:'good'};P.hintSq=-1;P.bonus=bonus;
+  if(ty==='m2'&&P.phase===0){
+    if(S.over&&S.over.t==='Schachmatt'){finishPuzzle();return}
+    P.phase=1;P.busy=true;P.msg={k:'good',t:'Stark! Jetzt antwortet der Gegner …'};render();
+    setTimeout(()=>{if(PZ!==P||MODE!=='puzzle')return;const reps=legal(S);if(!reps.length){P.busy=false;finishPuzzle();return}let best=reps[0],bc=1e9;for(const r of reps){const n=mates1(after(S,r)).length;if(n<bc){bc=n;best=r}}
+      P.badge=null;doMove(best);P.busy=false;P.msg={k:'info',t:'Und jetzt: Setz matt!'};render()},650);
     return;
   }
   finishPuzzle();
@@ -3643,7 +3862,8 @@ function finishPuzzle(){
   PZ.done=true;const pr=prog(PZ.cat);
   if(PZ.daily)dailyDone(PZ.failed);
   else if(PZ.idx===pr.n){pr.r+=PZ.failed?'e':'s';pr.n++;PROG.streak=PZ.failed?0:PROG.streak+1;PROG.total=(PROG.total||0)+1;saveProg()}
-  PZ.msg=PZ.failed?{k:'info',t:'Geschafft – mit etwas Hilfe. Weiter geht’s!'}:{k:'good',t:pickR(['Richtig! Stark gesehen.','Perfekt gelöst!','Genau so! Sauber.','Volltreffer!'])+(PZ.p.cat==='best'&&PZ.p.gain>0?' Du gewinnst etwa '+PZ.p.gain+' Bauerneinheiten.':'')};
+  PZ.msg=PZ.failed?{k:'info',t:'Geschafft – mit etwas Hilfe. Weiter geht’s!'}:{k:'good',t:PZ.bonus||(pickR(['Richtig! Stark gesehen.','Perfekt gelöst!','Genau so! Sauber.','Volltreffer!'])+(PZ.p.cat==='def'?' Die Drohung ist abgewehrt.':PZ.p.cat==='best'&&PZ.p.gain>0?' Du gewinnst etwa '+PZ.p.gain+' Bauern.':''))};
+  if(pzAuto()&&!PZ.failed&&!PZ.daily){const P=PZ;P.autoAt=Date.now()+2200;setTimeout(()=>{if(PZ===P&&MODE==='puzzle'&&curView==='game'&&P.autoAt)openPuzzle('path')},2200)}
   PZ.doneAt=Date.now();justSolved={cat:PZ.cat,idx:PZ.idx};
   sound(PZ.failed?'move':'win');render();
   boardEl.classList.remove('solved','help');void boardEl.offsetWidth;boardEl.classList.add('solved');if(PZ.failed)boardEl.classList.add('help');
@@ -3691,6 +3911,7 @@ function showSolution(){
   if(!PZ||!PZ.p||PZ.done||PZ.busy)return;
   if(isLong(PZ.p))return showSolutionLong();
   PZ.failed=true;PZ.busy=true;PZ.hintSq=-1;
+  if(PZ.p.cat==='def'){const m=lm(S,PZ.p.sol);if(m){doMove(m);PZ.badge={sq:m.to,k:'good'}}PZ.busy=false;finishPuzzle();return}
   const step=()=>{
     if(!PZ||MODE!=='puzzle')return;
     let m;
@@ -3711,50 +3932,75 @@ function showHint(){
   PZ.hintSq=PZ.phase===0?PZ.p.sol.from:(mates1(S)[0]||{from:-1}).from;
   PZ.msg={k:'info',t:'Diese Figur zieht.'};render();
 }
-const TYPE_N={m1w:'Matt in 1',m1b:'Matt in 1',best:'Bester Zug',m2:'Matt in 2',m3:'Matt in 3',m4:'Matt in 4',m5:'Matt in 5'};
+const TYPE_N={m1w:'Matt in 1',m1b:'Matt in 1',best:'Gewinnzug',def:'Verteidigung',m2:'Matt in 2',m3:'Matt in 3',m4:'Matt in 4',m5:'Matt in 5'};
+const TYPE_C={m1w:['#81b64c','target'],m1b:['#81b64c','target'],best:['#f08a4b','bolt'],def:['#4fa3e0','shield'],m2:['#e0473a','crown'],m3:['#a07cf0','crown'],m4:['#14b8a6','crown'],m5:['#f5c542','trophy']};
+const pzAuto=()=>!!store.get('schach-pzauto',false);
+function pzTask(p){
+  const side=p.turn==='w'?'Weiß':'Schwarz',opp=p.turn==='w'?'Schwarz':'Weiß',ty=p.cat;
+  return ty==='best'?side+' gewinnt Material':ty==='def'?opp+' droht Matt – rette dich!':isLong(p)?side+' setzt in '+p.n+' Zügen matt':ty==='m2'?side+' setzt in 2 Zügen matt':side+' setzt in 1 Zug matt';
+}
+// Leiste über dem Brett: Aufgabe
+function pzTopBar(){
+  const p=PZ.p;if(!p)return '<span class="pzic" style="--tc:var(--mute)"><span class="spin sm"></span></span><div class="who"><b>Rätsel wird gebaut …</b><span>Gleich geht’s los</span></div>';
+  const [col,ic]=TYPE_C[p.cat]||['#81b64c','target'];
+  const step=isLong(p)?'<span class="pzstep">'+Array.from({length:p.n},(_,i)=>'<i class="'+(i<PZ.phase?'ok':i===PZ.phase&&!PZ.done?'on':'')+'"></i>').join('')+'</span>':'';
+  return '<span class="pzic" style="--tc:'+col+'">'+(I[ic]||'')+'</span><div class="who"><b>'+TYPE_N[p.cat]+'<em class="pzside '+p.turn+'"></em></b><span>'+esc(pzTask(p))+'</span></div>'+step+'<span class="pznum">'+(PZ.daily?'Heute':'#'+(PZ.idx+1))+'</span>';
+}
+// Leiste unter dem Brett: Rückmeldung + Knöpfe (am Handy ohne Scrollen erreichbar)
+function pzBotBar(){
+  const fbIc=k=>k==='good'?I.check:k==='bad'?I.x:I.info||'';
+  const m=PZ.msg||(PZ.p?{k:'idle',t:'Du bist am Zug'}:null);
+  let h='<div class="pzfb '+(m?m.k:'idle')+'">'+(m?'<span class="pzfi">'+(m.k==='idle'?'<i class="pzdot '+(PZ.p?PZ.p.turn:'w')+'"></i>':fbIc(m.k))+'</span><span class="pzft">'+esc(m.t)+'</span>':'')+'</div><div class="pzbtns">';
+  if(PZ.done)h+=(PZ.daily?'<button class="btn pri pznext" data-go="home">Fertig'+I.check+'</button>':'<button class="btn pri pznext'+(PZ.autoAt?' auto':'')+'" data-act="pznext"><span>Weiter</span>'+(I.arrowr||'›')+'</button>');
+  else h+='<button class="btn ibt" data-act="pzhint"'+(PZ.p&&!PZ.busy?'':' disabled')+' title="Tipp">'+I.bulb+'</button><button class="btn ibt" data-act="pzsol"'+(PZ.p&&!PZ.busy?'':' disabled')+' title="Lösung zeigen">'+I.eye+'</button>';
+  return h+'</div>';
+}
 function pzPanel(){
   if(!PZ)return'';
   if(PZ.open)return openPanel();
-  const c=chapterOf(Math.floor(PZ.idx/PER_CH)),ty=PZ.p?PZ.p.cat:null;
-  const sideTxt=PZ.p?(PZ.p.turn==='w'?'Weiß':'Schwarz'):'';
-  const task=!PZ.p?'Rätsel wird vorbereitet…':ty==='best'?sideTxt+' zieht und gewinnt Material.':isLong(PZ.p)?sideTxt+' setzt in '+PZ.p.n+' Zügen matt – nur die besten Züge zählen. (Zug '+Math.min(PZ.p.n,PZ.phase+1)+' von '+PZ.p.n+')':ty==='m2'?sideTxt+' setzt in 2 Zügen matt.':sideTxt+' setzt in 1 Zug matt.';
-  const fbIc=k=>k==='good'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':k==='bad'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
-  let h='<div class="pzbox"><div class="k">'+(ty?TYPE_N[ty]+' · ':'')+'Schwierigkeit '+Math.min(20,c.lvl)+'/20</div><h3>'+(PZ.daily?'Rätsel des Tages':'Rätsel #'+(PZ.idx+1))+'</h3><div class="task"><i style="background:'+(PZ.p&&PZ.p.turn==='b'?'#262421':'#fff')+'"></i>'+esc(task)+'</div>';
-  if(PZ.msg)h+='<div class="fb '+PZ.msg.k+'">'+fbIc(PZ.msg.k)+'<span>'+esc(PZ.msg.t)+'</span></div>';
-  h+='</div><div class="ctl" style="margin-top:12px">';
-  if(PZ.done&&PZ.daily)h+='<button class="btn pri" data-go="home">Zur Startseite</button><button class="btn" data-act="share">Teilen</button>';
-  else if(PZ.done)h+='<button class="btn pri" data-act="pznext">Nächstes Rätsel</button><button class="btn" data-act="pzpath">Zum Pfad</button>';
-  else h+='<button class="btn" data-act="pzhint"'+(PZ.p?'':' disabled')+'>Tipp</button><button class="btn" data-act="pzsol"'+(PZ.p?'':' disabled')+'>Lösung zeigen</button><button class="btn" data-act="pzpath">Zum Pfad</button>';
+  const p=PZ.p,c=chapterOf(Math.floor(PZ.idx/PER_CH)),[col,ic]=p?TYPE_C[p.cat]||['#81b64c','target']:['var(--mute)','puzzle'];
+  const pr=prog('path'),ok=(pr.r.match(/s/g)||[]).length,acc=pr.n?Math.round(ok/pr.n*100):0;
+  let h='<div class="pzcard" style="--tc:'+col+'"><div class="pzhead"><span class="pzic big">'+(I[ic]||'')+'</span><div><em>'+(p?TYPE_N[p.cat]:'Wird gebaut …')+'</em><h3>'+(PZ.daily?'Rätsel des Tages':'Rätsel #'+(PZ.idx+1))+'</h3></div>'+(PZ.daily?'':'<span class="pzlvl">Stufe '+pathLvl(PZ.idx)+'</span>')+'</div>';
+  h+='<p class="pztask">'+(p?esc(pzTask(p))+(isLong(p)?' – nur die besten Züge zählen.':p.cat==='best'?'. Jeder gleich starke Zug zählt.':p.cat==='def'?' Ein Zug muss die Drohung stoppen.':'.'):'Einen Moment …')+'</p>';
+  if(PZ.done&&p&&p.motif)h+='<div class="pzmotif">'+I.star+'<span>Thema: <b>'+esc(p.motif)+'</b></span></div>';
+  h+='<div class="pzstats"><div><b>🔥 '+(PROG.streak||0)+'</b><span>Serie</span></div><div><b>'+pr.n+'</b><span>gelöst</span></div><div><b>'+acc+'%</b><span>ohne Hilfe</span></div></div>';
+  if(!PZ.daily)h+='<label class="pzauto"><input type="checkbox" data-pzauto'+(pzAuto()?' checked':'')+'><i></i><span>Nach dem Lösen automatisch weiter</span></label>';
+  h+='</div><div class="ctl pzctl">';
+  if(PZ.done&&PZ.daily)h+='<button class="btn pri" data-go="home">Zur Startseite</button><button class="btn" data-act="share">'+I.share+'<span>Teilen</span></button>';
+  else if(PZ.done)h+='<button class="btn pri" data-act="pznext">'+I.arrowr+'<span>Nächstes Rätsel</span></button><button class="btn" data-act="pzpath">'+I.puzzle+'<span>Zum Pfad</span></button>';
+  else h+='<button class="btn" data-act="pzhint"'+(p?'':' disabled')+'>'+I.bulb+'<span>Tipp</span></button><button class="btn" data-act="pzsol"'+(p?'':' disabled')+'>'+I.eye+'<span>Lösung</span></button><button class="btn" data-act="pzpath">'+I.puzzle+'<span>Zum Pfad</span></button>';
   return h+'</div>';
 }
+document.addEventListener('change',e=>{if(e.target.matches('[data-pzauto]'))store.set('schach-pzauto',e.target.checked)});
 let curCat='path';
+const TYPE_UNLOCK=[['m1w',0],['best',0],['def',8],['m2',20],['m3',35],['m4',60],['m5',100]];
 function renderQuiz(){
   const pr=prog('path'),n=pr.n,ok=(pr.r.match(/s/g)||[]).length,acc=n?Math.round(ok/n*100):0;
-  const curCh=Math.floor(n/PER_CH),c=chapterOf(curCh),inCh=n%PER_CH,R=54,C=2*Math.PI*R;
-  // Kapitel-Leiste
-  let ch='';for(let k=Math.max(0,curCh-3);k<=curCh+2;k++){const x=chapterOf(k),st=k<curCh?'done':k===curCh?'on':'lock';
-    ch+='<div class="chap '+st+'" style="--cc:'+x.col+'"><span class="ci">'+(st==='done'?I.check:st==='lock'?I.lock:I[x.ic])+'</span><span><b>Kapitel '+(k+1)+'</b><span>'+esc(x.n)+'</span></span></div>'}
-  $('#chips').innerHTML=ch;
-  $('#qsum').innerHTML='<div class="pill" style="display:inline-block;background:'+c.col+';color:#fff">Kapitel '+(curCh+1)+'</div><h3 style="margin-top:8px">'+esc(c.n)+'</h3><p>'+esc(c.d)+'</p>'+
-    '<div class="ring2"><svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="'+R+'" fill="none" stroke="var(--ctl)" stroke-width="12"/>'+(inCh?'<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="'+c.col+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(C*inCh/PER_CH)+' '+C+'"/>':'')+'</svg><div><span><b>'+inCh+'/'+PER_CH+'</b>im Kapitel</span></div></div>'+
-    '<div class="qstats"><div><b>'+n+'</b><span>gelöst</span></div><div><b>'+acc+'%</b><span>ohne Fehler</span></div><div><b>'+(PROG.streak||0)+'</b><span>Serie</span></div></div>'+
-    '<button class="btn pri" style="width:100%" data-act="pzgo">'+(n?'Weiter mit Rätsel #'+(n+1):'Erstes Rätsel starten')+'</button>'+
-    '<p class="inf">Unendlich viele Rätsel: Jedes wird neu berechnet, keins kommt zweimal, und mit jedem Kapitel wird es schwerer.</p>';
+  const curCh=Math.floor(n/PER_CH),c=chapterOf(curCh),inCh=n%PER_CH,R=50,C=2*Math.PI*R,lv=pathLvl(n);
+  const nt=pathType(n),[ncol,nic]=TYPE_C[nt];
+  const next=Array.from({length:6},(_,k)=>pathType(n+k));
+  $('#qsum').innerHTML='<div class="qhead"><div class="ring2" style="--cc:'+c.col+'"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="var(--ctl)" stroke-width="11"/>'+(inCh?'<circle class="rg" cx="60" cy="60" r="'+R+'" fill="none" stroke="'+c.col+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+(C*inCh/PER_CH)+' '+C+'"/>':'')+'</svg><div><b>'+inCh+'<small>/'+PER_CH+'</small></b><span>Kapitel '+(curCh+1)+'</span></div></div>'+
+    '<div class="qhtx"><em style="color:'+c.col+'">Stufe '+lv+'</em><h3>'+esc(c.n)+'</h3><p>'+esc(c.d)+'</p></div></div>'+
+    '<div class="qstats"><div><b>'+n+'</b><span>gelöst</span></div><div><b>🔥 '+(PROG.streak||0)+'</b><span>Serie</span></div><div><b>'+acc+'%</b><span>ohne Hilfe</span></div></div>'+
+    '<button class="qgo" data-act="pzgo" style="--tc:'+ncol+'"><span class="qgi">'+I.play+'</span><span class="qgt"><b>'+(n?'Weiter mit Rätsel #'+(n+1):'Erstes Rätsel starten')+'</b><span>'+I[nic]+TYPE_N[nt]+'</span></span>'+I.arrowr+'</button>'+
+    '<div class="qnext"><span>Als Nächstes</span><div>'+next.map((t,k)=>'<i style="--tc:'+TYPE_C[t][0]+';--d:'+k*60+'ms" title="'+TYPE_N[t]+'">'+I[TYPE_C[t][1]]+'</i>').join('')+'</div></div>';
+  $('#chips').innerHTML='<div class="qth">Rätsel-Arten</div>'+TYPE_UNLOCK.map(([t,at])=>{const [col,ic]=TYPE_C[t],open=n>=at;
+    return '<div class="qtype'+(open?'':' lock')+'" style="--tc:'+col+'"><span class="qti">'+(open?I[ic]:I.lock)+'</span><div><b>'+(t==='m1w'?'Matt in 1':TYPE_N[t])+'</b><span>'+(open?{m1w:'Ein Zug, sofort matt',best:'Gabeln, Spieße, freie Figuren',def:'Stopp die Mattdrohung',m2:'Zug, Antwort, Matt',m3:'Drei Züge voraus',m4:'Lange Mattangriffe',m5:'Nur für Meister'}[t]:'ab Rätsel '+(at+1))+'</span></div></div>'}).join('');
   const start=Math.max(0,n-4),end=n+12;
   let h='';
   if(start>0)h+='<div class="more">'+start+' frühere Rätsel geschafft</div>';
   for(let i=start;i<end;i++){
     if(i%PER_CH===0||i===start){const k=Math.floor(i/PER_CH),x=chapterOf(k);
-      h+='<div class="chban" style="--cc:'+x.col+'"><span class="ci">'+I[x.ic]+'</span><div><em>Kapitel '+(k+1)+'</em><b>'+esc(x.n)+'</b></div></div>'}
-    const xo=Math.round(Math.sin(i*.9)*28),left=xo<0;
+      h+='<div class="chban" style="--cc:'+x.col+'"><span class="ci">'+I[x.ic]+'</span><div><em>Kapitel '+(k+1)+' · Stufe '+pathLvl(k*PER_CH+5)+'</em><b>'+esc(x.n)+'</b></div></div>'}
+    const xo=Math.round(Math.sin(i*.9)*28),left=xo<0,t=pathType(i),[tcol,tic]=TYPE_C[t];
     const st=i<n?(pr.r[i]==='e'?'err':'done'):i===n?'cur':'lock';
     const milestone=i%PER_CH===PER_CH-1;
     let inner;
-    if(st==='cur')inner='<button class="cur" data-act="pzgo" aria-label="Rätsel '+(i+1)+' starten">'+I.play+'</button><span class="lbl">Rätsel '+(i+1)+'</span>';
-    else inner='<div class="nd '+st+'" style="'+(st!=='lock'&&milestone?'background:var(--gold);box-shadow:0 5px 0 #b8861b':'')+'">'+(st==='lock'?(milestone?I.trophy:'<span>'+(i+1)+'</span>'):(milestone?I.star:st==='err'?'<span>'+(i+1)+'</span>':I.check))+'</div>';
+    if(st==='cur')inner='<button class="cur" data-act="pzgo" style="--tc:'+tcol+'" aria-label="Rätsel '+(i+1)+' starten">'+I[tic]+'</button><span class="lbl"><b>Rätsel '+(i+1)+'</b><small style="color:'+tcol+'">'+TYPE_N[t]+'</small></span>';
+    else inner='<div class="nd '+st+(milestone?' ms':'')+'" style="--tc:'+tcol+'" title="'+TYPE_N[t]+'">'+(st==='lock'?(milestone?I.trophy:I[tic]):(milestone?I.star:st==='err'?I[tic]:I.check))+'</div>';
     const fresh=justSolved&&justSolved.idx===i;
     if(fresh)inner=inner.replace('class="nd ','class="nd fresh ');
-    h+='<div class="node'+(left?' left':'')+'" style="--x:'+xo+'%">'+inner+'</div>';
+    h+='<div class="node'+(left?' left':'')+'" style="--x:'+xo+'%;--d:'+Math.max(0,i-start)*35+'ms">'+inner+'</div>';
   }
   $('#path').innerHTML='<svg class="ln" aria-hidden="true"></svg>'+h;
   if(justSolved){justSolved=null;const f=$('#path .fresh');if(f)setTimeout(()=>f.scrollIntoView({block:'center',behavior:'smooth'}),100)}
