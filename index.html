@@ -1702,6 +1702,11 @@ body.chatting .chattoast{display:none}
   #pzPanel .pzcard .pztask{display:none}
 }
 @media(prefers-reduced-motion:reduce){.node,.qnext i,#barTop.pzbar,.pzfb,.bar.pzact.bad,.pzbtns .pznext,.qgi,.qhead .ring2 .rg,.pzmotif{animation:none!important}}
+
+/* Bewertungs-Tabelle: Erklärung per Tippen */
+.sr[data-cd]{cursor:pointer;border-radius:8px;transition:background .15s}.sr[data-cd]:hover,.sr[data-cd].on{background:var(--ctl)}
+.srd{display:none;margin:2px 6px 6px;padding:8px 10px;border-radius:10px;background:var(--ctl);color:var(--mute);font-size:12.5px;font-weight:700;line-height:1.35;animation:pzIn .25s ease}
+.srhint{margin:8px 0 0;text-align:center;font-size:11.5px;font-weight:700;color:var(--faint)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -4692,16 +4697,16 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!RL.ws&&s
 AV.lumi=c=>`<svg class="av" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${c}"/><path d="M14 13l4 3M50 13l-4 3M32 3v5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M32 10c-10 0-17 7-17 16 0 6 3 10 6 13 2 2 3 4 3 6h16c0-2 1-4 3-6 3-3 6-7 6-13 0-9-7-16-17-16z" fill="#ffe27a" ${S_}/><rect x="24" y="45" width="16" height="8" rx="2" fill="#c7ced6" ${S_}/><path d="M25 49h14" stroke="#2b2926" stroke-width="1.6"/><path d="M28 57h8" ${S_}/><circle cx="26.5" cy="25" r="2.6" fill="#2b2926"/><circle cx="37.5" cy="25" r="2.6" fill="#2b2926"/><circle cx="27.4" cy="24" r=".9" fill="#fff"/><circle cx="38.4" cy="24" r=".9" fill="#fff"/><path d="M26 32q6 5 12 0" fill="none" ${S_}/><circle cx="21" cy="30" r="2.4" fill="#ffb3a0"/><circle cx="43" cy="30" r="2.4" fill="#ffb3a0"/></svg>`;
 /* ================= Spielbericht / Analyse ================= */
 const CLS={
-  brilliant:{n:'Brillant',c:'#1baca6',s:'!!'},
-  great:{n:'Sehr gut',c:'#5b8bd0',s:'!'},
-  best:{n:'Bester Zug',c:'#81b64c',s:'★'},
-  excellent:{n:'Exzellent',c:'#96bc4b',s:'!'},
-  good:{n:'Gut',c:'#95af8a',s:'✓'},
-  book:{n:'Theorie',c:'#a88865',s:'B'},
-  inaccuracy:{n:'Ungenauigkeit',c:'#f0b93a',s:'?!'},
-  mistake:{n:'Fehler',c:'#ff9a4d',s:'?'},
-  miss:{n:'Verpasst',c:'#ff7769',s:'✕'},
-  blunder:{n:'Patzer',c:'#fa412d',s:'??'}
+  brilliant:{n:'Brillant',c:'#1baca6',s:'!!',d:'Opfere sinnvoll eine Figur und verschaffe dir dadurch einen Vorteil oder rette deine Stellung.'},
+  great:{n:'Großartig',c:'#5b8bd0',s:'!',d:'Finde einen entscheidenden Zug, zum Beispiel den einzigen Zug, der eine Niederlage verhindert.'},
+  best:{n:'Bester Zug',c:'#81b64c',s:'★',d:'Spiele den stärksten Zug laut Schachcomputer.'},
+  excellent:{n:'Ausgezeichnet',c:'#96bc4b',s:'✓',d:'Spiele einen Zug, der fast genauso stark wie der beste Zug ist.'},
+  good:{n:'Gut',c:'#95af8a',s:'👍',d:'Spiele einen vernünftigen Zug, der etwas schwächer als die beste Alternative ist.'},
+  book:{n:'Buchzug',c:'#a88865',s:'B',d:'Spiele einen bekannten Eröffnungszug, zum Beispiel 1. e4.'},
+  inaccuracy:{n:'Ungenauigkeit',c:'#f0b93a',s:'?!',d:'Verschlechtere deine Stellung geringfügig.'},
+  mistake:{n:'Fehler',c:'#ff9a4d',s:'?',d:'Spiele einen Zug, durch den du einen deutlichen Vorteil verlierst.'},
+  miss:{n:'Verpasste Chance',c:'#ff7769',s:'✕',d:'Übersehe eine Möglichkeit, einen gegnerischen Fehler entscheidend auszunutzen.'},
+  blunder:{n:'Grober Fehler',c:'#fa412d',s:'??',d:'Mache einen schwerwiegenden Fehler, zum Beispiel einen ungerechtfertigten Figuren- oder Damenverlust.'}
 };
 const CLS_ORDER=['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder'];
 const PN={p:'Bauer',n:'Springer',b:'Läufer',r:'Turm',q:'Dame',k:'König'};
@@ -4709,8 +4714,6 @@ const PACC={p:'einen Bauern',n:'einen Springer',b:'einen Läufer',r:'einen Turm'
 const PDE={p:'',n:'S',b:'L',r:'T',q:'D',k:'K'};
 const sqN=i=>FILES[i&7]+(8-(i>>3));
 const wpOf=cp=>Math.abs(cp)>20000?(cp>0?100:0):50+50*(2/(1+Math.exp(-0.00368208*cp))-1);
-// Patzer nur, wenn man mind. eine Leichtfigur (3 Punkte) hergibt oder ein Matt zulässt
-const blunderOk=(sb,sp)=>sb>20000?sp<-20000:sb<-20000?false:sp<-20000||sb-sp>=250;
 const accOf=loss=>Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*loss)-3.1669));
 function sanDe(st,m){
   if(m.castle)return m.castle==='K'?'O-O':'O-O-O';
@@ -4736,16 +4739,61 @@ function sacrifice(st,m){
   const minAtt=Math.min(...caps.map(x=>VAL[x.piece.toLowerCase()]||0));
   return !attacked(s2.b,m.to,w)||minAtt<VAL[t];
 }
-// Brillant: Man opfert eine Figur und gewinnt dadurch mehr Material zurück (z. B. eine
-// wertvollere Figur) oder setzt matt. Die Engine-Bewertung nach dem Zug muss also klar über
-// dem aktuellen Materialstand liegen – oder ein Matt anzeigen.
-function brilliantOk(st,m,prev,isBest,sb,sp,wb,wa){
-  if(!sacrifice(st,m))return false;
-  if(sp>20000)return true;                                  // Opfer führt zum Matt
-  if(!(isBest||(sb<20000&&sb-sp<=80)))return false;          // darf kein schlechter Zug sein
-  const w=isW(m.piece);let mat=0;
-  for(const p of after(st,m).b)if(p&&p.toLowerCase()!=='k')mat+=(isW(p)===w?1:-1)*VAL[p.toLowerCase()]*100;
-  return sp-mat>=250;                                        // holt mind. ~2,5 Bauern mehr zurück, als gerade weg ist
+/* ---------- Zugbewertung (Expected-Points-Modell wie bei Chess.com) ----------
+   Grundlage ist der Verlust an erwartetem Spielergebnis (Gewinn + ½ Remis) in
+   Prozentpunkten. Die Kurve hängt von der Spielstärke ab (grEP), darum wird ein
+   Einsteiger etwas milder bewertet als ein Meister. Alle Grenzen stehen hier: */
+const CLS_CFG={
+  best:0.2, excellent:2, good:5, inaccuracy:10, mistake:20,      // Grenzen in Prozentpunkten (Chess.com: 0 / 2 / 5 / 10 / 20)
+  blunderCp:250,                     // grober Fehler nur mit Materialverlust ≥ 2,5 Bauern oder zugelassenem Matt
+  easyFrom:1200, easySpan:600,       // unter 1200 Elo werden Brillant/Großartig großzügiger vergeben
+  // Großartig: entscheidender Zug, nur wenn er der beste war und die Alternative deutlich schlechter
+  greatGap:14, greatBig:25, greatMaxBefore:96, saveAlt:35, saveAfter:45, winAlt:55, winAfter:70,
+  // Verpasste Chance: Gegner hat gerade Fehler gemacht, du hattest eine echte Chance und vergibst sie
+  missPrev:10, missChance:60, missDrop:10, missWin:70, missNotWin:60,
+  // Brillant: sinnvolles Figurenopfer
+  brNearCp:80, brGainCp:250, brAfterMin:35, brSaveAlt:30, brSaveAfter:40, brAdvAfter:65, brAdvMaxBefore:90, brAdvGap:10
+};
+const epPct=(cp,R)=>100*grEP(cp,R);
+const blunderOk=(sb,sp)=>sb>20000?sp<-20000:sb<-20000?false:sp<-20000||sb-sp>=CLS_CFG.blunderCp;
+function brilliantOk(o,isBest,sb,sp,wb,wa,w2,easy){
+  const C=CLS_CFG;
+  if(!o.m.piece||!sacrifice(o.st,o.m))return false;
+  if(sp>20000)return true;                                        // Opfer führt zum Matt
+  if(!(isBest||(sb<20000&&sb-sp<=C.brNearCp*(1+easy))))return false; // bester oder fast bester Zug
+  if(wa<C.brAfterMin)return false;                                // danach nicht schlecht stehen
+  const w=isW(o.m.piece);let mat=0;
+  for(const p of after(o.st,o.m).b)if(p&&p.toLowerCase()!=='k')mat+=(isW(p)===w?1:-1)*VAL[p.toLowerCase()]*100;
+  if(sp-mat>=C.brGainCp)return true;                              // holt mehr Material zurück
+  if(w2!==null){
+    if(w2<=C.brSaveAlt&&wa>=C.brSaveAfter)return true;            // rettet die Stellung
+    if(wa>=C.brAdvAfter&&wb<C.brAdvMaxBefore&&wb-w2>=C.brAdvGap)return true; // verschafft einen Vorteil
+  }
+  return false;
+}
+// o: {st, m (legaler Zug), prev (Zug davor), A, B (Engine vor/nach), R (Elo des Ziehenden), book, mate, prevLoss}
+function classifyMove(o){
+  const C=CLS_CFG,R=o.R||1200,sb=o.A.score,sp=-o.B.score;
+  const wb=epPct(sb,R),wa=epPct(sp,R),loss=Math.max(0,wb-wa);
+  const isBest=!!(o.A.move&&o.A.move.from===o.m.from&&o.A.move.to===o.m.to);
+  const easy=Math.max(0,Math.min(1,(C.easyFrom-R)/C.easySpan));
+  const w2=isBest&&typeof o.A.second==='number'?epPct(o.A.second,R):null;
+  let c;
+  if(o.book)c='book';
+  else if(isBest||o.mate||loss<C.best)c='best';
+  else if(loss<C.excellent)c='excellent';
+  else if(loss<C.good)c='good';
+  else if(loss<C.inaccuracy)c='inaccuracy';
+  else if(loss<C.mistake)c='mistake';
+  else c=blunderOk(sb,sp)?'blunder':'mistake';
+  if((c==='mistake'||c==='inaccuracy')&&o.prevLoss!=null&&o.prevLoss>=C.missPrev&&wb>=C.missChance&&(loss>=C.missDrop||(wb>=C.missWin&&wa<C.missNotWin)))c='miss';
+  const recapture=o.prev&&o.prev.cap&&o.m.cap&&o.prev.to===o.m.to;
+  if(!o.book&&brilliantOk(o,isBest,sb,sp,wb,wa,w2,easy))c='brilliant';
+  else if(c==='best'&&!o.mate&&w2!==null&&!recapture&&wb<=C.greatMaxBefore){
+    const gap=wb-w2,k=1-.3*easy;
+    if(gap>=C.greatGap*k&&((w2<C.saveAlt&&wa>=C.saveAfter)||(w2<C.winAlt&&wa>=C.winAfter)||gap>=C.greatBig*k))c='great';
+  }
+  return{c,loss,wb,wa,isBest,w2};
 }
 let REV=null;
 function buildRev(){
@@ -4819,26 +4867,10 @@ async function analyze(){
 function classify(i){
   const R=REV,A=R.an[i],B=R.an[i+1];if(!A||!B)return;
   const st=R.states[i],m=R.moves[i];
-  const sb=A.score,sp=-B.score,wb=wpOf(sb),wa=wpOf(sp),loss=Math.max(0,wb-wa);
   const book=i<16&&bookSet().has(R.moves.slice(0,i+1).map(uciOf).join(' '));
-  const isBest=A.move&&A.move.from===m.from&&A.move.to===m.to;
-  const mate=isMate(R.states[i+1]);
-  let c;
-  if(book)c='book';
-  else if(isBest||mate)c='best';
-  else if(loss<2)c='excellent';
-  else if(loss<5)c='good';
-  else if(loss<10)c='inaccuracy';
-  else if(loss<20)c='mistake';
-  else c=blunderOk(sb,sp)?'blunder':'mistake';
-  if((c==='inaccuracy'||c==='mistake')&&i>0&&(R.cls[i-1]==='mistake'||R.cls[i-1]==='blunder')&&wb>=60)c='miss';
-  if(!book&&brilliantOk(st,m,i>0?R.moves[i-1]:null,isBest,sb,sp,wb,wa))c='brilliant';
-  else if(c==='best'&&!mate&&typeof A.second==='number'){
-    const w2=wpOf(A.second),gap=wb-w2,prev=i>0?R.moves[i-1]:null;
-    const recapture=prev&&prev.cap&&m.cap&&prev.to===m.to;
-    if(gap>=14&&wb>=30&&wb<=96&&!recapture&&(w2<45||gap>=25))c='great';
-  }
-  R.cls[i]=c;R.info[i]={loss,wb,wa,isBest,book,mate};
+  let elo=1200;try{elo=grRatings(st.turn).self}catch(e){}
+  const r=classifyMove({st,m,prev:i>0?R.moves[i-1]:null,A,B,R:elo,book,mate:isMate(R.states[i+1]),prevLoss:i>0&&R.info[i-1]?R.info[i-1].loss:null});
+  R.cls[i]=r.c;R.info[i]={loss:r.loss,wb:r.wb,wa:r.wa,isBest:r.isBest,book,mate:isMate(R.states[i+1]),w2:r.w2};
 }
 /* =====================================================================
    Genauigkeit & Game Rating (Leistungs-Elo einer einzelnen Partie)
@@ -4989,8 +5021,8 @@ function explain(i){
     const me=revMe();
     if(me){const br=cnt(me,'brilliant'),bl=cnt(me,'blunder'),be=cnt(me,'best');
       if(br)t+='Du hattest '+br+' brillante'+(br>1?'':'n')+' Zug'+(br>1?'e':'')+' – stark! ';
-      if(bl)t+=bl===1?'Ein Patzer hat dich Punkte gekostet. ':bl+' Patzer haben dich Punkte gekostet. ';
-      else t+='Kein einziger Patzer – sehr sauber! ';
+      if(bl)t+=bl===1?'Ein grober Fehler hat dich Punkte gekostet. ':bl+' grobe Fehler haben dich Punkte gekostet. ';
+      else t+='Kein einziger grober Fehler – sehr sauber! ';
       if(be)t+=be+'× hast du den besten Zug gefunden. ';
     }
     if(meS)t+='Gespielt hast du heute wie etwa '+estElo(meS)+' Elo. ';
@@ -5012,15 +5044,15 @@ function explain(i){
   const A=R.an[i],B=R.an[i+1];
   const pick=a=>a[(i*7+a.length)%a.length];
   switch(c){
-    case'book':return pick(['Theorie! '+san+' ist ein bekannter Eröffnungszug.',''+san+' steht so in jedem Eröffnungsbuch. Gut gelernt!','Klassische Eröffnung: '+san+' wurde schon tausendfach gespielt.']);
-    case'great':{const sec=A.second,w2=wpOf(sec);
-      return 'Sehr gut! '+san+' war '+pick(['der einzige starke Zug in dieser Stellung','genau der Zug, den es hier gebraucht hat','die einzige Fortsetzung, die alles hält'])+'. '+(w2<35?'Jeder andere Zug hätte die Partie gekippt.':'Mit jedem anderen Zug wäre der Vorteil weg gewesen.')+extra}
-    case'brilliant':return'Brillant!! '+san+' opfert '+PACC[t]+' – und trotzdem ist es der stärkste Zug. Ganz großes Schach!';
+    case'book':return pick(['Buchzug! '+san+' ist ein bekannter Eröffnungszug.',''+san+' steht so in jedem Eröffnungsbuch. Gut gelernt!','Klassische Eröffnung: '+san+' wurde schon tausendfach gespielt.']);
+    case'great':{const w2=inf.w2!=null?inf.w2:wpOf(A.second);
+      return 'Großartig! '+san+' war '+pick(['der einzige starke Zug in dieser Stellung','genau der Zug, den es hier gebraucht hat','die einzige Fortsetzung, die alles hält'])+'. '+(w2<35?'Jeder andere Zug hätte die Partie gekippt.':'Mit jedem anderen Zug wäre der Vorteil weg gewesen.')+extra}
+    case'brilliant':return'Brillant!! '+san+' opfert '+PACC[t]+(B.score<-20000?' – und führt zum Matt!':inf.w2!=null&&inf.w2<=CLS_CFG.brSaveAlt?' – und rettet damit die Stellung!':' – und holt sich dafür mehr zurück. Ganz großes Schach!');
     case'best':
       if(inf.mate)return'Schachmatt! '+san+' beendet die Partie mit Stil.';
       if(A.score>20000)return pick(['Perfekt! '+san+' führt zum Matt in '+nm(A.score)+'.','Genau! Mit '+san+' läuft das Matt.']);
       return pick(['Bester Zug! '+san+' ist genau das, was auch die Engine spielt.','Perfekt. '+san+' ist die stärkste Fortsetzung.','Volltreffer: '+san+' ist der beste Zug.'])+extra;
-    case'excellent':return pick(['Sehr stark! '+san+' ist fast so gut wie '+bsan+'.','Exzellent. '+san+' hält die Stellung bestens zusammen.'])+extra;
+    case'excellent':return pick(['Sehr stark! '+san+' ist fast so gut wie '+bsan+'.','Ausgezeichnet. '+san+' hält die Stellung bestens zusammen.'])+extra;
     case'good':return pick(['Solider Zug. '+bsan+' wäre noch einen Tick genauer gewesen.','Gut gespielt. Ganz optimal war '+bsan+', aber '+san+' ist in Ordnung.'])+extra;
   }
   // schlechte Züge: Grund suchen
@@ -5035,7 +5067,7 @@ function explain(i){
     case'inaccuracy':return'Ungenau. '+(reason||san+' verschenkt etwas von '+(side==='w'?'Weiß':'Schwarz')+'s Vorteil.')+better;
     case'mistake':return'Fehler. '+(reason||'Nach '+san+' wird die Stellung spürbar schlechter.')+better;
     case'miss':return'Chance verpasst! Der Gegner hatte gerade einen Fehler gemacht'+(bsan?', und '+bsan+' hätte ihn bestraft.':'.')+(reason&&reason.startsWith('Mit ')?' '+reason:'');
-    case'blunder':return'Patzer! '+(reason||san+' kippt die Partie.')+better;
+    case'blunder':return'Grober Fehler! '+(reason||san+' kippt die Partie.')+better;
   }
   return san;
 }
@@ -5060,8 +5092,8 @@ const CLS_SVG={
   brilliant:_ex(8.4)+_ex(15.6),
   great:_ex(12),
   best:'<path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.6l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>',
-  excellent:'<path d="M4.2 10.4h3v8.8h-3z" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.2 19.2h7.3a2 2 0 0 0 2-1.6l1.1-5.3a2 2 0 0 0-2-2.4h-3.4l.6-3.1a1.9 1.9 0 0 0-3.4-1.5L9.2 10.6z" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>',
-  good:'<path d="M5.4 12.6l4.2 4.2 9-9.4" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  excellent:'<path d="M5.4 12.6l4.2 4.2 9-9.4" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  good:'<path d="M4.2 10.4h3v8.8h-3z" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.2 19.2h7.3a2 2 0 0 0 2-1.6l1.1-5.3a2 2 0 0 0-2-2.4h-3.4l.6-3.1a1.9 1.9 0 0 0-3.4-1.5L9.2 10.6z" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>',
   book:'<path d="M12 7.2C10 5.6 7.2 5 4 5.3v12.3c3.2-.3 6 .3 8 1.9 2-1.6 4.8-2.2 8-1.9V5.3c-3.2-.3-6 .3-8 1.9z" fill="#fff"/><path d="M12 7.6v11.6" stroke="currentColor" stroke-width="1.6"/>',
   inaccuracy:_q(9.2)+_ex(16.6),
   mistake:_q(12.2),
@@ -5069,6 +5101,7 @@ const CLS_SVG={
   blunder:_q(8.6)+_q(16.4)
 };
 const clsIcon=(c,cls)=>'<span class="'+(cls||'cico')+'" style="background:'+CLS[c].c+';color:'+CLS[c].c+'" title="'+CLS[c].n+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+CLS_SVG[c]+'</svg></span>';
+document.addEventListener('click',e=>{const r=e.target.closest('.sr[data-cd]');if(!r||!REV)return;const c=r.dataset.cd;REV.cdOpen=REV.cdOpen===c?null:c;document.querySelectorAll('.srd').forEach(d=>d.style.display=d.dataset.cdd===REV.cdOpen?'block':'none');document.querySelectorAll('.sr[data-cd]').forEach(x=>x.classList.toggle('on',x.dataset.cd===REV.cdOpen))});
 function revGo(k){if(!REV)return;REV.i=Math.max(0,Math.min(REV.states.length-1,k));render()}
 function renderReview(fromAnalysis){
   const R=REV,k=R.i,st=R.states[k],last=k>0?R.moves[k-1]:null,lc=k>0?R.cls[k-1]:null;
@@ -5138,7 +5171,7 @@ function renderReview(fromAnalysis){
       const cnt=(side,c)=>R.cls.filter((x,j)=>x===c&&R.states[j].turn===side).length;
       sm.innerHTML='<div class="sumt"><div class="sumh">Bewertungen</div><div class="sh"><span>'+esc(moverName('w'))+'</span><span></span><span>'+esc(moverName('b'))+'</span></div>'+
         '<div class="se"><b>~'+estElo('w')+'</b><span>Elo in dieser Partie</span><b>~'+estElo('b')+'</b></div>'+
-        CLS_ORDER.map(c=>'<div class="sr"><b style="color:'+CLS[c].c+'">'+cnt('w',c)+'</b><span>'+clsIcon(c)+CLS[c].n+'</span><b style="color:'+CLS[c].c+'">'+cnt('b',c)+'</b></div>').join('')+'</div>';
+        CLS_ORDER.map(c=>'<div class="sr" data-cd="'+c+'" title="'+esc(CLS[c].d)+'"><b style="color:'+CLS[c].c+'">'+cnt('w',c)+'</b><span>'+clsIcon(c)+CLS[c].n+'</span><b style="color:'+CLS[c].c+'">'+cnt('b',c)+'</b></div><div class="srd" data-cdd="'+c+'"'+(R.cdOpen===c?' style="display:block"':'')+'>'+esc(CLS[c].d)+'</div>').join('')+'<p class="srhint">Tippe auf eine Bewertung für die Erklärung.</p></div>';
     }else if(!R.done)sm.innerHTML='';
   }
   $('#ctl').innerHTML='<button class="btn" data-act="revexit">'+I.undo+'<span>Zur Partie</span></button>'+
@@ -5159,7 +5192,7 @@ function renderReview(fromAnalysis){
 
 /* ---------- Intro-Animation vor dem Spielbericht ---------- */
 const NOTABLE=['brilliant','great','blunder','best','mistake','excellent','miss','inaccuracy','good','book'];
-const NOTE_TXT={brilliant:'Brillante Züge',great:'Sehr gute Züge',blunder:'Patzer',best:'Beste Züge',mistake:'Fehler',excellent:'Exzellente Züge',miss:'Verpasste Chancen',inaccuracy:'Ungenauigkeiten',good:'Gute Züge',book:'Theoriezüge'};
+const NOTE_TXT={brilliant:'Brillante Züge',great:'Großartige Züge',blunder:'Grobe Fehler',best:'Beste Züge',mistake:'Fehler',excellent:'Ausgezeichnete Züge',miss:'Verpasste Chancen',inaccuracy:'Ungenauigkeiten',good:'Gute Züge',book:'Buchzüge'};
 let INTRO=null;
 function openRevIntro(){
   if(!ensureRev())return;
@@ -7293,12 +7326,15 @@ async function coachTick(){
 function coachJudge(i,A,B){
   const m=S.moves[i],prev=i>0?S.moves[i-1]:null;
   const stA=CO.sts&&CO.sts[keyAt(i)]||null;
-  const sb=A.score,sp=-B.score,wb=wpOf(sb),wa=wpOf(sp),loss=Math.max(0,wb-wa);
-  const isBest=A.move&&A.move.from===m.from&&A.move.to===m.to;
+  const sb=A.score,sp=-B.score;
   const mate=S.over&&S.over.t==='Schachmatt'&&S.over.w===HC;
   let book=false;try{book=i<16&&bookSet().has(S.moves.slice(0,i+1).map(uciOf).join(' '))}catch(e){}
-  let c=book?'book':isBest||mate?'best':loss<2?'excellent':loss<5?'good':loss<10?'inaccuracy':loss<20?'mistake':blunderOk(sb,sp)?'blunder':'mistake';
-  try{if(!book&&stA&&brilliantOk(stA,m,prev,isBest,sb,sp,wb,wa))c='brilliant'}catch(e){}
+  const mv0=stA&&legal(stA).find(x=>x.from===m.from&&x.to===m.to&&(!x.promo||!m.promo||x.promo.toLowerCase()===String(m.promo).toLowerCase()));
+  // Verlust des Gegners im Zug davor (für „Verpasste Chance“)
+  let prevLoss=null;try{const P=CO.res&&CO.res[keyAt(i-1)];if(P&&typeof P.score==='number'){const be=coachCfg.elo||1000;prevLoss=Math.max(0,epPct(P.score,be)-epPct(-A.score,be))}}catch(e){}
+  let myElo=1000;try{myElo=PROG.felo||1000}catch(e){}
+  const cm=mv0?classifyMove({st:stA,m:mv0,prev,A,B,R:myElo,book,mate,prevLoss}):{c:'good',loss:0,isBest:false};
+  let c=cm.c;const isBest=cm.isBest,loss=cm.loss;
   let bestSan='';try{if(A.move&&!isBest&&stA)bestSan=sanDe(stA,A.move)}catch(e){}
   const mv=stA&&legal(stA).find(x=>x.from===m.from&&x.to===m.to&&(!x.promo||!m.promo||x.promo.toLowerCase()===String(m.promo).toLowerCase()));
   let idea={txt:[],hang:null};try{if(mv)idea=moveIdea(stA,mv,i)}catch(e){}
