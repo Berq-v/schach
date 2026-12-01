@@ -1727,6 +1727,20 @@ body.chatting .chattoast{display:none}
 #coachArr .ca.tip circle{stroke:#f5c542;animation:tipPulse 1.2s ease-in-out infinite}
 @keyframes tipPulse{50%{stroke-width:.16;opacity:.6}}
 @media(prefers-reduced-motion:reduce){.stars3.big i.on,#coachArr .ca.tip circle{animation:none}}
+
+/* ===== Titel vor Namen ===== */
+.utitle{display:inline-block;margin-right:2px;padding:1px 7px;border-radius:7px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);font-size:.78em;font-weight:900;letter-spacing:.02em;vertical-align:1px;white-space:nowrap}
+.pfhero h3 .utitle{font-size:.55em;vertical-align:4px}
+/* ===== Zuschauer-Leiste + Anfeuern ===== */
+#specStrip{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:6px 12px 6px 8px;border-radius:14px;background:color-mix(in srgb,#6c8cff 14%,var(--panel));border:1px solid color-mix(in srgb,#6c8cff 40%,var(--line));font-size:13.5px;font-weight:800;animation:pzIn .4s cubic-bezier(.2,1.2,.4,1)}
+#specStrip .ssi{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#6c8cff;color:#fff}#specStrip .ssi svg{width:16px;height:16px}
+#specStrip .ssav{display:flex}#specStrip .ssav>span{margin-left:-6px;border-radius:50%;box-shadow:0 0 0 2px var(--panel)}#specStrip .ssav>span:first-child{margin-left:0}
+#specStrip .ssav .pfav.sm{width:26px;height:26px;font-size:15px}
+#specStrip .ssav .cheer{animation:cheerHop .6s cubic-bezier(.2,1.6,.4,1) 2}
+#specStrip.pop{animation:cheerGlow 1.2s ease}
+@keyframes cheerHop{50%{transform:translateY(-6px) scale(1.15)}}
+@keyframes cheerGlow{30%{box-shadow:0 0 0 4px color-mix(in srgb,#f5c542 55%,transparent)}}
+#ctl [data-act="cheer"].pri{animation:pzNext .4s}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -3013,6 +3027,7 @@ const I={
   info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>',
   arrowr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   shuffle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',
+  party:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.5-12 7.5 7.5z"/><path d="M13 4.5c.6 1.2.4 2.4-.6 3.4M19.5 11c-1.2-.6-2.4-.4-3.4.6M15 3l.5 1.5M21 9l-1.5.5M17.5 6.5l1-1"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="18.5" r="2.8"/><path d="M8.5 10.7l7-3.9M8.5 13.3l7 3.9"/></svg>',
   book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg>',
@@ -3477,9 +3492,9 @@ function renderBars(){
     const d=c==='w'?diff:-diff,on=!S.over&&S.turn===c&&S.clock&&S.moves.length>0;
     let name,av;
     if(MODE==='bot'&&c!==HC){name=esc(BOT.name)+' <small>('+BOT.elo+')</small>'+(thinking?'<span class="think"><i></i><i></i><i></i></span>':'');av='<div class="pav">'+AV[BOT.id](BOT.col)+'</div>'}
-    else if(MODE==='bot'&&PROF&&!PROF._tmp){name=esc(profName());av='<div class="pav">'+avHTML(PROF.av)+'</div>'}
+    else if(MODE==='bot'&&PROF&&!PROF._tmp){name=tName(profName(),myFid());av='<div class="pav">'+avHTML(PROF.av)+'</div>'}
     else if(MODE==='bot'||MODE==='puzzle'){name=MODE==='puzzle'?(c==='w'?'Weiß':'Schwarz'):'Du';av='<div class="pav '+c+'">'+GL.k+'</div>'}
-    else if(MODE==='online'){const me=c===HC;name=me?esc(PROF&&!PROF._tmp?profName():'Du'):esc(peerName())+(ONL.fern?(RL.on.has(ONL.fern.peer)?' <small class="onldot">online</small>':' <small>Fernpartie</small>'):ONL.lost?' <small>(getrennt)</small>':' <small class="onldot">online</small>');const a=me?(PROF&&PROF.av):(ONL.peer&&ONL.peer.av);av='<div class="pav'+(a?'':' '+c)+'">'+(a?avHTML(a):GL.k)+'</div>'}
+    else if(MODE==='online'){const me=c===HC;name=me?(PROF&&!PROF._tmp?tName(profName(),myFid()):'Du'):tName(peerName(),peerFid())+(ONL.fern?(RL.on.has(ONL.fern.peer)?' <small class="onldot">online</small>':' <small>Fernpartie</small>'):ONL.lost?' <small>(getrennt)</small>':' <small class="onldot">online</small>');const a=me?(PROF&&PROF.av):(ONL.peer&&ONL.peer.av);av='<div class="pav'+(a?'':' '+c)+'">'+(a?avHTML(a):GL.k)+'</div>'}
     else if(MODE==='spec'){const x=specBar(c);name=x.name;av=x.av}
     else{name=S.names?esc(S.names[c]):S.oppName&&S.meSide?(c===S.meSide?esc(profName()):esc(S.oppName)):c==='w'?'Weiß':'Schwarz';av='<div class="pav '+c+'">'+GL.k+'</div>'}
     const bub='';
@@ -3535,7 +3550,7 @@ function renderSide(){
     else if(S.over)c=B_('rematch','plus',ONL.rematch.them?'Revanche annehmen':ONL.rematch.me?'Warte auf Freund …':'Revanche',ONL.rematch.them?'pri':'')+B_('flip','swap','Drehen');
     else c=B_('draw','half',ONL.drawOffer==='them'?'Remis annehmen':ONL.drawOffer==='me'?'Angeboten …':'Remis anbieten',ONL.drawOffer==='them'?'warn':'')+B_('resign','flag',confirmKey==='resign'?'Wirklich?':'Aufgeben',confirmKey==='resign'?'warn':'')+B_('flip','swap','Drehen');
   }
-  if(MODE==='spec')c=B_('flip','swap','Drehen')+B_('specleave','x','Verlassen');
+  if(MODE==='spec'){const w=cheerWait();c=B_('cheer','party',w?'Anfeuern ('+w+' s)':'Anfeuern 🎉',w?'':'pri')+B_('flip','swap','Drehen')+B_('specleave','x','Verlassen')}
   if(S.over&&(MODE==='bot'||MODE==='local'||MODE==='online')&&S.moves.length)c=B_('review','chart','Analyse','pri')+c.replace(' pri"','"')+B_('share','share','Teilen');
   if(premoves.length)c+='<button class="btn warn" data-act="clrpre">Premoves löschen</button>';
   $('#ctl').innerHTML=c;
@@ -4518,6 +4533,11 @@ renderHomeHi();
 const QUICK=['Viel Glück! 🍀','Guter Zug! 👏','Ups 😅','Hmm… 🤔','Danke! 🙏','Schnell! ⏱️','Gut gespielt 🤝','Revanche? 🔁'];
 const QEMO=['😂','😎','😱','🔥','👍','❤️','😭','🤯','🙈','👀'];
 ONL.peer=null;ONL.chat=[];ONL.unread=0;ONL.chatOpen=false;ONL.qOpen=false;ONL.qLast=0;
+// Besondere Titel (fest an den Freundes-Code gebunden, nicht an den Namen)
+const TITLES={WFNSG6PM:'The Brilliant',A5BY8RCZ:'Owner'};
+function titleOf(fid){return fid?TITLES[String(fid).replace(/-/g,'').toUpperCase()]||null:null}
+function tName(name,fid){const t=titleOf(fid);return(t?'<span class="utitle">'+t+'</span> ':'')+esc(name)}
+function peerFid(){try{return ONL.fern?ONL.fern.peer:ONL.peerId||(ONL.peer&&ONL.peer.fid)||null}catch(e){return null}}
 function peerName(){return ONL.peer&&ONL.peer.name?ONL.peer.name:'Freund'}
 function onlProf(p){if(!p||typeof p!=='object')return;const name=String(p.name||'Freund').replace(/[\u0000-\u001f]/g,'').trim().slice(0,18)||'Freund';
   let av=null;if(p.av&&p.av.t==='img'&&safeImg(p.av.d))av={t:'img',d:p.av.d};else if(p.av&&typeof p.av.e==='string')av={t:'em',e:p.av.e.slice(0,8),c:safeCol(p.av.c)?p.av.c:'#5b6b8a'};
@@ -4558,7 +4578,7 @@ function renderOnlChat(){
   let h='<div class="qbar"><button class="qbtn'+(ONL.qOpen?' on':'')+'" data-oc="quick"'+dis+'><span>😊</span>Schnell-Chat</button>'+
     '<button class="qbtn" id="chatBtn" data-oc="chat"'+dis+'><span>💬</span>Chat'+(ONL.unread?'<em class="ubadge">'+ONL.unread+'</em>':'')+'</button></div>';
   if(ONL.qOpen)h+='<div class="qpop">'+QUICK.map(q=>'<button class="qmsg" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('')+'<div class="qemo">'+QEMO.map(e=>'<button data-q="'+e+'">'+e+'</button>').join('')+'</div></div>';
-  if(ONL.chatOpen)h+='<div class="chatbox"><div class="chath">'+avHTML(ONL.peer&&ONL.peer.av,'pfav sm')+'<b>'+esc(peerName())+'</b><button class="chx" data-oc="close" aria-label="Chat schließen">✕</button></div><div class="chatlog" id="chatLog"></div>'+
+  if(ONL.chatOpen)h+='<div class="chatbox"><div class="chath">'+avHTML(ONL.peer&&ONL.peer.av,'pfav sm')+'<b>'+tName(peerName(),peerFid())+'</b><button class="chx" data-oc="close" aria-label="Chat schließen">✕</button></div><div class="chatlog" id="chatLog"></div>'+
     '<form class="chatf" id="chatF"><input id="chatIn" maxlength="240" placeholder="Nachricht an '+esc(peerName())+' …" autocomplete="off"'+dis+'><button class="btn pri" type="submit"'+dis+' aria-label="Senden">➤</button></form></div>';
   box.innerHTML=h;
   if(ONL.chatOpen){renderChatLog(true);const f=$('#chatF');if(f)f.onsubmit=e=>{e.preventDefault();sendChat()}}
@@ -5338,6 +5358,7 @@ document.addEventListener('click',e=>{
   }
   else if(act==='flip'){flip=!flip;saveGame();render();renderBars()}
   else if(act==='specleave'){specClose()}
+  else if(act==='cheer'){specCheer()}
   else if(act==='resign'){
     if(S.over)return;
     if(confirmKey!=='resign'){confirmKey='resign';renderSide();return}
@@ -6331,7 +6352,7 @@ function paneFriends(){
   if(!fr.length)return h+emptyState('users','Noch keine Freunde','Schick deinen Code oben an einen Freund oder gib seinen Code ein.','');
   h+='<div class="flines">'+fr.map(f=>{const on=RL.on.has(f.id),pl=RL.play[f.id],wait=RL.out&&RL.out.to===f.id;
     const sub=wait?'Warte auf Antwort …':!f.ok?'Anfrage gesendet · '+fmtFid(f.id):on?(pl?'spielt gegen '+esc(pl.vs):'online'):'offline';
-    return '<div class="fline'+(on?' on':'')+'"><span class="frav" data-pf="'+f.id+'">'+avHTML(f.av,'pfav sm')+'<i class="frdot"></i></span><div class="flt" data-pf="'+f.id+'"><b>'+esc(f.name)+(f.elo?' <small>'+f.elo+'</small>':'')+'</b><span>'+sub+'</span></div><div class="fact">'+
+    return '<div class="fline'+(on?' on':'')+'"><span class="frav" data-pf="'+f.id+'">'+avHTML(f.av,'pfav sm')+'<i class="frdot"></i></span><div class="flt" data-pf="'+f.id+'"><b>'+tName(f.name,f.id)+(f.elo?' <small>'+f.elo+'</small>':'')+'</b><span>'+sub+'</span></div><div class="fact">'+
       (on&&pl?'<button class="ibtn" data-spec="'+f.id+'" title="Zuschauen">'+I.eye+'</button>':'')+
       (f.ok&&ACCT?'<button class="ibtn" data-chat="'+f.id+'" title="Chat">'+I.chat+((()=>{try{const c=CHAT.list.find(x=>x.fid===f.id);return c&&c.unread?'<i class="ibd">'+c.unread+'</i>':''}catch(e){return''}})())+'</button><button class="ibtn" data-fx="ffern" data-id="'+f.id+'" title="Fernpartie">'+I.swords+'</button>':'')+
       (wait?'<button class="btn sm" data-fr="cancel">Abbrechen</button>':'<button class="btn sm pri" data-fx="flive" data-id="'+f.id+'"'+(on&&RL.ok&&!RL.out&&f.ok?'':' disabled')+'>'+I.bolt+'<span>Live</span></button>')+
@@ -6345,9 +6366,9 @@ function paneRank(){
   let h='<div class="fpbar"><div><h3>Rangliste</h3><p>'+(W?'Alle Spieler auf der Website, sortiert nach Freundes-Elo.':'Freundes-Elo: Jede Partie gegen einen Freund zählt, Start bei 1000.')+'</p></div><div class="seg sm rkseg"><button class="'+(W?'':'on')+'" data-rk="fr">'+I.users+'Freunde</button><button class="'+(W?'on':'')+'" data-rk="world">'+I.globe+'Weltweit</button></div></div>';
   if(W)return h+paneWorld();
   if(rows.length<2)return h+emptyState('podium','Noch niemand zum Vergleichen','Füge Freunde hinzu und spielt gegeneinander – dann siehst du hier, wer vorne liegt.','<button class="btn pri" data-ftab="friends">Freunde hinzufügen</button>');
-  const pod=[rows[1],rows[0],rows[2]].map((r,k)=>r?'<div class="pod p'+[2,1,3][k]+(r.me?' me':'')+'" data-pf="'+(r.me?myFid():r.f.id)+'" style="--d:'+[1,0,2][k]*90+'ms">'+avHTML(r.av,'pfav')+'<b>'+esc(r.name)+'</b><span>'+r.elo+'</span><div class="pblk">'+[2,1,3][k]+'</div></div>':'<div class="pod empty"></div>').join('');
+  const pod=[rows[1],rows[0],rows[2]].map((r,k)=>r?'<div class="pod p'+[2,1,3][k]+(r.me?' me':'')+'" data-pf="'+(r.me?myFid():r.f.id)+'" style="--d:'+[1,0,2][k]*90+'ms">'+avHTML(r.av,'pfav')+'<b>'+tName(r.name,r.me?myFid():r.f.id)+'</b><span>'+r.elo+'</span><div class="pblk">'+[2,1,3][k]+'</div></div>':'<div class="pod empty"></div>').join('');
   h+='<div class="podium">'+pod+'</div><div class="flines rlist">'+rows.map((r,i)=>{const v=r.f&&PROG.vs&&PROG.vs[r.f.id],n=v?v.w+v.d+v.l:0;
-    return '<div class="fline'+(r.me?' me':'')+'" data-pf="'+(r.me?myFid():r.f.id)+'"><span class="rkn">'+(i+1)+'</span>'+avHTML(r.av,'pfav sm')+'<div class="flt"><b>'+esc(r.name)+(r.me?' <small>(du)</small>':'')+'</b><span>'+(r.me?'':v?v.w+' S · '+v.d+' R · '+v.l+' N gegen dich':'noch keine Partie gegeneinander')+'</span>'+
+    return '<div class="fline'+(r.me?' me':'')+'" data-pf="'+(r.me?myFid():r.f.id)+'"><span class="rkn">'+(i+1)+'</span>'+avHTML(r.av,'pfav sm')+'<div class="flt"><b>'+tName(r.name,r.me?myFid():r.f.id)+(r.me?' <small>(du)</small>':'')+'</b><span>'+(r.me?'':v?v.w+' S · '+v.d+' R · '+v.l+' N gegen dich':'noch keine Partie gegeneinander')+'</span>'+
       (n?'<i class="wdl"><em class="w" style="flex:'+v.w+'"></em><em class="d" style="flex:'+v.d+'"></em><em class="l" style="flex:'+v.l+'"></em></i>':'')+'</div>'+
       (r.f&&RL.play[r.f.id]&&r.on?'<button class="ibtn" data-spec="'+r.f.id+'" title="Zuschauen">'+I.eye+'</button>':'')+'<b class="rke">'+r.elo+'</b></div>'}).join('')+'</div>';
   return h;
@@ -6533,7 +6554,8 @@ function fernNote(d){
 }
 
 /* ---------- Zuschauen ---------- */
-const SPEC={watchers:new Set(),key:'',view:null,fid:null,t:null};
+const SPEC={watchers:new Set(),key:'',view:null,fid:null,t:null,cheerAt:0,cheerIn:{}};
+const CHEER_GAP=20000;   // Anfeuern höchstens alle 20 Sekunden
 RL.play={};
 function playState(){
   if(!S||S.over||curView!=='game'&&!(MODE==='online'))return null;
@@ -6559,12 +6581,33 @@ setInterval(()=>{
 function specMsg(from,d){
   if(d.k==='spec'){if(!friendOf(from)||!playState())return;SPEC.watchers.add(from);rlSend(from,{k:'specst',st:specState()});friendToast((friendOf(from).name||'Ein Freund')+' schaut dir jetzt zu');renderSpecCount()}
   else if(d.k==='specoff'){SPEC.watchers.delete(from);renderSpecCount()}
+  else if(d.k==='speccheer'){const f=friendOf(from);if(!f||!SPEC.watchers.has(from))return;const now=Date.now();if(now-(SPEC.cheerIn[from]||0)<CHEER_GAP-1500)return;SPEC.cheerIn[from]=now;
+    try{confetti()}catch(e){}sound('win');friendToast(f.name+' feuert dich an! 🎉');SPEC.flash={id:from,t:now};renderSpecCount(true);setTimeout(()=>renderSpecCount(),1600)}
   else if(d.k==='specst'&&SPEC.fid===from&&d.st&&Array.isArray(d.st.moves)){clearTimeout(SPEC.t);SPEC.view=d.st;specSync(true)}
   else if(d.k==='specmv'&&SPEC.fid===from&&SPEC.view){const V=SPEC.view;
     if(d.m&&d.n===V.moves.length+1)V.moves.push(d.m);else if(d.m&&d.n!==V.moves.length)rlSend(from,{k:'spec'});
     if(d.over)V.over=d.over;specSync(false)}
 }
-function renderSpecCount(){const h=$('#sideHead');if(!h||curView!=='game')return;let e=h.querySelector('.specn');if(!SPEC.watchers.size){if(e)e.remove();return}if(!e){e=document.createElement('span');e.className='specn';h.appendChild(e)}e.innerHTML=I.eye+SPEC.watchers.size}
+function renderSpecCount(pop){
+  const h=$('#sideHead');
+  if(h){let e=h.querySelector('.specn');if(!SPEC.watchers.size||curView!=='game'){if(e)e.remove()}else{if(!e){e=document.createElement('span');e.className='specn';h.appendChild(e)}e.innerHTML=I.eye+SPEC.watchers.size}}
+  // gut sichtbare Leiste direkt über dem Brett: wer schaut gerade zu?
+  let st=$('#specStrip');const g=$('#v-game .game');if(!g)return;
+  if(!SPEC.watchers.size||curView!=='game'||MODE==='spec'){if(st)st.remove();return}
+  if(!st){st=document.createElement('div');st.id='specStrip';g.insertBefore(st,$('#barTop'))}
+  const ws=[...SPEC.watchers].map(id=>friendOf(id)).filter(Boolean),fl=SPEC.flash&&Date.now()-SPEC.flash.t<1500?SPEC.flash.id:null,cheer=fl;
+  const html='<span class="ssi">'+I.eye+'</span><span class="ssav">'+ws.slice(0,4).map(f=>'<span data-pf="'+f.id+'"'+(cheer===f.id?' class="cheer"':'')+'>'+avHTML(f.av,'pfav sm')+'</span>').join('')+'</span><span class="sst"><b>'+(ws.length===1?tName(ws[0].name,ws[0].id)+'</b> schaut dir zu':ws.length+'</b> Freunde schauen dir zu')+'</span>';
+  if(st.dataset.k!==html){st.innerHTML=html;st.dataset.k=html}
+  if(pop===true){st.classList.remove('pop');void st.offsetWidth;st.classList.add('pop')}
+}
+function cheerWait(){const w=Math.ceil((SPEC.cheerAt+CHEER_GAP-Date.now())/1000);return w>0?w:0}
+function specCheer(){
+  if(MODE!=='spec'||!SPEC.fid||cheerWait())return;
+  SPEC.cheerAt=Date.now();rlSend(SPEC.fid,{k:'speccheer'});
+  try{confetti()}catch(e){}friendToast('Du feuerst '+((friendOf(SPEC.fid)||{}).name||'deinen Freund')+' an! 🎉');renderSide();
+}
+setInterval(()=>{if(MODE==='spec'&&curView==='game'&&SPEC.cheerAt&&Date.now()-SPEC.cheerAt<CHEER_GAP+1200)renderSide()},1000);
+window.addEventListener('hashchange',()=>setTimeout(()=>renderSpecCount(),50));
 // Zuschauen: die Partie läuft im normalen Spielfeld (wie selbst spielen), nur ohne Ziehen
 function specOpen(fid){
   const f=friendOf(fid);if(!f)return;
@@ -6606,7 +6649,8 @@ function specInfo(){
 function specBar(c){
   const V=SPEC.view,p=V&&!V.err&&V[c];
   if(!p)return{name:c==='w'?'Weiß':'Schwarz',av:'<div class="pav '+c+'">'+GL.k+'</div>'};
-  return{name:esc(p.name),av:'<div class="pav">'+(p.bot&&AV[p.bot]?AV[p.bot](p.col):avHTML(p.av))+'</div>'};
+  const f=friendOf(SPEC.fid),isF=!p.bot&&f&&p.name===f.name;
+  return{name:isF?tName(p.name,SPEC.fid):esc(p.name),av:'<div class="pav">'+(p.bot&&AV[p.bot]?AV[p.bot](p.col):avHTML(p.av))+'</div>'};
 }
 
 /* ---------- Push-Benachrichtigungen ---------- */
@@ -7028,7 +7072,7 @@ function paneChats(){
   const without=RL.friends.filter(f=>f.ok&&!L.some(c=>c.fid===f.id));
   if(!L.length&&!without.length)return h+emptyState('chat','Noch keine Chats','Füge zuerst Freunde hinzu, dann kannst du ihnen hier schreiben.','<button class="btn pri" data-ftab="friends">Zu den Freunden</button>');
   if(L.length)h+='<div class="flines chatlist">'+L.map(c=>{const on=RL.on.has(c.fid),me=c.last&&c.last.f!==c.fid;
-    return '<button class="fline'+(on?' on':'')+(c.unread?' unread':'')+'" data-chat="'+c.fid+'"><span class="frav">'+avHTML(chatAv(c.fid),'pfav')+'<i class="frdot"></i></span><div class="flt"><b>'+esc(chatName(c.fid))+'</b><span>'+(CHAT.typing[c.fid]>Date.now()?'<em class="ctyp">schreibt …</em>':(me?'Du: ':'')+esc(chatPreview(c.last)).slice(0,70))+'</span></div><div class="cmeta"><small>'+relShort(c.upd)+'</small>'+(c.unread?'<i class="cbadge">'+c.unread+'</i>':'')+'</div></button>'}).join('')+'</div>';
+    return '<button class="fline'+(on?' on':'')+(c.unread?' unread':'')+'" data-chat="'+c.fid+'"><span class="frav">'+avHTML(chatAv(c.fid),'pfav')+'<i class="frdot"></i></span><div class="flt"><b>'+tName(chatName(c.fid),c.fid)+'</b><span>'+(CHAT.typing[c.fid]>Date.now()?'<em class="ctyp">schreibt …</em>':(me?'Du: ':'')+esc(chatPreview(c.last)).slice(0,70))+'</span></div><div class="cmeta"><small>'+relShort(c.upd)+'</small>'+(c.unread?'<i class="cbadge">'+c.unread+'</i>':'')+'</div></button>'}).join('')+'</div>';
   if(without.length)h+='<h4 class="fsec">'+I.chat+'Neuen Chat starten</h4><div class="cstart">'+without.map(f=>'<button class="cfr" data-chat="'+f.id+'">'+avHTML(f.av,'pfav')+'<span>'+esc(f.name)+'</span></button>').join('')+'</div>';
   return h;
 }
@@ -7065,7 +7109,7 @@ function chatClose(){
 function chatHead(){
   const fid=CHAT.open,el=$('#chatPop .chathd');if(!el||!fid)return;
   const on=RL.on.has(fid),typ=CHAT.typing[fid]>Date.now(),pl=RL.play[fid];
-  el.innerHTML='<span class="frav" data-pf="'+fid+'">'+avHTML(chatAv(fid),'pfav')+(on?'<i class="frdot"></i>':'')+'</span><div class="cht" data-pf="'+fid+'"><b>'+esc(chatName(fid))+'</b><span class="'+(typ?'typ':on?'on':'')+'">'+(typ?'schreibt …':on?(pl?'spielt gerade':'online'):'offline')+'</span></div>'+
+  el.innerHTML='<span class="frav" data-pf="'+fid+'">'+avHTML(chatAv(fid),'pfav')+(on?'<i class="frdot"></i>':'')+'</span><div class="cht" data-pf="'+fid+'"><b>'+tName(chatName(fid),fid)+'</b><span class="'+(typ?'typ':on?'on':'')+'">'+(typ?'schreibt …':on?(pl?'spielt gerade':'online'):'offline')+'</span></div>'+
     (on&&pl?'<button class="ibtn" data-spec="'+fid+'" title="Zuschauen">'+I.eye+'</button>':'')+
     '<button class="ibtn" data-fx="ffern" data-id="'+fid+'" title="Fernpartie starten">'+I.swords+'</button><button class="ibtn" data-cx="close" title="Schließen">'+I.x+'</button>';
 }
@@ -7182,7 +7226,7 @@ function chatNote(d){
 }
 function chatToast(fid,m){
   let el=$('#chatToast');if(!el){el=document.createElement('button');el.id='chatToast';el.className='chattoast';document.body.appendChild(el)}
-  el.dataset.chat=fid;el.innerHTML=avHTML(chatAv(fid),'pfav sm')+'<span><b>'+esc(chatName(fid))+'</b><small>'+esc(chatPreview(m)).slice(0,60)+'</small></span>';
+  el.dataset.chat=fid;el.innerHTML=avHTML(chatAv(fid),'pfav sm')+'<span><b>'+tName(chatName(fid),fid)+'</b><small>'+esc(chatPreview(m)).slice(0,60)+'</small></span>';
   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(chatToast.t);chatToast.t=setTimeout(()=>el.classList.remove('on'),4200);
 }
 function chatTyping(from){CHAT.typing[from]=Date.now()+4500;if(CHAT.open===from){chatHead();chatRender()}else if(curView==='fern'&&FERN.tab==='chats')renderFern();
@@ -7604,7 +7648,7 @@ function pfRender(v,state){
   const flame=st?pfFlame(st.dl):0;
   let h='<div class="pfhero" style="--pc:'+col+'"><div class="pfbg"></div><button class="ibtn pfx" data-act="closesheet" title="Schließen">'+I.x+'</button>'+
     '<div class="pfav2">'+avHTML(v.av,'pfav xl')+(RL.on.has(v.fid)&&!me?'<i class="frdot"></i>':'')+'</div>'+
-    '<h3>'+esc(v.name)+(me?' <small>(du)</small>':'')+'</h3>'+
+    '<h3>'+tName(v.name,v.fid)+(me?' <small>(du)</small>':'')+'</h3>'+
     '<button class="pfcode" data-pfcopy="'+v.fid+'" title="Code kopieren">'+I.copy+'<span>'+fmtFid(v.fid)+'</span></button>'+
     '<div class="pfbadges"><span class="pill elo">'+I.podium+(st?st.elo:(f&&f.elo)||1000)+' Elo</span>'+(v.rank?'<span class="pill">#'+v.rank+' weltweit</span>':'')+(flame?'<span class="pill fire">🔥 '+flame+' Tage</span>':'')+'</div></div>';
   if(!me){
@@ -7651,8 +7695,8 @@ function paneWorld(){
   if(Date.now()-PF.lbAt>60000)setTimeout(()=>lbLoad(),0);
   const L=PF.lb.top||[];
   if(!L.length)return emptyState('globe','Noch leer','Sobald Spieler mit Konto die App öffnen, erscheinen sie hier.','');
-  const row=(r,i)=>'<div class="fline'+(r.f===me?' me':'')+(r.on||r.f===me&&RL.ok?' on':'')+'" data-pf="'+r.f+'"><span class="rkn'+(i<3?' top t'+(i+1):'')+'">'+(i+1)+'</span><span class="frav">'+avHTML(r.av,'pfav sm')+'<i class="frdot"></i></span><div class="flt"><b>'+esc(r.n)+(r.f===me?' <small>(du)</small>':'')+'</b><span>'+(r.g?r.g+' Freundes-Partien':'noch keine Freundes-Partie')+(r.p?' · '+r.p+' Rätsel':'')+'</span></div><b class="rke">'+r.e+'</b></div>';
-  const pod=[L[1],L[0],L[2]].map((r,k)=>r?'<div class="pod p'+[2,1,3][k]+(r.f===me?' me':'')+'" data-pf="'+r.f+'" style="--d:'+[1,0,2][k]*90+'ms">'+avHTML(r.av,'pfav')+'<b>'+esc(r.n)+'</b><span>'+r.e+'</span><div class="pblk">'+[2,1,3][k]+'</div></div>':'<div class="pod empty"></div>').join('');
+  const row=(r,i)=>'<div class="fline'+(r.f===me?' me':'')+(r.on||r.f===me&&RL.ok?' on':'')+'" data-pf="'+r.f+'"><span class="rkn'+(i<3?' top t'+(i+1):'')+'">'+(i+1)+'</span><span class="frav">'+avHTML(r.av,'pfav sm')+'<i class="frdot"></i></span><div class="flt"><b>'+tName(r.n,r.f)+(r.f===me?' <small>(du)</small>':'')+'</b><span>'+(r.g?r.g+' Freundes-Partien':'noch keine Freundes-Partie')+(r.p?' · '+r.p+' Rätsel':'')+'</span></div><b class="rke">'+r.e+'</b></div>';
+  const pod=[L[1],L[0],L[2]].map((r,k)=>r?'<div class="pod p'+[2,1,3][k]+(r.f===me?' me':'')+'" data-pf="'+r.f+'" style="--d:'+[1,0,2][k]*90+'ms">'+avHTML(r.av,'pfav')+'<b>'+tName(r.n,r.f)+'</b><span>'+r.e+'</span><div class="pblk">'+[2,1,3][k]+'</div></div>':'<div class="pod empty"></div>').join('');
   let h='<div class="podium">'+pod+'</div>';
   const M=PF.lb.me;
   if(M&&M.rank>L.length)h+='<div class="flines rlist mine">'+row(M.e,M.rank-1)+'</div>';
