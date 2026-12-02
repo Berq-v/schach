@@ -2254,6 +2254,14 @@ body.ingame #bgArt{opacity:.6}
       transparent 100%)}
   #v-home .hm{padding-top:72px}
 }
+/* v4.1: Musik-Knopf auf dem Handy immer ganz rechts (auch wenn der Profil-Knopf versteckt ist) */
+@media(max-width:999px){
+  header.top #musicBtn{margin-left:auto!important}
+  header.top .mebtn:not([hidden])+#musicBtn{margin-left:4px!important}
+}
+@media(max-width:700px){
+  body.sub header.top .mebtn+#musicBtn{margin-left:auto!important}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
