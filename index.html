@@ -21,7 +21,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 DM Sans,system
 button{font-family:inherit}
 .fig{font-family:'Noto Sans Symbols 2',sans-serif;font-size:1.1em}
 /* Kopfzeile & Reiter */
-.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px max(3vw,12px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px max(3vw,12px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:20px;background:none;border:0;color:var(--ink);cursor:pointer;padding:4px 2px}
 .brand svg{width:30px;height:30px}
 #back{display:none;width:40px;height:40px;border:0;border-radius:10px;background:var(--ctl);color:var(--ink);font:700 22px/1 DM Sans,sans-serif;cursor:pointer}
@@ -39,7 +39,7 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 h2.pg{font-size:30px;font-weight:700;margin-bottom:4px}
 .lead{color:var(--mute);margin:0 0 18px;max-width:60ch}
 @media(max-width:700px){
-  .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+  header.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
   .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;justify-content:space-around;background:var(--panel);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:40}
   .tabs a{flex-direction:column;gap:2px;font-size:11px;padding:6px 8px;flex:1;align-items:center}
   .tabs a.on{background:none;color:var(--acc)}
@@ -284,7 +284,7 @@ canvas.fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
 
 /* ===== Feinschliff ===== */
 .hero,.tile,.stat,.bot,.side,.qsum,.path,.dsec,.dprev,.setup,.chip,.resume,.panel,.bar,.sheet .box{border:1px solid var(--line);box-shadow:var(--sh)}
-.top{border-bottom-color:var(--line)}
+header.top{border-bottom-color:var(--line)}
 .tabs a.on{background:var(--panel);box-shadow:var(--sh);color:var(--ink)}
 .tabs a.on svg{color:var(--acc)}
 .hero{background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--acc) 26%,transparent) 0,transparent 60%),radial-gradient(70% 90% at 0% 100%,color-mix(in srgb,#6c8cff 14%,transparent) 0,transparent 60%),var(--panel)}
@@ -1770,7 +1770,7 @@ main{padding-top:34px}
 @media(min-width:1000px){
   body{padding-left:var(--navw)}
   body.ingame{--navw:76px}
-  .top{position:fixed;left:0;top:0;bottom:0;width:var(--navw);flex-direction:column;align-items:stretch;gap:4px;padding:18px 12px 16px;background:var(--panel);border-bottom:0;border-right:1px solid var(--line);backdrop-filter:none;z-index:45}
+  header.top{position:fixed;left:0;top:0;bottom:0;width:var(--navw);flex-direction:column;align-items:stretch;gap:4px;padding:18px 12px 16px;background:var(--panel);border-bottom:0;border-right:1px solid var(--line);backdrop-filter:none;z-index:45}
   .brand{padding:4px 10px 22px;font-size:19px;font-weight:700;gap:11px;justify-content:flex-start}
   .brand svg{width:32px;height:32px}
   .tabs{margin:0;flex-direction:column;gap:2px}
@@ -1852,7 +1852,7 @@ button.hst{cursor:pointer}button.hst:hover b{color:var(--acc)}
 @media(max-width:700px){
   :root{--r:14px}
   body{font-size:15px}
-  .top{padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid transparent;background:var(--bg)}
+  header.top{padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid transparent;background:var(--bg)}
   .brand{font-size:18px;font-weight:700}.brand svg{width:28px;height:28px}
   #musicBtn{width:38px;height:38px;border-radius:10px;background:none!important}
   #back{width:38px;height:38px;background:var(--ctl)}
@@ -1965,7 +1965,7 @@ button.hst{cursor:pointer}button.hst:hover b{color:var(--acc)}
 }
 /* v2.1: Musik-Knopf oben in der Leiste, breiteres Layout am PC */
 @media(min-width:1000px){
-  .top{position:fixed}
+  header.top{position:fixed}
   #musicBtn{position:fixed;top:16px;right:20px;margin:0!important;width:42px;height:42px;border-radius:11px;z-index:46}
   body.ingame #musicBtn{position:fixed;align-self:auto}
   main{max-width:1760px;padding:36px 44px 56px}
