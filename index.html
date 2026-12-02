@@ -1981,6 +1981,28 @@ button.hst{cursor:pointer}button.hst:hover b{color:var(--acc)}
   .hmside{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hmside>.panel.daily{grid-column:1/-1}
 }
+/* v2.1: Musik-Knopf oben in der Leiste, breiteres Layout am PC */
+@media(min-width:1000px){
+  .top{position:fixed}
+  #musicBtn{position:absolute;top:18px;right:12px;margin:0!important;order:0;width:38px;height:38px;border-radius:10px}
+  body.ingame #musicBtn{position:static;order:0;align-self:center;margin:0 0 14px!important}
+  body.ingame .brand{padding-bottom:14px}
+  main{max-width:1760px;padding:36px 44px 56px}
+  .hm{grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:40px 52px}
+}
+@media(min-width:1000px) and (max-width:1279px){
+  #musicBtn{position:static;align-self:center;margin:0 0 14px!important}
+  .brand{padding-bottom:14px}
+  main{padding:32px 32px 52px}
+  .hm{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:36px 40px}
+}
+@media(min-width:1600px){
+  .hm{grid-template-columns:minmax(0,560px) minmax(0,1fr) minmax(300px,380px);grid-template-areas:"board play side" "feed feed side";align-items:start}
+  .hmboard,.hmplay{align-self:center}
+  .hmside{grid-template-columns:minmax(0,1fr)!important;align-self:start;gap:16px!important}
+  .hmside>.panel.daily{grid-column:auto}
+  .hmplay .herotxt h1{font-size:52px}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -6052,10 +6074,13 @@ function mpClick(e){
 }
 function mpPlace(){
   const el=MP.el,br=$('#musicBtn').getBoundingClientRect(),pad=8;
-  const right=Math.min(innerWidth-6,br.right+pad),W=Math.min(420,right-8),left=right-W,top=Math.max(4,br.top-pad);
+  MP.lft=br.left<innerWidth/2;
+  let left,W;if(MP.lft){left=Math.max(6,br.left-pad);W=Math.min(420,innerWidth-left-8)}else{const right=Math.min(innerWidth-6,br.right+pad);W=Math.min(420,right-8);left=right-W}
+  const top=Math.max(4,br.top-pad);
   el.style.left=left+'px';el.style.top=top+'px';el.style.width=W+'px';el.style.maxHeight=(innerHeight-top-10)+'px';
   return{br,left,top,W};
 }
+const mpClip0=(W,br,hh)=>MP.lft?'inset(0 '+(W-br.width-16)+'px calc(100% - '+hh+'px) 0 round 14px)':'inset(0 0 calc(100% - '+hh+'px) '+(W-br.width-16)+'px round 14px)';
 function mpOpen(pin){
   mpBuild();if(pin)MP.pin=true;clearTimeout(MP.tm);if(MP.open||MP.busy)return;
   MP.open=true;MP.busy=true;MPV.menu=null;mpBody();updPop();
@@ -6067,7 +6092,7 @@ function mpOpen(pin){
   note.style.opacity=0;
   const dx=nr.left-br.left,dy=nr.top-br.top,D=640,ease='cubic-bezier(.7,0,.25,1)';
   fl.animate([{transform:'translate(0,0) rotate(0) scale(1)'},{transform:'translate('+dx*.5+'px,'+(dy-10)+'px) rotate(-18deg) scale(1.12)',offset:.5},{transform:'translate('+dx+'px,'+dy+'px) rotate(0) scale(1)'}],{duration:D*.6,easing:ease,fill:'forwards'});
-  el.animate([{clipPath:'inset(0 0 calc(100% - '+hh+'px) '+(W-br.width-16)+'px round 14px)'},{clipPath:'inset(0 0 calc(100% - '+hh+'px) 0 round 18px)',offset:.6},{clipPath:'inset(0 0 0 0 round 18px)'}],{duration:D,easing:ease});
+  el.animate([{clipPath:mpClip0(W,br,hh)},{clipPath:'inset(0 0 calc(100% - '+hh+'px) 0 round 18px)',offset:.6},{clipPath:'inset(0 0 0 0 round 18px)'}],{duration:D,easing:ease});
   el.classList.remove('in');void el.offsetWidth;el.classList.add('in');
   setTimeout(()=>{note.style.opacity='';note.animate([{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:260,easing:'cubic-bezier(.2,1.6,.4,1)'});fl.remove()},D*.6);
   setTimeout(()=>{MP.busy=false;updPop()},D);
@@ -6076,7 +6101,7 @@ function mpClose(){
   if(!MP.open||MP.busy)return;MP.open=false;MP.busy=true;MP.pin=false;MPV.menu=null;MPV.edit=null;mpMenu();
   const el=MP.el,btn=$('#musicBtn'),br=btn.getBoundingClientRect(),note=$('#mpnNote'),nr=note.getBoundingClientRect(),hh=$('.mpn-h').offsetHeight+2,W=el.offsetWidth,D=520,ease='cubic-bezier(.7,0,.25,1)';
   el.classList.add('closing');
-  el.animate([{clipPath:'inset(0 0 0 0 round 18px)'},{clipPath:'inset(0 0 calc(100% - '+hh+'px) 0 round 18px)',offset:.45},{clipPath:'inset(0 0 calc(100% - '+hh+'px) '+(W-br.width-16)+'px round 14px)'}],{duration:D,easing:ease,fill:'forwards'}).onfinish=()=>{el.classList.remove('on','in','closing');el.getAnimations().forEach(a=>a.cancel())};
+  el.animate([{clipPath:'inset(0 0 0 0 round 18px)'},{clipPath:'inset(0 0 calc(100% - '+hh+'px) 0 round 18px)',offset:.45},{clipPath:mpClip0(W,br,hh)}],{duration:D,easing:ease,fill:'forwards'}).onfinish=()=>{el.classList.remove('on','in','closing');el.getAnimations().forEach(a=>a.cancel())};
   setTimeout(()=>{
     const fl=document.createElement('span');fl.className='mpn-fly';fl.innerHTML=IC_NOTE;Object.assign(fl.style,{left:nr.left+'px',top:nr.top+'px',width:nr.width+'px',height:nr.height+'px'});document.body.appendChild(fl);note.style.opacity=0;
     fl.animate([{transform:'translate(0,0)'},{transform:'translate('+(br.left-nr.left)*.5+'px,-8px) rotate(14deg)',offset:.5},{transform:'translate('+(br.left-nr.left)+'px,'+(br.top-nr.top)+'px)'}],{duration:D*.55,easing:ease,fill:'forwards'}).onfinish=()=>{fl.remove();note.style.opacity='';btn.classList.remove('away');btn.animate([{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:240,easing:'cubic-bezier(.2,1.6,.4,1)'});MP.busy=false};
