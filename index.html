@@ -1966,7 +1966,7 @@ button.hst{cursor:pointer}button.hst:hover b{color:var(--acc)}
 /* v2.1: Musik-Knopf oben in der Leiste, breiteres Layout am PC */
 @media(min-width:1000px){
   header.top{position:fixed}
-  #musicBtn{position:fixed;top:16px;right:20px;margin:0!important;width:42px;height:42px;border-radius:11px;z-index:46}
+  #musicBtn{position:fixed;top:16px;right:20px;margin:0!important;width:42px;height:42px;border-radius:11px;z-index:46;box-shadow:0 4px 14px rgba(0,0,0,.25)}
   body.ingame #musicBtn{position:fixed;align-self:auto}
   main{max-width:1760px;padding:36px 44px 56px}
   .hm{grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:40px 52px}
@@ -1988,6 +1988,22 @@ button.hst{cursor:pointer}button.hst:hover b{color:var(--acc)}
   body.ingame main{padding-top:24px!important}
 }
 @media(min-width:1000px) and (max-width:1279px){body.ingame .side{margin-top:50px}}
+/* Sterne-Abzeichen als Pille statt zu kleinem Kreis */
+.bcw{width:auto!important;min-width:36px;height:32px!important;padding:0 10px;border-radius:16px!important;gap:1px}
+.bcw .stars3{gap:1px}.bcw .stars3 i{font-size:14px!important;line-height:1}
+.bcw{background:var(--ctl)!important}
+.bcw .stars3 i:not(.on){color:color-mix(in srgb,var(--mute) 45%,transparent);text-shadow:none}
+/* Gegner-Leiter am Handy: mehr Abstand */
+@media(max-width:700px){
+  .ldrow{grid-template-columns:repeat(10,76px)!important;gap:10px!important;padding:16px 14px 6px!important;scrollbar-width:none;scroll-snap-type:x proximity}
+  .ldrow::-webkit-scrollbar{display:none}
+  .ldrow>*{scroll-snap-align:start}
+  .ldrow::before{left:52px;right:52px}
+  .ldb .av{width:54px!important;height:54px!important}
+  .ldc{right:calc(50% - 31px)!important}
+  .bcw{height:30px!important;padding:0 8px;min-width:0}
+  .bcw .stars3 i{font-size:13px!important}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
