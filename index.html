@@ -2539,6 +2539,11 @@ body.ingame #bgArt{opacity:.6}
 .w7-sk{animation:w7sk 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes w7sk{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1}}
 .w7-pg{animation:w7pg 3s ease-in-out infinite}@keyframes w7pg{50%{opacity:.15}}
 .w7-sp{animation:w7sp 8s linear infinite;filter:drop-shadow(0 0 4px #c9a8ff)}@keyframes w7sp{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(-16px,-240px);opacity:0}}
+
+/* Owner: Passwort zurücksetzen im Profil */
+.pfadmin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;padding:10px 12px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.pfadmin input{flex:1 1 180px;min-width:0;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px inherit}
+.pfrsmsg{flex-basis:100%;margin:2px 0 0;font-size:13px;font-weight:700;color:var(--mute)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -9052,7 +9057,7 @@ function pfGames(G){
 function openProfile(fid){
   if(!fid||!/^[A-Z0-9]{8}$/.test(fid))return;
   try{if(CHAT.open)chatClose()}catch(e){}
-  PF.fid=fid;const me=fid===myFid();
+  PF.fid=fid;PF.rs=false;PF.rsMsg='';const me=fid===myFid();
   const f=friendOf(fid)||{},lbE=PF.lb&&PF.lb.top?PF.lb.top.find(x=>x.f===fid):null;
   const base={fid,name:me?profName():f.name||(lbE&&lbE.n)||'Spieler',av:me?PROF&&PROF.av:f.av||(lbE&&lbE.av)||null,st:me?pfLocal():null,eh:[],rank:null};
   pfRender(base,me||!serverUrl()?'':'load');
@@ -9062,7 +9067,7 @@ function openProfile(fid){
     e=>{if(PF.fid!==fid)return;pfRender(base,me?'':(e&&e.err==='noprof'?'Für '+base.name+' gibt es noch keine Statistik – dafür braucht es ein Konto.':'Statistik konnte nicht geladen werden.'))});
 }
 function pfRender(v,state){
-  const el=$('#sheetBox');if(!el||PF.fid!==v.fid)return;
+  const el=$('#sheetBox');if(!el||PF.fid!==v.fid)return;PF.v=v;PF.vs=state;
   const me=v.fid===myFid(),f=friendOf(v.fid),st=v.st,col=v.av&&v.av.c&&safeCol(v.av.c)?v.av.c:'var(--acc)';
   const flame=st?pfFlame(st.dl):0;
   let h='<div class="pfhero" style="--pc:'+col+'"><div class="pfbg"></div><button class="ibtn pfx" data-act="closesheet" title="Schließen">'+I.x+'</button>'+
@@ -9073,6 +9078,7 @@ function pfRender(v,state){
   if(!me){
     h+='<div class="pfacts">'+(f&&f.ok?'<button class="btn sm pri" data-fx="flive" data-id="'+v.fid+'"'+(RL.on.has(v.fid)?'':' disabled')+'>'+I.bolt+'<span>Live</span></button>'+(ACCT?'<button class="btn sm" data-pfchat="'+v.fid+'">'+I.chat+'<span>Chat</span></button><button class="btn sm" data-fx="ffern" data-id="'+v.fid+'">'+I.swords+'<span>Fernpartie</span></button>':'')
       :f?'<span class="mutep">Freundschaftsanfrage gesendet</span>':'<button class="btn sm pri" data-pfadd="'+v.fid+'">'+I.userplus+'<span>Als Freund hinzufügen</span></button>')+'</div>';
+    if(ACCT&&myFid()==='A5BY8RCZ')h+='<div class="pfadmin">'+(PF.rs?'<input id="pfRsPw" type="text" placeholder="Neues Passwort (mind. 6 Zeichen)" autocomplete="off" maxlength="200"><button class="btn sm pri" data-pfrsgo="'+v.fid+'">Setzen</button><button class="btn sm" data-pfrs="0">Abbrechen</button>':'<button class="btn sm" data-pfrs="1">'+I.shield+'<span>Passwort zurücksetzen</span></button>')+(PF.rsMsg?'<p class="pfrsmsg">'+esc(PF.rsMsg)+'</p>':'')+'</div>';
   }else{
     h+='<div class="pfacts"><button class="btn sm'+(PF.edit?' on':' pri')+'" data-pfedit>'+I.edit+'<span>'+(PF.edit?'Fertig':'Profil bearbeiten')+'</span></button>'+
       (ACCT?'<button class="btn sm" data-ac="pw">'+I.shield+'<span>Passwort ändern</span></button>':serverUrl()?'<button class="btn sm" data-ac="login">'+I.shield+'<span>Anmelden</span></button>':'')+'</div>';
@@ -9152,6 +9158,18 @@ document.addEventListener('click',e=>{
   const s=e.target.closest('[data-rk]');if(s){FERN.rk=s.dataset.rk;FERN.anim=true;renderFern();return}
   if(e.target.closest('[data-lbre]')){PF.lbErr='';lbLoad(true)}
   if(e.target.closest('[data-lbmore]')&&!PF.lbBusy){PF.lbN+=20;PF.lbMoreY=window.scrollY;lbLoad(true)}
+});
+
+// Owner: Passwort eines Kontos zurücksetzen
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-pfrs]');
+  if(a){PF.rs=a.dataset.pfrs==='1';PF.rsMsg='';pfRender(PF.v,PF.vs);if(PF.rs)setTimeout(()=>{const i=$('#pfRsPw');if(i)i.focus()},30);return}
+  const g=e.target.closest('[data-pfrsgo]');if(!g)return;
+  const i=$('#pfRsPw'),pw=i?i.value.trim():'',fid=g.dataset.pfrsgo;
+  if(pw.length<6){PF.rsMsg='Das Passwort braucht mindestens 6 Zeichen.';pfRender(PF.v,PF.vs);return}
+  g.disabled=true;
+  acApi('POST','/api/admin/resetpw',{fid,p:pw}).then(r=>{PF.rs=false;PF.rsMsg='Erledigt: Das Passwort von '+(r.u||'diesem Konto')+' ist jetzt neu gesetzt. Alle Geräte dieses Kontos wurden abgemeldet.';pfRender(PF.v,PF.vs)},
+    er=>{PF.rsMsg=(er&&er.msg)||'Hat nicht geklappt.';pfRender(PF.v,PF.vs)});
 });
 
 }
