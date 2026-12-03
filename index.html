@@ -2292,6 +2292,9 @@ body.ingame #bgArt{opacity:.6}
 .swatch em.lk svg{width:10px;height:10px}
 .swatch.shake{animation:advShake .45s ease}
 .advtask .ati svg{color:#fff}
+.advtest{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-6px 46px 14px 0;padding:8px 8px 8px 12px;border-radius:12px;background:rgba(242,193,78,.14);border:1px dashed rgba(242,193,78,.5);font-size:12.5px;color:#f2c14e}
+.advtest button{border:0;border-radius:9px;padding:7px 11px;background:#f2c14e;color:#3a2a06;font:600 12.5px DM Sans,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.advtest button:hover{filter:brightness(1.08)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -3686,7 +3689,7 @@ const BOARDS={
  schoko:{n:'Schoko',l:'#e9d2b6',d:'#6b4430',h:'rgba(255,200,80,.5)'},
  nacht:{n:'Nacht',l:'#a9b4bf',d:'#4f5b67',h:'rgba(255,214,70,.5)'},
  grau:{n:'Grau',l:'#e6e6e6',d:'#a0a0a0',h:'rgba(255,230,80,.55)'},
- weihnacht:{n:'Weihnachten',lock:'xboard',how:'Türchen 7',l:'#c8102e',d:'#0f4a22',h:'rgba(255,214,64,.55)',li:'url(data:image/webp;base64,UklGRoQCAABXRUJQVlA4IHgCAADQEgCdASqAAIAAPm00lkikIqIhJBQKSIANiWUA05BBllYwG2T51/o/+pa3mvIiQHE+rf0Uov8728ocXetRHiLQTeNMVamqTuKktT2uTcwo+XuOEgy3rmivL5+swZsJkYz6KAoYhVMEBHgBDsgDdKOFHEHwIjjY7Wnsds/lDK4qBS4oyeWQzhjbkcN/QipFnTneAqOixu2lWY+0CjWk1YAA/v9VwMp/HfGzMSk4mQgl/kMeCeM1q//8uRZJvvdO//H8ft9/+w3cbf7ycxRr+YYfk7/LL/q93XkjexNzvW8RCdB6ZmuG/5VCIdTjBMqR/BuDhhISvPQL9J7Sa5/RG9/IOanoOhJC9QV8PbIbQLabb57tDustAHvRqo0z51XW93pTD+EkRQYv59uezG6fb9s2QiL7Vlk49Xo8+62l0FJz4MQGdQ7hSp0ZWxxLF2ukJAP8ejl4oLrHhHECg5vNF38Ee7mZdrpSNnsKwxeDwPRiE9XRSHOoi6tCHbAkAiCcHbPSwmeTyp/OMqAnH4rA+P8ov0Zc9fAoLrfD3SJ1PNL7iP/SvgxwNcg090/fAg4RDwhXPyHqGR4zh0yr/hysCJ2wlUE98pDK9bUQED0CJdssBgM5dfJibePM2p+x9+eyv8ikU0bg+sPQmQl6wN0xzydbmi6gmTjohrOwQy9xqI4B41HEnYm7LT1cXL8NrWHpAmT5OKECcqfr++ZdM6hW0E8cQS6Omfs4gX4vaO6KnGawXCCYFutZVc2w59GUnUsQOrmnIf95Zp4R9BB21GbMAERSlRZejtk0P01E2dtFi9iZMuoMsVrTSP+KKx4NO6K7dZEDVsZfvSAAAA==) center/cover',di:'url(data:image/webp;base64,UklGRhAEAABXRUJQVlA4IAQEAABwFgCdASqAAIAAPm02l0ikIyKhJJOZcIANiWcA0P294ulVTuz/q34NtfefMft+8KO6LSl9lP9HCugN14oSDLjtQ+79LCGhyjGQJTX8osfWq289O5/cjV5p5x1IsJQ0CzagY4fC4moX16XaZB8HJNcbgvzP4HPmSMCpAyZbM1AME6Ar5NFoNFCg3CpBtKNiJNsdXFlw9fBjz3SDIOQftaZTqgBPwR3eYIjy55RHiqs9qOy1FO/vVfBPxV6AAAD++m3XrOk5zw8b/r70952+SxB8WAXXQhfTZVhpgjk2fTAz00OD3yFe4jLhEWAQMcmGzPFmJEzkTsJDxgOCXS4yR2ACd3YSt1zNKp3XbKCUUpd7w9w1ZQJQ9Zj7pypxoyzLX0HZYejaEMO43v3d8gGgzQ+U0PObe+LZ//fDTC73f+4RB+ssc4iDXu0t3FQ+vq9iqAXwCSK9nV86VL2O64ijKG0f680EIkmATOhEvr4yTE/d7Q3+QoJGNum1eQ/O7RYB9T0SrNBrPDGVTvRAJ6sr9es59PfiRR+xPwbBvde5i7fUfo3j4uPHEPNuZnJuwGQ49VgN+F8YMaxdhcUf1LB3f13LAYmFoYK1fQzLzKVL3AJvnG2mySE0hOv8uA4LCYj28r67EyJT8Ufvm3obdLYI17Hs1YGWrN+Vff1wx+bBs5mTxXaG55tdw7ODDFm1hnk3nj695LkIVi9tNkjSRMMsy1ZzyiNvJ+52S9r557cOgpRyiHHwK+CjVYwnfWZ51y2ojSfkNDLZ3S+WADV1ZD1CwYQYgmXoKzsKD8MT+zoGT+xQHFhI3MgLYYUQaozIzu67erSyi35jmo6B5mnw0oOtp5Z1mJI9m9vq8sx8BxGNi0nrkz3NZL5nB4UsftKMAUGNobcUAYbheQi6XO6DJNXk1aBAAZM6tsKuo5o0AuCch58mU9dg41WejukHGEZY3qbVsWtEbxYD+TygSFSm6JPLFI0r1gw52yVQ2qk9E5qIuWcY4BwY55l4napOpp6jV1WxDyq0D1O58OxEqk+psAYzAj4wwNlJyDg9l93BvStGnp9ahQmVGPa7yKuihKwnwp5WiZtpdBfkTdsCgG0lROR6J9LyF9kv096KEJO06FsMuqtZmzQUeuPINwSGhRKPfzUMy/5FmcxgSD3BEEB8+vfv0rNEvhgCJslzmkr+y9sAHs0jjidSGBgqnmFtgc1juZPkwXMAZXKlrmyK3tGrZ1xCyz6WgW6wqeCnMDmAJ/dxa2T4uaEQYICJmMT1qy96omiRlL3+r3okFIWMq8TS7e9YCrm6bV24adrNUjvQAIBy9iBqqlwDwrb4H6AaLp/C5OdWcJJRzajV0lxnKveWgbciXJQBeEYAAA==) center/cover',cls:'xmas',tex:1}
+ weihnacht:{n:'Weihnachten',lock:'xboard',how:'Adventskalender',l:'#c8102e',d:'#0f4a22',h:'rgba(255,214,64,.55)',li:'url(data:image/webp;base64,UklGRoQCAABXRUJQVlA4IHgCAADQEgCdASqAAIAAPm00lkikIqIhJBQKSIANiWUA05BBllYwG2T51/o/+pa3mvIiQHE+rf0Uov8728ocXetRHiLQTeNMVamqTuKktT2uTcwo+XuOEgy3rmivL5+swZsJkYz6KAoYhVMEBHgBDsgDdKOFHEHwIjjY7Wnsds/lDK4qBS4oyeWQzhjbkcN/QipFnTneAqOixu2lWY+0CjWk1YAA/v9VwMp/HfGzMSk4mQgl/kMeCeM1q//8uRZJvvdO//H8ft9/+w3cbf7ycxRr+YYfk7/LL/q93XkjexNzvW8RCdB6ZmuG/5VCIdTjBMqR/BuDhhISvPQL9J7Sa5/RG9/IOanoOhJC9QV8PbIbQLabb57tDustAHvRqo0z51XW93pTD+EkRQYv59uezG6fb9s2QiL7Vlk49Xo8+62l0FJz4MQGdQ7hSp0ZWxxLF2ukJAP8ejl4oLrHhHECg5vNF38Ee7mZdrpSNnsKwxeDwPRiE9XRSHOoi6tCHbAkAiCcHbPSwmeTyp/OMqAnH4rA+P8ov0Zc9fAoLrfD3SJ1PNL7iP/SvgxwNcg090/fAg4RDwhXPyHqGR4zh0yr/hysCJ2wlUE98pDK9bUQED0CJdssBgM5dfJibePM2p+x9+eyv8ikU0bg+sPQmQl6wN0xzydbmi6gmTjohrOwQy9xqI4B41HEnYm7LT1cXL8NrWHpAmT5OKECcqfr++ZdM6hW0E8cQS6Omfs4gX4vaO6KnGawXCCYFutZVc2w59GUnUsQOrmnIf95Zp4R9BB21GbMAERSlRZejtk0P01E2dtFi9iZMuoMsVrTSP+KKx4NO6K7dZEDVsZfvSAAAA==) center/cover',di:'url(data:image/webp;base64,UklGRhAEAABXRUJQVlA4IAQEAABwFgCdASqAAIAAPm02l0ikIyKhJJOZcIANiWcA0P294ulVTuz/q34NtfefMft+8KO6LSl9lP9HCugN14oSDLjtQ+79LCGhyjGQJTX8osfWq289O5/cjV5p5x1IsJQ0CzagY4fC4moX16XaZB8HJNcbgvzP4HPmSMCpAyZbM1AME6Ar5NFoNFCg3CpBtKNiJNsdXFlw9fBjz3SDIOQftaZTqgBPwR3eYIjy55RHiqs9qOy1FO/vVfBPxV6AAAD++m3XrOk5zw8b/r70952+SxB8WAXXQhfTZVhpgjk2fTAz00OD3yFe4jLhEWAQMcmGzPFmJEzkTsJDxgOCXS4yR2ACd3YSt1zNKp3XbKCUUpd7w9w1ZQJQ9Zj7pypxoyzLX0HZYejaEMO43v3d8gGgzQ+U0PObe+LZ//fDTC73f+4RB+ssc4iDXu0t3FQ+vq9iqAXwCSK9nV86VL2O64ijKG0f680EIkmATOhEvr4yTE/d7Q3+QoJGNum1eQ/O7RYB9T0SrNBrPDGVTvRAJ6sr9es59PfiRR+xPwbBvde5i7fUfo3j4uPHEPNuZnJuwGQ49VgN+F8YMaxdhcUf1LB3f13LAYmFoYK1fQzLzKVL3AJvnG2mySE0hOv8uA4LCYj28r67EyJT8Ufvm3obdLYI17Hs1YGWrN+Vff1wx+bBs5mTxXaG55tdw7ODDFm1hnk3nj695LkIVi9tNkjSRMMsy1ZzyiNvJ+52S9r557cOgpRyiHHwK+CjVYwnfWZ51y2ojSfkNDLZ3S+WADV1ZD1CwYQYgmXoKzsKD8MT+zoGT+xQHFhI3MgLYYUQaozIzu67erSyi35jmo6B5mnw0oOtp5Z1mJI9m9vq8sx8BxGNi0nrkz3NZL5nB4UsftKMAUGNobcUAYbheQi6XO6DJNXk1aBAAZM6tsKuo5o0AuCch58mU9dg41WejukHGEZY3qbVsWtEbxYD+TygSFSm6JPLFI0r1gw52yVQ2qk9E5qIuWcY4BwY55l4napOpp6jV1WxDyq0D1O58OxEqk+psAYzAj4wwNlJyDg9l93BvStGnp9ahQmVGPa7yKuihKwnwp5WiZtpdBfkTdsCgG0lROR6J9LyF9kv096KEJO06FsMuqtZmzQUeuPINwSGhRKPfzUMy/5FmcxgSD3BEEB8+vfv0rNEvhgCJslzmkr+y9sAHs0jjidSGBgqnmFtgc1juZPkwXMAZXKlrmyK3tGrZ1xCyz6WgW6wqeCnMDmAJ/dxa2T4uaEQYICJmMT1qy96omiRlL3+r3okFIWMq8TS7e9YCrm6bV24adrNUjvQAIBy9iBqqlwDwrb4H6AaLp/C5OdWcJJRzajV0lxnKveWgbciXJQBeEYAAA==) center/cover',cls:'xmas',tex:1}
 };
 const SH='drop-shadow(0 2px 1px rgba(0,0,0,.28))';
 const PIECES={
@@ -3704,7 +3707,7 @@ const PIECES={
  pop:{n:'Pop-Art',wf:'#ffd23f',ws:'#111111',ww:6.5,bf:'#ee4266',bs:'#111111',bw:6.5},
  bonbon:{n:'Bonbon',wf:'#ffffff',ws:'#ff7eb6',ww:5,bf:'#7a5cff',bs:'#2b1d6b',bw:4},
  elfenbein:{n:'Elfenbein',wf:'#f7eedb',ws:'#5b4630',ww:4,bf:'#4b3322',bs:'#23160d',bw:2.5},
- weihnacht:{n:'Weihnachten',img:1,lock:'xpieces',how:'Türchen 18',wf:'#ffffff',ws:'#2a2622',ww:0,bf:'#262421',bs:'#14120f',bw:0,wx:'drop-shadow(0 2px 2px rgba(0,0,0,.35))',bx:'drop-shadow(0 2px 2px rgba(0,0,0,.35))'},
+ weihnacht:{n:'Weihnachten',img:1,lock:'xpieces',how:'Adventskalender',wf:'#ffffff',ws:'#2a2622',ww:0,bf:'#262421',bs:'#14120f',bw:0,wx:'drop-shadow(0 2px 2px rgba(0,0,0,.35))',bx:'drop-shadow(0 2px 2px rgba(0,0,0,.35))'},
  kontrast:{n:'Kontrast',wf:'#ffffff',ws:'#000000',ww:6.5,bf:'#111111',bs:'#f4f4f4',bw:3.5},
  pastell:{n:'Pastell',wf:'#fff6ec',ws:'#7a6655',ww:4,bf:'#56627e',bs:'#2c3550',bw:2.5}
 };
@@ -4287,8 +4290,8 @@ function endBotGame(){
 function startBot(bot,color,tc){
   MODE='bot';BOT=bot;PZ=null;fresh(tc);
   if(ADVX!==(bot.adv?1:0)){ADVX=bot.adv?1:0;applyCfg()}
-  if(bot.noQueen){S.b[3]=null;S.start=strB(S.b);S.startTurn='w';S.rep={};S.rep[key(S)]=1}
   HC=color==='z'?(Math.random()<.5?'w':'b'):color;flip=HC==='b';
+  if(bot.noQueen){S.b[HC==='w'?3:59]=null;S.start=strB(S.b);S.startTurn='w';S.rep={};S.rep[key(S)]=1}
   go('game');say('start');saveGame();render();setTimeout(maybeBot,600);
 }
 const TCS=[['0','Ohne Uhr','Entspannt'],['60,1','1 | 1','Bullet'],['180,2','3 | 2','Blitz'],['300,0','5 min','Blitz'],['600,0','10 min','Schnell'],['900,10','15 | 10','Schnell'],['1800,0','30 min','Klassisch']];
@@ -5089,7 +5092,7 @@ const TITLES={WFNSG6PM:'The Brilliant',A5BY8RCZ:'Owner'};
 // In Ranglisten ausgeblendet: taucht bei anderen nicht auf und sieht selbst nur sich
 const LB_HIDDEN=new Set(['FSFM3JAY']);
 const lbHiddenMe=()=>{try{return LB_HIDDEN.has(myFid())}catch(e){return false}};
-const TDEF={elf:{n:'Weihnachtself',how:'Adventskalender · Türchen 24',ok:()=>!!(PROG.unl&&PROG.unl.elf24)},owner:{n:'Owner',fid:'A5BY8RCZ'},brilliant:{n:'The Brilliant',fid:'WFNSG6PM'}};
+const TDEF={elf:{n:'Weihnachtself',how:'Adventskalender',ok:()=>!!(PROG.unl&&PROG.unl.elf24)},owner:{n:'Owner',fid:'A5BY8RCZ'},brilliant:{n:'The Brilliant',fid:'WFNSG6PM'}};
 const TCACHE={};
 const tKeyOk=k=>typeof k==='string'&&(k===''||!!TDEF[k]);
 function tHave(k){const d=TDEF[k];if(!d)return false;if(d.fid){try{return myFid()===d.fid}catch(e){return false}}return !d.ok||d.ok()}
@@ -5921,7 +5924,7 @@ document.addEventListener('click',e=>{
   const qc=t.closest('[data-qcat]');if(qc){go('quiz');return}
   const ch=t.closest('[data-cat]');if(ch){curCat=ch.dataset.cat;store.set('schach-cat',curCat);renderQuiz();return}
   const sa=t.closest('[data-accent]');if(sa){CFG.accent=sa.dataset.accent;applyCfg();renderDesign();return}
-  const lockHit=(x,el)=>{if(!x||!x.lock||(PROG.unl&&PROG.unl[x.lock]))return false;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');try{friendToast('Freischalten im Adventskalender, '+x.how)}catch(e){}return true};
+  const lockHit=(x,el)=>{if(!x||!x.lock||(PROG.unl&&PROG.unl[x.lock]))return false;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');try{friendToast('Freischalten im Adventskalender')}catch(e){}return true};
   const sb=t.closest('[data-board]');if(sb&&lockHit(BOARDS[sb.dataset.board],sb))return;if(sb){CFG.board=sb.dataset.board;applyCfg();renderDesign();return}
   const sp=t.closest('[data-pieces]');if(sp&&lockHit(PIECES[sp.dataset.pieces],sp))return;if(sp){CFG.pieces=sp.dataset.pieces;applyCfg();renderDesign();return}
   const bg=t.closest('[data-bg]');if(bg){CFG.bg=bg.dataset.bg;applyCfg();renderDesign();return}
@@ -7813,8 +7816,9 @@ var PZMAP_OK=true;
 /* ================= Weihnachten: Adventskalender ================= */
 const ADV_ORDER=[7,15,1,22,10,18,3,12,24,5,20,9,14,2,17,11,23,6,19,4,13,21,8,16];
 const advNow=()=>new Date();
-const advActive=()=>advNow().getMonth()===11;
-const advDay=()=>advActive()?Math.min(24,advNow().getDate()):0;
+const advTester=()=>{try{return myFid()==='A5BY8RCZ'}catch(e){return false}};
+const advActive=()=>advNow().getMonth()===11||advTester();
+const advDay=()=>advTester()?24:advActive()?Math.min(24,advNow().getDate()):0;
 function advData(){const y=advNow().getFullYear();if(!PROG.adv||PROG.adv.y!==y)PROG.adv={y,o:[]};return PROG.adv}
 const advIsOpen=d=>advData().o.includes(d);
 const advMissing=()=>{const t=advDay();let n=0;for(let d=1;d<=t;d++)if(!advIsOpen(d))n++;return n};
@@ -7839,7 +7843,7 @@ function advShow(){
   const left=24-advNow().getDate();
   ov=document.createElement('div');ov.id='advOv';ov.className='advov';
   ov.innerHTML='<div class="advbox" role="dialog" aria-label="Adventskalender"><button class="advx" data-advx aria-label="Schließen">'+I.x+'</button>'+
-    '<div class="advhd"><span class="advk">'+IC_STAR+'Advent '+advNow().getFullYear()+'</span><h2>Adventskalender</h2><p>'+(left>0?'Noch '+left+' '+(left===1?'Tag':'Tage')+' bis Heiligabend':left===0?'Heute ist Heiligabend!':'Frohe Weihnachten!')+'</p></div>'+
+    (advTester()?'<div class="advtest"><span>Testmodus: alle Türchen offen</span><button data-advreset>Kalender zurücksetzen</button></div>':'')+'<div class="advhd"><span class="advk">'+IC_STAR+'Advent '+advNow().getFullYear()+'</span><h2>Adventskalender</h2><p>'+(left>0?'Noch '+left+' '+(left===1?'Tag':'Tage')+' bis Heiligabend':left===0?'Heute ist Heiligabend!':'Frohe Weihnachten!')+'</p></div>'+
     '<div class="advgrid">'+ADV_ORDER.map((d,k)=>advDoorHTML(d,k)).join('')+'</div>'+
     '<p class="advft">Jeden Tag geht ein neues Türchen auf.</p></div>';
   document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));
@@ -7943,27 +7947,32 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-advrwx]')){const r=$('#advRw');if(r)r.remove();advShow();return}
 });
 /* Einstellungen: Zug-Sound und Pfeile */
-const ARROWS={acc:{n:'App-Farbe',c:'var(--acc)'},orange:{n:'Orange',c:'#f0a23a'},gruen:{n:'Grün',c:'#6abf47'},blau:{n:'Blau',c:'#5aa0f0'},candy:{n:'Zuckerstange',lock:'candy',how:'Adventskalender · Türchen 3'}};
+const ARROWS={acc:{n:'App-Farbe',c:'var(--acc)'},orange:{n:'Orange',c:'#f0a23a'},gruen:{n:'Grün',c:'#6abf47'},blau:{n:'Blau',c:'#5aa0f0'},candy:{n:'Zuckerstange',lock:'candy',how:'Adventskalender'}};
 function arrowPrev(k){const a=ARROWS[k];if(k==='candy')return IC_CANDY.replace('icCandy','icCandyP').replace('url(#icCandy)','url(#icCandyP)');return '<svg viewBox="0 0 24 24"><path d="M4 20L15 9" stroke="'+a.c+'" stroke-width="3.4" stroke-linecap="round"/><path d="M13 4h7v7z" fill="'+a.c+'"/></svg>'}
 function renderXtraDesign(){
   const u=PROG.unl||{};
   const sn=$('#swSnd');if(sn)sn.innerHTML=[['std','Standard','Klassischer Klick',0],['bell','Glöckchen','Weihnachtlich bimmeln','bell']].map(([k,n,d,lk])=>{const lock=lk&&!u[lk],on=(CFG.msnd||'std')===k;
-    return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-msnd="'+k+'"><span class="xswi">'+(k==='bell'?IC_BELL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>')+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender · Türchen 1':d)+'</em></button>'}).join('');
+    return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-msnd="'+k+'"><span class="xswi">'+(k==='bell'?IC_BELL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>')+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender':d)+'</em></button>'}).join('');
   const cf=$('#swConf');if(cf)cf.innerHTML=[['std','Konfetti','Bunte Schnipsel',0],['snow','Schneeflocken','Leiser Schneefall','snow']].map(([k,n,d,lk])=>{const lock=lk&&!u[lk],on=(CFG.conf||'std')===k;
-    return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-conf="'+k+'"><span class="xswi">'+(k==='snow'?IC_FLAKE:IC_STAR)+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender · Türchen 2':d)+'</em></button>'}).join('');
+    return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-conf="'+k+'"><span class="xswi">'+(k==='snow'?IC_FLAKE:IC_STAR)+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender':d)+'</em></button>'}).join('');
   const ar=$('#swArr');if(ar)ar.innerHTML=Object.entries(ARROWS).map(([k,a])=>{const lock=a.lock&&!u[a.lock],on=(CFG.arrow||'acc')===k;
     return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-arrow="'+k+'"><span class="xswi">'+arrowPrev(k)+'</span>'+a.n+(lock?'<em>'+I.lock+a.how+'</em>':'')+'</button>'}).join('');
 }
 document.addEventListener('click',e=>{
-  const m=e.target.closest('[data-msnd]');if(m){const k=m.dataset.msnd;if(k==='bell'&&!(PROG.unl&&PROG.unl.bell)){m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');try{friendToast('Freischalten im Adventskalender, Türchen 1')}catch(x){}return}
+  const m=e.target.closest('[data-msnd]');if(m){const k=m.dataset.msnd;if(k==='bell'&&!(PROG.unl&&PROG.unl.bell)){m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');try{friendToast('Freischalten im Adventskalender')}catch(x){}return}
     CFG.msnd=k;applyCfg();renderXtraDesign();try{initAudio();sound('move')}catch(x){}return}
-  const cf=e.target.closest('[data-conf]');if(cf){const k=cf.dataset.conf;if(k==='snow'&&!(PROG.unl&&PROG.unl.snow)){cf.classList.remove('shake');void cf.offsetWidth;cf.classList.add('shake');try{friendToast('Freischalten im Adventskalender, Türchen 2')}catch(x){}return}
+  const cf=e.target.closest('[data-conf]');if(cf){const k=cf.dataset.conf;if(k==='snow'&&!(PROG.unl&&PROG.unl.snow)){cf.classList.remove('shake');void cf.offsetWidth;cf.classList.add('shake');try{friendToast('Freischalten im Adventskalender')}catch(x){}return}
     CFG.conf=k;applyCfg();renderXtraDesign();return}
-  const a=e.target.closest('[data-arrow]');if(a){const k=a.dataset.arrow;if(ARROWS[k].lock&&!(PROG.unl&&PROG.unl[ARROWS[k].lock])){a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');try{friendToast('Freischalten im Adventskalender, Türchen 3')}catch(x){}return}
+  const a=e.target.closest('[data-arrow]');if(a){const k=a.dataset.arrow;if(ARROWS[k].lock&&!(PROG.unl&&PROG.unl[ARROWS[k].lock])){a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');try{friendToast('Freischalten im Adventskalender')}catch(x){}return}
     CFG.arrow=k;applyCfg();renderXtraDesign();try{annDraw()}catch(x){}}
 });
 
 setTimeout(()=>{try{if(advDone(2)&&!(PROG.unl&&PROG.unl.snow)){PROG.unl=PROG.unl||{};PROG.unl.snow=1;saveProg()}}catch(e){}},2500);
+
+document.addEventListener('click',e=>{if(!e.target.closest('[data-advreset]')||!advTester())return;
+  if(!confirm('Adventskalender zurücksetzen? Alle Türchen werden wieder zu und die Belohnungen wieder gesperrt.'))return;
+  PROG.adv={y:advNow().getFullYear(),o:[],done:[]};PROG.unl=PROG.unl||{};['bell','candy','snow','xboard','xpieces','elf24','elf'].forEach(k=>delete PROG.unl[k]);
+  saveProg();applyCfg();advRenderRow();advShow();try{friendToast('Kalender zurückgesetzt')}catch(x){}});
 
 /* ================= Chat mit Freunden ================= */
 const CHAT={list:[],open:null,reply:null,edit:null,msgs:{},read:{},typing:{},unread:0,loadedAt:0,lastTyp:0,pick:null,busy:false};
