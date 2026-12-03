@@ -7923,7 +7923,7 @@ function pzMapHTML(n,pr){
     // Übergang: Farbe der Szene darüber läuft weich in diese Szene über, mit dem Kapitel-Schild
     h+='<div class="pzgap'+(g*2+1>cur?' later':'')+'" style="height:'+(U?G:Math.round(G*.8))+'px;background:'+pzFade(U?U.b:S.t,S.t)+'">'+ban(g)+'</div>';
     h+='<section class="pzsc'+(S.light?' lt':'')+'" style="height:'+H+'px;background:linear-gradient('+S.t+','+S.b+')">';
-    h+='<div class="pzimg'+(fl?' fl':'')+'" style="width:'+IW+'px;height:'+H+'px;left:calc(50% - '+Math.round((fl?PZ_IW-PZ_AX:PZ_AX)*s)+'px);background-image:url(pfad/'+S.img+'.webp)"></div>';
+    h+='<div class="pzimg'+(fl?' fl':'')+'" style="width:'+IW+'px;height:'+H+'px;left:calc(50% - '+Math.round((fl?PZ_IW-PZ_AX:PZ_AX)*s)+'px);background-image:url('+S.img+'.webp)"></div>';
     for(let r=0;r<PZ_SC;r++){
       const i=g*PZ_SC+r,j=PZ_SC-1-r,t=pathType(i),dx=Math.round((fl?-1:1)*(PZ_COLS[PZ_PAT[j]]-PZ_AX)*s),cy=Math.round((72+j*70.5-4)*s);
       const st=i<n?(pr.r[i]==='e'?'err':'done'):i===n?'cur':'lock',ms=(i+1)%PER_CH===0;
