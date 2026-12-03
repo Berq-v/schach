@@ -4016,6 +4016,7 @@ function applyCfg(){
   root.classList.toggle('lightbg',light);
   const bd=$('#board');if(bd){bd.classList.toggle('nocoords',!CFG.coords);bd.classList.toggle('nohints',!CFG.hints);bd.classList.toggle('nohl',!CFG.lastHl)}
   store.set('schach-cfg',CFG);
+  setTimeout(()=>{try{appIconTint()}catch(e){}},0);
 }
 const CATS=[
  {id:'m1w',n:'Matt in 1',sub:'Weiß zieht',col:'#81b64c',ic:'target',lvl:'Leicht',desc:'Weiß ist am Zug und kann sofort mattsetzen. Finde den einen Zug.'},
@@ -8497,6 +8498,29 @@ function advBgVideo(ov){try{if(matchMedia('(prefers-reduced-motion: reduce)').ma
   if(!ADV_BG_URL){const b=atob(ADV_BG_MP4),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);ADV_BG_URL=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}
   const v=document.createElement('video');v.className='advbgv';v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');
   v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.src=ADV_BG_URL;ov.insertBefore(v,ov.firstChild);const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+
+/* ================= App-Symbol in der eigenen Hauptfarbe (Tab-Symbol + iPhone-Startbildschirm) ================= */
+let ICON_LAST='';
+function appIconLink(rel,href){let l=document.querySelector('link[rel="'+rel+'"]');if(!l){l=document.createElement('link');l.rel=rel;document.head.appendChild(l)}l.href=href}
+function appIconTint(){
+  if(!/^https?:$/.test(location.protocol))return;
+  const acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim();if(!acc||acc===ICON_LAST)return;
+  ICON_LAST=acc;
+  const im=new Image();
+  im.onload=()=>{try{
+    const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
+    x.fillStyle=acc;const hex=x.fillStyle;if(!/^#[0-9a-f]{6}$/i.test(hex))return;
+    const A=[1,3,5].map(i=>parseInt(hex.substr(i,2),16));
+    x.drawImage(im,0,0,180,180);const d=x.getImageData(0,0,180,180),p=d.data;
+    // Das Original ist Grün (129,182,76) mit weißem Springer: Grünanteil gegen die Hauptfarbe tauschen, Weiß bleibt
+    for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const t=Math.max(0,Math.min(1,(p[i]-129)/126));
+      p[i]=Math.round(A[0]*(1-t)+255*t);p[i+1]=Math.round(A[1]*(1-t)+255*t);p[i+2]=Math.round(A[2]*(1-t)+255*t)}
+    x.putImageData(d,0,0);const url=c.toDataURL('image/png');
+    appIconLink('icon',url);appIconLink('apple-touch-icon',url);
+  }catch(e){ICON_LAST=''}};
+  im.onerror=()=>{ICON_LAST=''};
+  im.src='icon-192.png';
+}
 
 /* ================= Chat mit Freunden ================= */
 const CHAT={list:[],open:null,reply:null,edit:null,msgs:{},read:{},typing:{},unread:0,loadedAt:0,lastTyp:0,pick:null,busy:false};
