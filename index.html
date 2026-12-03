@@ -2544,6 +2544,37 @@ body.ingame #bgArt{opacity:.6}
 .pfadmin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;padding:10px 12px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 8%,transparent)}
 .pfadmin input{flex:1 1 180px;min-width:0;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px inherit}
 .pfrsmsg{flex-basis:100%;margin:2px 0 0;font-size:13px;font-weight:700;color:var(--mute)}
+
+/* Owner-Werkzeuge im Profil: normale Knöpfe */
+.pfadmin{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:8px 0 4px;padding:0;border:0;background:none}
+.pfadmin .btn{display:inline-flex;align-items:center;gap:6px}.pfadmin .btn svg{width:16px;height:16px;flex:none}
+.pfadmin .pfbanb{color:#ff8a8a}.pfadmin .pfbanb.on{background:color-mix(in srgb,#e5484d 18%,transparent);color:#ffb0b0}
+.pfadmin input{flex:1 1 200px;max-width:320px}
+.pfrsmsg{text-align:center}
+/* Bann-Menü */
+.banov{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(8,8,10,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .2s}
+.banov.on{opacity:1}
+.bancard{width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.5);transform:translateY(10px) scale(.98);transition:transform .25s cubic-bezier(.2,1.3,.4,1)}
+.banov.on .bancard{transform:none}
+.banhd{display:flex;align-items:center;gap:10px;margin-bottom:12px}.banhd h3{flex:1;margin:0;font-size:18px}
+.banic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,#e5484d 18%,transparent);color:#ff6b6b;flex:none}.banic svg{width:18px;height:18px}
+.banlbl{display:block;margin:12px 0 6px;font-size:12.5px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.banchips{display:flex;flex-wrap:wrap;gap:6px}
+.banchip{padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.banchip.on{border-color:#e5484d;background:color-mix(in srgb,#e5484d 16%,transparent);color:#ffb0b0}
+#banReason{width:100%;box-sizing:border-box;resize:vertical;min-height:56px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.banscope{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.banscope button{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.banscope button b{font-size:14px}.banscope button span{font-size:12px;line-height:1.35;color:var(--mute)}
+.banscope button.on{border-color:#e5484d;background:color-mix(in srgb,#e5484d 12%,transparent)}
+.bancur{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#e5484d 12%,transparent);border:1px solid color-mix(in srgb,#e5484d 40%,transparent);font-size:13px}
+.bancur .btn{align-self:flex-start}
+.banerr{min-height:18px;margin:10px 0 0;font-size:13px;font-weight:700;color:#ff6b6b}
+.banmsg{margin:0 0 4px;font-size:14.5px;line-height:1.45}
+.banact{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.banact .btn{display:inline-flex;align-items:center;gap:6px}.banact .btn svg{width:16px;height:16px}
+.btn.banred{background:#e5484d;color:#fff;border-color:#e5484d}.btn.banred:hover{background:#d43c41}
+@media(max-width:420px){.banscope{grid-template-columns:1fr}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -5441,9 +5472,11 @@ function rlConnect(){
   ws.onclose=()=>{clearTimeout(slow);clearInterval(RL.pt);if(RL.ws!==ws)return;RL.ws=null;RL.ok=false;RL.on.clear();
     RL.state=RL.state==='ok'?'conn':'err';renderFriends();
     if(ONL.tx&&!ONL.fern&&MODE==='online'&&S&&!S.over){clearTimeout(RL.lostT);RL.lostT=setTimeout(()=>{if(!RL.ok&&ONL.tx)onlLost()},15000)}
+    if(RL.banned){RL.state='err';renderFriends();return}
     RL.retry=Math.min(RL.retry+1,6);RL.rt=setTimeout(rlConnect,[1,2,4,8,15,30,30][RL.retry]*1000)};
 }
 function rlMsg(m){
+  if(m.t==='banned'){RL.banned=m;try{banNotice(m.msg)}catch(e){}return}
   if(m.t==='presence'){RL.on=new Set(m.on||[]);for(const id of RL.on)rlHelloTo(id);renderFriends();return}
   if(m.t==='pres'){if(m.on){RL.on.add(m.id);rlHelloTo(m.id)}else{RL.on.delete(m.id);if(ONL.tx&&ONL.peerId===m.id&&MODE==='online'){clearTimeout(RL.lostT);RL.lostT=setTimeout(()=>{if(!RL.on.has(m.id)&&ONL.tx)onlLost()},12000)}if(RL.out&&RL.out.to===m.id)outFail('ist offline gegangen')}renderFriends();return}
   if(m.t==='offline'){if(m.k==='inv'&&RL.out&&RL.out.to===m.to)outFail('ist gerade offline');return}
@@ -6882,7 +6915,7 @@ async function acApi(method,path,body,opt){
     const r=await fetch(base+path,{method,headers:h,body:b,signal:ctl.signal,cache:'no-store',keepalive:!!opt.keep});
     if(opt.blob&&r.ok)return await r.blob();
     let j={};try{j=await r.json()}catch(e){}
-    if(!r.ok){if(r.status===401&&ACCT&&!opt.noAuth)acctAuthLost();throw{status:r.status,err:j.err,msg:j.msg||('Der Server meldet Fehler '+r.status+'.')}}
+    if(!r.ok){if(j.err==='banned')try{banNotice(j.msg)}catch(e){}if(r.status===401&&ACCT&&!opt.noAuth)acctAuthLost();throw{status:r.status,err:j.err,msg:j.msg||('Der Server meldet Fehler '+r.status+'.')}}
     return j;
   }catch(e){if(e&&e.name==='AbortError')throw{msg:'Der Server antwortet nicht. Versuch es gleich nochmal.'};if(e&&e.msg)throw e;throw{msg:'Keine Verbindung zum Server. Bist du online?'}}
   finally{clearTimeout(to)}
@@ -9057,7 +9090,8 @@ function pfGames(G){
 function openProfile(fid){
   if(!fid||!/^[A-Z0-9]{8}$/.test(fid))return;
   try{if(CHAT.open)chatClose()}catch(e){}
-  PF.fid=fid;PF.rs=false;PF.rsMsg='';const me=fid===myFid();
+  PF.fid=fid;PF.rs=false;PF.rsMsg='';PF.ban=null;const me=fid===myFid();
+  if(!me&&ACCT&&myFid()==='A5BY8RCZ')acApi('GET','/api/admin/ban?fid='+fid).then(r=>{if(PF.fid!==fid)return;PF.ban=r.ban||null;if(PF.v)pfRender(PF.v,PF.vs)},()=>{});
   const f=friendOf(fid)||{},lbE=PF.lb&&PF.lb.top?PF.lb.top.find(x=>x.f===fid):null;
   const base={fid,name:me?profName():f.name||(lbE&&lbE.n)||'Spieler',av:me?PROF&&PROF.av:f.av||(lbE&&lbE.av)||null,st:me?pfLocal():null,eh:[],rank:null};
   pfRender(base,me||!serverUrl()?'':'load');
@@ -9078,7 +9112,8 @@ function pfRender(v,state){
   if(!me){
     h+='<div class="pfacts">'+(f&&f.ok?'<button class="btn sm pri" data-fx="flive" data-id="'+v.fid+'"'+(RL.on.has(v.fid)?'':' disabled')+'>'+I.bolt+'<span>Live</span></button>'+(ACCT?'<button class="btn sm" data-pfchat="'+v.fid+'">'+I.chat+'<span>Chat</span></button><button class="btn sm" data-fx="ffern" data-id="'+v.fid+'">'+I.swords+'<span>Fernpartie</span></button>':'')
       :f?'<span class="mutep">Freundschaftsanfrage gesendet</span>':'<button class="btn sm pri" data-pfadd="'+v.fid+'">'+I.userplus+'<span>Als Freund hinzufügen</span></button>')+'</div>';
-    if(ACCT&&myFid()==='A5BY8RCZ')h+='<div class="pfadmin">'+(PF.rs?'<input id="pfRsPw" type="text" placeholder="Neues Passwort (mind. 6 Zeichen)" autocomplete="off" maxlength="200"><button class="btn sm pri" data-pfrsgo="'+v.fid+'">Setzen</button><button class="btn sm" data-pfrs="0">Abbrechen</button>':'<button class="btn sm" data-pfrs="1">'+I.shield+'<span>Passwort zurücksetzen</span></button>')+(PF.rsMsg?'<p class="pfrsmsg">'+esc(PF.rsMsg)+'</p>':'')+'</div>';
+    if(ACCT&&myFid()==='A5BY8RCZ'&&v.fid!=='A5BY8RCZ')h+='<div class="pfadmin">'+(PF.rs?'<input id="pfRsPw" type="text" placeholder="Neues Passwort (mind. 6 Zeichen)" autocomplete="off" maxlength="200"><button class="btn sm pri" data-pfrsgo="'+v.fid+'">Setzen</button><button class="btn sm" data-pfrs="0">Abbrechen</button>':
+      '<button class="btn sm" data-pfrs="1">'+I.shield+'<span>Passwort zurücksetzen</span></button><button class="btn sm pfbanb'+(PF.ban?' on':'')+'" data-pfban="'+v.fid+'">'+IC_BAN+'<span>'+(PF.ban?'Gebannt · ansehen':'Bannen')+'</span></button>')+(PF.rsMsg?'<p class="pfrsmsg">'+esc(PF.rsMsg)+'</p>':'')+'</div>';
   }else{
     h+='<div class="pfacts"><button class="btn sm'+(PF.edit?' on':' pri')+'" data-pfedit>'+I.edit+'<span>'+(PF.edit?'Fertig':'Profil bearbeiten')+'</span></button>'+
       (ACCT?'<button class="btn sm" data-ac="pw">'+I.shield+'<span>Passwort ändern</span></button>':serverUrl()?'<button class="btn sm" data-ac="login">'+I.shield+'<span>Anmelden</span></button>':'')+'</div>';
@@ -9171,6 +9206,52 @@ document.addEventListener('click',e=>{
   acApi('POST','/api/admin/resetpw',{fid,p:pw}).then(r=>{PF.rs=false;PF.rsMsg='Erledigt: Das Passwort von '+(r.u||'diesem Konto')+' ist jetzt neu gesetzt. Alle Geräte dieses Kontos wurden abgemeldet.';pfRender(PF.v,PF.vs)},
     er=>{PF.rsMsg=(er&&er.msg)||'Hat nicht geklappt.';pfRender(PF.v,PF.vs)});
 });
+
+/* ================= Owner: Spieler bannen ================= */
+const IC_BAN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
+const BANF={fid:null,days:7,scope:'online'};
+function banOpen(fid){
+  BANF.fid=fid;BANF.days=7;BANF.scope='online';
+  const nm=(PF.v&&PF.v.fid===fid&&PF.v.name)||'Spieler',b=PF.ban;
+  let el=$('#banOv');if(el)el.remove();
+  el=document.createElement('div');el.id='banOv';el.className='banov';
+  const chip=(d,t)=>'<button type="button" class="banchip'+(d===BANF.days?' on':'')+'" data-bandays="'+d+'">'+t+'</button>';
+  el.innerHTML='<div class="bancard" role="dialog" aria-modal="true" aria-labelledby="banTtl"><div class="banhd"><span class="banic">'+IC_BAN+'</span><h3 id="banTtl">'+esc(nm)+' bannen</h3><button class="ibtn" data-ban="x" aria-label="Schließen">'+I.x+'</button></div>'+
+    (b?'<div class="bancur"><b>Gerade gebannt</b><span>'+esc(b.msg.replace(/^Du bist/,nm+' ist'))+'</span><button class="btn sm" data-ban="lift">Bann aufheben</button></div>':'')+
+    '<div class="banlbl">Wie lange?</div><div class="banchips">'+chip(1,'1 Tag')+chip(3,'3 Tage')+chip(7,'7 Tage')+chip(30,'30 Tage')+chip(0,'Dauerhaft')+'</div>'+
+    '<label class="banlbl" for="banReason">Grund</label><textarea id="banReason" maxlength="200" rows="2" placeholder="z. B. Beleidigungen im Chat"></textarea>'+
+    '<div class="banlbl">Wofür?</div><div class="banscope">'+
+      '<button type="button" class="on" data-banscope="online"><b>Nur Online-Partien</b><span>Live-Partien, Fernpartien und Turniere sind gesperrt. Bots und Rätsel gehen weiter.</span></button>'+
+      '<button type="button" data-banscope="all"><b>Komplett</b><span>Keine Anmeldung, keine Online-Funktionen und keine Synchronisierung mehr.</span></button></div>'+
+    '<p class="banerr" aria-live="polite"></p><div class="banact"><button class="btn" data-ban="x">Abbrechen</button><button class="btn banred" data-ban="go">'+IC_BAN+'<span>Bannen</span></button></div></div>';
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+}
+function banClose(){const el=$('#banOv');if(el){el.classList.remove('on');setTimeout(()=>el.remove(),200)}}
+function banErr(t){const e=$('#banOv .banerr');if(e)e.textContent=t||''}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-pfban]');if(o){banOpen(o.dataset.pfban);return}
+  if(!$('#banOv'))return;
+  if(e.target.id==='banOv'){banClose();return}
+  const d=e.target.closest('[data-bandays]');if(d){BANF.days=+d.dataset.bandays;document.querySelectorAll('#banOv [data-bandays]').forEach(x=>x.classList.toggle('on',x===d));return}
+  const sc=e.target.closest('[data-banscope]');if(sc){BANF.scope=sc.dataset.banscope;document.querySelectorAll('#banOv [data-banscope]').forEach(x=>x.classList.toggle('on',x===sc));return}
+  const a=e.target.closest('[data-ban]');if(!a)return;const k=a.dataset.ban;
+  if(k==='x'){banClose();return}
+  if(k==='lift'){a.disabled=true;acApi('POST','/api/admin/unban',{fid:BANF.fid}).then(()=>{PF.ban=null;banClose();PF.rsMsg='Bann aufgehoben.';if(PF.v)pfRender(PF.v,PF.vs)},er=>{a.disabled=false;banErr(er&&er.msg)});return}
+  if(k==='go'){const r=($('#banReason').value||'').trim();if(r.length<2){banErr('Bitte gib einen Grund an.');$('#banReason').focus();return}
+    a.disabled=true;banErr('');
+    acApi('POST','/api/admin/ban',{fid:BANF.fid,days:BANF.days,reason:r,scope:BANF.scope}).then(res=>{PF.ban=res.ban;banClose();PF.rsMsg=res.ban.msg.replace(/^Du bist/,((PF.v&&PF.v.name)||'Der Spieler')+' ist');if(PF.v)pfRender(PF.v,PF.vs)},er=>{a.disabled=false;banErr(er&&er.msg)})}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#banOv'))banClose()});
+// Hinweis für gebannte Spieler
+let BAN_SHOWN='';
+function banNotice(msg){
+  if(!msg||BAN_SHOWN===msg)return;BAN_SHOWN=msg;
+  let el=$('#banNote');if(el)el.remove();
+  el=document.createElement('div');el.id='banNote';el.className='banov';
+  el.innerHTML='<div class="bancard" role="alertdialog" aria-modal="true" aria-labelledby="banNt"><div class="banhd"><span class="banic">'+IC_BAN+'</span><h3 id="banNt">Du wurdest gesperrt</h3></div><p class="banmsg">'+esc(msg)+'</p><div class="banact"><button class="btn pri" data-bannote>Verstanden</button></div></div>';
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-bannote]')){const el=$('#banNote');if(el){el.classList.remove('on');setTimeout(()=>el.remove(),200)}}});
 
 }
 </script>
