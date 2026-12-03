@@ -9112,8 +9112,8 @@ function pfRender(v,state){
   if(!me){
     h+='<div class="pfacts">'+(f&&f.ok?'<button class="btn sm pri" data-fx="flive" data-id="'+v.fid+'"'+(RL.on.has(v.fid)?'':' disabled')+'>'+I.bolt+'<span>Live</span></button>'+(ACCT?'<button class="btn sm" data-pfchat="'+v.fid+'">'+I.chat+'<span>Chat</span></button><button class="btn sm" data-fx="ffern" data-id="'+v.fid+'">'+I.swords+'<span>Fernpartie</span></button>':'')
       :f?'<span class="mutep">Freundschaftsanfrage gesendet</span>':'<button class="btn sm pri" data-pfadd="'+v.fid+'">'+I.userplus+'<span>Als Freund hinzufügen</span></button>')+'</div>';
-    if(ACCT&&myFid()==='A5BY8RCZ'&&v.fid!=='A5BY8RCZ')h+='<div class="pfadmin">'+(PF.rs?'<input id="pfRsPw" type="text" placeholder="Neues Passwort (mind. 6 Zeichen)" autocomplete="off" maxlength="200"><button class="btn sm pri" data-pfrsgo="'+v.fid+'">Setzen</button><button class="btn sm" data-pfrs="0">Abbrechen</button>':
-      '<button class="btn sm" data-pfrs="1">'+I.shield+'<span>Passwort zurücksetzen</span></button><button class="btn sm pfbanb'+(PF.ban?' on':'')+'" data-pfban="'+v.fid+'">'+IC_BAN+'<span>'+(PF.ban?'Gebannt · ansehen':'Bannen')+'</span></button>')+(PF.rsMsg?'<p class="pfrsmsg">'+esc(PF.rsMsg)+'</p>':'')+'</div>';
+    if(ACCT&&myFid()==='A5BY8RCZ'&&v.fid!=='A5BY8RCZ')h+='<div class="pfadmin">'+(PF.rs?'<input id="pfRsPw" type="text" placeholder="'+(PF.rs==='un'?'Neuer Benutzername':'Neues Passwort (mind. 6 Zeichen)')+'" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="'+(PF.rs==='un'?20:200)+'"><button class="btn sm pri" data-pfrsgo="'+v.fid+'">Setzen</button><button class="btn sm" data-pfrs="0">Abbrechen</button>':
+      '<button class="btn sm" data-pfrs="pw">'+I.shield+'<span>Passwort zurücksetzen</span></button><button class="btn sm" data-pfrs="un">'+IC_UN+'<span>Benutzername ändern</span></button><button class="btn sm pfbanb'+(PF.ban?' on':'')+'" data-pfban="'+v.fid+'">'+IC_BAN+'<span>'+(PF.ban?'Gebannt · ansehen':'Bannen')+'</span></button>')+(PF.rsMsg?'<p class="pfrsmsg">'+esc(PF.rsMsg)+'</p>':'')+'</div>';
   }else{
     h+='<div class="pfacts"><button class="btn sm'+(PF.edit?' on':' pri')+'" data-pfedit>'+I.edit+'<span>'+(PF.edit?'Fertig':'Profil bearbeiten')+'</span></button>'+
       (ACCT?'<button class="btn sm" data-ac="pw">'+I.shield+'<span>Passwort ändern</span></button>':serverUrl()?'<button class="btn sm" data-ac="login">'+I.shield+'<span>Anmelden</span></button>':'')+'</div>';
@@ -9198,9 +9198,15 @@ document.addEventListener('click',e=>{
 // Owner: Passwort eines Kontos zurücksetzen
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-pfrs]');
-  if(a){PF.rs=a.dataset.pfrs==='1';PF.rsMsg='';pfRender(PF.v,PF.vs);if(PF.rs)setTimeout(()=>{const i=$('#pfRsPw');if(i)i.focus()},30);return}
+  if(a){PF.rs=a.dataset.pfrs==='0'?'':a.dataset.pfrs;PF.rsMsg='';pfRender(PF.v,PF.vs);if(PF.rs)setTimeout(()=>{const i=$('#pfRsPw');if(i)i.focus()},30);return}
   const g=e.target.closest('[data-pfrsgo]');if(!g)return;
   const i=$('#pfRsPw'),pw=i?i.value.trim():'',fid=g.dataset.pfrsgo;
+  if(PF.rs==='un'){
+    if(!/^[A-Za-z0-9_.-]{3,20}$/.test(pw)){PF.rsMsg='Der Benutzername braucht 3–20 Zeichen: Buchstaben, Zahlen, Punkt, Strich oder Unterstrich.';pfRender(PF.v,PF.vs);return}
+    g.disabled=true;
+    acApi('POST','/api/admin/rename',{fid,u:pw}).then(r=>{PF.rs='';PF.rsMsg='Erledigt: Der neue Benutzername ist „'+r.u+'“. Das Passwort bleibt gleich. Alle Geräte dieses Kontos wurden abgemeldet.';pfRender(PF.v,PF.vs)},
+      er=>{PF.rsMsg=(er&&er.msg)||'Hat nicht geklappt.';pfRender(PF.v,PF.vs)});
+    return}
   if(pw.length<6){PF.rsMsg='Das Passwort braucht mindestens 6 Zeichen.';pfRender(PF.v,PF.vs);return}
   g.disabled=true;
   acApi('POST','/api/admin/resetpw',{fid,p:pw}).then(r=>{PF.rs=false;PF.rsMsg='Erledigt: Das Passwort von '+(r.u||'diesem Konto')+' ist jetzt neu gesetzt. Alle Geräte dieses Kontos wurden abgemeldet.';pfRender(PF.v,PF.vs)},
@@ -9208,6 +9214,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ================= Owner: Spieler bannen ================= */
+const IC_UN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5 1.3 0 2.5.3 3.5.7M16.5 13.5l4 4-5 5H11.5v-4z"/></svg>';
 const IC_BAN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
 const BANF={fid:null,days:7,scope:'online'};
 function banOpen(fid){
