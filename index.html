@@ -2103,40 +2103,48 @@ body.ingame #bgArt{opacity:.6}
 .nfch span{grid-column:1/-1;color:var(--ink);font-weight:600}
 .nfch i{height:6px;border-radius:4px;background:var(--ctl);overflow:hidden}.nfch i b{display:block;height:100%;border-radius:4px}
 .nfch em{font-style:normal}
-/* v3: Rätselpfad als Karte */
+/* v4: Rätselpfad mit gemalten Szenen */
 #path.path{position:relative;height:min(80vh,900px);min-height:420px;overflow-y:auto;overflow-x:hidden;padding:0!important;border-radius:18px;background:#1f1e1c;scrollbar-width:thin;overscroll-behavior:contain}
-.pzch{position:relative;background-color:var(--pb);overflow:hidden}
-.pzch::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--po);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 0L120 60 60 120 0 60Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/120px 120px}
-.pzch+.pzch,.pzdone{box-shadow:inset 0 10px 18px -12px rgba(0,0,0,.45)}
-.pzban{position:absolute;left:50%;top:18px;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 18px 10px;border-radius:14px;background:rgba(15,14,12,.42);color:#fff;text-align:center;white-space:nowrap;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pzmap{overflow:hidden}
+.pzsc{position:relative;overflow:hidden;isolation:isolate}
+.pzimg{position:absolute;top:0;z-index:0;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 2%,#000 96.6%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 2%,#000 96.6%,transparent 100%)}
+.pzimg.fl{transform:scaleX(-1)}
+.pzgap{position:relative;display:flex;align-items:center;justify-content:center;margin:-1px 0}
+.pzban{position:relative;z-index:80;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 18px 9px;border-radius:14px;background:rgba(15,14,12,.46);color:#fff;text-align:center;white-space:nowrap;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .pzban em{font-style:normal;font-size:11.5px;font-weight:600;opacity:.8;letter-spacing:.02em}
 .pzban b{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .pzban span{font-size:12px;opacity:.85;font-variant-numeric:tabular-nums}
-.pzt{position:absolute;width:100px;height:80px;border:0;background:none;padding:0;margin:0;cursor:default;display:block}
-.pzt>svg{width:100%;height:100%;display:block;overflow:visible}
-.pzt.cur{cursor:pointer;filter:drop-shadow(0 0 12px rgba(255,255,255,.55))}
-.pzt.cur:hover{filter:drop-shadow(0 0 16px rgba(255,255,255,.8))}
-.pzt.cur:active{transform:translateY(3px)}
-.pzpawn{position:absolute;left:30px;bottom:32px;width:40px!important;height:46px!important;animation:pzBob 1.7s ease-in-out infinite;pointer-events:none}
+.pzt{position:absolute;width:var(--tw);height:var(--th);border:0;background:none;padding:0;margin:0;cursor:default;display:block;-webkit-tap-highlight-color:transparent}
+.pztn{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:8%;font-size:max(12px,calc(var(--tw)*.23));font-weight:800;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 0 rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.6),0 0 8px rgba(0,0,0,.35)}
+.pzok{position:absolute;left:50%;top:44%;--d:max(22px,calc(var(--tw)*.38));width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;background:#58b13a;border:2px solid #fff;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.pzok svg{width:62%;height:62%}
+.pzt.err .pzok{background:#e5a42b}
+.pzt.fresh .pzok{animation:pzPop .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pzPop{0%{transform:scale(.4)}60%{transform:scale(1.15)}}
+.pzt.cur{cursor:pointer}
+.pzring{position:absolute;left:6%;right:6%;top:12%;bottom:22%;border-radius:50%;border:3px solid #ffe066;box-shadow:0 0 14px rgba(255,214,70,.85),inset 0 0 10px rgba(255,224,102,.55);animation:pzRing 1.7s ease-in-out infinite;pointer-events:none}
+@keyframes pzRing{50%{transform:scale(1.08);opacity:.65}}
+.pzt.cur:active{transform:translateY(2px)}
+.pzt .pzpawn{position:absolute;--pw:max(26px,calc(var(--tw)*.44));width:var(--pw);height:calc(var(--pw)*1.1);left:calc(50% - var(--pw)/2);bottom:40%;animation:pzBob 1.7s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
 @keyframes pzBob{50%{transform:translateY(-7px)}}
-.pzlbl{position:absolute;left:96px;top:8px;display:flex;flex-direction:column;align-items:flex-start;padding:7px 11px;border-radius:10px;background:#fff;color:#1d1c1a;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25);pointer-events:none;line-height:1.2}
+.pzlbl{position:absolute;left:calc(100% + 4px);top:calc(50% - 24px);display:flex;flex-direction:column;align-items:flex-start;padding:7px 11px;border-radius:10px;background:#fff;color:#1d1c1a;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25);pointer-events:none;line-height:1.2}
 .pzlbl::before{content:"";position:absolute;left:-6px;top:14px;border:6px solid transparent;border-left:0;border-right-color:#fff}
-.pzt.lft .pzlbl{left:auto;right:96px;align-items:flex-end}
+.pzt.lft .pzlbl{left:auto;right:calc(100% + 4px);align-items:flex-end}
 .pzt.lft .pzlbl::before{left:auto;right:-6px;border:6px solid transparent;border-right:0;border-left-color:#fff}
 .pzlbl b{font-size:13.5px;font-weight:700}.pzlbl small{font-size:11.5px;color:#6b665e}
-.pzbub{position:absolute;left:50%;top:-30px;transform:translateX(-50%);width:32px;height:32px;border-radius:9px;background:#fff;color:#2b2b2b;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.pzbub{position:absolute;left:50%;top:-24px;transform:translateX(-50%);width:30px;height:30px;border-radius:9px;background:#fff;color:#2b2b2b;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .pzbub::after{content:"";position:absolute;bottom:-5px;left:50%;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#fff}
-.pzbub svg{width:18px;height:18px}
-.pzt.fresh>svg{animation:pzPop .7s cubic-bezier(.2,1.5,.4,1)}
-@keyframes pzPop{0%{transform:scale(.7) translateY(6px)}60%{transform:scale(1.08)}}
-.pzdeco{position:absolute;display:block;pointer-events:none;line-height:0}
-.pzch.later .pzt,.pzch.later .pzdeco{filter:saturate(.75) brightness(.92)}
-.pzfog{position:absolute;inset:0;z-index:75;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.28),transparent 45%)}
+.pzbub svg{width:17px;height:17px}
+.pzfog{position:absolute;left:0;right:0;z-index:75;pointer-events:none;background:linear-gradient(to bottom,rgba(12,10,18,.3),rgba(12,10,18,.3) 70%,rgba(12,10,18,0))}
+.pzgap.later::after{content:"";position:absolute;inset:0;background:rgba(12,10,18,.3);pointer-events:none}
 .pzdone{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;background:#1f1e1c;color:#a7d97a;font-size:13.5px;font-weight:600}
 .pzdone svg{width:18px;height:18px}
 @media(max-width:700px){
   #path.path{height:72vh;margin:0 -16px;border-radius:0}
-  .pzlbl{padding:6px 9px}.pzlbl b{font-size:12.5px}
+  .pzlbl{padding:5px 8px;top:calc(50% - 21px)}.pzlbl b{font-size:12.5px}.pzlbl small{font-size:11px}
+  .pzban{padding:7px 14px 8px}.pzban b{font-size:15.5px}
 }
 /* ===== Weihnachten ===== */
 .xhat{display:none}
@@ -4775,7 +4783,7 @@ function drawPath(){
   svg.setAttribute('viewBox','0 0 '+pr.width+' '+pr.height);
   svg.innerHTML='<path d="'+d+'" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 16"/>';
 }
-new ResizeObserver(()=>{if($('#v-quiz').classList.contains('on'))drawPath()}).observe($('#path'));
+new ResizeObserver(()=>{if($('#v-quiz').classList.contains('on')){drawPath();if(typeof pzMapResize==='function')pzMapResize()}}).observe($('#path'));
 
 
 /* ================= Startseiten-Brett: schwebt und Figuren weichen der Maus aus ================= */
@@ -7881,109 +7889,70 @@ document.addEventListener('mouseover',e=>{const a=e.target.closest('#tabs a');if
 document.addEventListener('mouseout',e=>{const a=e.target.closest('#tabs a');if(a&&!(e.relatedTarget&&(e.relatedTarget.closest('#navFly')||e.relatedTarget.closest('#tabs a')===a)))nfHide(160)});
 document.addEventListener('click',e=>{const s=e.target.closest('[data-nfs]');if(!s)return;const sel=s.dataset.nfs;go('design');setTimeout(()=>{const x=$(sel);if(x)(x.closest('.dsec')||x).scrollIntoView({behavior:'smooth',block:'start'})},120)});
 
-/* ================= Rätselpfad als Karte mit Holzplatten, jedes Kapitel ein eigenes Thema ================= */
-const PZT=[
- {n:'Waldweg',bg:'#2f6a33',pat:'#fff',po:.05,tile:['#f3d189','#dcae5f','#c98b4c','#b27539','#8a5530','#6b3c1d'],tx:'#fff',ts:'#5b3415',big:['tree','pond','hut','pine'],sm:['bush','flowers','bush','rock']},
- {n:'Winterwald',bg:'#dbe7f0',pat:'#fff',po:.55,tile:['#ffffff','#dbe9f4','#d3e5f3','#b9d3e8','#93b6d2','#7097b6'],tx:'#fff',ts:'#4d7494',big:['spine','snowman','igloo','ice'],sm:['spine','rockw','spine','flakes']},
- {n:'Wüste',bg:'#d6a35a',pat:'#fff',po:.12,tile:['#f5dca6','#e3c283','#dfb874','#cba05b','#a97a42','#875c2e'],tx:'#fff',ts:'#7a5021',big:['cactus','pyramid','oasis','cactus'],sm:['rock','cactuss','rock','skull']},
- {n:'Herbstwald',bg:'#7c4424',pat:'#fff',po:.05,tile:['#f0c47a','#dba65b','#c98049','#b06a36','#8f4f26','#6c3818'],tx:'#fff',ts:'#5a2e12',big:['atree','hut','atree','pond'],sm:['pumpkin','mush','abush','pumpkin']},
- {n:'Trauminsel',bg:'#2a9fb6',pat:'#fff',po:.08,tile:['#f7e5b8','#e7cf97','#e6cb93','#d2b37a','#b08c55','#8d6c3c'],tx:'#fff',ts:'#86622f',big:['palm','boat','palm','isle'],sm:['starfish','rock','shell','starfish']},
- {n:'Kirschblütengarten',bg:'#55864a',pat:'#fff',po:.05,tile:['#fde7ee','#f0c9d6','#f0c3d1','#dea6b8','#b27e8f','#8e5e6e'],tx:'#fff',ts:'#8a4a5f',big:['ctree','pond','lantern','ctree'],sm:['pbush','flowers','pbush','lanterns']},
- {n:'Vulkan',bg:'#33262a',pat:'#fff',po:.04,tile:['#76666a','#64555a','#5c4d51','#4d4044','#3c3034','#2b2124'],tx:'#ffd9a8',ts:'#2a1c1d',big:['volcano','lava','volcano','rockb'],sm:['rockd','lavas','rockd','ember']},
- {n:'Sternennacht',bg:'#1b2142',pat:'#fff',po:.04,tile:['#7a74b8','#6a64a6','#625c9c','#544f8a','#433e70','#322e56'],tx:'#fff',ts:'#2a2650',big:['planet','rocket','moon','planet'],sm:['stars','planets','stars','comet']}
+/* ================= Rätselpfad: gemalte Szenen als Hintergrund (je Bild 20 Felder = 2 Kapitel), sanft ineinander überblendet ================= */
+const PZS=[
+ {n:'Apfelwald',img:'wald',t:'#2b5731',b:'#396e40'},
+ {n:'Winterland',img:'winter',t:'#c0dbed',b:'#d0e6f4',light:1},
+ {n:'Wüstenoase',img:'wueste',t:'#dc9c49',b:'#eeb662',light:1},
+ {n:'Pilzmoor',img:'pilzmoor',t:'#1a5b56',b:'#26726b'},
+ {n:'Dschungelruinen',img:'dschungel',t:'#2f6e4d',b:'#3a7d58'},
+ {n:'Kirschblütengarten',img:'kirschbluete',t:'#55803e',b:'#689549'},
+ {n:'Vulkan',img:'vulkan',t:'#3a3038',b:'#463b44'},
+ {n:'Kristallhöhle',img:'kristall',t:'#352d66',b:'#463b7e'}
 ];
-const pzTheme=k=>PZT[k%PZT.length];
-function pzTile(T,kind,label,dark){
-  const t=T.tile,top=kind==='done'?'#7cc444':kind==='err'?'#9ccf52':dark?t[2]:t[0],ring=kind==='done'?'#64a935':kind==='err'?'#80b63c':dark?t[3]:t[1],
-    sl=kind==='done'||kind==='err'?'#4b8a28':t[4],sr=kind==='done'||kind==='err'?'#386c1d':t[5];
-  const rh=s=>'M60 '+(32-28*s)+'L'+(60+56*s)+' 32L60 '+(32+28*s)+'L'+(60-56*s)+' 32Z';
-  let inner='';
-  if(kind==='done'||kind==='err')inner='<path d="M44 33l11 10 22-20" fill="none" stroke="#2f5a17" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 33l11 10 22-20" fill="none" stroke="'+(kind==='err'?'#fff6c8':'#fff')+'" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>';
-  else if(label)inner='<text x="60" y="42" text-anchor="middle" font-size="27" font-weight="800" fill="'+T.tx+'" stroke="'+T.ts+'" stroke-width="5" paint-order="stroke" stroke-linejoin="round" font-family="DM Sans,system-ui,sans-serif">'+label+'</text>';
-  return '<svg viewBox="0 0 120 96" aria-hidden="true"><ellipse cx="60" cy="88" rx="50" ry="10" fill="#000" opacity=".18"/><path d="M4 32L60 60L60 84L4 56Z" fill="'+sl+'"/><path d="M60 60L116 32L116 56L60 84Z" fill="'+sr+'"/><path d="'+rh(1)+'" fill="'+top+'"/><path d="'+rh(.74)+'" fill="none" stroke="'+ring+'" stroke-width="3"/><path d="'+rh(.46)+'" fill="none" stroke="'+ring+'" stroke-width="3"/>'+inner+'</svg>';
-}
+// Maße im Bild (1024×1536): Mitte der Felder, von oben nach unten
+const PZ_IW=1024,PZ_IH=1536,PZ_AX=487,PZ_GAP=300,PZ_SC=20;
+const PZ_COLS=[310,397,485,573,661],PZ_PAT=[1,2,3,4,3,2,1,0,1,2,3,4,3,2,1,0,1,2,3,4];
+const pzScene=g=>PZS[g%PZS.length];
+const pzTheme=k=>pzScene(Math.floor(k*PER_CH/PZ_SC));
 const PZ_PAWN='<svg class="pzpawn" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="94" rx="30" ry="6" fill="#000" opacity=".25"/><path d="M50 10a14 14 0 0 1 9 25c7 4 11 11 11 19H30c0-8 4-15 11-19a14 14 0 0 1 9-25zM34 58h32l5 24H29zM20 85h60v10H20z" fill="#fff" stroke="#2b2b2b" stroke-width="4" stroke-linejoin="round"/><path d="M44 18a8 8 0 0 0-3 10" stroke="#d9d9d9" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
-/* Deko: kleine flache Illustrationen */
-function pzDeco(k,s){
-  const sh=(cx,cy,rx)=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+rx*.28+'" fill="#000" opacity=".18"/>';
-  const tree=(a,b,c)=>sh(50,92,28)+'<rect x="45" y="60" width="10" height="32" rx="3" fill="#7a4a26"/><circle cx="50" cy="44" r="30" fill="'+a+'"/><circle cx="34" cy="56" r="18" fill="'+a+'"/><circle cx="66" cy="56" r="18" fill="'+a+'"/><circle cx="44" cy="36" r="16" fill="'+b+'"/><circle cx="60" cy="48" r="10" fill="'+b+'"/><circle cx="40" cy="30" r="6" fill="'+c+'"/>';
-  const pine=(snow)=>sh(50,94,22)+'<rect x="46" y="78" width="8" height="16" fill="#6b4122"/><path d="M50 6L74 46H26Z" fill="#2f7a44"/><path d="M50 26L80 66H20Z" fill="#2a6d3d"/><path d="M50 44L84 84H16Z" fill="#245f35"/>'+(snow?'<path d="M50 6L60 23 54 21 50 26 45 21 40 23Z" fill="#fff"/><path d="M50 26L63 43 57 41 51 45 45 41 37 43Z" fill="#fff"/><path d="M50 44L65 61 58 59 51 63 44 59 35 61Z" fill="#fff"/><path d="M16 84Q50 74 84 84Z" fill="#fff"/>':'');
-  const bush=(a,b)=>sh(50,88,30)+'<circle cx="34" cy="70" r="18" fill="'+a+'"/><circle cx="66" cy="70" r="18" fill="'+a+'"/><circle cx="50" cy="60" r="22" fill="'+a+'"/><circle cx="44" cy="54" r="9" fill="'+b+'"/><rect x="18" y="70" width="64" height="18" rx="9" fill="'+a+'"/>';
-  const pond=(w,r,lily)=>'<ellipse cx="50" cy="66" rx="46" ry="24" fill="'+r+'"/><ellipse cx="50" cy="64" rx="40" ry="19" fill="'+w+'"/><ellipse cx="38" cy="58" rx="14" ry="4" fill="#fff" opacity=".35"/>'+(lily?'<ellipse cx="62" cy="68" rx="9" ry="5" fill="#4fae4f"/><ellipse cx="40" cy="72" rx="7" ry="4" fill="#4fae4f"/><circle cx="62" cy="66" r="3.5" fill="#f06aa0"/>':'');
-  const rock=(a,b)=>sh(50,86,26)+'<path d="M24 86L30 62 46 52 64 56 76 70 78 86Z" fill="'+a+'"/><path d="M30 62L46 52 52 64 38 70Z" fill="'+b+'"/>';
-  const hut=(wall,roof,sn)=>sh(50,94,40)+'<rect x="18" y="52" width="64" height="40" fill="'+wall+'"/><path d="M10 56L50 20 90 56Z" fill="'+roof+'"/>'+(sn?'<path d="M10 56L50 20 90 56 84 56 50 26 16 56Z" fill="#fff"/>':'')+'<rect x="42" y="66" width="16" height="26" rx="2" fill="#5a341a"/><rect x="24" y="62" width="12" height="11" fill="#ffe7a3"/><rect x="64" y="62" width="12" height="11" fill="#ffe7a3"/>';
-  const D={
-    tree:()=>tree('#3f9b45','#57b55a','#7ccf6e'), atree:()=>tree('#d9762b','#f0a03a','#ffd27a'), ctree:()=>tree('#f29bb8','#fbc2d4','#fff0f5'),
-    pine:()=>pine(0), spine:()=>pine(1),
-    bush:()=>bush('#3d9643','#62b960'), abush:()=>bush('#c4652a','#e8963f'), pbush:()=>bush('#e889aa','#f8bcd0'),
-    pond:()=>pond('#3f9ad6','#7fc36a',1), ice:()=>pond('#bfe3f7','#ffffff',0)+'<path d="M30 60l8 6M58 56l10 8M44 72l6-4" stroke="#fff" stroke-width="2"/>',
-    lava:()=>pond('#ff7a1a','#5a3a3c',0)+'<ellipse cx="50" cy="64" rx="22" ry="8" fill="#ffc24a"/>', lavas:()=>pond('#ff7a1a','#5a3a3c',0),
-    oasis:()=>pond('#38b3c9','#c9a25c',0)+D.palm().replace(/<ellipse[^>]*opacity=".18"\/>/,''),
-    rock:()=>rock('#9a948c','#b9b3aa'), rockw:()=>rock('#f4f8fb','#ffffff')+'<path d="M30 62L46 52 64 56 60 62 44 60Z" fill="#fff"/>', rockb:()=>rock('#2a2022','#4a3a3c'), rockd:()=>rock('#4a3c3e','#655456'),
-    hut:()=>hut('#c58a52','#8a3b2a',0),
-    flowers:()=>'<g>'+[[30,70,'#ffd84a'],[50,80,'#fff'],[66,66,'#ff8fb3'],[42,60,'#fff'],[70,82,'#ffd84a']].map(([x,y,c])=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/><circle cx="'+x+'" cy="'+y+'" r="2" fill="#f0a020"/>').join('')+'</g>',
-    snowman:()=>sh(50,94,24)+'<circle cx="50" cy="74" r="20" fill="#fff"/><circle cx="50" cy="44" r="14" fill="#fff"/><path d="M50 46l14 3-14 3z" fill="#f08a2b"/><circle cx="45" cy="40" r="2" fill="#333"/><circle cx="55" cy="40" r="2" fill="#333"/><rect x="40" y="24" width="20" height="8" rx="2" fill="#333"/><path d="M36 56h28" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/>',
-    igloo:()=>sh(50,92,40)+'<path d="M12 90a38 38 0 0 1 76 0Z" fill="#fff"/><path d="M14 76h72M20 62h60M50 52v10M34 62v14M66 62v14M50 76v14" stroke="#cfe3f0" stroke-width="2"/><path d="M40 90a10 12 0 0 1 20 0Z" fill="#5d7f99"/>',
-    flakes:()=>'<g fill="#fff" opacity=".9"><circle cx="30" cy="60" r="3"/><circle cx="60" cy="50" r="2.5"/><circle cx="70" cy="76" r="3"/><circle cx="44" cy="84" r="2"/></g>',
-    cactus:()=>sh(50,94,20)+'<rect x="40" y="20" width="20" height="74" rx="10" fill="#3f9a4e"/><path d="M40 56H28a8 8 0 0 1-8-8V36" stroke="#3f9a4e" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M60 46h10a8 8 0 0 0 8-8v-8" stroke="#3f9a4e" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M46 28v58" stroke="#5bb766" stroke-width="3"/><circle cx="50" cy="18" r="5" fill="#ff7aa0"/>',
-    cactuss:()=>sh(50,92,14)+'<rect x="40" y="50" width="20" height="42" rx="10" fill="#3f9a4e"/><path d="M40 70h-6a6 6 0 0 1-6-6v-6" stroke="#3f9a4e" stroke-width="10" fill="none" stroke-linecap="round"/>',
-    pyramid:()=>sh(50,92,44)+'<path d="M50 14L92 90H50Z" fill="#c98f45"/><path d="M50 14L8 90H50Z" fill="#e3b06a"/><path d="M50 14L60 32 50 30 40 32Z" fill="#f5d08f"/>',
-    skull:()=>rock('#e7d3ac','#f5e7c8'),
-    pumpkin:()=>sh(50,90,22)+'<ellipse cx="50" cy="72" rx="24" ry="18" fill="#f08a24"/><ellipse cx="50" cy="72" rx="10" ry="18" fill="#f5a03a"/><path d="M50 56q2-10 8-12" stroke="#4d7a2a" stroke-width="5" fill="none" stroke-linecap="round"/>',
-    mush:()=>sh(50,92,18)+'<rect x="43" y="62" width="14" height="28" rx="6" fill="#f3e7d3"/><path d="M22 66a28 24 0 0 1 56 0Z" fill="#e5484d"/><circle cx="40" cy="54" r="5" fill="#fff"/><circle cx="60" cy="56" r="4" fill="#fff"/><circle cx="51" cy="46" r="3.5" fill="#fff"/>',
-    palm:()=>sh(56,94,22)+'<path d="M52 94Q46 60 58 34" stroke="#9a6a3a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M58 34Q36 20 18 34Q38 30 58 36ZM58 34Q80 18 96 32Q76 30 58 36ZM58 34Q50 12 32 8Q50 18 58 36ZM58 34Q70 10 86 10Q68 20 58 36ZM58 34Q66 50 78 58Q64 48 58 36Z" fill="#3fae5a"/><circle cx="56" cy="38" r="4" fill="#7a4a26"/><circle cx="62" cy="40" r="4" fill="#7a4a26"/>',
-    boat:()=>'<ellipse cx="50" cy="86" rx="40" ry="7" fill="#fff" opacity=".25"/><path d="M16 74h68l-10 14H26Z" fill="#b5652b"/><path d="M50 18v54" stroke="#6b3c1d" stroke-width="4"/><path d="M52 20L80 66H52Z" fill="#fff"/><path d="M48 30L26 66H48Z" fill="#f5f0e6"/>',
-    isle:()=>'<ellipse cx="50" cy="80" rx="46" ry="14" fill="#f1dca4"/>'+'<g transform="translate(0,-6) scale(.9) translate(6,0)">'+D.palm().replace(/<ellipse[^>]*opacity=".18"\/>/,'')+'</g>',
-    starfish:()=>'<path d="M50 50l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z" fill="#f08a4b"/><circle cx="50" cy="72" r="3" fill="#ffd0a8"/>',
-    shell:()=>'<path d="M30 84a20 20 0 0 1 40 0Z" fill="#fbe3ec"/><path d="M50 64v20M40 67l6 17M60 67l-6 17" stroke="#e8b4c6" stroke-width="2.5"/>',
-    lantern:()=>sh(50,94,20)+'<rect x="44" y="60" width="12" height="32" fill="#a39d95"/><rect x="34" y="88" width="32" height="6" fill="#8c867e"/><rect x="36" y="42" width="28" height="20" fill="#b9b3aa"/><rect x="43" y="47" width="14" height="10" fill="#ffd77a"/><path d="M28 44L50 24 72 44Z" fill="#8c867e"/>',
-    lanterns:()=>'<g transform="translate(20,30) scale(.6)">'+'</g>'+sh(50,92,10)+'<rect x="46" y="70" width="8" height="22" fill="#a39d95"/><rect x="40" y="58" width="20" height="14" fill="#b9b3aa"/><rect x="45" y="61" width="10" height="7" fill="#ffd77a"/><path d="M36 60L50 48 64 60Z" fill="#8c867e"/>',
-    volcano:()=>'<path d="M6 94L36 34H64L94 94Z" fill="#4a3638"/><path d="M36 34H64L72 52Q60 46 50 56Q40 46 28 52Z" fill="#ff7a1a"/><path d="M36 34Q50 28 64 34" stroke="#ffc24a" stroke-width="4" fill="none"/><circle cx="44" cy="18" r="8" fill="#6b5a5c" opacity=".7"/><circle cx="56" cy="10" r="10" fill="#6b5a5c" opacity=".5"/>',
-    ember:()=>'<g fill="#ff9a3a"><circle cx="36" cy="70" r="3"/><circle cx="58" cy="58" r="2.5"/><circle cx="66" cy="80" r="3.5"/></g>',
-    planet:()=>'<circle cx="50" cy="56" r="26" fill="#f0a04b"/><path d="M28 48q22 10 44 0" stroke="#d47f2e" stroke-width="5" fill="none"/><ellipse cx="50" cy="58" rx="44" ry="10" fill="none" stroke="#ffd27a" stroke-width="4" transform="rotate(-14 50 58)"/>',
-    planets:()=>'<circle cx="50" cy="66" r="14" fill="#6cc4d6"/><circle cx="45" cy="62" r="4" fill="#9bdfe9"/>',
-    rocket:()=>'<path d="M50 10q18 20 14 56H36Q32 30 50 10z" fill="#eef2f7"/><circle cx="50" cy="40" r="7" fill="#6c8cff" stroke="#3b4a8c" stroke-width="3"/><path d="M36 54L24 72H36ZM64 54L76 72H64Z" fill="#e5484d"/><path d="M42 66h16l-8 22z" fill="#ffb02e"/>',
-    moon:()=>'<path d="M62 22a32 32 0 1 0 14 54A26 26 0 0 1 62 22z" fill="#f3efd9"/><circle cx="44" cy="60" r="5" fill="#d9d3b8"/><circle cx="52" cy="78" r="3.5" fill="#d9d3b8"/>',
-    stars:()=>'<g fill="#fff">'+[[24,40,3],[60,30,2],[76,62,3],[40,72,2],[54,52,1.5]].map(([x,y,r])=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>').join('')+'</g>',
-    comet:()=>'<path d="M20 30L64 62" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/><circle cx="66" cy="64" r="6" fill="#fff"/>'
-  };
-  return '<svg viewBox="0 0 100 100" width="'+s+'" height="'+s+'" aria-hidden="true">'+(D[k]?D[k]():'')+'</svg>';
-}
-const PZDX=62,PZDY=52,PZW=100;
-const pzCol=i=>[2,1,0,1,2,3,4,3][i%8];
+let PZ_LASTW=0;
+// weicher Farbverlauf (S-Kurve) zwischen zwei Szenen
+const pzFade=(a,b)=>'linear-gradient('+a+','+[[88,18],[62,38],[38,62],[12,82]].map(([p,at])=>'color-mix(in srgb,'+a+' '+p+'%,'+b+') '+at+'%').join(',')+','+b+')';
+// Skalierung: Handy etwas größer (Rand wird abgeschnitten), PC füllt die ganze Breite
+function pzScale(){const P=$('#path'),cw=(P&&P.clientWidth)||375;return{cw,s:Math.max(cw/(2*(PZ_AX-2)),Math.min(.52,cw/740))}}
 function pzMapHTML(n,pr){
-  const cur=Math.floor(n/PER_CH),lo=Math.max(0,cur-1),hi=cur+1;let h='';
-  for(let k=hi;k>=lo;k--){
-    const T=pzTheme(k),c=chapterOf(k),H=PER_CH*PZDY+215,solved=Math.max(0,Math.min(PER_CH,n-k*PER_CH));
-    h+='<section class="pzch'+(k>cur?' later':'')+'" style="--pb:'+T.bg+';--po:'+T.po+';height:'+H+'px">';
-    h+='<div class="pzban"><em>Kapitel '+(k+1)+' · '+esc(T.n)+'</em><b>'+esc(c.n)+'</b><span>'+(k>cur?'Noch gesperrt':solved+' / '+PER_CH)+'</span></div>';
-    for(let r=0;r<PER_CH;r++){
-      const i=k*PER_CH+r,col=pzCol(i),bot=50+r*PZDY,z=60-r,t=pathType(i);
-      const st=i<n?(pr.r[i]==='e'?'err':'done'):i===n?'cur':'lock',ms=r===PER_CH-1;
-      const x='calc(50% + '+((col-2)*PZDX-PZW/2)+'px)';
+  const {cw,s}=pzScale();PZ_LASTW=cw;
+  const cur=Math.floor(n/PER_CH),gc=Math.floor(n/PZ_SC),g0=Math.floor(Math.max(0,n-PER_CH)/PZ_SC),g1=Math.floor((n+PER_CH)/PZ_SC);
+  const H=Math.round(PZ_IH*s),G=Math.round(PZ_GAP*s),IW=Math.round(PZ_IW*s),TW=Math.round(124*s),TH=Math.round(96*s);
+  const ban=g=>{const S=pzScene(g),done=Math.max(0,Math.min(PZ_SC,n-g*PZ_SC)),k=g*PZ_SC/PER_CH;
+    return '<div class="pzban"><em>Kapitel '+(k+1)+' & '+(k+2)+'</em><b>'+esc(S.n)+'</b><span>'+(g>gc?'Noch gesperrt':done+' / '+PZ_SC)+'</span></div>'};
+  let h='<div class="pzmap" style="--tw:'+TW+'px;--th:'+TH+'px">';
+  for(let g=g1;g>=g0;g--){
+    const S=pzScene(g),fl=g%2===1,U=g<g1?pzScene(g+1):null;
+    // Übergang: Farbe der Szene darüber läuft weich in diese Szene über, mit dem Kapitel-Schild
+    h+='<div class="pzgap'+(g*2+1>cur?' later':'')+'" style="height:'+(U?G:Math.round(G*.8))+'px;background:'+pzFade(U?U.b:S.t,S.t)+'">'+ban(g)+'</div>';
+    h+='<section class="pzsc'+(S.light?' lt':'')+'" style="height:'+H+'px;background:linear-gradient('+S.t+','+S.b+')">';
+    h+='<div class="pzimg'+(fl?' fl':'')+'" style="width:'+IW+'px;height:'+H+'px;left:calc(50% - '+Math.round((fl?PZ_IW-PZ_AX:PZ_AX)*s)+'px);background-image:url(pfad/'+S.img+'.webp)"></div>';
+    for(let r=0;r<PZ_SC;r++){
+      const i=g*PZ_SC+r,j=PZ_SC-1-r,t=pathType(i),dx=Math.round((fl?-1:1)*(PZ_COLS[PZ_PAT[j]]-PZ_AX)*s),cy=Math.round((72+j*70.5-4)*s);
+      const st=i<n?(pr.r[i]==='e'?'err':'done'):i===n?'cur':'lock',ms=(i+1)%PER_CH===0;
       const fresh=justSolved&&justSolved.idx===i;
+      const pos='left:calc(50% + '+(dx-TW/2)+'px);top:'+(cy-TH/2)+'px;z-index:'+(20+j);
       const tip=TYPE_N[t]+(st==='err'?' · mit Hilfe gelöst':st==='done'?' · gelöst':'');
-      let inner=pzTile(T,st==='cur'||st==='lock'?'wood':st,st==='lock'||st==='cur'?String(i+1):'',(i%2)===1);
-      if(st==='cur')inner='<button class="pzt cur'+(col>=3?' lft':'')+'" data-act="pzgo" aria-label="Rätsel '+(i+1)+' starten" style="left:'+x+';bottom:'+bot+'px;z-index:'+z+'">'+inner+PZ_PAWN+'<span class="pzlbl"><b>Rätsel '+(i+1)+'</b><small>'+TYPE_N[t]+'</small></span></button>';
-      else inner='<div class="pzt '+st+(fresh?' fresh':'')+'" title="Rätsel '+(i+1)+' · '+tip+'" style="left:'+x+';bottom:'+bot+'px;z-index:'+z+'">'+inner+(ms&&st==='lock'?'<span class="pzbub">'+I.trophy+'</span>':'')+'</div>';
-      h+=inner;
-      const big=col===0||col===4,small=(col===1||col===3)&&i%8>4;
-      if(big||small){
-        const list=big?T.big:T.sm,dk=list[(Math.floor(i/4)+k)%list.length],sz=big?132:72,right=col<=1;
-        const off=big?62:58;
-        h+='<i class="pzdeco" style="'+(right?'left:calc(50% + '+off+'px)':'right:calc(50% + '+off+'px)')+';bottom:'+(bot-(big?18:4))+'px;z-index:'+(z-30)+'">'+pzDeco(dk,sz)+'</i>';
-      }
+      if(st==='cur')h+='<button class="pzt cur'+(dx>0?' lft':'')+'" data-act="pzgo" aria-label="Rätsel '+(i+1)+' starten" style="'+pos+'"><span class="pzring"></span>'+PZ_PAWN+'<span class="pzlbl"><b>Rätsel '+(i+1)+'</b><small>'+TYPE_N[t]+'</small></span></button>';
+      else h+='<div class="pzt '+st+(fresh?' fresh':'')+'" title="Rätsel '+(i+1)+' · '+tip+'" style="'+pos+'">'+(st==='lock'?'<span class="pztn">'+(i+1)+'</span>':'<span class="pzok">'+I.check+'</span>')+(ms&&st==='lock'?'<span class="pzbub">'+I.trophy+'</span>':'')+'</div>';
     }
-    if(k>cur)h+='<div class="pzfog"></div>';
+    // Noch gesperrte Kapitel leicht abdunkeln
+    const kTop=g*2+1,kBot=g*2,cut=Math.round(741*s);
+    if(kBot>cur)h+='<div class="pzfog" style="top:0;height:100%"></div>';
+    else if(kTop>cur)h+='<div class="pzfog" style="top:0;height:'+cut+'px"></div>';
     h+='</section>';
   }
-  if(lo>0)h+='<div class="pzdone">'+I.check+'<span>'+lo+' '+(lo===1?'Kapitel':'Kapitel')+' schon geschafft</span></div>';
+  h+='</div>';
+  const lo=g0*PZ_SC/PER_CH;
+  if(lo>0)h+='<div class="pzdone">'+I.check+'<span>'+lo+' Kapitel schon geschafft</span></div>';
   return h;
 }
 function pzMapScroll(smooth){
   const P=$('#path'),c=P&&(P.querySelector('.pzt.fresh')||P.querySelector('.pzt.cur'));if(!c)return;
   const top=c.offsetTop+c.offsetParent.offsetTop-P.clientHeight/2+40;
   P.scrollTo({top:Math.max(0,top),behavior:smooth?'smooth':'auto'});
+}
+// Bei Größenänderung (Handy drehen, Fenster ziehen) neu anordnen
+function pzMapResize(){
+  const P=$('#path');if(!P||!P.querySelector('.pzsc')||!P.clientWidth||Math.abs(P.clientWidth-PZ_LASTW)<6)return;
+  const f=P.scrollTop/Math.max(1,P.scrollHeight),pr=prog('path');P.innerHTML=pzMapHTML(pr.n,pr);P.scrollTop=f*P.scrollHeight;
 }
 var PZMAP_OK=true;
 
