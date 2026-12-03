@@ -2286,6 +2286,12 @@ body.ingame #bgArt{opacity:.6}
 .advrw .advrwic svg{width:46px;height:46px}
 .advrw .btn svg{width:18px;height:18px}
 .advcard .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.swatch.lock{opacity:.55}
+.swatch.lock .bx,.swatch.lock .pp{filter:grayscale(.5)}
+.swatch em.lk{display:flex;align-items:center;justify-content:center;gap:3px;color:var(--mute)}
+.swatch em.lk svg{width:10px;height:10px}
+.swatch.shake{animation:advShake .45s ease}
+.advtask .ati svg{color:#fff}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -2410,6 +2416,7 @@ body.ingame #bgArt{opacity:.6}
         <div class="dsec"><h3>Figuren</h3><div class="sw-grid" id="swPieces"></div></div>
         <div class="dsec"><h3>Pfeile</h3><p class="dsub">Rechtsklick und ziehen zeichnet Pfeile aufs Brett, ein Rechtsklick auf ein Feld markiert es.</p><div class="sw-grid" id="swArr"></div></div>
         <div class="dsec"><h3>Zug-Sound</h3><div class="sw-grid" id="swSnd"></div></div>
+        <div class="dsec"><h3>Sieg-Effekt</h3><div class="sw-grid" id="swConf"></div></div>
         <div class="dsec"><h3>Hintergrund</h3><div class="seg" id="segBg"></div></div>
         <div class="dsec"><h3>Spielgefühl</h3><div id="opts"></div></div>
         <div class="dsec"><h3>Engine</h3><div id="engInfo"></div></div>
@@ -3598,6 +3605,7 @@ const I={
 const S_=`stroke="#2b2926" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
 const AV={
  wichtel:c=>`<svg class="av" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${c}"/><path d="M16 37l-6-9 9 3z" fill="#ffd9b8" ${S_}/><path d="M48 37l6-9-9 3z" fill="#ffd9b8" ${S_}/><circle cx="32" cy="38" r="14" fill="#ffd9b8" ${S_}/><path d="M17 30C20 16 30 7 46 8c-3 5-4 10-3 16z" fill="#2e8b4a" ${S_}/><rect x="16" y="26" width="32" height="7" rx="3.5" fill="#fff" ${S_}/><circle cx="47" cy="8" r="4" fill="#f2c14e" ${S_}/><circle cx="27" cy="38" r="2" fill="#2b2926"/><circle cx="37" cy="38" r="2" fill="#2b2926"/><circle cx="24" cy="43" r="2.6" fill="#ff9aa0"/><circle cx="40" cy="43" r="2.6" fill="#ff9aa0"/><path d="M27 45q5 4 10 0" fill="none" ${S_}/></svg>`,
+ wichtel2:c=>AV.wichtel(c),
  bert:c=>`<svg class="av" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${c}"/><path d="M19 56h26l-3-8H22z" fill="#fff" ${S_}/><path d="M23 48c0-8 4-12 9-12s9 4 9 12z" fill="#fff" ${S_}/><circle cx="32" cy="25" r="12" fill="#fff" ${S_}/><circle cx="27" cy="23" r="4.6" fill="#fff" ${S_}/><circle cx="28.6" cy="24.2" r="2" fill="#2b2926"/><circle cx="37" cy="21.5" r="5.4" fill="#fff" ${S_}/><circle cx="35.6" cy="19.8" r="2.3" fill="#2b2926"/><path d="M26 31q6 4.5 12-.5" fill="none" ${S_}/><path d="M31.5 33q2 4.5 4.6.4" fill="#e85d4a" stroke="#2b2926" stroke-width="1.6"/></svg>`,
  gerda:c=>`<svg class="av" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${c}"/><circle cx="32" cy="11" r="7" fill="#e4e4e4" ${S_}/><path d="M14 33c0-12 8-19 18-19s18 7 18 19c-3-6-9-9-18-9s-15 3-18 9z" fill="#e4e4e4" ${S_}/><path d="M16 33c0 11 7 19 16 19s16-8 16-19c0-5-7-9-16-9s-16 4-16 9z" fill="#f6d1b1" ${S_}/><circle cx="25" cy="34" r="5.5" fill="#fff" fill-opacity=".5" ${S_}/><circle cx="39" cy="34" r="5.5" fill="#fff" fill-opacity=".5" ${S_}/><path d="M30.5 34h3" ${S_}/><circle cx="25" cy="34.5" r="1.6" fill="#2b2926"/><circle cx="39" cy="34.5" r="1.6" fill="#2b2926"/><circle cx="21" cy="42" r="3" fill="#f2a0a0"/><circle cx="43" cy="42" r="3" fill="#f2a0a0"/><path d="M27 44q5 4 10 0" fill="none" ${S_}/><circle cx="50" cy="52" r="7" fill="#e85d8f" ${S_}/><path d="M44 58l14-14M42 54l14 2" ${S_}/></svg>`,
  rudi:c=>`<svg class="av" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${c}"/><path d="M32 16V8" ${S_}/><circle cx="32" cy="7" r="3.6" fill="#e0473a" ${S_}/><rect x="13" y="16" width="38" height="32" rx="8" fill="#dfe6ea" ${S_}/><rect x="8" y="26" width="5" height="12" rx="2" fill="#9aa8b0" ${S_}/><rect x="51" y="26" width="5" height="12" rx="2" fill="#9aa8b0" ${S_}/><rect x="19" y="24" width="10" height="9" rx="2.5" fill="#2b2926"/><rect x="35" y="24" width="10" height="9" rx="2.5" fill="#2b2926"/><rect x="21.5" y="26" width="5" height="5" rx="1" fill="#f5c542"/><rect x="37.5" y="26" width="5" height="5" rx="1" fill="#f5c542"/><rect x="21" y="38" width="22" height="6" rx="2" fill="#fff" ${S_}/><path d="M26.5 38v6M32 38v6M37.5 38v6" stroke="#2b2926" stroke-width="1.6"/><path d="M22 56h20" ${S_}/></svg>`,
@@ -3678,7 +3686,7 @@ const BOARDS={
  schoko:{n:'Schoko',l:'#e9d2b6',d:'#6b4430',h:'rgba(255,200,80,.5)'},
  nacht:{n:'Nacht',l:'#a9b4bf',d:'#4f5b67',h:'rgba(255,214,70,.5)'},
  grau:{n:'Grau',l:'#e6e6e6',d:'#a0a0a0',h:'rgba(255,230,80,.55)'},
- weihnacht:{n:'Weihnachten',l:'#c8102e',d:'#0f4a22',h:'rgba(255,214,64,.55)',li:'url(data:image/webp;base64,UklGRoQCAABXRUJQVlA4IHgCAADQEgCdASqAAIAAPm00lkikIqIhJBQKSIANiWUA05BBllYwG2T51/o/+pa3mvIiQHE+rf0Uov8728ocXetRHiLQTeNMVamqTuKktT2uTcwo+XuOEgy3rmivL5+swZsJkYz6KAoYhVMEBHgBDsgDdKOFHEHwIjjY7Wnsds/lDK4qBS4oyeWQzhjbkcN/QipFnTneAqOixu2lWY+0CjWk1YAA/v9VwMp/HfGzMSk4mQgl/kMeCeM1q//8uRZJvvdO//H8ft9/+w3cbf7ycxRr+YYfk7/LL/q93XkjexNzvW8RCdB6ZmuG/5VCIdTjBMqR/BuDhhISvPQL9J7Sa5/RG9/IOanoOhJC9QV8PbIbQLabb57tDustAHvRqo0z51XW93pTD+EkRQYv59uezG6fb9s2QiL7Vlk49Xo8+62l0FJz4MQGdQ7hSp0ZWxxLF2ukJAP8ejl4oLrHhHECg5vNF38Ee7mZdrpSNnsKwxeDwPRiE9XRSHOoi6tCHbAkAiCcHbPSwmeTyp/OMqAnH4rA+P8ov0Zc9fAoLrfD3SJ1PNL7iP/SvgxwNcg090/fAg4RDwhXPyHqGR4zh0yr/hysCJ2wlUE98pDK9bUQED0CJdssBgM5dfJibePM2p+x9+eyv8ikU0bg+sPQmQl6wN0xzydbmi6gmTjohrOwQy9xqI4B41HEnYm7LT1cXL8NrWHpAmT5OKECcqfr++ZdM6hW0E8cQS6Omfs4gX4vaO6KnGawXCCYFutZVc2w59GUnUsQOrmnIf95Zp4R9BB21GbMAERSlRZejtk0P01E2dtFi9iZMuoMsVrTSP+KKx4NO6K7dZEDVsZfvSAAAA==) center/cover',di:'url(data:image/webp;base64,UklGRhAEAABXRUJQVlA4IAQEAABwFgCdASqAAIAAPm02l0ikIyKhJJOZcIANiWcA0P294ulVTuz/q34NtfefMft+8KO6LSl9lP9HCugN14oSDLjtQ+79LCGhyjGQJTX8osfWq289O5/cjV5p5x1IsJQ0CzagY4fC4moX16XaZB8HJNcbgvzP4HPmSMCpAyZbM1AME6Ar5NFoNFCg3CpBtKNiJNsdXFlw9fBjz3SDIOQftaZTqgBPwR3eYIjy55RHiqs9qOy1FO/vVfBPxV6AAAD++m3XrOk5zw8b/r70952+SxB8WAXXQhfTZVhpgjk2fTAz00OD3yFe4jLhEWAQMcmGzPFmJEzkTsJDxgOCXS4yR2ACd3YSt1zNKp3XbKCUUpd7w9w1ZQJQ9Zj7pypxoyzLX0HZYejaEMO43v3d8gGgzQ+U0PObe+LZ//fDTC73f+4RB+ssc4iDXu0t3FQ+vq9iqAXwCSK9nV86VL2O64ijKG0f680EIkmATOhEvr4yTE/d7Q3+QoJGNum1eQ/O7RYB9T0SrNBrPDGVTvRAJ6sr9es59PfiRR+xPwbBvde5i7fUfo3j4uPHEPNuZnJuwGQ49VgN+F8YMaxdhcUf1LB3f13LAYmFoYK1fQzLzKVL3AJvnG2mySE0hOv8uA4LCYj28r67EyJT8Ufvm3obdLYI17Hs1YGWrN+Vff1wx+bBs5mTxXaG55tdw7ODDFm1hnk3nj695LkIVi9tNkjSRMMsy1ZzyiNvJ+52S9r557cOgpRyiHHwK+CjVYwnfWZ51y2ojSfkNDLZ3S+WADV1ZD1CwYQYgmXoKzsKD8MT+zoGT+xQHFhI3MgLYYUQaozIzu67erSyi35jmo6B5mnw0oOtp5Z1mJI9m9vq8sx8BxGNi0nrkz3NZL5nB4UsftKMAUGNobcUAYbheQi6XO6DJNXk1aBAAZM6tsKuo5o0AuCch58mU9dg41WejukHGEZY3qbVsWtEbxYD+TygSFSm6JPLFI0r1gw52yVQ2qk9E5qIuWcY4BwY55l4napOpp6jV1WxDyq0D1O58OxEqk+psAYzAj4wwNlJyDg9l93BvStGnp9ahQmVGPa7yKuihKwnwp5WiZtpdBfkTdsCgG0lROR6J9LyF9kv096KEJO06FsMuqtZmzQUeuPINwSGhRKPfzUMy/5FmcxgSD3BEEB8+vfv0rNEvhgCJslzmkr+y9sAHs0jjidSGBgqnmFtgc1juZPkwXMAZXKlrmyK3tGrZ1xCyz6WgW6wqeCnMDmAJ/dxa2T4uaEQYICJmMT1qy96omiRlL3+r3okFIWMq8TS7e9YCrm6bV24adrNUjvQAIBy9iBqqlwDwrb4H6AaLp/C5OdWcJJRzajV0lxnKveWgbciXJQBeEYAAA==) center/cover',cls:'xmas',tex:1}
+ weihnacht:{n:'Weihnachten',lock:'xboard',how:'Türchen 7',l:'#c8102e',d:'#0f4a22',h:'rgba(255,214,64,.55)',li:'url(data:image/webp;base64,UklGRoQCAABXRUJQVlA4IHgCAADQEgCdASqAAIAAPm00lkikIqIhJBQKSIANiWUA05BBllYwG2T51/o/+pa3mvIiQHE+rf0Uov8728ocXetRHiLQTeNMVamqTuKktT2uTcwo+XuOEgy3rmivL5+swZsJkYz6KAoYhVMEBHgBDsgDdKOFHEHwIjjY7Wnsds/lDK4qBS4oyeWQzhjbkcN/QipFnTneAqOixu2lWY+0CjWk1YAA/v9VwMp/HfGzMSk4mQgl/kMeCeM1q//8uRZJvvdO//H8ft9/+w3cbf7ycxRr+YYfk7/LL/q93XkjexNzvW8RCdB6ZmuG/5VCIdTjBMqR/BuDhhISvPQL9J7Sa5/RG9/IOanoOhJC9QV8PbIbQLabb57tDustAHvRqo0z51XW93pTD+EkRQYv59uezG6fb9s2QiL7Vlk49Xo8+62l0FJz4MQGdQ7hSp0ZWxxLF2ukJAP8ejl4oLrHhHECg5vNF38Ee7mZdrpSNnsKwxeDwPRiE9XRSHOoi6tCHbAkAiCcHbPSwmeTyp/OMqAnH4rA+P8ov0Zc9fAoLrfD3SJ1PNL7iP/SvgxwNcg090/fAg4RDwhXPyHqGR4zh0yr/hysCJ2wlUE98pDK9bUQED0CJdssBgM5dfJibePM2p+x9+eyv8ikU0bg+sPQmQl6wN0xzydbmi6gmTjohrOwQy9xqI4B41HEnYm7LT1cXL8NrWHpAmT5OKECcqfr++ZdM6hW0E8cQS6Omfs4gX4vaO6KnGawXCCYFutZVc2w59GUnUsQOrmnIf95Zp4R9BB21GbMAERSlRZejtk0P01E2dtFi9iZMuoMsVrTSP+KKx4NO6K7dZEDVsZfvSAAAA==) center/cover',di:'url(data:image/webp;base64,UklGRhAEAABXRUJQVlA4IAQEAABwFgCdASqAAIAAPm02l0ikIyKhJJOZcIANiWcA0P294ulVTuz/q34NtfefMft+8KO6LSl9lP9HCugN14oSDLjtQ+79LCGhyjGQJTX8osfWq289O5/cjV5p5x1IsJQ0CzagY4fC4moX16XaZB8HJNcbgvzP4HPmSMCpAyZbM1AME6Ar5NFoNFCg3CpBtKNiJNsdXFlw9fBjz3SDIOQftaZTqgBPwR3eYIjy55RHiqs9qOy1FO/vVfBPxV6AAAD++m3XrOk5zw8b/r70952+SxB8WAXXQhfTZVhpgjk2fTAz00OD3yFe4jLhEWAQMcmGzPFmJEzkTsJDxgOCXS4yR2ACd3YSt1zNKp3XbKCUUpd7w9w1ZQJQ9Zj7pypxoyzLX0HZYejaEMO43v3d8gGgzQ+U0PObe+LZ//fDTC73f+4RB+ssc4iDXu0t3FQ+vq9iqAXwCSK9nV86VL2O64ijKG0f680EIkmATOhEvr4yTE/d7Q3+QoJGNum1eQ/O7RYB9T0SrNBrPDGVTvRAJ6sr9es59PfiRR+xPwbBvde5i7fUfo3j4uPHEPNuZnJuwGQ49VgN+F8YMaxdhcUf1LB3f13LAYmFoYK1fQzLzKVL3AJvnG2mySE0hOv8uA4LCYj28r67EyJT8Ufvm3obdLYI17Hs1YGWrN+Vff1wx+bBs5mTxXaG55tdw7ODDFm1hnk3nj695LkIVi9tNkjSRMMsy1ZzyiNvJ+52S9r557cOgpRyiHHwK+CjVYwnfWZ51y2ojSfkNDLZ3S+WADV1ZD1CwYQYgmXoKzsKD8MT+zoGT+xQHFhI3MgLYYUQaozIzu67erSyi35jmo6B5mnw0oOtp5Z1mJI9m9vq8sx8BxGNi0nrkz3NZL5nB4UsftKMAUGNobcUAYbheQi6XO6DJNXk1aBAAZM6tsKuo5o0AuCch58mU9dg41WejukHGEZY3qbVsWtEbxYD+TygSFSm6JPLFI0r1gw52yVQ2qk9E5qIuWcY4BwY55l4napOpp6jV1WxDyq0D1O58OxEqk+psAYzAj4wwNlJyDg9l93BvStGnp9ahQmVGPa7yKuihKwnwp5WiZtpdBfkTdsCgG0lROR6J9LyF9kv096KEJO06FsMuqtZmzQUeuPINwSGhRKPfzUMy/5FmcxgSD3BEEB8+vfv0rNEvhgCJslzmkr+y9sAHs0jjidSGBgqnmFtgc1juZPkwXMAZXKlrmyK3tGrZ1xCyz6WgW6wqeCnMDmAJ/dxa2T4uaEQYICJmMT1qy96omiRlL3+r3okFIWMq8TS7e9YCrm6bV24adrNUjvQAIBy9iBqqlwDwrb4H6AaLp/C5OdWcJJRzajV0lxnKveWgbciXJQBeEYAAA==) center/cover',cls:'xmas',tex:1}
 };
 const SH='drop-shadow(0 2px 1px rgba(0,0,0,.28))';
 const PIECES={
@@ -3696,7 +3704,7 @@ const PIECES={
  pop:{n:'Pop-Art',wf:'#ffd23f',ws:'#111111',ww:6.5,bf:'#ee4266',bs:'#111111',bw:6.5},
  bonbon:{n:'Bonbon',wf:'#ffffff',ws:'#ff7eb6',ww:5,bf:'#7a5cff',bs:'#2b1d6b',bw:4},
  elfenbein:{n:'Elfenbein',wf:'#f7eedb',ws:'#5b4630',ww:4,bf:'#4b3322',bs:'#23160d',bw:2.5},
- weihnacht:{n:'Weihnachten',img:1,wf:'#ffffff',ws:'#2a2622',ww:0,bf:'#262421',bs:'#14120f',bw:0,wx:'drop-shadow(0 2px 2px rgba(0,0,0,.35))',bx:'drop-shadow(0 2px 2px rgba(0,0,0,.35))'},
+ weihnacht:{n:'Weihnachten',img:1,lock:'xpieces',how:'Türchen 18',wf:'#ffffff',ws:'#2a2622',ww:0,bf:'#262421',bs:'#14120f',bw:0,wx:'drop-shadow(0 2px 2px rgba(0,0,0,.35))',bx:'drop-shadow(0 2px 2px rgba(0,0,0,.35))'},
  kontrast:{n:'Kontrast',wf:'#ffffff',ws:'#000000',ww:6.5,bf:'#111111',bs:'#f4f4f4',bw:3.5},
  pastell:{n:'Pastell',wf:'#fff6ec',ws:'#7a6655',ww:4,bf:'#56627e',bs:'#2c3550',bw:2.5}
 };
@@ -3707,7 +3715,9 @@ let CFG=Object.assign({accent:'#81b64c',music:false,track:'live',mvol:.7,mshuf:f
 const root=document.documentElement;
 let ADVX=0;
 function applyCfg(){
-  const B=BOARDS[ADVX?'weihnacht':CFG.board]||BOARDS.gruen,P=PIECES[ADVX?'weihnacht':CFG.pieces]||PIECES.klassisch,st=root.style;
+  const unl_=x=>{if(!x||!x.lock)return true;try{return !!(PROG.unl&&PROG.unl[x.lock])}catch(e){return true}};
+  let B=BOARDS[ADVX?'weihnacht':CFG.board]||BOARDS.gruen,P=PIECES[ADVX?'weihnacht':CFG.pieces]||PIECES.klassisch;const st=root.style;
+  if(!ADVX&&!unl_(B)){B=BOARDS.gruen;CFG.board='gruen'}if(!ADVX&&!unl_(P)){P=PIECES.klassisch;CFG.pieces='klassisch'}
   st.setProperty('--light',B.l);st.setProperty('--dark',B.d);st.setProperty('--hl',B.h);
   st.setProperty('--lbg',(B.li?B.li+',':'')+B.l);st.setProperty('--dbg',(B.di?B.di+',':'')+B.d);
   [...root.classList].forEach(c=>{if(c.startsWith('bt-'))root.classList.remove(c)});if(B.cls)root.classList.add('bt-'+B.cls);
@@ -4313,7 +4323,7 @@ function setHistAcc(id,acc){const g=HIST.find(x=>x.id===id);if(g){g.acc=acc;stor
 function openHistory(id,analyse){
   const g=HIST.find(x=>x.id===id);if(!g||!g.moves.length)return;
   closeSheet();
-  MODE=g.mode==='online'?'local':g.mode;BOT=g.bot?(BOTS.find(b=>b.id===g.bot.id)||(g.bot.id==='wichtel'?wichtelBot():Object.assign({},g.bot,{L:CUSTOM_L}))):null;HC=g.hc;PZ=null;
+  MODE=g.mode==='online'?'local':g.mode;BOT=g.bot?(BOTS.find(b=>b.id===g.bot.id)||(g.bot.id==='wichtel'?wichtelBot():g.bot.id==='wichtel2'?wichtelBot2():Object.assign({},g.bot,{L:CUSTOM_L}))):null;HC=g.hc;PZ=null;
   fresh(g.tc);
   const last=g.moves[g.moves.length-1];
   Object.assign(S,{start:g.start||undefined,startTurn:'w',moves:g.moves,b:parseB(last.b),turn:last.c==='w'?'b':'w',over:g.over,clock:null,hist:[],recorded:g.id,histId:g.id,fromHist:true});
@@ -4348,7 +4358,7 @@ function saveGame(){
 }
 function loadGame(){
   const g=store.get('schach-game',null);if(!g)return false;
-  try{MODE=g.mode;BOT=g.bot&&(BOTS.find(b=>b.id===g.bot.id)||g.bot);if(BOT&&BOT.id==='custom')BOT=Object.assign({},g.bot,{L:CUSTOM_L});if(BOT&&BOT.id==='wichtel'){BOT=wichtelBot();ADVX=1;applyCfg()}HC=g.hc;PZ=null;
+  try{MODE=g.mode;BOT=g.bot&&(BOTS.find(b=>b.id===g.bot.id)||g.bot);if(BOT&&BOT.id==='custom')BOT=Object.assign({},g.bot,{L:CUSTOM_L});if(BOT&&(BOT.id==='wichtel'||BOT.id==='wichtel2')){BOT=BOT.id==='wichtel2'?wichtelBot2():wichtelBot();ADVX=1;applyCfg()}HC=g.hc;PZ=null;
     fresh(g.tc);Object.assign(S,JSON.parse(g.s));S.hist=g.h||[];flip=g.flip;autoFlip=g.autoFlip;return true}catch(e){return false}
 }
 
@@ -4475,12 +4485,15 @@ function confetti(){
   const r=boardEl.getBoundingClientRect();if(!r.width)return;
   const cv=document.createElement('canvas');cv.className='fx';cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;document.body.appendChild(cv);
   const ctx=cv.getContext('2d'),dpr=devicePixelRatio,cols=[getComputedStyle(root).getPropertyValue('--acc').trim()||'#81b64c','#f5c542','#e0473a','#6c8cff','#f29bb5','#ffffff','#4fc1c6'];
-  const P=[];for(let i=0;i<110;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,v=6+Math.random()*9;
+  const snow=CFG.conf==='snow'&&PROG.unl&&PROG.unl.snow;
+  const P=[];for(let i=0;i<110;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,v=(snow?4:6)+Math.random()*(snow?7:9);
     P.push({x:r.left+r.width/2,y:r.top+r.height*.55,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:5+Math.random()*6,h:8+Math.random()*8,rot:Math.random()*6,vr:(Math.random()-.5)*.4,c:pickR(cols)})}
   const t0=performance.now();
   (function f(t){const el=t-t0;ctx.clearRect(0,0,cv.width,cv.height);
-    for(const p of P){p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
-      ctx.save();ctx.globalAlpha=Math.max(0,1-el/1900);ctx.translate(p.x*dpr,p.y*dpr);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.fillRect(-p.w*dpr/2,-p.h*dpr/2,p.w*dpr,p.h*dpr*.6);ctx.restore()}
+    for(const p of P){p.vy+=snow?.16:.32;p.vx*=snow?.97:.985;if(snow&&p.vy>2.2)p.vy=2.2;p.x+=p.vx+(snow?Math.sin((el+p.w*90)/300)*.6:0);p.y+=p.vy;p.rot+=p.vr*(snow?.3:1);
+      ctx.save();ctx.globalAlpha=Math.max(0,1-el/(snow?2600:1900));ctx.translate(p.x*dpr,p.y*dpr);ctx.rotate(p.rot);
+      if(snow){const R=(p.w*.9)*dpr;ctx.strokeStyle=p.w>8?'#ffffff':'#d6ecff';ctx.lineWidth=1.6*dpr;ctx.lineCap='round';ctx.beginPath();for(let k=0;k<6;k++){const an=k*Math.PI/3,cx=Math.cos(an),cy=Math.sin(an);ctx.moveTo(0,0);ctx.lineTo(cx*R,cy*R);ctx.moveTo(cx*R*.6,cy*R*.6);ctx.lineTo(cx*R*.6+Math.cos(an+.8)*R*.3,cy*R*.6+Math.sin(an+.8)*R*.3);ctx.moveTo(cx*R*.6,cy*R*.6);ctx.lineTo(cx*R*.6+Math.cos(an-.8)*R*.3,cy*R*.6+Math.sin(an-.8)*R*.3)}ctx.stroke()}
+      else{ctx.fillStyle=p.c;ctx.fillRect(-p.w*dpr/2,-p.h*dpr/2,p.w*dpr,p.h*dpr*.6)}ctx.restore()}
     if(el<1900)requestAnimationFrame(f);else cv.remove()})(t0);
 }
 function undoOne(){if(!S.hist.length)return;Object.assign(S,JSON.parse(S.hist.pop()));viewIdx=null;sel=-1;targets=[]}
@@ -4821,8 +4834,8 @@ function renderDesign(){setTimeout(()=>{try{renderXtraDesign()}catch(e){}},0);
   $('#prevBoard').innerHTML=miniHTML(prev,[19,27]);
   $('#prevBoard').classList.toggle('nocoords',!CFG.coords);
   const lb=b=>(b.li?b.li+',':'')+b.l,dbg=b=>(b.di?b.di+',':'')+b.d;
-  $('#swBoards').innerHTML=Object.entries(BOARDS).map(([k,b])=>'<button class="swatch'+(CFG.board===k?' on':'')+'" data-board="'+k+'"><span class="bx'+(b.cls?' bt-'+b.cls:'')+'"><i style="background:'+lb(b)+'"></i><i style="background:'+dbg(b)+'"></i><i style="background:'+dbg(b)+'"></i><i style="background:'+lb(b)+'"></i></span>'+b.n+(b.tex?'<em>Textur</em>':'')+'</button>').join('');
-  $('#swPieces').innerHTML=Object.entries(PIECES).map(([k,p])=>'<button class="swatch'+(CFG.pieces===k?' on':'')+'" data-pieces="'+k+'"><span class="pp'+(p.img?' img':'')+'" style="--pwf:'+p.wf+';--pws:'+p.ws+';--pww:'+p.ww+';--pbf:'+p.bf+';--pbs:'+p.bs+';--pbw:'+p.bw+';--pwx:'+(p.wx||SH)+';--pbx:'+(p.bx||SH)+'">'+pcHTML('N')+pcHTML('q')+'</span>'+p.n+'</button>').join('');
+  $('#swBoards').innerHTML=Object.entries(BOARDS).map(([k,b])=>'<button class="swatch'+(CFG.board===k?' on':'')+(b.lock&&!(PROG.unl&&PROG.unl[b.lock])?' lock':'')+'" data-board="'+k+'"><span class="bx'+(b.cls?' bt-'+b.cls:'')+'"><i style="background:'+lb(b)+'"></i><i style="background:'+dbg(b)+'"></i><i style="background:'+dbg(b)+'"></i><i style="background:'+lb(b)+'"></i></span>'+b.n+(b.lock&&!(PROG.unl&&PROG.unl[b.lock])?'<em class="lk">'+I.lock+b.how+'</em>':b.tex?'<em>Textur</em>':'')+'</button>').join('');
+  $('#swPieces').innerHTML=Object.entries(PIECES).map(([k,p])=>'<button class="swatch'+(CFG.pieces===k?' on':'')+(p.lock&&!(PROG.unl&&PROG.unl[p.lock])?' lock':'')+'" data-pieces="'+k+'"><span class="pp'+(p.img?' img':'')+'" style="--pwf:'+p.wf+';--pws:'+p.ws+';--pww:'+p.ww+';--pbf:'+p.bf+';--pbs:'+p.bs+';--pbw:'+p.bw+';--pwx:'+(p.wx||SH)+';--pbx:'+(p.bx||SH)+'">'+pcHTML('N')+pcHTML('q')+'</span>'+p.n+(p.lock&&!(PROG.unl&&PROG.unl[p.lock])?'<em class="lk">'+I.lock+p.how+'</em>':'')+'</button>').join('');
   const curH=CFG.accent&&CFG.accent[0]==='h'?+CFG.accent.slice(1):null;
   $('#swAccent').innerHTML='<div class="accrow">'+ACCENTS.map(([n,c])=>'<button class="accsw'+(CFG.accent===c?' on':'')+'" data-accent="'+c+'" style="--c:'+c+'" aria-label="'+n+'"><i></i><span>'+n+'</span></button>').join('')+'</div>'+
     '<label class="hue"><span>Eigene Farbe aus dem Spektrum</span><input type="range" min="0" max="359" step="1" id="hueIn" value="'+(curH??95)+'"></label>';
@@ -5076,7 +5089,7 @@ const TITLES={WFNSG6PM:'The Brilliant',A5BY8RCZ:'Owner'};
 // In Ranglisten ausgeblendet: taucht bei anderen nicht auf und sieht selbst nur sich
 const LB_HIDDEN=new Set(['FSFM3JAY']);
 const lbHiddenMe=()=>{try{return LB_HIDDEN.has(myFid())}catch(e){return false}};
-const TDEF={freund:{n:'Schachfreund',how:'Für alle'},raetsel:{n:'Rätselfuchs',how:'50 Rätsel im Rätselpfad lösen',ok:()=>prog('path').n>=50},jaeger:{n:'Bot-Jäger',how:'5 Computer-Gegner besiegen',ok:()=>BOTS.filter(b=>(PROG.wins||{})[b.id]).length>=5},meister:{n:'Großmeister',how:'Alle 10 Computer-Gegner besiegen',ok:()=>BOTS.every(b=>(PROG.wins||{})[b.id])},elf:{n:'Weihnachtself',how:'Adventskalender · Türchen 2',ok:()=>!!(PROG.unl&&PROG.unl.elf)},owner:{n:'Owner',fid:'A5BY8RCZ'},brilliant:{n:'The Brilliant',fid:'WFNSG6PM'}};
+const TDEF={elf:{n:'Weihnachtself',how:'Adventskalender · Türchen 24',ok:()=>!!(PROG.unl&&PROG.unl.elf24)},owner:{n:'Owner',fid:'A5BY8RCZ'},brilliant:{n:'The Brilliant',fid:'WFNSG6PM'}};
 const TCACHE={};
 const tKeyOk=k=>typeof k==='string'&&(k===''||!!TDEF[k]);
 function tHave(k){const d=TDEF[k];if(!d)return false;if(d.fid){try{return myFid()===d.fid}catch(e){return false}}return !d.ok||d.ok()}
@@ -5908,8 +5921,9 @@ document.addEventListener('click',e=>{
   const qc=t.closest('[data-qcat]');if(qc){go('quiz');return}
   const ch=t.closest('[data-cat]');if(ch){curCat=ch.dataset.cat;store.set('schach-cat',curCat);renderQuiz();return}
   const sa=t.closest('[data-accent]');if(sa){CFG.accent=sa.dataset.accent;applyCfg();renderDesign();return}
-  const sb=t.closest('[data-board]');if(sb){CFG.board=sb.dataset.board;applyCfg();renderDesign();return}
-  const sp=t.closest('[data-pieces]');if(sp){CFG.pieces=sp.dataset.pieces;applyCfg();renderDesign();return}
+  const lockHit=(x,el)=>{if(!x||!x.lock||(PROG.unl&&PROG.unl[x.lock]))return false;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');try{friendToast('Freischalten im Adventskalender, '+x.how)}catch(e){}return true};
+  const sb=t.closest('[data-board]');if(sb&&lockHit(BOARDS[sb.dataset.board],sb))return;if(sb){CFG.board=sb.dataset.board;applyCfg();renderDesign();return}
+  const sp=t.closest('[data-pieces]');if(sp&&lockHit(PIECES[sp.dataset.pieces],sp))return;if(sp){CFG.pieces=sp.dataset.pieces;applyCfg();renderDesign();return}
   const bg=t.closest('[data-bg]');if(bg){CFG.bg=bg.dataset.bg;applyCfg();renderDesign();return}
   const ply=t.closest('#moves [data-ply]');if(ply){setView(+ply.dataset.ply);return}
   const rply=t.closest('#moves [data-rply]');if(rply){revGo(+rply.dataset.rply);return}
@@ -7875,12 +7889,15 @@ setTimeout(()=>{advRenderRow();if(!advActive()||!advMissing())return;
 const ADV_PZ1={b:'.r....rk'+'pp....pp'+'........'+'......N.'+'........'+'........'+'.....PPP'+'......K.',turn:'w',cat:'m1w',sol:{from:30,to:13},n:1,motif:'Ersticktes Matt'};
 const ADV_TASKS={
   1:{t:'Matt mit dem Springer',d:'Setz mit dem Springer in einem Zug matt.',rw:'Glöckchen-Zug-Sound',rk:'bell',ic:'bell'},
-  2:{t:'Weihnachtsrätsel',d:'Löse ein Rätsel. Jeder gleich starke Zug zählt.',rw:'Titel „Weihnachtself“',rk:'elf',ic:'crown'},
+  2:{t:'Weihnachtsrätsel',d:'Löse ein Rätsel. Jeder gleich starke Zug zählt.',rw:'Schneeflocken statt Konfetti',rk:'snow',ic:'flake'},
+  24:{t:'Das große Finale',d:'Heiligabend! Setz in 3 Zügen matt – nur die besten Züge zählen.',rw:'Titel „Weihnachtself“',rk:'elf24',ic:'crown'},
+  7:{t:'Matt in zwei',d:'Setz in zwei Zügen matt – der Gegner wehrt sich so gut er kann.',rw:'Weihnachtsbrett',rk:'xboard',ic:'board'},
+  18:{t:'Revanche gegen den Wichtel',d:'Wichtel Fips hat seine Dame zurückgeholt und will Revanche. Besiege ihn!',rw:'Weihnachtsfiguren',rk:'xpieces',ic:'pieces'},
   3:{t:'Der Wichtel ohne Dame',d:'Der Wichtel behauptet, er hat seine Dame verschenkt. Besiege ihn in einer kurzen Partie!',rw:'Zuckerstangen-Pfeile',rk:'candy',ic:'arrow'}
 };
 const IC_BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M12 3v2"/></svg>';
 const IC_CANDY='<svg viewBox="0 0 24 24"><defs><pattern id="icCandy" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><rect width="2" height="4" fill="#d62c33"/></pattern></defs><path d="M4 20L16 8" stroke="url(#icCandy)" stroke-width="4" stroke-linecap="round"/><path d="M14 4h6v6z" fill="#d62c33"/></svg>';
-const ADV_IC={bell:IC_BELL,crown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',arrow:IC_CANDY};
+const ADV_IC={flake:IC_FLAKE,board:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#0f4a22"/><path d="M3 3h6v6H3zM15 3h6v6h-6zM9 9h6v6H9zM3 15h6v6H3zM15 15h6v6h-6z" fill="#d62c33"/></svg>',pieces:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2h2v2h2v2h-2v2.2a4.5 4.5 0 0 1 2.5 6.3L17 19H7l1.5-4.5A4.5 4.5 0 0 1 11 8.2V6H9V4h2z"/><rect x="5" y="20" width="14" height="2.5" rx="1"/></svg>',bell:IC_BELL,crown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',arrow:IC_CANDY};
 const WICHTEL_L={
   start:['Meine Dame? Die hab ich verschenkt! Ist doch Weihnachten.','Dame? Hab ich dem Weihnachtsmann geschenkt. Geht auch ohne!','Wer braucht schon eine Dame? Ich hab ja Glöckchen!'],
   cap:['Danke für das Geschenk!','Ho ho ho, das nehm ich mit!','Ab in den Geschenkesack!'],
@@ -7893,6 +7910,8 @@ const WICHTEL_L={
   resign:['Ich geb auf … aber nur weil Weihnachten ist!'],
   nodraw:['Remis? Nö! Ich hab noch Lebkuchen-Energie.']
 };
+const WICHTEL2_L=Object.assign({},WICHTEL_L,{start:['Ich hab meine Dame zurückgeholt! Jetzt wird’s ernst.','Revanche! Diesmal mit Dame und doppelt Lebkuchen.'],lose:['Schon wieder?! Na gut … Frohe Weihnachten!'],win:['Siehst du? Mit Dame bin ich unschlagbar!']});
+function wichtelBot2(){return{id:'wichtel2',name:'Wichtel Fips',elo:1150,style:'ausgewogen',tag:'Advent',col:'#2e8b4a',adv:18,L:WICHTEL2_L,desc:'Diesmal mit Dame.'}}
 function wichtelBot(){return{id:'wichtel',name:'Wichtel Fips',elo:900,style:'ausgewogen',tag:'Advent',col:'#c8303a',adv:3,noQueen:1,L:WICHTEL_L,desc:'Hat seine Dame verschenkt.'}}
 const advDone=d=>(advData().done||[]).includes(d);
 function advGo(d){
@@ -7901,6 +7920,9 @@ function advGo(d){
   if(d===1)openPuzzle('adv',{idx:0,adv:1,p:Object.assign({},ADV_PZ1)});
   else if(d===2)openPuzzle('best',{idx:40,adv:2});
   else if(d===3){try{closeSheet()}catch(e){}startBot(wichtelBot(),'w','0')}
+  else if(d===7)openPuzzle('m2',{idx:7,adv:7});
+  else if(d===24)openPuzzle('m3',{idx:24,adv:24});
+  else if(d===18){try{closeSheet()}catch(e){}startBot(wichtelBot2(),'w','0')}
 }
 function advTaskDone(d){
   const t=ADV_TASKS[d];if(!t)return;const D=advData();D.done=D.done||[];
@@ -7908,15 +7930,15 @@ function advTaskDone(d){
   PROG.unl=PROG.unl||{};const had=!!PROG.unl[t.rk];PROG.unl[t.rk]=1;saveProg();advRenderRow();
   let el=$('#advRw');if(el)el.remove();
   el=document.createElement('div');el.id='advRw';el.className='advrev advrw';
-  const act=t.rk==='bell'?'<button class="btn pri" data-advuse="bell">'+IC_BELL+'<span>Gleich einschalten</span></button>':t.rk==='candy'?'<button class="btn pri" data-advuse="candy">'+IC_CANDY+'<span>Gleich einschalten</span></button>':'<button class="btn pri" data-advuse="elf">'+ADV_IC.crown+'<span>Titel anlegen</span></button>';
-  el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC[t.ic]+'</div><span class="advcn">Türchen '+d+' geschafft</span><h3>'+(had&&!first?'Schon freigeschaltet':'Belohnung freigeschaltet!')+'</h3><p><b>'+esc(t.rw)+'</b><br>'+(t.rk==='bell'?'Deine Züge klingen jetzt nach Glöckchen. Einstellbar unter Einstellungen → Zug-Sound.':t.rk==='candy'?'Rechtsklick und ziehen zeichnet rot-weiß gestreifte Pfeile aufs Brett. Einstellbar unter Einstellungen → Pfeile.':'Wähl ihn in deinem Profil als Titel aus – dann sehen ihn alle vor deinem Namen.')+'</p>'+act+'<button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
+  const act=t.rk==='snow'?'<button class="btn pri" data-advuse="snow">'+IC_FLAKE+'<span>Gleich einschalten</span></button>':t.rk==='xboard'?'<button class="btn pri" data-advuse="xboard">'+ADV_IC.board+'<span>Gleich einschalten</span></button>':t.rk==='xpieces'?'<button class="btn pri" data-advuse="xpieces">'+ADV_IC.pieces+'<span>Gleich einschalten</span></button>':t.rk==='bell'?'<button class="btn pri" data-advuse="bell">'+IC_BELL+'<span>Gleich einschalten</span></button>':t.rk==='candy'?'<button class="btn pri" data-advuse="candy">'+IC_CANDY+'<span>Gleich einschalten</span></button>':'<button class="btn pri" data-advuse="elf">'+ADV_IC.crown+'<span>Titel anlegen</span></button>';
+  el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC[t.ic]+'</div><span class="advcn">Türchen '+d+' geschafft</span><h3>'+(had&&!first?'Schon freigeschaltet':'Belohnung freigeschaltet!')+'</h3><p><b>'+esc(t.rw)+'</b><br>'+(t.rk==='snow'?'Wenn du ein Rätsel löst oder gewinnst, fallen jetzt Schneeflocken. Einstellbar unter Einstellungen → Sieg-Effekt.':t.rk==='xboard'?'Das rot-grüne Weihnachtsbrett gehört jetzt dir. Einstellbar unter Einstellungen → Brett.':t.rk==='xpieces'?'Weihnachtsmann, Eiskönigin, Rentier & Co. gehören jetzt dir. Einstellbar unter Einstellungen → Figuren.':t.rk==='bell'?'Deine Züge klingen jetzt nach Glöckchen. Einstellbar unter Einstellungen → Zug-Sound.':t.rk==='candy'?'Rechtsklick und ziehen zeichnet rot-weiß gestreifte Pfeile aufs Brett. Einstellbar unter Einstellungen → Pfeile.':'Wähl ihn in deinem Profil als Titel aus – dann sehen ihn alle vor deinem Namen.')+'</p>'+act+'<button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
   try{confetti()}catch(e){}
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-advgo]');if(g){advGo(+g.dataset.advgo);return}
   const u=e.target.closest('[data-advuse]');
-  if(u){const k=u.dataset.advuse;if(k==='bell'){CFG.msnd='bell';applyCfg();try{initAudio();sound('move')}catch(x){}}else if(k==='candy'){CFG.arrow='candy';applyCfg()}else if(k==='elf'&&PROF){PROF.title='elf';saveProf()}
+  if(u){const k=u.dataset.advuse;if(k==='snow'){CFG.conf='snow';applyCfg();try{confetti()}catch(x){}}else if(k==='xboard'){CFG.board='weihnacht';applyCfg()}else if(k==='xpieces'){CFG.pieces='weihnacht';applyCfg()}else if(k==='bell'){CFG.msnd='bell';applyCfg();try{initAudio();sound('move')}catch(x){}}else if(k==='candy'){CFG.arrow='candy';applyCfg()}else if(k==='elf'&&PROF){PROF.title='elf';saveProf()}
     u.innerHTML=I.check+'<span>Eingeschaltet</span>';u.disabled=true;return}
   if(e.target.closest('[data-advrwx]')){const r=$('#advRw');if(r)r.remove();advShow();return}
 });
@@ -7927,15 +7949,21 @@ function renderXtraDesign(){
   const u=PROG.unl||{};
   const sn=$('#swSnd');if(sn)sn.innerHTML=[['std','Standard','Klassischer Klick',0],['bell','Glöckchen','Weihnachtlich bimmeln','bell']].map(([k,n,d,lk])=>{const lock=lk&&!u[lk],on=(CFG.msnd||'std')===k;
     return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-msnd="'+k+'"><span class="xswi">'+(k==='bell'?IC_BELL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>')+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender · Türchen 1':d)+'</em></button>'}).join('');
+  const cf=$('#swConf');if(cf)cf.innerHTML=[['std','Konfetti','Bunte Schnipsel',0],['snow','Schneeflocken','Leiser Schneefall','snow']].map(([k,n,d,lk])=>{const lock=lk&&!u[lk],on=(CFG.conf||'std')===k;
+    return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-conf="'+k+'"><span class="xswi">'+(k==='snow'?IC_FLAKE:IC_STAR)+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender · Türchen 2':d)+'</em></button>'}).join('');
   const ar=$('#swArr');if(ar)ar.innerHTML=Object.entries(ARROWS).map(([k,a])=>{const lock=a.lock&&!u[a.lock],on=(CFG.arrow||'acc')===k;
     return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-arrow="'+k+'"><span class="xswi">'+arrowPrev(k)+'</span>'+a.n+(lock?'<em>'+I.lock+a.how+'</em>':'')+'</button>'}).join('');
 }
 document.addEventListener('click',e=>{
   const m=e.target.closest('[data-msnd]');if(m){const k=m.dataset.msnd;if(k==='bell'&&!(PROG.unl&&PROG.unl.bell)){m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');try{friendToast('Freischalten im Adventskalender, Türchen 1')}catch(x){}return}
     CFG.msnd=k;applyCfg();renderXtraDesign();try{initAudio();sound('move')}catch(x){}return}
+  const cf=e.target.closest('[data-conf]');if(cf){const k=cf.dataset.conf;if(k==='snow'&&!(PROG.unl&&PROG.unl.snow)){cf.classList.remove('shake');void cf.offsetWidth;cf.classList.add('shake');try{friendToast('Freischalten im Adventskalender, Türchen 2')}catch(x){}return}
+    CFG.conf=k;applyCfg();renderXtraDesign();return}
   const a=e.target.closest('[data-arrow]');if(a){const k=a.dataset.arrow;if(ARROWS[k].lock&&!(PROG.unl&&PROG.unl[ARROWS[k].lock])){a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');try{friendToast('Freischalten im Adventskalender, Türchen 3')}catch(x){}return}
     CFG.arrow=k;applyCfg();renderXtraDesign();try{annDraw()}catch(x){}}
 });
+
+setTimeout(()=>{try{if(advDone(2)&&!(PROG.unl&&PROG.unl.snow)){PROG.unl=PROG.unl||{};PROG.unl.snow=1;saveProg()}}catch(e){}},2500);
 
 /* ================= Chat mit Freunden ================= */
 const CHAT={list:[],open:null,reply:null,edit:null,msgs:{},read:{},typing:{},unread:0,loadedAt:0,lastTyp:0,pick:null,busy:false};
