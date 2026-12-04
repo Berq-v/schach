@@ -2575,6 +2575,56 @@ body.ingame #bgArt{opacity:.6}
 .banact .btn{display:inline-flex;align-items:center;gap:6px}.banact .btn svg{width:16px;height:16px}
 .btn.banred{background:#e5484d;color:#fff;border-color:#e5484d}.btn.banred:hover{background:#d43c41}
 @media(max-width:420px){.banscope{grid-template-columns:1fr}}
+
+/* Minispiel offen: App darunter nicht mitzeichnen */
+body:has(>#xg.full) :is(#bgArt,header.top,main){visibility:hidden}
+/* Türchen 4: Königsweg */
+.xgwrap.crwrap{aspect-ratio:9/12;width:min(100%,calc((100vh - 300px)*.75));min-width:240px;border-radius:14px}
+@supports (height:100dvh){.xgwrap.crwrap{width:min(100%,calc((100dvh - 300px)*.75))}}
+.crv{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.crworld{position:absolute;left:0;right:0;bottom:0;will-change:transform}
+.crrow{position:absolute;left:0;right:0;height:var(--c);display:grid;grid-template-columns:repeat(9,1fr)}
+.crrow i{background:#3a4a66}.crrow i.d{background:#2f3d57}
+.crrow.safe i{background:#f2f7fc}.crrow.safe i.d{background:#dbe7f3}
+.crrow.elf i{background:#2f6a4c}.crrow.elf i.d{background:#285c41}
+.crrow.goal i{background:#ffe9a8}.crrow.goal i.d{background:#ffd86e}
+.crrow::after{content:'';position:absolute;inset:0;pointer-events:none}
+.crrow.road::after{background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 14px,transparent 14px 30px) center top/100% 2px no-repeat;opacity:.5}
+.crrow.road+.crrow.road::after{opacity:.5}
+.crrow.safe::after{box-shadow:inset 0 -3px 0 rgba(120,150,190,.35)}
+.crrow.elf::after{background:radial-gradient(circle at 20% 50%,rgba(255,255,255,.08),transparent 40%)}
+.crgoal{position:absolute;left:0;right:0;height:var(--c);display:flex;align-items:center;justify-content:center;gap:6px;color:#7a4a00;font-weight:800;font-size:calc(var(--c)*.34);letter-spacing:.06em;text-transform:uppercase;pointer-events:none;z-index:1}
+.crgoal svg{height:70%;width:auto;filter:drop-shadow(0 0 8px #ffd54a);animation:xstarp 1.1s ease infinite alternate}
+.crs,.cro,.crk{position:absolute;left:0;bottom:0;width:var(--c);height:var(--c);z-index:2;will-change:transform}
+.crk{z-index:4}
+.crs{will-change:auto}.crs.crt{z-index:3}.crs.crt .crtr{position:absolute;left:-6%;bottom:4%;width:112%;height:128%;display:block}
+.crk::before{content:'';position:absolute;left:8%;right:8%;bottom:2%;height:30%;border-radius:50%;background:radial-gradient(rgba(255,214,70,.9),rgba(255,214,70,0) 70%);animation:crglow 1.2s ease-in-out infinite alternate}@keyframes crglow{to{opacity:.45;transform:scale(.85)}}
+.crk .pc{position:relative;transform:scale(1.12);transform-origin:50% 90%}
+.crs .pc,.cro .pc,.crk .pc{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 3px rgba(0,0,0,.45))}
+.cro .crin{display:flex;width:100%;height:100%;align-items:flex-end}
+.cro .crin .pc{flex:1 1 0;min-width:0}
+.cro.fl .crin{transform:scaleX(-1)}
+.cro.x .crin{position:relative}
+.cro.x .crsl,.cro.x .crhar{position:absolute;inset:0;width:100%;height:100%}
+.cro.x .crsl{filter:drop-shadow(0 4px 3px rgba(0,0,0,.45))}.cro.x .crhar{z-index:2;pointer-events:none}
+.cro.x .crin .pc{flex:0 0 50%;margin-left:50%;transform:scaleX(-1);position:relative;z-index:1}
+.crk.blink{animation:crbl .16s steps(2) infinite}@keyframes crbl{50%{opacity:.25}}
+.crk.down .pc{transform:rotate(80deg) translateY(10%);transition:transform .3s}
+.crflash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,60,60,0) 40%,rgba(255,40,40,.55));opacity:0}
+.crv.hit .crflash{animation:crfl .5s ease-out}@keyframes crfl{0%{opacity:1}100%{opacity:0}}
+.crv.hit .crworld{animation:crsh .3s}@keyframes crsh{25%{margin-left:-6px}75%{margin-left:6px}}
+.crh{gap:3px}.crh i{display:grid;width:16px;height:16px;color:#ffffff40}.crh i.on{color:#ff5a6a}.crh i svg{width:16px;height:16px}
+.crpad{display:flex;gap:8px;justify-content:center}
+.btn.crb{width:56px;height:48px;padding:0;display:grid;place-items:center}.btn.crb svg{width:22px;height:22px}
+.xgmc .xgwin .pc{width:100%;height:100%}
+
+/* Schlitten-Zug: Glitzerspur */
+.sltr{position:fixed;inset:0;pointer-events:none;z-index:40}
+.sltr i{position:fixed;translate:-50% -50%;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;filter:drop-shadow(0 0 4px #ffd54a);animation:sltw .65s ease-out forwards}
+@keyframes sltw{0%{opacity:0;transform:scale(.2) rotate(0)}30%{opacity:1;transform:scale(1.15) rotate(40deg)}100%{opacity:0;transform:scale(.3) rotate(110deg) translateY(4px)}}
+.sltr b{position:fixed;translate:-50% -50%;border-radius:50%;background:#fff;opacity:0;animation:slpf .55s .26s ease-out forwards;box-shadow:0 0 6px rgba(255,255,255,.8)}
+@keyframes slpf{0%{opacity:.95;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3)}}
+@media(prefers-reduced-motion:reduce){.sltr{display:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -2699,6 +2749,7 @@ body.ingame #bgArt{opacity:.6}
         <div class="dsec"><h3>Figuren</h3><div class="sw-grid" id="swPieces"></div></div>
         <div class="dsec"><h3>Pfeile</h3><p class="dsub">Rechtsklick und ziehen zeichnet Pfeile aufs Brett, ein Rechtsklick auf ein Feld markiert es.</p><div class="sw-grid" id="swArr"></div></div>
         <div class="dsec"><h3>Zug-Sound</h3><div class="sw-grid" id="swSnd"></div></div>
+        <div class="dsec"><h3>Zug-Animation</h3><div class="sw-grid" id="swMan"></div></div>
         <div class="dsec"><h3>Sieg-Effekt</h3><div class="sw-grid" id="swConf"></div></div>
         <div class="dsec"><h3>Hintergrund</h3><div class="seg" id="segBg"></div></div>
         <div class="dsec"><h3>Spielgefühl</h3><div id="opts"></div></div>
@@ -4277,12 +4328,21 @@ function render(){
 }
 let boardOnly=false;
 function renderBoardOnly(){boardOnly=true;try{render()}finally{boardOnly=false}}
+const el_animOk=()=>typeof Element!=='undefined'&&!!Element.prototype.animate;
 function runAnim(a){
-  const mv=(f,t)=>{
+  const sled=CFG.manim==='sleigh'&&PROG.unl&&PROG.unl.sleigh&&el_animOk();
+  const mv=(f,t,main)=>{
     const el=boardEl.querySelector('[data-i="'+t+'"] .pc');if(!el)return;
     const fr=flip?7-(f>>3):(f>>3),fc=flip?7-(f&7):(f&7),tr=flip?7-(t>>3):(t>>3),tc=flip?7-(t&7):(t&7);
     if(fr===tr&&fc===tc)return;
     el.parentNode.style.zIndex=6;
+    if(sled){
+      // Schlitten: kurz anschieben, leicht neigen, weich ausgleiten und minimal nachrutschen
+      const dx=(fc-tc)*100,dy=(fr-tr)*100,tilt=(tc>fc?1:tc<fc?-1:0)*7;
+      el.style.transition='none';el.style.transform='';
+      el.animate([{transform:'translate('+dx+'%,'+dy+'%) rotate(0deg)'},{transform:'translate('+(dx*.5).toFixed(1)+'%,'+(dy*.5-6).toFixed(1)+'%) rotate('+tilt+'deg)',offset:.5},{transform:'translate('+(-dx*.025).toFixed(1)+'%,'+(-dy*.025).toFixed(1)+'%) rotate('+(-tilt*.3)+'deg)',offset:.86},{transform:'translate(0,0) rotate(0deg)'}],{duration:360,easing:'cubic-bezier(.3,.1,.25,1)'});
+      if(main)sleighTrail(f,t);
+      setTimeout(()=>{if(el.parentNode)el.parentNode.style.zIndex=''},420);return}
     el.style.transform='translate('+(fc-tc)*100+'%,'+(fr-tr)*100+'%)';
     el.getBoundingClientRect();
     el.style.transition='transform .16s ease-out';el.style.transform='';
@@ -4290,7 +4350,7 @@ function runAnim(a){
   };
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(a.rev){mv(a.to,a.from);if(a.castle==='K')mv(a.from+1,a.from+3);if(a.castle==='Q')mv(a.from-1,a.from-4);return}
-  mv(a.from,a.to);
+  mv(a.from,a.to,1);
   if(a.castle==='K')mv(a.from+3,a.from+1);if(a.castle==='Q')mv(a.from-4,a.from-1);
 }
 // Beim Vor- und Zurückblättern (Partie ansehen, Analyse) gleiten die Figuren statt zu springen
@@ -8150,7 +8210,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#advOv'))advClose()});
 setTimeout(()=>{advRenderRow();if(!advActive()||!advMissing())return;
-  const tryOpen=(n)=>{if($('.welcome')||$('#splash')){if(n<40)setTimeout(()=>tryOpen(n+1),700);return}if(!$('#advOv'))advShow()};tryOpen(0)},2100);
+  const tryOpen=(n)=>{if($('.welcome')||$('#splash')){if(n<40)setTimeout(()=>tryOpen(n+1),700);return}if(!$('#advOv')&&!$('#xg'))advShow()};tryOpen(0)},2100);
 
 /* ================= Adventskalender: Aufgaben und Belohnungen ================= */
 const ADV_TASKS={
@@ -8159,11 +8219,13 @@ const ADV_TASKS={
   24:{t:'Heiligabend-Finale',d:'Der Weihnachtsmann persönlich fordert dich heraus! Während der Partie darfst du Geschenke öffnen – jedes zeigt dir einen Tipp.',rw:'Titel „Weihnachtself“',rk:'elf24',ic:'crown',sub:'Boss-Partie. Wer ganz ohne Geschenke gewinnt, bekommt noch etwas Besonderes …'},
   7:{t:'Weihnachtsbaum schmücken',d:'Häng 6 Kugeln an den Baum. Jede Kugel greift an wie eine Dame – keine darf eine andere treffen. Dann leuchtet der Stern.',rw:'Weihnachtsbrett',rk:'xboard',ic:'board',sub:'Knobelspiel auf dem Weihnachtsbrett'},
   18:{t:'Die Figuren erwachen',d:'Um Mitternacht erwachen die Weihnachtsfiguren und der Nussknacker führt sie an. Jede Figur, die du schlägst, läuft zu dir über. Gewinn die Partie!',rw:'Weihnachtsfiguren',rk:'xpieces',ic:'pieces',sub:'Partie gegen den Nussknacker'},
+  4:{t:'Königsweg',d:'Bring den Weihnachtsmann über das lange Schachbrett! Eistürme rutschen vorbei, Elfen springen schräg und Rentierschlitten rasen durch.',rw:'Schlitten-Zug-Animation',rk:'sleigh',ic:'sleigh',sub:'Minispiel · 3 Stufen'},
   3:{t:'Der Wichtel ohne Dame',d:'Der Wichtel behauptet, er hat seine Dame verschenkt. Besiege ihn in einer kurzen Partie!',rw:'Zuckerstangen-Pfeile',rk:'candy',ic:'arrow'}
 };
 const IC_BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M12 3v2"/></svg>';
 const IC_CANDY='<svg viewBox="0 0 24 24"><defs><pattern id="icCandy" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><rect width="2" height="4" fill="#d62c33"/></pattern></defs><path d="M4 20L16 8" stroke="url(#icCandy)" stroke-width="4" stroke-linecap="round"/><path d="M14 4h6v6z" fill="#d62c33"/></svg>';
-const ADV_IC={flake:IC_FLAKE,board:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#0f4a22"/><path d="M3 3h6v6H3zM15 3h6v6h-6zM9 9h6v6H9zM3 15h6v6H3zM15 15h6v6h-6z" fill="#d62c33"/></svg>',pieces:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2h2v2h2v2h-2v2.2a4.5 4.5 0 0 1 2.5 6.3L17 19H7l1.5-4.5A4.5 4.5 0 0 1 11 8.2V6H9V4h2z"/><rect x="5" y="20" width="14" height="2.5" rx="1"/></svg>',bell:IC_BELL,crown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',arrow:IC_CANDY};
+const IC_SLED='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h15a3 3 0 0 0 3-3"/><path d="M5 14V8a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3h4a3 3 0 0 1 3 3H5"/><path d="M7 14v3M15 14v3"/></svg>';
+const ADV_IC={sleigh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h15q3 0 3-3" stroke="#e0b23a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M5 15V8q0-2 2-2h2q2 0 2 2v3h4q3 0 3 4z" fill="#d62c33" stroke="#7a1218" stroke-width="1.2" stroke-linejoin="round"/><path d="M19 5l.6 1.4L21 7l-1.4.6L19 9l-.6-1.4L17 7l1.4-.6z" fill="#ffd54a"/></svg>',flake:IC_FLAKE,board:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#0f4a22"/><path d="M3 3h6v6H3zM15 3h6v6h-6zM9 9h6v6H9zM3 15h6v6H3zM15 15h6v6h-6z" fill="#d62c33"/></svg>',pieces:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2h2v2h2v2h-2v2.2a4.5 4.5 0 0 1 2.5 6.3L17 19H7l1.5-4.5A4.5 4.5 0 0 1 11 8.2V6H9V4h2z"/><rect x="5" y="20" width="14" height="2.5" rx="1"/></svg>',bell:IC_BELL,crown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',arrow:IC_CANDY};
 const WICHTEL_L={
   start:['Meine Dame? Die hab ich verschenkt! Ist doch Weihnachten.','Dame? Hab ich dem Weihnachtsmann geschenkt. Geht auch ohne!','Wer braucht schon eine Dame? Ich hab ja Glöckchen!'],
   cap:['Danke für das Geschenk!','Ho ho ho, das nehm ich mit!','Ab in den Geschenkesack!'],
@@ -8183,7 +8245,7 @@ const advDone=d=>(advData().done||[]).includes(d);
 function advGo(d){
   const t=ADV_TASKS[d];if(!t||d>advDay())return;
   const ov=$('#advOv');if(ov){ov.classList.remove('on');setTimeout(()=>ov.remove(),200)}
-  if(d===1)xg1();else if(d===2)xg2();else if(d===7)xg7();
+  if(d===1)xg1();else if(d===2)xg2();else if(d===4)xg4();else if(d===7)xg7();
   else{try{closeSheet()}catch(e){}startBot(d===3?wichtelBot():d===18?nussBot():santaBot(),'w','0')}
 }
 function advTaskDone(d,o){
@@ -8195,15 +8257,15 @@ function advTaskDone(d,o){
   el=document.createElement('div');el.id='advRw';el.className='advrev advrw'+(leg?' legend':'');
   if(leg){el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC.crown+'</div><span class="advcn">Geheimer Bonus</span><h3>'+(hadL?'Immer noch legendär!':'Weihnachtslegende!')+'</h3><p>Du hast den Weihnachtsmann ganz ohne Geschenke und ohne Zurücknehmen besiegt. Dafür gibt es den Titel <b>„Weihnachtslegende“</b> – und „Weihnachtself“ obendrauf.</p><button class="btn pri" data-advuse="legende">'+ADV_IC.crown+'<span>Titel anlegen</span></button><button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
     document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));try{confetti()}catch(e){}return}
-  const act=t.rk==='snow'?'<button class="btn pri" data-advuse="snow">'+IC_FLAKE+'<span>Gleich einschalten</span></button>':t.rk==='xboard'?'<button class="btn pri" data-advuse="xboard">'+ADV_IC.board+'<span>Gleich einschalten</span></button>':t.rk==='xpieces'?'<button class="btn pri" data-advuse="xpieces">'+ADV_IC.pieces+'<span>Gleich einschalten</span></button>':t.rk==='bell'?'<button class="btn pri" data-advuse="bell">'+IC_BELL+'<span>Gleich einschalten</span></button>':t.rk==='candy'?'<button class="btn pri" data-advuse="candy">'+IC_CANDY+'<span>Gleich einschalten</span></button>':'<button class="btn pri" data-advuse="elf">'+ADV_IC.crown+'<span>Titel anlegen</span></button>';
-  el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC[t.ic]+'</div><span class="advcn">Türchen '+d+' geschafft</span><h3>'+(had&&!first?'Schon freigeschaltet':'Belohnung freigeschaltet!')+'</h3><p><b>'+esc(t.rw)+'</b><br>'+(t.rk==='snow'?'Wenn du ein Rätsel löst oder gewinnst, fallen jetzt Schneeflocken. Einstellbar unter Einstellungen → Sieg-Effekt.':t.rk==='xboard'?'Das rot-grüne Weihnachtsbrett gehört jetzt dir. Einstellbar unter Einstellungen → Brett.':t.rk==='xpieces'?'Weihnachtsmann, Eiskönigin, Rentier & Co. gehören jetzt dir. Einstellbar unter Einstellungen → Figuren.':t.rk==='bell'?'Deine Züge klingen jetzt nach Glöckchen. Einstellbar unter Einstellungen → Zug-Sound.':t.rk==='candy'?'Rechtsklick und ziehen zeichnet rot-weiß gestreifte Pfeile aufs Brett. Einstellbar unter Einstellungen → Pfeile.':'Wähl ihn in deinem Profil als Titel aus – dann sehen ihn alle vor deinem Namen.')+'</p>'+act+'<button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
+  const act=t.rk==='snow'?'<button class="btn pri" data-advuse="snow">'+IC_FLAKE+'<span>Gleich einschalten</span></button>':t.rk==='xboard'?'<button class="btn pri" data-advuse="xboard">'+ADV_IC.board+'<span>Gleich einschalten</span></button>':t.rk==='xpieces'?'<button class="btn pri" data-advuse="xpieces">'+ADV_IC.pieces+'<span>Gleich einschalten</span></button>':t.rk==='bell'?'<button class="btn pri" data-advuse="bell">'+IC_BELL+'<span>Gleich einschalten</span></button>':t.rk==='candy'?'<button class="btn pri" data-advuse="candy">'+IC_CANDY+'<span>Gleich einschalten</span></button>':t.rk==='sleigh'?'<button class="btn pri" data-advuse="sleigh">'+IC_SLED+'<span>Gleich einschalten</span></button>':'<button class="btn pri" data-advuse="elf">'+ADV_IC.crown+'<span>Titel anlegen</span></button>';
+  el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC[t.ic]+'</div><span class="advcn">Türchen '+d+' geschafft</span><h3>'+(had&&!first?'Schon freigeschaltet':'Belohnung freigeschaltet!')+'</h3><p><b>'+esc(t.rw)+'</b><br>'+(t.rk==='snow'?'Wenn du ein Rätsel löst oder gewinnst, fallen jetzt Schneeflocken. Einstellbar unter Einstellungen → Sieg-Effekt.':t.rk==='xboard'?'Das rot-grüne Weihnachtsbrett gehört jetzt dir. Einstellbar unter Einstellungen → Brett.':t.rk==='xpieces'?'Weihnachtsmann, Eiskönigin, Rentier & Co. gehören jetzt dir. Einstellbar unter Einstellungen → Figuren.':t.rk==='bell'?'Deine Züge klingen jetzt nach Glöckchen. Einstellbar unter Einstellungen → Zug-Sound.':t.rk==='candy'?'Rechtsklick und ziehen zeichnet rot-weiß gestreifte Pfeile aufs Brett. Einstellbar unter Einstellungen → Pfeile.':t.rk==='sleigh'?'Deine Figuren gleiten jetzt wie ein Schlitten übers Brett und ziehen eine Glitzerspur hinter sich her. Einstellbar unter Einstellungen → Zug-Animation.':'Wähl ihn in deinem Profil als Titel aus – dann sehen ihn alle vor deinem Namen.')+'</p>'+act+'<button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
   try{confetti()}catch(e){}
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-advgo]');if(g){advGo(+g.dataset.advgo);return}
   const u=e.target.closest('[data-advuse]');
-  if(u){const k=u.dataset.advuse;if(k==='snow'){CFG.conf='snow';applyCfg();try{confetti()}catch(x){}}else if(k==='xboard'){CFG.board='weihnacht';applyCfg()}else if(k==='xpieces'){CFG.pieces='weihnacht';applyCfg()}else if(k==='bell'){CFG.msnd='bell';applyCfg();try{initAudio();sound('move')}catch(x){}}else if(k==='candy'){CFG.arrow='candy';applyCfg()}else if(k==='elf'&&PROF){PROF.title='elf';saveProf()}else if(k==='legende'&&PROF){PROF.title='legende';saveProf()}
+  if(u){const k=u.dataset.advuse;if(k==='snow'){CFG.conf='snow';applyCfg();try{confetti()}catch(x){}}else if(k==='xboard'){CFG.board='weihnacht';applyCfg()}else if(k==='xpieces'){CFG.pieces='weihnacht';applyCfg()}else if(k==='bell'){CFG.msnd='bell';applyCfg();try{initAudio();sound('move')}catch(x){}}else if(k==='candy'){CFG.arrow='candy';applyCfg()}else if(k==='sleigh'){CFG.manim='sleigh';CFG.anim=true;applyCfg()}else if(k==='elf'&&PROF){PROF.title='elf';saveProf()}else if(k==='legende'&&PROF){PROF.title='legende';saveProf()}
     u.innerHTML=I.check+'<span>Eingeschaltet</span>';u.disabled=true;return}
   if(e.target.closest('[data-advrwx]')){const r=$('#advRw');if(r)r.remove();advShow();return}
 });
@@ -8214,12 +8276,16 @@ function renderXtraDesign(){
   const u=PROG.unl||{};
   const sn=$('#swSnd');if(sn)sn.innerHTML=[['std','Standard','Klassischer Klick',0],['bell','Glöckchen','Weihnachtlich bimmeln','bell']].map(([k,n,d,lk])=>{const lock=lk&&!u[lk],on=(CFG.msnd||'std')===k;
     return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-msnd="'+k+'"><span class="xswi">'+(k==='bell'?IC_BELL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>')+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender':d)+'</em></button>'}).join('');
+  const ma=$('#swMan');if(ma)ma.innerHTML=[['std','Standard','Schnell und schlicht',0],['sleigh','Schlitten','Gleiten mit Glitzerspur','sleigh']].map(([k,n,d,lk])=>{const lock=lk&&!u[lk],on=(CFG.manim||'std')===k;
+    return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-manim="'+k+'"><span class="xswi">'+(k==='sleigh'?IC_SLED:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 7l5 5-5 5"/></svg>')+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender':d)+'</em></button>'}).join('');
   const cf=$('#swConf');if(cf)cf.innerHTML=[['std','Konfetti','Bunte Schnipsel',0],['snow','Schneeflocken','Leiser Schneefall','snow']].map(([k,n,d,lk])=>{const lock=lk&&!u[lk],on=(CFG.conf||'std')===k;
     return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-conf="'+k+'"><span class="xswi">'+(k==='snow'?IC_FLAKE:IC_STAR)+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender':d)+'</em></button>'}).join('');
   const ar=$('#swArr');if(ar)ar.innerHTML=Object.entries(ARROWS).map(([k,a])=>{const lock=a.lock&&!u[a.lock],on=(CFG.arrow||'acc')===k;
     return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-arrow="'+k+'"><span class="xswi">'+arrowPrev(k)+'</span>'+a.n+(lock?'<em>'+I.lock+a.how+'</em>':'')+'</button>'}).join('');
 }
 document.addEventListener('click',e=>{
+  const ma=e.target.closest('[data-manim]');if(ma){const k=ma.dataset.manim;if(k==='sleigh'&&!(PROG.unl&&PROG.unl.sleigh)){ma.classList.remove('shake');void ma.offsetWidth;ma.classList.add('shake');try{friendToast('Freischalten im Adventskalender')}catch(x){}return}
+    CFG.manim=k;if(k==='sleigh')CFG.anim=true;applyCfg();renderXtraDesign();return}
   const m=e.target.closest('[data-msnd]');if(m){const k=m.dataset.msnd;if(k==='bell'&&!(PROG.unl&&PROG.unl.bell)){m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');try{friendToast('Freischalten im Adventskalender')}catch(x){}return}
     CFG.msnd=k;applyCfg();renderXtraDesign();try{initAudio();sound('move')}catch(x){}return}
   const cf=e.target.closest('[data-conf]');if(cf){const k=cf.dataset.conf;if(k==='snow'&&!(PROG.unl&&PROG.unl.snow)){cf.classList.remove('shake');void cf.offsetWidth;cf.classList.add('shake');try{friendToast('Freischalten im Adventskalender')}catch(x){}return}
@@ -8232,7 +8298,7 @@ setTimeout(()=>{try{if(advDone(2)&&!(PROG.unl&&PROG.unl.snow)){PROG.unl=PROG.unl
 
 document.addEventListener('click',e=>{if(!e.target.closest('[data-advreset]')||!advTester())return;
   if(!confirm('Adventskalender zurücksetzen? Alle Türchen werden wieder zu und die Belohnungen wieder gesperrt.'))return;
-  PROG.adv={y:advNow().getFullYear(),o:[],done:[]};PROG.unl=PROG.unl||{};['bell','candy','snow','xboard','xpieces','elf24','elf','legend24'].forEach(k=>delete PROG.unl[k]);
+  PROG.adv={y:advNow().getFullYear(),o:[],done:[]};PROG.unl=PROG.unl||{};['bell','candy','snow','xboard','xpieces','elf24','elf','legend24','sleigh'].forEach(k=>delete PROG.unl[k]);
   saveProg();applyCfg();advRenderRow();advShow();try{friendToast('Kalender zurückgesetzt')}catch(x){}});
 
 /* ================= Advent-Minispiele (Türchen 1, 2, 7) ================= */
@@ -8251,7 +8317,7 @@ function xReach(p,i,occ){if(p==='N')return knN(i).filter(j=>!occ.has(j));
 const XG={t:[],g:null,re:null};
 function xgT(fn,ms,iv){const h=iv?setInterval(fn,ms):setTimeout(fn,ms);XG.t.push(h);return h}
 function xgClear(){XG.t.forEach(h=>{clearTimeout(h);clearInterval(h)});XG.t=[]}
-function xgClose(back){xgClear();XG.g=null;const el=$('#xg');if(el){el.classList.remove('on');setTimeout(()=>el.remove(),220)}if(back)advShow()}
+function xgClose(back){xgClear();XG.g=null;const el=$('#xg');if(el){el.classList.remove('on','full');setTimeout(()=>el.remove(),220)}if(back)advShow()}
 function xgShell(d,title,sub,ft){
   xgClear();XG.g=null;const old=$('#xg');if(old)old.remove();
   const el=document.createElement('div');el.id='xg';el.className='xg';
@@ -8259,6 +8325,9 @@ function xgShell(d,title,sub,ft){
   el.innerHTML='<div class="xgbox"><div class="xghd"><div><span class="advcn">Türchen '+d+'</span><h3>'+esc(title)+'</h3></div><button class="xgx" data-xgx aria-label="Schließen">'+I.x+'</button></div>'+
     '<div class="xgst" id="xgSt"></div><div class="xgwrap xi" id="xgW"><div class="xgbd" id="xgB"></div></div><p class="xgsub">'+esc(sub)+'</p><div class="xgft">'+(ft||'')+'</div></div>';
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));try{initAudio()}catch(e){}
+  // Kalender samt Hintergrund-Video sofort beenden und die App darunter nicht mehr mitzeichnen (sonst ruckelt es)
+  const ov=$('#advOv');if(ov){ov.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}});ov.remove()}
+  setTimeout(()=>{if(el.isConnected&&el.classList.contains('on'))el.classList.add('full')},320);
 }
 function xgBoard(cell){let h='';for(let i=0;i<64;i++){const r=i>>3,c=i&7,x=cell(i)||{};h+='<div class="xsq '+((r+c)%2?'d':'l')+(x.c?' '+x.c:'')+'" data-xi="'+i+'">'+(x.h||'')+'</div>'}const b=$('#xgB');if(b)b.innerHTML=h}
 function xgSt(h){const e=$('#xgSt');if(e)e.innerHTML=h}
@@ -8520,6 +8589,100 @@ function appIconTint(){
   }catch(e){ICON_LAST=''}};
   im.onerror=()=>{ICON_LAST=''};
   im.src='icon-192.png';
+}
+
+/* ================= Türchen 4: Königsweg – mit dem König über ein langes Brett (wie Crossy Road) ================= */
+const IC_HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2.1 0 3.6 1.1 5 2.9 1.4-1.8 2.9-2.9 5-2.9 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
+const CR_SLEIGH='<svg viewBox="0 0 400 200" class="crsl" aria-hidden="true"><path d="M196 126Q242 146 288 136M196 140Q242 162 288 150" stroke="#6b3f1d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M28 176H186Q212 176 212 150Q212 132 196 132" stroke="#e7b84a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M34 176H186Q210 176 210 152" stroke="#fff3c4" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M58 160v16M114 160v16M166 158v18" stroke="#c99a2e" stroke-width="6" stroke-linecap="round"/><rect x="40" y="24" width="36" height="34" rx="4" fill="#3b8be2"/><rect x="55" y="24" width="7" height="34" fill="#f2c14e"/><path d="M58 24c-6-10-17-8-13-1 2 3 9 2 13 1zm0 0c6-10 17-8 13-1-2 3-9 2-13 1z" fill="#f2c14e"/><rect x="86" y="46" width="34" height="30" rx="4" fill="#36c27a"/><rect x="100" y="46" width="6" height="30" fill="#fff"/><path d="M30 158V74Q30 52 54 52H66Q82 52 82 70V100H148Q182 100 192 128L198 146Q201 162 186 162H44Q30 162 30 158Z" fill="#d62c33" stroke="#7a1218" stroke-width="4" stroke-linejoin="round"/><path d="M41 72Q41 62 52 62H62" stroke="#ff9a9a" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/><path d="M36 146H190" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"/><path d="M180 116q16 2 14 17q-2 10-12 6q-6-4 0-10" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',CR_HARNESS='<svg viewBox="0 0 400 200" class="crhar" aria-hidden="true"><path d="M284 150Q308 160 334 150" stroke="#6b3f1d" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M284 150Q308 160 334 150" stroke="#a8743a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="300" cy="155" r="5" fill="#f2c14e" stroke="#a8761a" stroke-width="1.5"/><circle cx="318" cy="157" r="5" fill="#f2c14e" stroke="#a8761a" stroke-width="1.5"/></svg>';
+const CR_TREE='<svg viewBox="0 0 100 120" class="crtr" aria-hidden="true"><ellipse cx="50" cy="113" rx="34" ry="6" fill="#0a1a2c" opacity=".35"/><rect x="44" y="94" width="12" height="18" rx="2" fill="#6b3f1d"/><path d="M50 4L80 44H68L90 74H74L96 100H4L26 74H10L32 44H20Z" fill="#1f6a45"/><path d="M50 4L80 44H68L90 74H74L96 100H50Z" fill="#17573a"/><path d="M50 4L66 26Q58 31 50 26Q42 31 34 26Z M30 48Q38 42 50 46Q62 42 70 48L62 54Q56 50 50 54Q44 50 38 54Z M18 78Q30 70 42 76Q50 71 58 76Q70 70 82 78L76 84Q66 80 58 84Q50 80 42 84Q34 80 24 84Z" fill="#f4f9ff"/><circle cx="34" cy="62" r="2.6" fill="#fff"/><circle cx="64" cy="90" r="2.4" fill="#fff"/><circle cx="56" cy="36" r="2" fill="#fff"/></svg>';
+const CR_ARROW=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate('+d+'deg)"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+// Bahnen von unten nach oben. S Start, s sicher (Zahlen = Schneemänner), t sicher mit verschneiten Tannen (Zahlen = Tannen), r Eistürme, R Doppel-Türme, b Elfen (2 Reihen), x Schlitten, G Ziel
+const CR_LV=[
+ {n:'Eisturm-Allee',rows:[['S'],['r',1.3,3,1],['r',1.7,2,-1],['s',[1,6]],['r',1.5,3,1],['r',2.0,2,-1],['r',1.3,3,1],['t',[0,2,5,8]],['r',2.2,2,-1],['r',1.6,3,1],['s',[2,7]],['r',2.4,2,-1],['r',1.8,3,1],['r',1.5,2,-1],['t',[1,3,6,7]],['s',[0,4,8]],['r',2.0,3,1],['r',2.6,2,-1],['s',[3,5]],['r',1.9,3,1],['G']]},
+ {n:'Elfen-Kreuzung',rows:[['S'],['r',1.8,3,1],['b',.55,2,1],['B'],['s',[3,5]],['r',2.2,2,-1],['r',1.6,3,1],['t',[0,1,4,7,8]],['b',.5,3,-1],['B'],['s',[1,7]],['R',1.8,2,1],['r',2.4,2,-1],['t',[2,3,5,6]],['s',[4]],['b',.45,2,1],['B'],['r',2.6,2,-1],['r',2.0,3,1],['t',[0,3,5,8]],['R',2.0,2,-1],['r',2.3,3,1],['r',1.7,3,-1],['s',[2,6]],['G']]},
+ {n:'Schlitten-Rennen',rows:[['S'],['x',4.0,1,1],['r',2.0,3,-1],['t',[0,2,6,8]],['x',4.5,1,-1],['x',3.6,2,1],['s',[0,4,8]],['b',.45,3,-1],['B'],['r',2.6,2,1],['R',2.2,2,-1],['t',[1,4,7]],['s',[3,5]],['x',5.0,1,1],['r',2.2,3,-1],['x',4.2,1,1],['s',[1,7]],['b',.42,3,1],['B'],['x',5.2,1,-1],['r',2.8,2,1],['t',[0,3,5,8]],['x',4.8,1,-1],['R',2.4,2,1],['r',2.6,3,-1],['s',[4]],['G']]}
+];
+function xg4(){
+  xgShell(4,'Königsweg','Tippe aufs Brett, um vorwärts zu gehen, oder wische in eine Richtung. Am PC gehen auch die Pfeiltasten.',
+    '<div class="crpad"><button class="btn crb" data-xgb="L" aria-label="Links">'+CR_ARROW(-90)+'</button><button class="btn crb" data-xgb="U" aria-label="Vorwärts">'+CR_ARROW(0)+'</button><button class="btn crb" data-xgb="D" aria-label="Zurück">'+CR_ARROW(180)+'</button><button class="btn crb" data-xgb="R" aria-label="Rechts">'+CR_ARROW(90)+'</button></div>');
+  const W=$('#xgW');W.classList.add('crwrap');
+  const level=(li,keepIntro)=>{
+    const L=CR_LV[li],N=L.rows.length,lanes=[],snow=new Set(),trees=new Set(),items=[];
+    let h='',k=0;
+    for(let r=0;r<N;r++){const R=L.rows[r],t=R[0];
+      const cls=t==='S'||t==='s'||t==='t'?'safe':t==='G'?'goal':t==='B'||t==='b'?'elf':'road';
+      h+='<div class="crrow '+cls+'" style="bottom:calc(var(--c)*'+r+')">';for(let c=0;c<9;c++)h+='<i class="'+((r+c)%2?'d':'l')+'"></i>';h+='</div>';
+      if(t==='s')for(const c of R[1])snow.add(r*9+c);
+      if(t==='t')for(const c of R[1]){snow.add(r*9+c);trees.add(r*9+c)}
+      if(t==='r'||t==='R'||t==='x'){const w=t==='R'?2:t==='x'?2:1,loop=t==='x'?17:12;lanes[r]={t,sp:R[1],dir:R[3],loop,w};
+        for(let i=0;i<R[2];i++)items.push({k:t,r,w,x0:i*loop/R[2]+(r*2.3)%3,lane:lanes[r],el:null})}
+      if(t==='b'){lanes[r]={t,P:R[1],dir:R[3]};for(let i=0;i<R[2];i++)items.push({k:'b',r,w:1,ph:i*11/R[2]+r%3,lane:lanes[r],el:null})}
+    }
+    h+='<div class="crgoal" style="bottom:calc(var(--c)*'+(N-1)+')">'+XSTAR+'<span>Ziel</span></div>';
+    for(const i of snow)h+='<div class="crs'+(trees.has(i)?' crt':'')+'" style="transform:translate(calc(var(--c)*'+(i%9)+'),calc(var(--c)*-'+Math.floor(i/9)+'))">'+(trees.has(i)?CR_TREE:pcHTML('p'))+'</div>';
+    W.innerHTML='<div class="crv" id="crV"><div class="crworld" id="crWo" style="height:calc(var(--c)*'+N+')">'+h+'</div><div class="crflash"></div></div>';
+    const Wo=$('#crWo');
+    for(const it of items){const e=document.createElement('div');e.className='cro '+it.k+(it.lane.dir<0?' fl':'');e.style.width='calc(var(--c)*'+it.w+')';
+      e.innerHTML=it.k==='x'?'<div class="crin">'+CR_SLEIGH+pcHTML('n')+CR_HARNESS+'</div>':it.k==='R'?'<div class="crin">'+pcHTML('r')+pcHTML('r')+'</div>':'<div class="crin">'+pcHTML(it.k==='b'?'b':'r')+'</div>';
+      Wo.appendChild(e);it.el=e}
+    const K=document.createElement('div');K.className='crk';K.innerHTML=pcHTML('K');Wo.appendChild(K);
+    const G={li,N,lanes,items,snow,kc:4,kr:0,fc:4,fr:0,mv:0,cp:[4,0],lives:3,inv:0,t:0,cam:0,dead:1,best:0,hops:0};XG.g=G;XG.re=()=>level(li);
+    const V=$('#crV');
+    const size=()=>{const c=V.clientWidth/9;if(!c)return;V.style.setProperty('--c',c+'px');G.c=c;G.vis=V.clientHeight/c};size();
+    let ro=null;try{ro=new ResizeObserver(size);ro.observe(V)}catch(e){}
+    const hud=()=>xgSt('<span class="xgpill">Stufe <b>'+(li+1)+'/3</b> · '+L.n+'</span><span class="xgpill crh">'+[0,1,2].map(i=>'<i class="'+(i<G.lives?'on':'')+'">'+IC_HEART+'</i>').join('')+'</span><span class="xgpill">Reihe <b>'+G.best+'/'+(N-1)+'</b></span>');hud();
+    const pos=it=>{const ln=it.lane;
+      if(it.k==='b'){const q=G.t/ln.P+it.ph,kk=Math.floor(q),f=q-kk,col=n=>((((n*ln.dir)%11)+11)%11)-1,row=n=>it.r+(((n%2)+2)%2);
+        const e=f<.7?0:(f-.7)/.3,s=e*e*(3-2*e);return{x:col(kk)+(col(kk+1)-col(kk))*s,y:row(kk)+(row(kk+1)-row(kk))*s,lift:Math.sin(s*Math.PI)*.35,cc:col(kk),cr:row(kk)}}
+      let x=((it.x0+ln.dir*ln.sp*G.t)%ln.loop+ln.loop)%ln.loop-(it.w+1);return{x,y:it.r,lift:0}};
+    const hit=()=>{if(G.inv>0||G.dead)return;G.lives--;hud();try{if(audio&&CFG.sound){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type='triangle';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(70,t+.25);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.32)}}catch(e){}
+      V.classList.remove('hit');void V.offsetWidth;V.classList.add('hit');
+      if(G.lives<=0){G.dead=1;K.classList.add('down');setTimeout(()=>xgFail('Erwischt!<small>Der Weihnachtsmann hat es auf Stufe '+(li+1)+' nicht geschafft. Versuch es nochmal.</small>'),500);return}
+      G.inv=1.6;G.kc=G.fc=G.cp[0];G.kr=G.fr=G.cp[1];G.mv=0};
+    const step=(dx,dy)=>{if(G.dead)return;const nc=G.kc+dx,nr=G.kr+dy;if(nc<0||nc>8||nr<0||nr>N-1||G.snow.has(nr*9+nc))return;
+      G.fc=G.kc;G.fr=G.kr;G.kc=nc;G.kr=nr;G.mv=1;G.hops++;try{sound('move')}catch(e){}
+      if(nr>G.best){G.best=nr;hud()}
+      const t=L.rows[nr][0];if(t==='s'||t==='S'||t==='t')G.cp=[nc,nr];
+      if(nr===N-1){G.dead=1;xgDing(3);setTimeout(()=>xgDing(6),140);xgFx&&0;
+        setTimeout(()=>{if(li<2)xgMsg('<div class="xgwin">'+XSTAR+'</div><h4>Stufe '+(li+1)+' geschafft!</h4><p>'+G.hops+' Schritte'+(G.lives===3?' – ohne einen Treffer!':'')+'</p><button class="btn pri" data-xgb="next">Weiter zu Stufe '+(li+2)+'</button>');else xgWin(4,'Der Weihnachtsmann ist angekommen!')},450)}};
+    G.key=e=>{const m={ArrowUp:[0,1],w:[0,1],W:[0,1],ArrowDown:[0,-1],s:[0,-1],S:[0,-1],ArrowLeft:[-1,0],a:[-1,0],A:[-1,0],ArrowRight:[1,0],d:[1,0],D:[1,0]}[e.key];if(m){e.preventDefault();if(!e.repeat)step(m[0],m[1])}};
+    G.btn=a=>{if(a==='go'){if(!G.dead||G.started)return;G.started=1;G.dead=0;xgMsg('');return}if(a==='next'){level(li+1);return}const m={U:[0,1],D:[0,-1],L:[-1,0],R:[1,0]}[a];if(m)step(m[0],m[1])};
+    let p0=null;V.onpointerdown=e=>{p0=[e.clientX,e.clientY]};
+    V.onpointerup=e=>{if(!p0)return;const dx=e.clientX-p0[0],dy=e.clientY-p0[1];p0=null;if(Math.hypot(dx,dy)<14)step(0,1);else if(Math.abs(dx)>Math.abs(dy))step(dx>0?1:-1,0);else step(0,dy<0?1:-1)};
+    let last=performance.now();
+    const frame=now=>{if(XG.g!==G){if(ro)ro.disconnect();return}const dt=Math.min(.05,(now-last)/1000);last=now;
+      if(!G.dead||!G.started)G.t+=dt;
+      if(!ro&&V.clientWidth/9!==G.c)size();
+      if(G.mv>0)G.mv=Math.max(0,G.mv-dt/.13);if(G.inv>0)G.inv-=dt;
+      const target=Math.max(0,Math.min(G.N-G.vis,G.kr-3));G.cam+=(target-G.cam)*Math.min(1,dt*7);
+      Wo.style.transform='translate3d(0,'+(G.cam*G.c).toFixed(1)+'px,0)';
+      const r0=G.cam-2,r1=G.cam+G.vis+2;
+      for(const it of G.items){const q=pos(it);it.q=q;const on=it.r>=r0&&it.r<=r1;
+        if(on!==it.on){it.on=on;it.el.style.display=on?'':'none'}
+        if(on)it.el.style.transform='translate3d('+(q.x*G.c).toFixed(1)+'px,'+(-(q.y+q.lift)*G.c).toFixed(1)+'px,0)'}
+      const e=1-G.mv,kx=G.fc+(G.kc-G.fc)*e,ky=G.fr+(G.kr-G.fr)*e,j=Math.sin(e*Math.PI)*.3*(G.mv>0?1:0);
+      K.style.transform='translate3d('+(kx*G.c).toFixed(1)+'px,'+(-(ky+j)*G.c).toFixed(1)+'px,0)';if(G.bl!==(G.inv>0)){G.bl=G.inv>0;K.classList.toggle('blink',G.bl)}
+      if(!G.dead&&G.inv<=0)for(const it of G.items){const q=it.q;
+        if(it.k==='b'){if(q.cr===G.kr&&q.cc===G.kc){hit();break}}
+        else if(it.r===G.kr&&q.x<G.kc+.78&&q.x+it.w>G.kc+.22){hit();break}}
+      requestAnimationFrame(frame)};
+    requestAnimationFrame(frame);
+    if(!keepIntro)xgMsg('<div class="xgwin">'+pcHTML('K')+'</div><h4>Stufe '+(li+1)+': '+L.n+'</h4><p>'+(li===0?'Eistürme rutschen über die Bahnen. Warte auf eine Lücke und lauf hinüber. Durch die verschneiten Tannen kommst du nicht durch, lauf drumherum.':li===1?'Neu: Elfen springen schräg wie Läufer über zwei Reihen.':'Neu: Rentierschlitten rasen durch. Gut aufpassen!')+'</p><button class="btn pri" data-xgb="go">Los geht’s</button>');
+  };
+  level(0);
+}
+document.addEventListener('keydown',e=>{if($('#xg')&&XG.g&&XG.g.key&&!e.target.closest('input,textarea'))XG.g.key(e)});
+
+/* Schlitten-Zug: Glitzerspur hinter der gezogenen Figur, kleine Schneewolke beim Ankommen */
+function sleighTrail(f,t){
+  try{const a=boardEl.querySelector('[data-i="'+f+'"]'),b=boardEl.querySelector('[data-i="'+t+'"]');if(!a||!b)return;
+    const A=a.getBoundingClientRect(),B=b.getBoundingClientRect(),w=A.width,el=document.createElement('div');el.className='sltr';
+    let h='';const N=13;
+    for(let k=1;k<N;k++){const q=k/N,x=A.left+w/2+(B.left-A.left)*q+(Math.random()-.5)*w*.18,y=A.top+w*.72+(B.top-A.top)*q+(Math.random()-.5)*w*.12,sz=w*(.15+Math.random()*.13);
+      h+='<i style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;width:'+sz.toFixed(1)+'px;height:'+sz.toFixed(1)+'px;animation-delay:'+Math.round(q*250)+'ms;--c:'+(k%3?'#ffe38a':'#ffffff')+'"></i>'}
+    for(let k=0;k<6;k++){const ang=Math.PI*(1+k/5),r=w*.32;
+      h+='<b style="left:'+(B.left+w/2).toFixed(1)+'px;top:'+(B.top+w*.82).toFixed(1)+'px;--dx:'+(Math.cos(ang)*r).toFixed(1)+'px;--dy:'+(Math.sin(ang)*r*.5).toFixed(1)+'px;width:'+(w*.12).toFixed(1)+'px;height:'+(w*.12).toFixed(1)+'px"></b>'}
+    el.innerHTML=h;document.body.appendChild(el);setTimeout(()=>el.remove(),1200)}catch(e){}
 }
 
 /* ================= Chat mit Freunden ================= */
