@@ -2016,6 +2016,18 @@ button.hst{cursor:pointer}button.hst:hover b{color:var(--acc)}
   body.ingame .mebtn>span:not(.pfav){display:none}
 }
 @media(min-width:1000px) and (max-width:1279px){.mebtn{justify-content:center;padding:8px 0}.mebtn>span:not(.pfav){display:none}}
+/* Seitenleiste am PC immer ausführlich (mit Namen), auch im Spiel und auf schmaleren PCs */
+@media(min-width:1000px){
+  body,body.ingame{--navw:228px}
+  body .brand,body.ingame .brand{font-size:19px;gap:11px;padding:4px 10px 22px;justify-content:flex-start}
+  body .tabs a,body.ingame .tabs a{justify-content:flex-start;padding:11px 12px}
+  body .tabs a span,body.ingame .tabs a span{display:inline}
+  body .tabs a .tbadge,body.ingame .tabs a .tbadge{top:50%;right:12px;transform:translateY(-50%)}
+  body.sub #back,body.ingame.sub #back{justify-content:flex-start;padding:9px 12px;font-size:15px}
+  body.sub #back::after,body.ingame.sub #back::after{content:"Zurück"}
+  body .mebtn,body.ingame .mebtn,body .mebtn.rail{justify-content:flex-start;padding:8px 10px}
+  body .mebtn>span:not(.pfav),body.ingame .mebtn>span:not(.pfav){display:inline}
+}
 @media(max-width:999px){
   .mebtn{display:flex;margin-left:auto;padding:3px;flex:none;width:auto;height:auto}
   .mebtn>span:not(.pfav){display:none}
@@ -2509,6 +2521,9 @@ body.ingame #bgArt{opacity:.6}
 .pzv .pzt{width:var(--tw);height:var(--th);border-radius:0;background:none;box-shadow:none;display:block}
 .pzv .pzst{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .pzv .pzt.done,.pzv .pzt.err{cursor:pointer;transition:transform .15s}.pzv .pzt.done:hover,.pzv .pzt.err:hover{transform:translateY(calc(-3px*var(--s)))}.pzv .pzt.done:active,.pzv .pzt.err:active{transform:translateY(calc(1px*var(--s)))}
+.pzv .pzcd{position:absolute;left:50%;top:calc(-14px*var(--s));transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:2px 7px 2px 5px;border-radius:10px;background:rgba(20,19,17,.78);color:#fff;font:700 calc(11px*var(--s))/1.3 DM Sans,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.pzv .pzcd svg{width:calc(12px*var(--s));height:calc(12px*var(--s))}
+.pzv .pzt.shake{animation:advShake .45s ease}.pzv .pzt.cool{cursor:not-allowed}.pzv .pzt.cool .pzgr{filter:saturate(.75) brightness(.92)}
 .pzv .pzt.cur{z-index:90!important}.pzv .pzt.cur .pzst{filter:drop-shadow(0 0 calc(10px*var(--s)) rgba(255,214,70,.75))}
 .pzv .pzt.done{--t1:#8ad65f;--t2:#4fae2f;--ts:#357a1c;--tb:#b9eb9c}
 .pzv .pzt.err{--t1:#ffd36a;--t2:#e0a826;--ts:#9a6c0c;--tb:#fff0c0}
@@ -4173,6 +4188,14 @@ function startPonder(pmove,opt){
 const runSync=msg=>new Promise(r=>setTimeout(()=>r(msg.type==='search'?bestMove(msg.st,msg.opt):(msg.cat==='path'?genPath(msg.idx,msg.salt||0):genPuzzle(msg.cat,msg.idx))),30));
 function ask(kind,msg){return new Promise(res=>{const w=WK[kind];if(!w){runSync(msg).then(res);return}const id=++reqId;pend[id]={res,kind,msg};w.postMessage(Object.assign({id},msg));if(kind==='gen')setTimeout(()=>{const p=pend[id];if(p){delete pend[id];runSync(msg).then(p.res)}},12000)})}
 let PZC=store.get('schach-pzc',{});const pzWait={};
+// Wartezeit: ein abgeschlossenes Rätsel kann erst nach 5 Minuten wieder gespielt werden
+const PZ_CD=5*60*1000;
+function pzCool(i){const t=(PROG.pzcd||{})[i];const left=t?t+PZ_CD-Date.now():0;return left>0?left:0}
+const pzCdTxt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function pzCdMark(i){PROG.pzcd=PROG.pzcd||{};const now=Date.now();for(const k in PROG.pzcd)if(now-PROG.pzcd[k]>PZ_CD)delete PROG.pzcd[k];PROG.pzcd[i]=now}
+let PZ_CDT=0;
+function pzCdTick(){clearInterval(PZ_CDT);PZ_CDT=setInterval(()=>{const L=document.querySelectorAll('#path .pzt.cool');if(!L.length){clearInterval(PZ_CDT);return}
+  L.forEach(e=>{const left=pzCool(+e.dataset.i),t=e.querySelector('.pzcd');if(!left){e.classList.remove('cool');if(t)t.remove()}else if(t)t.lastChild.textContent=pzCdTxt(left)})},1000)}
 // Fingerabdruck einer Stellung (gespiegelt gleich), damit kein Rätsel doppelt kommt
 function pzFP(p){if(!p||!p.b)return '';const a=p.b+p.turn,b=p.b.match(/.{8}/g).reverse().join('').replace(/[a-z]/gi,c=>c===c.toLowerCase()?c.toUpperCase():c.toLowerCase())+(p.turn==='w'?'b':'w');
   return (hashStr(a<b?a:b)>>>0).toString(36)}
@@ -4879,6 +4902,8 @@ function finishPuzzle(){
   PZ.done=true;const pr=prog(PZ.cat);
   if(PZ.adv)setTimeout(()=>advTaskDone(PZ.adv),1500);
   else if(PZ.daily)dailyDone(PZ.failed);
+  if(!PZ.adv&&!PZ.daily&&PZ.cat==='path'){pzCdMark(PZ.idx);saveProg()}
+  if(PZ.adv||PZ.daily){}
   else if(PZ.idx===pr.n){if(PZ.cat==='path'&&PZ.p){const f=pzFP(PZ.p);PROG.pzfp=PROG.pzfp||[];if(f&&!PROG.pzfp.includes(f))PROG.pzfp.push(f)}pr.r+=PZ.failed?'e':'s';pr.n++;PROG.streak=PZ.failed?0:PROG.streak+1;PROG.total=(PROG.total||0)+1;saveProg()}
   // Nochmal gespielt: vorher mit Hilfe gelöst, jetzt ohne -> zählt als sauber gelöst (Feld wird grün)
   else if(PZ.cat==='path'&&PZ.idx<pr.n){PZ.re=1;if(!PZ.failed&&pr.r[PZ.idx]==='e'){pr.r=pr.r.slice(0,PZ.idx)+'s'+pr.r.slice(PZ.idx+1);PZ.fixed=1;saveProg()}}
@@ -5012,7 +5037,7 @@ function renderQuiz(){
   $('#chips').innerHTML='<div class="qth">Rätsel-Arten</div>'+TYPE_UNLOCK.map(([t,at])=>{const [col,ic]=TYPE_C[t],open=n>=at;
     return '<div class="qtype'+(open?'':' lock')+'" style="--tc:'+col+'"><span class="qti">'+(open?I[ic]:I.lock)+'</span><div><b>'+(t==='m1w'?'Matt in 1':TYPE_N[t])+'</b><span>'+(open?{m1w:'Ein Zug, sofort matt',best:'Gabeln, Spieße, freie Figuren',def:'Stopp die Mattdrohung',m2:'Zug, Antwort, Matt',m3:'Drei Züge voraus',m4:'Lange Mattangriffe',m5:'Nur für Meister'}[t]:'ab Rätsel '+(at+1))+'</span></div></div>'}).join('');
   if(!PZMAP_OK){setTimeout(renderQuiz,30);return}
-  $('#path').innerHTML=pzMapHTML(n,pr);
+  $('#path').innerHTML=pzMapHTML(n,pr);pzCdTick();
   const js=justSolved;justSolved=null;
   requestAnimationFrame(()=>pzMapScroll(!!js));
   // Gelöst-Animation erst starten, wenn das Feld im Bild ist
@@ -6402,7 +6427,9 @@ document.addEventListener('click',e=>{
   else if(act==='share')shareSheet();
   else if(act==='daily')dailyStart();
   else if(act==='pzgo')openPuzzle('path');
-  else if(act==='pzre'){const i=+a.dataset.i;if(i>=0&&i<prog('path').n)openPuzzle('path',{idx:i})}
+  else if(act==='pzre'){const i=+a.dataset.i;if(!(i>=0&&i<prog('path').n))return;const left=pzCool(i);
+    if(left){a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');try{friendToast('Rätsel '+(i+1)+' kannst du in '+pzCdTxt(left)+' Min. nochmal spielen')}catch(e){}return}
+    openPuzzle('path',{idx:i})}
   else if(act==='pznext'){if(PZ&&PZ.daily)go('home');else openPuzzle('path')}
   else if(act==='pzpath')go(PZ&&PZ.daily?'home':'quiz');
   else if(act==='pzhint'){if(PZ&&PZ.open)openHint();else showHint()}
@@ -8253,7 +8280,7 @@ function pzMapHTML(n,pr){
       const pos='left:'+(X(tx)-Math.round(33*s))+'px;top:'+Math.round((ty-22)*s)+'px;z-index:'+(50-r),stump=pzStump(r%2===1,kind);
       const tip=TYPE_N[t]+(st==='err'?' · mit Hilfe gelöst':st==='done'?' · gelöst':'');
       if(st==='cur')h+='<button class="pzt cur'+(tx>195?' lft':'')+(jump?' jmp':'')+'" data-act="pzgo" aria-label="Rätsel '+(i+1)+' starten" style="'+pos+(jump?';--jx:'+jump[0]+'px;--jy:'+jump[1]+'px':'')+'">'+stump+'<span class="pzring"></span><span class="pzjump">'+PZ_PAWN+'</span>'+'<span class="pzlbl"><b>Rätsel '+(i+1)+'</b><small>'+TYPE_N[t]+'</small></span></button>';
-      else if(st!=='lock')h+='<button class="pzt '+st+(fresh?' fresh':'')+'" data-act="pzre" data-i="'+i+'" title="Rätsel '+(i+1)+' · '+tip+' · nochmal spielen" aria-label="Rätsel '+(i+1)+' nochmal spielen" style="'+pos+'">'+(fresh?stump:'')+pzDone(st==='err',kind)+'</button>';
+      else if(st!=='lock'){const cl=pzCool(i);h+='<button class="pzt '+st+(fresh?' fresh':'')+(cl?' cool':'')+'" data-act="pzre" data-i="'+i+'" title="Rätsel '+(i+1)+' · '+tip+(cl?' · nochmal spielbar in '+pzCdTxt(cl):' · nochmal spielen')+'" aria-label="Rätsel '+(i+1)+' nochmal spielen" style="'+pos+'">'+(fresh?stump:'')+pzDone(st==='err',kind)+(cl?'<span class="pzcd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>'+pzCdTxt(cl)+'</span>':'')+'</button>'}
       else h+='<div class="pzt lock" title="Rätsel '+(i+1)+'" style="'+pos+'">'+stump+'<span class="pztn">'+(i+1)+'</span>'+(ms&&st==='lock'?'<span class="pzbub">'+I.trophy+'</span>':'')+'</div>';
     }
     h+='</section>';
@@ -8287,7 +8314,7 @@ function pzMapScroll(smooth){
 // Bei Größenänderung (Handy drehen, Fenster ziehen) neu anordnen
 function pzMapResize(){
   const P=$('#path');if(!P||!P.querySelector('.pzsc')||!P.clientWidth||Math.abs(P.clientWidth-PZ_LASTW)<6)return;
-  const pr=prog('path');P.innerHTML=pzMapHTML(pr.n,pr);
+  const pr=prog('path');P.innerHTML=pzMapHTML(pr.n,pr);pzCdTick();
 }
 var PZMAP_OK=true;
 
