@@ -2524,6 +2524,13 @@ body.ingame #bgArt{opacity:.6}
 .pzv .pzcd{position:absolute;left:50%;top:calc(-14px*var(--s));transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:2px 7px 2px 5px;border-radius:10px;background:rgba(20,19,17,.78);color:#fff;font:700 calc(11px*var(--s))/1.3 DM Sans,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 .pzv .pzcd svg{width:calc(12px*var(--s));height:calc(12px*var(--s))}
 .pzv .pzt.shake{animation:advShake .45s ease}.pzv .pzt.cool{cursor:not-allowed}.pzv .pzt.cool .pzgr{filter:saturate(.75) brightness(.92)}
+.pznav{position:sticky;height:0;z-index:150;pointer-events:none;display:flex;justify-content:center}
+.pznav.t{top:6px}.pznav.b{bottom:6px}
+.pznav button{pointer-events:auto;position:absolute;width:56px;height:40px;border:0;padding:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55)) drop-shadow(0 2px 6px rgba(0,0,0,.35));transition:transform .15s,color .15s}
+.pznav.t button{top:0}.pznav.b button{bottom:0}
+.pznav button svg{width:34px;height:34px}
+.pznav button:hover{color:var(--acc)}.pznav.t button:hover{transform:translateY(-2px)}.pznav.b button:hover{transform:translateY(2px)}
+@media(max-width:999px){.pznav.t{top:calc(64px + env(safe-area-inset-top))}.pznav.b{bottom:calc(76px + env(safe-area-inset-bottom))}}
 .pzv .pzt.cur{z-index:90!important}.pzv .pzt.cur .pzst{filter:drop-shadow(0 0 calc(10px*var(--s)) rgba(255,214,70,.75))}
 .pzv .pzt.done{--t1:#8ad65f;--t2:#4fae2f;--ts:#357a1c;--tb:#b9eb9c}
 .pzv .pzt.err{--t1:#ffd36a;--t2:#e0a826;--ts:#9a6c0c;--tb:#fff0c0}
@@ -6432,6 +6439,7 @@ document.addEventListener('click',e=>{
   else if(act==='share')shareSheet();
   else if(act==='daily')dailyStart();
   else if(act==='pzgo')openPuzzle('path');
+  else if(act==='pztop'||act==='pzme')pzJumpTo(act==='pztop');
   else if(act==='pzre'){const i=+a.dataset.i;if(!(i>=0&&i<prog('path').n))return;const left=pzCool(i);
     if(left){a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');try{friendToast('Rätsel '+(i+1)+' kannst du in '+pzCdTxt(left)+' Min. nochmal spielen')}catch(e){}return}
     openPuzzle('path',{idx:i})}
@@ -8260,7 +8268,7 @@ function pzScale(){const P=$('#path'),cw=(P&&P.clientWidth)||375;return{cw,s:Mat
 function pzTileXY(S,j){const x=195+(PZ_PATS[j%8]-2)*58;return[S.fl?PZ_VW-x:x,PZ_VH-70-j*72]}
 function pzMapHTML(n,pr){
   const {cw,s}=pzScale();PZ_LASTW=cw;
-  const gc=Math.floor(n/PZ_SC),gTop=Math.max(PZV.length-1,gc+1);
+  const gc=Math.floor(n/PZ_SC),gTop=gc+1;   // nur die nächste Welt (unter Wolken) zeigen
   const H=Math.round(PZ_VH*s),G=Math.round(150*s),MIR=780*s<cw-2,SW=Math.round((MIR?2340:780)*s),sl=Math.round(cw/2-(MIR?1170:390)*s),VB=MIR?'-975 0 2340 '+PZ_VH:'-195 0 780 '+PZ_VH;
   // Breiter Bildschirm: Szene links und rechts gespiegelt weiterführen, damit der Rand nicht einfarbig ist
   // Boden der Szene: einmal definiert, 3x übereinander (jede 2. gespiegelt), am PC zusätzlich links/rechts gespiegelt
@@ -8312,6 +8320,9 @@ function pzMapHTML(n,pr){
       h+='</div>'}
   }
   h+='<div class="pzgap pzend" style="height:'+Math.round(56*s)+'px;background:'+pzScene(0).g+'"></div></div>';
+  // Schnell-Pfeile: oben an der Karte ganz nach oben, unten an der Karte zurück zum aktuellen Rätsel
+  h='<div class="pznav t"><button data-act="pztop" aria-label="Ganz nach oben" title="Ganz nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button></div>'+h+
+    '<div class="pznav b"><button data-act="pzme" aria-label="Zu meinem Rätsel" title="Zu meinem Rätsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button></div>';
   setTimeout(pzAnimWatch,0);
   return h;
 }
@@ -8323,6 +8334,12 @@ function pzAnimWatch(){
   PZ_IO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('run',e.isIntersecting)),{rootMargin:'200px 0px'});
   L.forEach(e=>PZ_IO.observe(e));
 }
+function pzJumpTo(top){
+  const P=$('#path');if(!P)return;const inner=P.scrollHeight>P.clientHeight+4&&getComputedStyle(P).overflowY!=='visible';
+  if(top){if(inner)P.scrollTo({top:0,behavior:'smooth'});else window.scrollTo({top:Math.max(0,P.getBoundingClientRect().top+scrollY-70),behavior:'smooth'});return}
+  const c=P.querySelector('.pzt.cur');if(!c)return;
+  if(inner){const r=c.getBoundingClientRect(),pr=P.getBoundingClientRect();P.scrollTo({top:Math.max(0,P.scrollTop+r.top-pr.top-P.clientHeight/2+40),behavior:'smooth'})}
+  else c.scrollIntoView({block:'center',behavior:'smooth'})}
 function pzMapScroll(smooth){
   const P=$('#path'),c=P&&(P.querySelector('.pzrv+.pzgap')||P.querySelector('.pzt.fresh')||P.querySelector('.pzt.cur'));if(!c)return;
   if(P.scrollHeight>P.clientHeight+4&&getComputedStyle(P).overflowY!=='visible'){
