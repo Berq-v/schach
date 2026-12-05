@@ -2515,7 +2515,7 @@ body.ingame #bgArt{opacity:.6}
 .pzv .pzsc{position:relative;overflow:hidden;content-visibility:auto}
 .pzv .pzbg,.pzv .pza{position:absolute;top:0;pointer-events:none;overflow:hidden}
 .pzv .pzbg{-webkit-mask-image:linear-gradient(transparent,#000 1.5%,#000 98.5%,transparent);mask-image:linear-gradient(transparent,#000 1.5%,#000 98.5%,transparent)}
-.pzv .pza *{animation-play-state:paused!important}.pzv .run .pza *{animation-play-state:running!important}
+.pzv .pza *{animation-play-state:paused!important}.pzv .run .pza *{animation-play-state:running!important}#path.pzscr .pzv .pza *{animation-play-state:paused!important}.pzv .pza .w0-ff,.pzv .pza .w3-sp,.pzv .pza .w6-em,.pzv .pza .w7-sp{filter:none!important}.pzv .pza .w3-fog{animation:none!important}
 @media(prefers-reduced-motion:reduce){.pzv .pza{display:none}}
 .pzv .pzgap{position:relative;display:flex;align-items:center;justify-content:center;margin:0;z-index:2}
 .pzrg{position:absolute;top:0;pointer-events:none}
@@ -8743,9 +8743,21 @@ function pzAnimWatch(){
   if(PZ_IO)PZ_IO.disconnect();
   const L=document.querySelectorAll('#path .pzsc');if(!L.length)return;
   if(!('IntersectionObserver' in window)){L.forEach(e=>e.classList.add('run'));return}
-  PZ_IO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('run',e.isIntersecting)),{rootMargin:'200px 0px'});
+  pzThin();
+  PZ_IO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('run',e.isIntersecting)),{rootMargin:'0px'});
   L.forEach(e=>PZ_IO.observe(e));
 }
+// Weniger bewegte Teilchen: jede Welt ist ein riesiges SVG, jedes bewegte Teilchen lässt es pro Bild neu malen (Ruckeln am Handy)
+function pzThin(){
+  const big=innerWidth>=700;
+  document.querySelectorAll('#path .pza').forEach(a=>{const G={};
+    a.querySelectorAll('[class]').forEach(e=>{const c=String(e.getAttribute('class')||'').split(' ').find(x=>/^(w\d|wd|pzA)-/.test(x));if(c)(G[c]=G[c]||[]).push(e)});
+    for(const L of Object.values(G)){const keep=Math.max(4,Math.ceil(L.length/(big?2:4)));if(L.length<=keep)continue;
+      L.forEach((e,i)=>{if(i&&Math.floor(i*keep/L.length)===Math.floor((i-1)*keep/L.length))e.style.display='none'})}});
+}
+// Beim Scrollen alle Animationen kurz anhalten, damit nur noch verschoben (nicht neu gemalt) wird
+(()=>{let t=0;const on=()=>{const P=document.getElementById('path');if(!P||!P.querySelector('.pza'))return;if(!t)P.classList.add('pzscr');clearTimeout(t);t=setTimeout(()=>{t=0;P.classList.remove('pzscr')},220)};
+  addEventListener('scroll',on,{passive:true,capture:true});addEventListener('touchmove',on,{passive:true})})();
 function pzJumpTo(top){
   const P=$('#path');if(!P)return;const inner=P.scrollHeight>P.clientHeight+4&&getComputedStyle(P).overflowY!=='visible';
   if(top){if(inner)P.scrollTo({top:0,behavior:'smooth'});else window.scrollTo({top:Math.max(0,P.getBoundingClientRect().top+scrollY-70),behavior:'smooth'});return}
