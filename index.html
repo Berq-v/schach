@@ -10237,7 +10237,7 @@ function pfRender(v,state){
     h+='<div class="pfacts">'+(f&&f.ok?'<button class="btn sm pri" data-fx="flive" data-id="'+v.fid+'"'+(RL.on.has(v.fid)?'':' disabled')+'>'+I.bolt+'<span>Live</span></button>'+(ACCT?'<button class="btn sm" data-pfchat="'+v.fid+'">'+I.chat+'<span>Chat</span></button><button class="btn sm" data-fx="ffern" data-id="'+v.fid+'">'+I.swords+'<span>Fernpartie</span></button>':'')
       :f?'<span class="mutep">Freundschaftsanfrage gesendet</span>':'<button class="btn sm pri" data-pfadd="'+v.fid+'">'+I.userplus+'<span>Als Freund hinzufügen</span></button>')+'</div>';
     if(ACCT&&myFid()==='A5BY8RCZ'&&v.fid!=='A5BY8RCZ')h+='<div class="pfadmin">'+(PF.rs?'<input id="pfRsPw" type="text" placeholder="'+(PF.rs==='un'?'Neuer Benutzername':'Neues Passwort (mind. 6 Zeichen)')+'" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="'+(PF.rs==='un'?20:200)+'"><button class="btn sm pri" data-pfrsgo="'+v.fid+'">Setzen</button><button class="btn sm" data-pfrs="0">Abbrechen</button>':
-      '<button class="btn sm" data-pfrs="pw">'+I.shield+'<span>Passwort zurücksetzen</span></button><button class="btn sm" data-pfrs="un">'+IC_UN+'<span>Benutzername ändern</span></button><button class="btn sm pfbanb'+(PF.ban?' on':'')+'" data-pfban="'+v.fid+'">'+IC_BAN+'<span>'+(PF.ban?'Gebannt · ansehen':'Bannen')+'</span></button>')+(PF.rsMsg?'<p class="pfrsmsg">'+esc(PF.rsMsg)+'</p>':'')+'</div>';
+      '<button class="btn sm" data-pfrs="pw">'+I.shield+'<span>Passwort zurücksetzen</span></button><button class="btn sm" data-pfrs="un">'+IC_UN+'<span>Benutzername ändern</span></button><button class="btn sm pfbanb'+(PF.ban?' on':'')+'" data-pfban="'+v.fid+'">'+IC_BAN+'<span>'+(PF.ban?'Gebannt · ansehen':'Bannen')+'</span></button><button class="btn sm" data-pfrp="'+v.fid+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Rätsel zurückholen</span></button>')+(PF.rsMsg?'<p class="pfrsmsg">'+esc(PF.rsMsg)+'</p>':'')+'</div>';
   }else{
     h+='<div class="pfacts"><button class="btn sm'+(PF.edit?' on':' pri')+'" data-pfedit>'+I.edit+'<span>'+(PF.edit?'Fertig':'Profil bearbeiten')+'</span></button>'+
       (ACCT?'<button class="btn sm" data-ac="pw">'+I.shield+'<span>Passwort ändern</span></button>':serverUrl()?'<button class="btn sm" data-ac="login">'+I.shield+'<span>Anmelden</span></button>':'')+'</div>';
@@ -10319,6 +10319,14 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-lbmore]')&&!PF.lbBusy){PF.lbN+=20;PF.lbMoreY=window.scrollY;lbLoad(true)}
 });
 
+// Owner: verlorenen Rätsel-Fortschritt aus dem Verlauf zurückholen
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-pfrp]');if(!b||b.disabled)return;
+  b.disabled=true;PF.rs='';PF.rsMsg='Suche im Verlauf … das kann bis zu einer Minute dauern.';pfRender(PF.v,PF.vs);
+  acApi('POST','/api/admin/restoreprog',{fid:b.dataset.pfrp},{timeout:120000}).then(r=>{
+    PF.rsMsg=r.none?'Im Verlauf gibt es keinen höheren Stand. Aktuell: '+r.path.n+' Rätsel, '+r.path.acc+' % ohne Hilfe.':'Zurückgeholt: '+r.before.n+' → '+r.path.n+' Rätsel, '+r.path.acc+' % ohne Hilfe. Beim nächsten Öffnen der App ist es auf seinen Geräten da.';pfRender(PF.v,PF.vs)},
+    er=>{PF.rsMsg=(er&&er.msg)||'Hat nicht geklappt.';pfRender(PF.v,PF.vs)});
+});
 // Owner: Passwort eines Kontos zurücksetzen
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-pfrs]');
