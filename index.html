@@ -2515,7 +2515,7 @@ body.ingame #bgArt{opacity:.6}
 .pzv .pzsc{position:relative;overflow:hidden;content-visibility:auto}
 .pzv .pzbg,.pzv .pza{position:absolute;top:0;pointer-events:none;overflow:hidden}
 .pzv .pzbg{-webkit-mask-image:linear-gradient(transparent,#000 1.5%,#000 98.5%,transparent);mask-image:linear-gradient(transparent,#000 1.5%,#000 98.5%,transparent)}
-.pzv .pza *{animation-play-state:paused!important}.pzv .run .pza *{animation-play-state:running!important}#path.pzscr .pzv .pza *{animation-play-state:paused!important}.pzv .pza .w0-ff,.pzv .pza .w3-sp,.pzv .pza .w6-em,.pzv .pza .w7-sp{filter:none!important}.pzv .pza .w3-fog{animation:none!important}
+.pzv .pza *{animation-play-state:paused!important}.pzv .run .pza *{animation-play-state:running!important}#path.pzscr .pzv .pza *{animation-play-state:paused!important}#path.pzscr [data-an],.pzv .pzsc:not(.run) [data-an]{animation-play-state:paused!important}.pzv .pza .w0-ff,.pzv .pza .w3-sp,.pzv .pza .w6-em,.pzv .pza .w7-sp{filter:none!important}.pzv .pza .w3-fog{animation:none!important}
 @media(prefers-reduced-motion:reduce){.pzv .pza{display:none}}
 .pzv .pzgap{position:relative;display:flex;align-items:center;justify-content:center;margin:0;z-index:2}
 .pzrg{position:absolute;top:0;pointer-events:none}
@@ -8754,12 +8754,19 @@ function pzAnimWatch(){
 }
 // Weniger bewegte Teilchen: jede Welt ist ein riesiges SVG, jedes bewegte Teilchen lässt es pro Bild neu malen (Ruckeln am Handy)
 function pzThin(root){
-  const big=innerWidth>=700;
-  (root||document.getElementById('path')||document).querySelectorAll('.pza').forEach(a=>{const G={};
-    a.querySelectorAll('[class]').forEach(e=>{const c=String(e.getAttribute('class')||'').split(' ').find(x=>/^(w\d|wd|pzA)-/.test(x));if(c)(G[c]=G[c]||[]).push(e)});
-    for(const L of Object.values(G)){const keep=Math.max(4,Math.ceil(L.length/(big?2:4)));if(L.length<=keep)continue;
-      L.forEach((e,i)=>{if(i&&Math.floor(i*keep/L.length)===Math.floor((i-1)*keep/L.length))e.style.display='none'})}});
+  // feste Obergrenze an bewegten Teilchen pro Welt (Handy 28, PC 60), anteilig pro Sorte.
+  // Überzählige Funkel-Sterne bleiben als stille Sterne stehen, überzählige fliegende Teilchen werden ausgeblendet.
+  const big=innerWidth>=700,B=big?60:28;
+  const R=root&&root.classList&&root.classList.contains('pzsc')?[root]:(root||document.getElementById('path')||document).querySelectorAll('.pzsc');
+  R.forEach(sc=>{const G={};let tot=0;
+    sc.querySelectorAll('[class]').forEach(e=>{if(e.hasAttribute('data-an')||e.closest('.pzt'))return;const c=String(e.getAttribute('class')||'').split(' ').find(x=>/^(w\d|wd|pzA)-/.test(x));if(c){(G[c]=G[c]||[]).push(e);tot++}});
+    for(const L of Object.values(G)){const keep=Math.min(L.length,Math.max(2,Math.round(B*L.length/Math.max(tot,B))));let op=null;
+      L.forEach((e,i)=>{if(!i||Math.floor(i*keep/L.length)!==Math.floor((i-1)*keep/L.length)){e.setAttribute('data-an','');return}
+        if(op===null)op=pzKfOp(getComputedStyle(e).animationName);
+        if(op){e.style.animation='none';e.setAttribute('data-an','0')}else e.style.display='none'})}});
 }
+let PZ_KF=null;
+function pzKfOp(name){if(!PZ_KF){PZ_KF={};for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs)if(r.type===7)PZ_KF[r.name]=[...r.cssRules].every(k=>[...k.style].every(p=>p==='opacity'))}}return !!PZ_KF[String(name).split(',')[0].trim()]}
 // Beim Scrollen alle Animationen kurz anhalten, damit nur noch verschoben (nicht neu gemalt) wird
 (()=>{let t=0;const on=()=>{const P=document.getElementById('path');if(!P||!P.querySelector('.pza'))return;if(!t)P.classList.add('pzscr');clearTimeout(t);t=setTimeout(()=>{t=0;P.classList.remove('pzscr')},220)};
   addEventListener('scroll',on,{passive:true,capture:true});addEventListener('touchmove',on,{passive:true})})();
