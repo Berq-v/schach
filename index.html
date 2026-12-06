@@ -6033,7 +6033,7 @@ function rlConnect(){
 function rlMsg(m){
   if(m.t==='banned'){RL.banned=m;try{banNotice(m.msg)}catch(e){}return}
   if(m.t==='presence'){RL.on=new Set(m.on||[]);for(const id of RL.on)rlHelloTo(id);renderFriends();return}
-  if(m.t==='pres'){if(m.on){RL.on.add(m.id);rlHelloTo(m.id)}else{RL.on.delete(m.id);if(ONL.tx&&ONL.peerId===m.id&&MODE==='online'){clearTimeout(RL.lostT);RL.lostT=setTimeout(()=>{if(!RL.on.has(m.id)&&ONL.tx)onlLost()},12000)}if(RL.out&&RL.out.to===m.id)outFail('ist offline gegangen')}renderFriends();return}
+  if(m.t==='pres'){if(m.on){RL.on.add(m.id);rlHelloTo(m.id)}else{RL.on.delete(m.id);SEEN.m[m.id]=Date.now();if(ONL.tx&&ONL.peerId===m.id&&MODE==='online'){clearTimeout(RL.lostT);RL.lostT=setTimeout(()=>{if(!RL.on.has(m.id)&&ONL.tx)onlLost()},12000)}if(RL.out&&RL.out.to===m.id)outFail('ist offline gegangen')}renderFriends();return}
   if(m.t==='offline'){if(m.k==='inv'&&RL.out&&RL.out.to===m.to)outFail('ist gerade offline');return}
   if(m.t!=='msg'||!m.d||typeof m.d.k!=='string')return;
   const from=String(m.from||''),d=m.d,f=friendOf(from);
@@ -6118,6 +6118,11 @@ document.addEventListener('click',e=>{
   else if(k==='retry'){RL.retry=0;rlConnect()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='frIn'){e.preventDefault();const b=document.querySelector('[data-fr="add"]');if(b)b.click()}});
+// Zuletzt online der Freunde (vom Server, höchstens einmal pro Minute nachgefragt)
+const SEEN={m:{},at:0,busy:0};
+function seenEnsure(){const base=serverUrl();if(!base||SEEN.busy||Date.now()-SEEN.at<60000)return;const ids=RL.friends.filter(f=>f.ok).map(f=>f.id);if(!ids.length)return;
+  SEEN.busy=1;acApi('GET','/api/seen?f='+ids.join(','),undefined,{noAuth:true,timeout:20000}).then(r=>{SEEN.m=Object.assign(SEEN.m,r&&r.s||{});SEEN.at=Date.now();SEEN.busy=0;renderFriends()}).catch(()=>{SEEN.busy=0;SEEN.at=Date.now()-45000})}
+function seenLbl(id,big){const t=SEEN.m[id];if(!t)return big?'Offline':'offline';const x=pfSeenTxt(t);return (big?'Zuletzt online ':'zuletzt online ')+x}
 function friendsHTML(){
   const base=serverUrl();
   if(!base)return '';
@@ -6131,10 +6136,10 @@ function friendsHTML(){
     '<span class="frst '+st[0]+'">'+st[1]+(st[0]==='err'?' <button class="lnk" data-fr="retry">Nochmal</button>':'')+'</span></div>'+
     '<div class="fradd"><input id="frIn" placeholder="Code deines Freundes, z. B. K7QX-M2PA" maxlength="12" autocomplete="off" spellcheck="false"><button class="btn pri" data-fr="add">Hinzufügen</button></div>'+(RL.addErr?'<div class="onlerr">'+esc(RL.addErr)+'</div>':'');
   if(RL.reqs.length)h+='<div class="frlist">'+RL.reqs.map(r=>'<div class="frrow req">'+avHTML(r.av,'pfav')+'<div class="frn"><b>'+esc(r.name)+'</b><span>möchte dein Freund sein</span></div><button class="btn sm" data-fr="rdec" data-id="'+r.id+'">Ablehnen</button><button class="btn sm pri" data-fr="racc" data-id="'+r.id+'">Annehmen</button></div>').join('')+'</div>';
-  if(sorted.length){
+  if(sorted.length){seenEnsure();
     h+='<div class="frset"><span class="lab">Herausforderung</span><div>'+tcChips('online',ONL.tc,TCS)+'</div>'+seg('col',[['w','Ich: Weiß'],['z','Zufall'],['b','Ich: Schwarz']],ONL.col)+'</div>';
     h+='<div class="frlist">'+sorted.map(f=>{const on=RL.on.has(f.id),wait=RL.out&&RL.out.to===f.id;
-      return '<div class="frrow'+(on?' on':'')+'">'+'<span class="frav">'+avHTML(f.av,'pfav')+'<i class="frdot"></i></span><div class="frn"><b>'+esc(f.name)+'</b><span>'+(wait?'Warte auf Antwort …':on?(RL.play[f.id]?'Spielt gegen '+esc(RL.play[f.id].vs):'Online'):(f.ok?'Offline':'Anfrage gesendet · '+fmtFid(f.id)))+(f.elo?' · '+f.elo+' Elo':'')+'</span></div>'+
+      return '<div class="frrow'+(on?' on':'')+'">'+'<span class="frav">'+avHTML(f.av,'pfav')+'<i class="frdot"></i></span><div class="frn"><b>'+esc(f.name)+'</b><span>'+(wait?'Warte auf Antwort …':on?(RL.play[f.id]?'Spielt gegen '+esc(RL.play[f.id].vs):'Online'):(f.ok?seenLbl(f.id,1):'Anfrage gesendet · '+fmtFid(f.id)))+(f.elo?' · '+f.elo+' Elo':'')+'</span></div>'+
         (on&&RL.play[f.id]?'<button class="btn sm" data-spec="'+f.id+'">👁</button>':'')+(wait?'<button class="btn sm" data-fr="cancel">Abbrechen</button>':'<button class="btn sm pri" data-fr="ch" data-id="'+f.id+'"'+(on&&RL.ok&&!RL.out?'':' disabled')+'>Herausfordern</button>')+
         '<button class="frdel" data-fr="del" data-id="'+f.id+'" aria-label="Freund entfernen">✕</button></div>'}).join('')+'</div>';
   }else h+='<p class="frhint">Noch keine Freunde. Schick deinem Freund deinen Code oder gib seinen oben ein.</p>';
@@ -7841,8 +7846,8 @@ function paneFriends(){
   h+='<div class="fadd2">'+I.userplus+'<input id="frIn2" placeholder="Freundes-Code eingeben, z. B. K7QX-M2PA" maxlength="12" autocomplete="off" spellcheck="false"><button class="btn pri" data-fx="fadd">Hinzufügen</button></div>'+(FERN.addErr?'<div class="onlerr">'+esc(FERN.addErr)+'</div>':'');
   if(RL.reqs.length)h+='<h4 class="fsec hot">'+I.userplus+'Anfragen <small>'+RL.reqs.length+'</small></h4><div class="flines">'+RL.reqs.map(r=>'<div class="fline"><span data-pf="'+r.id+'">'+avHTML(r.av,'pfav sm')+'</span><div class="flt" data-pf="'+r.id+'"><b>'+esc(r.name)+'</b><span>möchte dein Freund sein</span></div><button class="btn sm" data-fr="rdec" data-id="'+r.id+'">Ablehnen</button><button class="btn sm pri" data-fr="racc" data-id="'+r.id+'">Annehmen</button></div>').join('')+'</div>';
   if(!fr.length)return h+emptyState('users','Noch keine Freunde','Schick deinen Code oben an einen Freund oder gib seinen Code ein.','');
-  h+='<div class="flines">'+fr.map(f=>{const on=RL.on.has(f.id),pl=RL.play[f.id],wait=RL.out&&RL.out.to===f.id;
-    const sub=wait?'Warte auf Antwort …':!f.ok?'Anfrage gesendet · '+fmtFid(f.id):on?(pl?'spielt gegen '+esc(pl.vs):'online'):'offline';
+  seenEnsure();h+='<div class="flines">'+fr.map(f=>{const on=RL.on.has(f.id),pl=RL.play[f.id],wait=RL.out&&RL.out.to===f.id;
+    const sub=wait?'Warte auf Antwort …':!f.ok?'Anfrage gesendet · '+fmtFid(f.id):on?(pl?'spielt gegen '+esc(pl.vs):'online'):seenLbl(f.id);
     return '<div class="fline'+(on?' on':'')+'"><span class="frav" data-pf="'+f.id+'">'+avHTML(f.av,'pfav sm')+'<i class="frdot"></i></span><div class="flt" data-pf="'+f.id+'"><b>'+tName(f.name,f.id)+(f.elo?' <small>'+f.elo+'</small>':'')+'</b><span>'+sub+'</span></div><div class="fact">'+
       (on&&pl?'<button class="ibtn" data-spec="'+f.id+'" title="Zuschauen">'+I.eye+'</button>':'')+
       (f.ok&&ACCT?'<button class="ibtn" data-chat="'+f.id+'" title="Chat">'+I.chat+((()=>{try{const c=CHAT.list.find(x=>x.fid===f.id);return c&&c.unread?'<i class="ibd">'+c.unread+'</i>':''}catch(e){return''}})())+'</button><button class="ibtn" data-fx="ffern" data-id="'+f.id+'" title="Fernpartie">'+I.swords+'</button>':'')+
