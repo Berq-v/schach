@@ -2923,6 +2923,7 @@ body:has(>#xg.full) :is(#bgArt,header.top,main){visibility:hidden}
 .sltr b{position:fixed;translate:-50% -50%;border-radius:50%;background:#fff;opacity:0;animation:slpf .55s .26s ease-out forwards;box-shadow:0 0 6px rgba(255,255,255,.8)}
 @keyframes slpf{0%{opacity:.95;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3)}}
 @media(prefers-reduced-motion:reduce){.sltr{display:none}}
+.pfseen{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 0;font:600 12.5px/1.2 DM Sans,system-ui,sans-serif;color:var(--mute)}.pfseen i{width:8px;height:8px;border-radius:50%;background:var(--mute);opacity:.55}.pfseen.on{color:#3fa34d}.pfseen.on i{background:#3fa34d;opacity:1;box-shadow:0 0 0 3px rgba(63,163,77,.22)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -5811,11 +5812,14 @@ const LB_HIDDEN=new Set(['FSFM3JAY']);
 const lbHiddenMe=()=>{try{return LB_HIDDEN.has(myFid())}catch(e){return false}};
 const TDEF={legende:{n:'Weihnachtslegende',how:'Geheim',ok:()=>!!(PROG.unl&&PROG.unl.legend24)},elf:{n:'Weihnachtself',how:'Adventskalender',ok:()=>!!(PROG.unl&&PROG.unl.elf24)},owner:{n:'Owner',fid:'A5BY8RCZ'},brilliant:{n:'The Brilliant',fid:'WFNSG6PM'}};
 const TCACHE={};
-const tKeyOk=k=>typeof k==='string'&&(k===''||!!TDEF[k]);
-function tHave(k){const d=TDEF[k];if(!d)return false;if(d.fid){try{return myFid()===d.fid}catch(e){return false}}return !d.ok||d.ok()}
-function myTitleKey(){let fid='';try{fid=myFid()}catch(e){}if(PROF&&typeof PROF.title==='string'&&(PROF.title===''||tHave(PROF.title)))return PROF.title;const sp=Object.keys(TDEF).find(k=>TDEF[k].fid&&TDEF[k].fid===fid);return sp||''}
-function titleOf(fid){if(!fid)return null;fid=String(fid).replace(/-/g,'').toUpperCase();let me='';try{me=myFid()}catch(e){}if(fid===me){const k=myTitleKey();return k&&TDEF[k]?TDEF[k].n:null}
-  if(TCACHE[fid]!==undefined){const k=TCACHE[fid];return k&&TDEF[k]&&(!TDEF[k].fid||TDEF[k].fid===fid)?TDEF[k].n:null}return TITLES[fid]||null}
+// vom Owner vergebene Titel: Schlüssel 'g:<Text>', gültig nur für den Spieler, dem der Server ihn gegeben hat
+let GIFTS={};try{GIFTS=JSON.parse(localStorage.getItem('schach-gifts')||'{}')||{}}catch(e){GIFTS={}}
+const tKeyOk=k=>typeof k==='string'&&(k===''||!!TDEF[k]||/^g:.{1,24}$/.test(k));
+function tTxt(k,fid){if(!k)return null;if(k.startsWith('g:'))return GIFTS[fid]===k.slice(2)?esc(k.slice(2)):null;const d=TDEF[k];return d&&(!d.fid||d.fid===fid)?d.n:null}
+function tHave(k){if(typeof k==='string'&&k.startsWith('g:')){let me='';try{me=myFid()}catch(e){}return !!me&&GIFTS[me]===k.slice(2)}const d=TDEF[k];if(!d)return false;if(d.fid){try{return myFid()===d.fid}catch(e){return false}}return !d.ok||d.ok()}
+function myTitleKey(){let fid='';try{fid=myFid()}catch(e){}if(PROF&&typeof PROF.title==='string'&&(PROF.title===''||tHave(PROF.title)))return PROF.title;const sp=Object.keys(TDEF).find(k=>TDEF[k].fid&&TDEF[k].fid===fid);return sp||(fid&&GIFTS[fid]?'g:'+GIFTS[fid]:'')}
+function titleOf(fid){if(!fid)return null;fid=String(fid).replace(/-/g,'').toUpperCase();let me='';try{me=myFid()}catch(e){}if(fid===me){const k=myTitleKey();return tTxt(k,fid)}
+  if(TCACHE[fid]!==undefined){const k=TCACHE[fid];return tTxt(k,fid)}return TITLES[fid]||(GIFTS[fid]?esc(GIFTS[fid]):null)}
 function tLearn(fid,k){if(!fid||k===undefined||k===null||!tKeyOk(k))return;TCACHE[String(fid).replace(/-/g,'').toUpperCase()]=k}
 function tName(name,fid){const t=titleOf(fid);return(t?'<span class="utitle">'+t+'</span> ':'')+esc(name)}
 function peerFid(){try{return ONL.fern?ONL.fern.peer:ONL.peerId||(ONL.peer&&ONL.peer.fid)||null}catch(e){return null}}
@@ -10255,13 +10259,13 @@ function pfRender(v,state){
   let h='<div class="pfhero" style="--pc:'+col+'"><div class="pfbg"></div><button class="ibtn pfx" data-act="closesheet" title="Schließen">'+I.x+'</button>'+
     '<div class="pfav2">'+avHTML(v.av,'pfav xl')+(RL.on.has(v.fid)&&!me?'<i class="frdot"></i>':'')+'</div>'+
     '<h3>'+tName(v.name,v.fid)+(me?' <small>(du)</small>':'')+'</h3>'+
-    '<button class="pfcode" data-pfcopy="'+v.fid+'" title="Code kopieren">'+I.copy+'<span>'+fmtFid(v.fid)+'</span></button>'+
+    '<button class="pfcode" data-pfcopy="'+v.fid+'" title="Code kopieren">'+I.copy+'<span>'+fmtFid(v.fid)+'</span></button>'+(me?'':pfSeenHTML(v))+
     '<div class="pfbadges"><span class="pill elo">'+I.podium+(st?st.elo:(f&&f.elo)||1000)+' Elo</span>'+(v.rank?'<span class="pill">#'+v.rank+' weltweit</span>':'')+(flame?'<span class="pill fire">🔥 '+flame+' Tage</span>':'')+'</div></div>';
   if(!me){
     h+='<div class="pfacts">'+(f&&f.ok?'<button class="btn sm pri" data-fx="flive" data-id="'+v.fid+'"'+(RL.on.has(v.fid)?'':' disabled')+'>'+I.bolt+'<span>Live</span></button>'+(ACCT?'<button class="btn sm" data-pfchat="'+v.fid+'">'+I.chat+'<span>Chat</span></button><button class="btn sm" data-fx="ffern" data-id="'+v.fid+'">'+I.swords+'<span>Fernpartie</span></button>':'')
       :f?'<span class="mutep">Freundschaftsanfrage gesendet</span>':'<button class="btn sm pri" data-pfadd="'+v.fid+'">'+I.userplus+'<span>Als Freund hinzufügen</span></button>')+'</div>';
-    if(ACCT&&myFid()==='A5BY8RCZ'&&v.fid!=='A5BY8RCZ')h+='<div class="pfadmin">'+(PF.rs?'<input id="pfRsPw" type="text" placeholder="'+(PF.rs==='un'?'Neuer Benutzername':'Neues Passwort (mind. 6 Zeichen)')+'" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="'+(PF.rs==='un'?20:200)+'"><button class="btn sm pri" data-pfrsgo="'+v.fid+'">Setzen</button><button class="btn sm" data-pfrs="0">Abbrechen</button>':
-      '<button class="btn sm" data-pfrs="pw">'+I.shield+'<span>Passwort zurücksetzen</span></button><button class="btn sm" data-pfrs="un">'+IC_UN+'<span>Benutzername ändern</span></button><button class="btn sm pfbanb'+(PF.ban?' on':'')+'" data-pfban="'+v.fid+'">'+IC_BAN+'<span>'+(PF.ban?'Gebannt · ansehen':'Bannen')+'</span></button><button class="btn sm" data-pfrp="'+v.fid+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Rätsel zurückholen</span></button>')+(PF.rsMsg?'<p class="pfrsmsg">'+esc(PF.rsMsg)+'</p>':'')+'</div>';
+    if(ACCT&&myFid()==='A5BY8RCZ'&&v.fid!=='A5BY8RCZ')h+='<div class="pfadmin">'+(PF.rs?'<input id="pfRsPw" type="text" placeholder="'+(PF.rs==='un'?'Neuer Benutzername':PF.rs==='ti'?'Titel (leer lassen = Titel wegnehmen)':'Neues Passwort (mind. 6 Zeichen)')+'" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="'+(PF.rs==='un'?20:PF.rs==='ti'?24:200)+'"'+(PF.rs==='ti'&&GIFTS[v.fid]?' value="'+esc(GIFTS[v.fid])+'"':'')+'><button class="btn sm pri" data-pfrsgo="'+v.fid+'">Setzen</button><button class="btn sm" data-pfrs="0">Abbrechen</button>':
+      '<button class="btn sm" data-pfrs="ti">'+IC_TI+'<span>'+(GIFTS[v.fid]?'Titel ändern':'Titel geben')+'</span></button><button class="btn sm" data-pfrs="pw">'+I.shield+'<span>Passwort zurücksetzen</span></button><button class="btn sm" data-pfrs="un">'+IC_UN+'<span>Benutzername ändern</span></button><button class="btn sm pfbanb'+(PF.ban?' on':'')+'" data-pfban="'+v.fid+'">'+IC_BAN+'<span>'+(PF.ban?'Gebannt · ansehen':'Bannen')+'</span></button><button class="btn sm" data-pfrp="'+v.fid+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Rätsel zurückholen</span></button>')+(PF.rsMsg?'<p class="pfrsmsg">'+esc(PF.rsMsg)+'</p>':'')+'</div>';
   }else{
     h+='<div class="pfacts"><button class="btn sm'+(PF.edit?' on':' pri')+'" data-pfedit>'+I.edit+'<span>'+(PF.edit?'Fertig':'Profil bearbeiten')+'</span></button>'+
       (ACCT?'<button class="btn sm" data-ac="pw">'+I.shield+'<span>Passwort ändern</span></button>':serverUrl()?'<button class="btn sm" data-ac="login">'+I.shield+'<span>Anmelden</span></button>':'')+'</div>';
@@ -10283,10 +10287,10 @@ function pfRender(v,state){
 }
 function titlePickHTML(){
   let fid='';try{fid=myFid()}catch(e){}
-  const cur=myTitleKey(),ks=Object.keys(TDEF).filter(k=>!TDEF[k].fid||TDEF[k].fid===fid);
+  const cur=myTitleKey(),ks=Object.keys(TDEF).filter(k=>!TDEF[k].fid||TDEF[k].fid===fid);if(fid&&GIFTS[fid])ks.unshift('g:'+GIFTS[fid]);
   return '<div class="tpick"><label class="pfnl">Dein Titel</label><p class="tpsub">Steht bei allen vor deinem Namen.</p><div class="tpgrid">'+
     '<button class="tpc'+(cur===''?' on':'')+'" data-ptitle=""><b>Kein Titel</b></button>'+
-    ks.map(k=>{const d=TDEF[k],have=tHave(k);return '<button class="tpc'+(cur===k?' on':'')+(have?'':' lock')+'" data-ptitle="'+k+'"'+(have?'':' aria-disabled="true"')+'><span class="utitle">'+esc(d.n)+'</span>'+(have?'':'<small>'+I.lock+esc(d.how||'')+'</small>')+'</button>'}).join('')+'</div></div>';
+    ks.map(k=>{const d=TDEF[k]||{n:k.slice(2),how:''},have=tHave(k);return '<button class="tpc'+(cur===k?' on':'')+(have?'':' lock')+'" data-ptitle="'+esc(k)+'"'+(have?'':' aria-disabled="true"')+'><span class="utitle">'+esc(d.n)+'</span>'+(have?'':'<small>'+I.lock+esc(d.how||'')+'</small>')+'</button>'}).join('')+'</div></div>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ptitle]');if(!b)return;const k=b.dataset.ptitle;
   if(k&&!tHave(k)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');try{friendToast('Noch gesperrt: '+(TDEF[k].how||''))}catch(x){}return}
@@ -10343,6 +10347,25 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-lbmore]')&&!PF.lbBusy){PF.lbN+=20;PF.lbMoreY=window.scrollY;lbLoad(true)}
 });
 
+const IC_TI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>';
+// geschenkte Titel vom Server holen (damit alle sie richtig sehen) und den eigenen gleich tragen
+function giftsLoad(){if(!serverUrl())return;
+  acApi('GET','/api/titles',undefined,{noAuth:true,timeout:20000}).then(r=>{GIFTS=r&&r.t&&typeof r.t==='object'?r.t:{};try{localStorage.setItem('schach-gifts',JSON.stringify(GIFTS))}catch(e){}
+    let me='';try{me=myFid()}catch(e){}
+    if(me&&PROF&&!PROF._tmp){const g=GIFTS[me]||'';
+      if(g&&PROF.gtSeen!==g){PROF.title='g:'+g;PROF.gtSeen=g;saveProf()}
+      else if(!g&&typeof PROF.title==='string'&&PROF.title.startsWith('g:')){PROF.title='';saveProf()}}
+    try{renderMe()}catch(e){}}).catch(()=>{})}
+setTimeout(giftsLoad,2500);
+// Profil: wann war der Spieler zuletzt online?
+function pfSeenTxt(ts){const d=Date.now()-ts,m=Math.floor(d/60000),h=Math.floor(m/60);
+  if(m<2)return 'gerade eben';if(m<60)return 'vor '+m+' Min.';if(h<24)return 'vor '+h+(h===1?' Stunde':' Stunden');
+  const a=new Date(ts),y=new Date();y.setHours(0,0,0,0);const days=Math.round((y-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+  if(days<=1)return 'gestern um '+a.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';if(days<7)return 'vor '+days+' Tagen';
+  return 'am '+a.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:a.getFullYear()===y.getFullYear()?undefined:'numeric'})}
+function pfSeenHTML(v){let on=!!v.on;try{if(RL.on.has(v.fid))on=true}catch(e){}
+  if(on)return '<p class="pfseen on"><i></i>Gerade online</p>';
+  if(!v.ls)return '';return '<p class="pfseen"><i></i>Zuletzt online '+pfSeenTxt(v.ls)+'</p>'}
 // Owner: verlorenen Rätsel-Fortschritt aus dem Verlauf zurückholen
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-pfrp]');if(!b||b.disabled)return;
@@ -10357,6 +10380,11 @@ document.addEventListener('click',e=>{
   if(a){PF.rs=a.dataset.pfrs==='0'?'':a.dataset.pfrs;PF.rsMsg='';pfRender(PF.v,PF.vs);if(PF.rs)setTimeout(()=>{const i=$('#pfRsPw');if(i)i.focus()},30);return}
   const g=e.target.closest('[data-pfrsgo]');if(!g)return;
   const i=$('#pfRsPw'),pw=i?i.value.trim():'',fid=g.dataset.pfrsgo;
+  if(PF.rs==='ti'){g.disabled=true;
+    acApi('POST','/api/admin/title',{fid,t:pw}).then(r=>{if(r.t)GIFTS[fid]=r.t;else delete GIFTS[fid];try{localStorage.setItem('schach-gifts',JSON.stringify(GIFTS))}catch(x){}
+      TCACHE[fid]=r.t?'g:'+r.t:'';PF.rs='';PF.rsMsg=r.t?'Erledigt: '+(PF.v&&PF.v.name||'Der Spieler')+' trägt jetzt den Titel „'+r.t+'“.':'Erledigt: Der Titel wurde weggenommen.';pfRender(PF.v,PF.vs)},
+      er=>{PF.rsMsg=(er&&er.msg)||'Hat nicht geklappt.';pfRender(PF.v,PF.vs)});
+    return}
   if(PF.rs==='un'){
     if(!/^[A-Za-z0-9_.-]{3,20}$/.test(pw)){PF.rsMsg='Der Benutzername braucht 3–20 Zeichen: Buchstaben, Zahlen, Punkt, Strich oder Unterstrich.';pfRender(PF.v,PF.vs);return}
     g.disabled=true;
