@@ -6887,7 +6887,7 @@ function liveStop(){
 const TRACKS=[{id:'live',n:'Live-Musik',d:'Endlos erzeugt · ruhig & geheimnisvoll',live:1,ok:true},
   {id:'sci',n:'Science-Documentary',src:'music/science-documentary.mp3',ok:null},
   {id:'arch',n:'Archaeology',src:'music/archaeology.mp3',ok:null},
-  {id:'xmasrock',n:'Jingle Rock',src:'music/jingle-rock.mp3',ok:null,lk:'xrock'}];
+  {id:'xmasrock',n:'Jingle Rock',src:'jingle-rock.mp3',ok:null,lk:'xrock'}];
 const trOpen=t=>{if(!t||!t.lk)return true;try{return !!(PROG.unl&&PROG.unl[t.lk])}catch(e){return false}};
 const TRN=store.get('schach-trn',{});TRACKS.forEach(t=>{if(TRN[t.id])t.n=TRN[t.id]});
 let PL=store.get('schach-pl',[]);if(!Array.isArray(PL))PL=[];
@@ -9800,7 +9800,7 @@ function vnlReveal(el){
     try{anim=spin.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:1820,iterations:Infinity})}catch(e){}
     // Song anspielen: 4 Sekunden, dann sanft ausblenden
     try{if(MUSIC.on){resume=true;musicStop()}}catch(e){}
-    try{initAudio();a=new Audio('music/jingle-rock.mp3');a.preload='auto';
+    try{initAudio();a=new Audio('jingle-rock.mp3');a.preload='auto';
       try{const src=audio.createMediaElementSource(a);gain=audio.createGain();an=audio.createAnalyser();an.fftSize=64;an.smoothingTimeConstant=.6;gain.gain.value=0;src.connect(gain);gain.connect(an);an.connect(audio.destination);
         const t=audio.currentTime;gain.gain.linearRampToValueAtTime(.9,t+.12)}catch(e){gain=null;an=null;a.volume=.85}
       const p=a.play();if(p&&p.catch)p.catch(()=>{st.classList.add('mute')})}catch(e){}
