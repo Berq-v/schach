@@ -3324,7 +3324,7 @@ body:has(>#xg.full) :is(#bgArt,header.top,main){visibility:hidden}
 .kkwrap .gttap{display:block;margin-top:6px;font-size:11.5px;opacity:.6}
 /* ===== Türchen 10: Der Künstler ===== */
 .xg.kzxg .xgsub{display:none}
-.xgwrap.kzwrap{aspect-ratio:3/4;width:min(100%,calc((100dvh - 236px)*.75));min-width:248px;border-radius:5px 5px 8px 8px;overflow:hidden;background:#f5efe2 var(--kzpaper);color:#2b2a30;
+.xgwrap.kzwrap{aspect-ratio:auto;container-type:size;width:340px;height:460px;min-width:240px;border-radius:5px 5px 8px 8px;overflow:hidden;background:#f5efe2 var(--kzpaper);color:#2b2a30;
   box-shadow:0 1px 0 #fff8 inset,0 26px 60px #000b,0 3px 0 #d9cfbd,0 6px 0 #cbbfa9,0 9px 0 #b9ac94;touch-action:manipulation;-webkit-user-select:none;user-select:none;font-family:'DM Sans',system-ui,sans-serif}
 .kzwrap::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;z-index:6;pointer-events:none;background:radial-gradient(circle at 50% 9px,#0d1622 0 3.2px,transparent 3.8px) 0 0/22px 16px repeat-x;opacity:.9}
 .kzwrap::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(130% 90% at 30% 20%,transparent 55%,rgba(120,90,50,.13))}
@@ -3387,8 +3387,8 @@ body:has(>#xg.full) :is(#bgArt,header.top,main){visibility:hidden}
 .kzstamp.big{width:min(56%,230px);top:46%}
 @keyframes kzStamp{to{opacity:.92;transform:translate(-50%,-50%) rotate(-13deg) scale(1)}}
 .kzverd{position:absolute;left:12px;right:12px;bottom:12px;padding:11px 14px;border-radius:10px;background:#fffaf0f2;box-shadow:0 8px 24px #0002,0 0 0 1px #0000000d;display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s;text-align:center}
-.kzverd.on{opacity:1;transform:none}.kzverd b{font-size:15px;color:#26252b}.kzverd span{font-size:12.5px;color:#6f6656}
-.kzverd.ok b{color:#2e6b2b}.kzverd.big{top:50%;bottom:auto;transform:translateY(-50%)}
+.kzverd.on{opacity:1;transform:none}.kzverd>b{font-size:15px;color:#26252b}.kzverd>span{font-size:12.5px;color:#6f6656}
+.kzverd.ok>b{color:#2e6b2b}.kzverd.big{top:50%;bottom:auto;transform:translateY(-50%)}
 .kzsay{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);padding:10px 16px;border-radius:10px;background:#26252bee;color:#fff;font-size:14px;text-align:center;width:max-content;max-width:80%;animation:kzSay 2.6s ease forwards}
 @keyframes kzSay{0%{opacity:0;transform:translate(-50%,-40%)}10%,85%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0}}
 /* Spielen */
@@ -3428,6 +3428,98 @@ body:has(>#xg.full) :is(#bgArt,header.top,main){visibility:hidden}
 @media(prefers-reduced-motion:reduce){.kzp,.kzintro,.kzstamp,.kzwrap.thump{animation:none!important;transition:none!important}.kzstamp{opacity:.92;transform:translate(-50%,-50%) rotate(-13deg)}}
 .advrwic:has(img.kzrw){background:#f6f0e3!important;box-shadow:0 10px 26px #0003,inset 0 0 0 1px #0000000f}
 .advrwic img.kzrw{padding:8%}
+
+/* --- Zeichnen v2: Werkzeuge --- */
+.xg.kzxg .xgft:empty{display:none}
+.xg.kzxg .xghd h3{font-size:clamp(18px,5vw,22px)}
+.kzcanvas{cursor:none;overflow:hidden}
+.kzhint small{display:block;font-style:normal;font-size:11px;opacity:.75;margin-top:5px}
+.kzupen{position:absolute;left:0;top:0;width:0;height:0;z-index:4;pointer-events:none;--pl:clamp(118px,40cqw,168px);transition:opacity .25s}
+.kzupen.gone{opacity:0}
+.kzupin{position:absolute;left:0;top:0;width:var(--pl);height:calc(var(--pl)*40/220);margin-top:calc(var(--pl)*-20/220);transform-origin:0 50%;transform:rotate(-40deg) translateX(0px) rotate(0deg);transition:transform .6s cubic-bezier(.45,1.55,.5,1),filter .2s;filter:drop-shadow(-4px 10px 7px rgba(40,30,20,.28))}
+.kzupin svg{width:100%;height:100%;display:block}
+.kzupen.er .kzupin{transform:rotate(-40deg) translateX(var(--pl)) rotate(180deg)}
+.kzupen.down .kzupin{filter:drop-shadow(-1px 3px 2px rgba(40,30,20,.35))}
+.kzupen.flip{animation:kzFlip .6s ease}
+@keyframes kzFlip{0%{scale:1}35%{scale:1.16}100%{scale:1}}
+.kzering{position:absolute;left:0;top:0;border:1.5px dashed rgba(43,42,48,.6);border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s,width .15s,height .15s;background:rgba(255,255,255,.18)}
+.kzupen.er .kzering{opacity:1}
+.kzzoom{position:absolute;left:8px;top:8px;z-index:5;border:0;border-radius:999px;padding:6px 11px;background:#26252bd9;color:#fff;font:700 12px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 10px #0003;animation:kzIn .25s ease}
+.kzruler{position:absolute;left:0;top:0;z-index:3;pointer-events:none;transform-origin:50% 50%}
+.kzruler.in .kzrb{animation:kzRuIn .4s cubic-bezier(.3,1.4,.5,1)}
+@keyframes kzRuIn{from{opacity:0;transform:scaleX(.6)}}
+.kzrb{position:absolute;inset:0;border-radius:7px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(232,238,246,.52) 60%,rgba(220,228,240,.5));box-shadow:0 0 0 1px rgba(60,72,96,.3),0 8px 16px rgba(30,30,50,.16),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(60,72,96,.12)}
+.kzrt{position:absolute;left:0;right:0;top:0;height:42%;background:repeating-linear-gradient(90deg,rgba(38,42,56,.62) 0 1.2px,transparent 1.2px 35px) 0 0/100% 100% no-repeat,repeating-linear-gradient(90deg,rgba(38,42,56,.42) 0 1px,transparent 1px 7px) 0 0/100% 52% no-repeat}
+.kzrt.b{top:auto;bottom:0;transform:scaleY(-1)}
+.kzrh{position:absolute;top:50%;width:32px;height:32px;transform:translate(-50%,-50%);pointer-events:auto;touch-action:none;border:0;border-radius:50%;background:#fff;color:#3a3a44;display:grid;place-items:center;cursor:grab;box-shadow:0 2px 6px rgba(0,0,0,.18),0 0 0 1px rgba(60,72,96,.18)}
+.kzrh svg{width:17px;height:17px}
+.kzrgrip{left:50%;width:44px;border-radius:12px}
+.kzrrot.l{left:calc(50% - var(--rk,120px))}.kzrrot.r{left:calc(50% + var(--rk,120px))}
+.kzruler.act .kzrh{background:color-mix(in srgb,var(--acc) 18%,#fff);color:color-mix(in srgb,var(--acc) 70%,#000)}
+.kzrdeg{position:absolute;left:50%;top:50%;transform:translate(34px,-50%);font:700 11.5px 'DM Sans',sans-serif;color:#3a3a44;background:#fffd;padding:2px 6px;border-radius:6px;opacity:0;transition:opacity .2s}
+.kzruler.act .kzrdeg{opacity:1}
+.kztools{display:flex;flex-direction:column;gap:6px;transition:opacity .3s,transform .3s}
+.kztools.gone{opacity:0;pointer-events:none;transform:translateY(8px)}
+.kzrow{display:flex;align-items:center;gap:6px}
+.kzseg{position:relative;flex:none;display:flex;padding:3px;border-radius:12px;background:#2b2a3014}
+.kzseg button{position:relative;z-index:1;width:40px;height:34px;border:0;background:none;color:#5d564b;display:grid;place-items:center;border-radius:9px;cursor:pointer;transition:color .25s}
+.kzseg button.on{color:#fff}
+.kzseg button svg{width:20px;height:20px;transition:transform .35s cubic-bezier(.4,1.6,.5,1)}
+.kzseg button.on svg{transform:rotate(-12deg) scale(1.08)}
+.kzsegbg{position:absolute;left:3px;top:3px;width:40px;height:34px;border-radius:9px;background:var(--acc);box-shadow:0 3px 8px color-mix(in srgb,var(--acc) 45%,transparent);transition:transform .38s cubic-bezier(.4,1.5,.5,1)}
+.kzseg.r .kzsegbg{transform:translateX(40px)}
+.kzden{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:40px;padding:0 10px;border-radius:12px;background:#2b2a3014}
+.kzdot{flex:none;width:8px;height:8px;border-radius:50%;background:#26252b;transition:width .15s,height .15s}
+.kzdot.er{background:#f2b8b2;box-shadow:inset 0 0 0 1.5px #b8645e}
+.kzden input{flex:1;min-width:0;height:24px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.kzden input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acc) var(--p,50%),#2b2a3026 var(--p,50%))}
+.kzden input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acc) var(--p,50%),#2b2a3026 var(--p,50%))}
+.kzden input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0004,0 0 0 2px var(--acc)}
+.kzden input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0004,0 0 0 2px var(--acc)}
+.kzden b{flex:none;min-width:22px;font:700 11px 'DM Sans',sans-serif;color:#5d564b;text-align:right}
+.kzib{flex:none;width:40px;height:40px;border:0;border-radius:12px;background:#2b2a3014;color:#3a3a44;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s,transform .15s}
+.kzib:active{transform:scale(.92)}
+.kzib svg{width:20px;height:20px}
+.kzib:disabled{opacity:.32;cursor:default}
+.kzib.on{background:var(--acc);color:#fff}
+.kzdone{flex:none;margin-left:auto;height:40px;min-height:0;padding:0 14px;width:auto;min-width:118px;white-space:nowrap}
+.kzdone span{flex:none}
+.kzdone svg{flex:none}
+.kzverd{pointer-events:auto}
+.kzvb{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.kzvb .btn{flex:1;min-width:0;height:40px;min-height:0;padding:0 10px;font-size:13.5px}
+.kzvb .btn svg{width:16px;height:16px}
+/* Spielen: passt sich der Seitengröße an */
+.kzplay{gap:6px}
+.kzbar{min-height:0}
+.kzav{width:clamp(30px,11cqw,42px);height:clamp(30px,11cqw,42px)}
+.kzartist span{font-size:clamp(11.5px,3.7cqw,15px)}
+.kzpaw b{font-size:clamp(17px,6cqw,22px)}
+.kzgoal{font-size:clamp(10.5px,3.3cqw,13px)}
+.kzpb{display:flex;gap:8px;justify-content:center}
+.kzpb .btn{height:34px;min-height:0;padding:0 12px;font-size:12.5px}
+.kzpb .btn svg{width:15px;height:15px}
+.kztask b{font-size:clamp(15px,5.4cqw,22px)}
+.kzq{font-size:clamp(14px,5.2cqw,21px)}
+
+.kzcanvas .kzpct{top:10px;right:12px;z-index:6}
+.kzwrap .btn svg{width:17px;height:17px;flex:none}
+/* PC: kein Bleistift, sondern Pinsel-Ring und ein echter Radiergummi */
+.kzcanvas.kzmouse .kzupen{display:none}
+.kzcur{position:absolute;left:0;top:0;width:0;height:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .15s}
+.kzcur.in{opacity:1}.kzcur.gone{opacity:0!important}
+.kzcring{position:absolute;left:0;top:0;width:var(--d,6px);height:var(--d,6px);transform:translate(-50%,-50%);border-radius:50%;border:1.3px solid rgba(38,38,46,.75);box-shadow:0 0 0 1px rgba(255,255,255,.75);transition:width .12s,height .12s,border-color .2s,background .2s}
+.kzcring::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:2px;margin:-1px 0 0 -1px;border-radius:50%;background:#26252b}
+.kzcur.er .kzcring{border:1.5px dashed #c06a63;background:rgba(242,184,178,.18)}
+.kzcur.er .kzcring::after{display:none}
+.kzrub{position:absolute;left:calc(var(--d,30px)*.18);top:calc(var(--d,30px)*-.18 - 34px);width:56px;height:35px;transform-origin:8% 88%;transform:rotate(calc(-24deg + var(--tilt,0deg))) scale(.6);opacity:0;transition:opacity .2s,transform .35s cubic-bezier(.4,1.6,.5,1);filter:drop-shadow(-2px 6px 5px rgba(40,30,20,.28))}
+.kzrub svg{width:100%;height:100%;display:block}
+.kzcur.er .kzrub{opacity:1;transform:rotate(calc(-24deg + var(--tilt,0deg))) scale(1)}
+.kzcur.er.down .kzrub{animation:kzRubW .16s ease-in-out infinite alternate;filter:drop-shadow(-1px 2px 2px rgba(40,30,20,.32))}
+@keyframes kzRubW{from{transform:rotate(calc(-30deg + var(--tilt,0deg))) translate(-2px,1px) scale(1,.94)}to{transform:rotate(calc(-18deg + var(--tilt,0deg))) translate(2px,-1px) scale(1,.97)}}
+.kzcur.swap .kzcring{animation:kzCurSwap .35s ease}
+@keyframes kzCurSwap{40%{transform:translate(-50%,-50%) scale(1.5)}}
+.kzhint kbd{display:inline-block;padding:0 4px;margin:0 1px;border-radius:4px;border:1px solid #2b2a3033;background:#fffaf0;font:600 10px 'DM Sans',sans-serif;color:#3a3a44;line-height:15px}
 
 /* Antippen: kein blaues Aufleuchten, kein versehentliches Text-Markieren */
 *,*::before,*::after{-webkit-tap-highlight-color:transparent}
@@ -10767,7 +10859,7 @@ function kzContours(m,N){const g=(x,y)=>x>=0&&y>=0&&x<N&&y<N?m[y*N+x]:0,segs=new
   return polys}
 function kzSimplify(p,eps){if(p.length<4)return p;const keep=new Uint8Array(p.length);keep[0]=keep[p.length-1]=1;const st=[[0,p.length-1]];
   while(st.length){const[a,b]=st.pop();let mi=-1,md=0;const[x1,y1]=p[a],[x2,y2]=p[b],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;
-    for(let i=a+1;i<b;i++){const d=Math.abs(dy*p[i][0]-dx*p[i][1]+x2*y1-y2*x1)/L;if(d>md){md=d;mi=i}}if(md>eps){keep[mi]=1;st.push([a,mi],[mi,b])}}
+    const deg=Math.hypot(dx,dy)<1e-6;for(let i=a+1;i<b;i++){const d=deg?Math.hypot(p[i][0]-x1,p[i][1]-y1):Math.abs(dy*p[i][0]-dx*p[i][1]+x2*y1-y2*x1)/L;if(d>md){md=d;mi=i}}if(md>eps){keep[mi]=1;st.push([a,mi],[mi,b])}}
   return p.filter((_,i)=>keep[i])}
 function kzChaikin(p,closed){const o=[];const n=p.length;for(let i=0;i<(closed?n:n-1);i++){const a=p[i],b=p[(i+1)%n];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}return o}
 // Linienzug wie mit Bleistift ziehen: leicht zittrig, mal dicker, mal dünner, mit Körnung
@@ -10816,9 +10908,15 @@ function kzDrawSil(x,outer,inner,white,size,seed){const path=kzPath(outer),box=k
 
 /* ===== Zeichnung speichern, bewerten und als Figur malen ===== */
 const KZ_AB=(()=>{let s='';for(let c=35;c<127;c++)if(c!==92)s+=String.fromCharCode(c);return s})();// 91 Zeichen -> Werte 0..90
-function kzEnc(strokes){return strokes.map(st=>st.map(([x,y])=>KZ_AB[Math.max(0,Math.min(90,Math.round(x/96*90)))]+KZ_AB[Math.max(0,Math.min(90,Math.round(y/96*90)))]).join('')).filter(s=>s.length>=4).join(' ')}
-function kzDec(s){if(typeof s!=='string'||s.length>6000)return null;const out=[];for(const part of s.split(' ')){if(part.length<4||part.length%2)continue;const st=[];
-  for(let i=0;i<part.length;i+=2){const a=KZ_AB.indexOf(part[i]),b=KZ_AB.indexOf(part[i+1]);if(a<0||b<0)return null;st.push([a*96/90,b*96/90])}out.push(st)}return out.length?out:null}
+function kzEnc(strokes){// strokes: [{e,w,pts}] im 96er-Raum
+  const C=v=>KZ_AB[Math.max(0,Math.min(90,Math.round(v/96*90)))];
+  return '!'+strokes.map(st=>{const h=st.e?45+Math.max(1,Math.min(45,Math.round(st.w*2))):Math.max(1,Math.min(44,Math.round(st.w*10)));return KZ_AB[h]+st.pts.map(([x,y])=>C(x)+C(y)).join('')}).filter(s=>s.length>=3).join(' ')}
+function kzDec(s){if(typeof s!=='string'||s.length>9000)return null;const out=[];const v2=s[0]==='!';
+  for(const part of(v2?s.slice(1):s).split(' ')){let o=0,e=false,w=2.2;
+    if(v2){if(part.length<3||part.length%2===0)continue;const h=KZ_AB.indexOf(part[0]);if(h<0)return null;if(h>=45){e=true;w=(h-45)/2}else w=h/10;o=1}else if(part.length<4||part.length%2)continue;
+    const pts=[];for(let i=o;i<part.length;i+=2){const a=KZ_AB.indexOf(part[i]),b=KZ_AB.indexOf(part[i+1]);if(a<0||b<0)return null;pts.push([a*96/90,b*96/90])}
+    out.push({e,w,pts})}
+  return out.some(x=>!x.e)?out:null}
 // Abstand zum nächsten gesetzten Pixel (Chamfer 3-4, in Pixeln)
 function kzDist(m,N){const D=new Float32Array(N*N),INF=1e6;for(let i=0;i<N*N;i++)D[i]=m[i]?0:INF;
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;let v=D[i];if(x>0)v=Math.min(v,D[i-1]+3);if(y>0){v=Math.min(v,D[i-N]+3);if(x>0)v=Math.min(v,D[i-N-1]+4);if(x<N-1)v=Math.min(v,D[i-N+1]+4)}D[i]=v}
@@ -10835,37 +10933,44 @@ function kzNormalize(strokes,t){const N=96,tm=kzFill(kzGlyphMask(t,N),N),[tl,tt,
   const uh=Math.max(1,d-u),uw=Math.max(1,r-l),s=th/uh;
   const map=([x,y])=>[(x-(l+uw/2))*s+(tl+tw/2),(y-u)*s+tt];
   return{pts:strokes.map(st=>st.map(map)),s,ux:l+uw/2,uy:u,tx:tl+tw/2,ty:tt,uw,uh}}
-// Bewertung 0..100
-function kzScore(strokes,t){const N=96;let ink=0;for(const st of strokes)ink+=st.length;if(ink<8)return{p:0};
-  const tmRaw=kzGlyphMask(t,N),tm=kzFill(tmRaw,N),te=kzEdges(tm,N),nz=kzNormalize(strokes,t),um=kzRaster(nz.pts,N,2.2);
-  const dT=kzDist(te,N),dU=kzDist(um,N),tau=6.5;
-  let rc=0,rn=0,pc=0,pn=0;for(let i=0;i<N*N;i++){if(te[i]){rn++;rc+=Math.max(0,1-dU[i]/tau)}if(um[i]){pn++;pc+=Math.max(0,1-dT[i]/(tau*1.25))}}
-  const rec=rn?rc/rn:0,pre=pn?pc/pn:0;
-  // Flächen-Ähnlichkeit (geschlossener Umriss oder Hülle)
-  const us=kzSil(nz.pts,N);let I=0,U=0;for(let i=0;i<N*N;i++){if(us[i]&&tm[i])I++;if(us[i]||tm[i])U++}const iou=U?I/U:0;
-  const raw=rec*pre,M=[[0,0],[.12,12],[.2,25],[.3,40],[.45,60],[.55,72],[.7,86],[.85,97],[1,100]];let p=0;
-  for(let i=1;i<M.length;i++)if(raw<=M[i][0]){const[a0,b0]=M[i-1],[a1,b1]=M[i];p=b0+(b1-b0)*(raw-a0)/(a1-a0);break}
-  p=Math.round(Math.max(0,Math.min(100,p)));
-  return{p,rec,pre,iou,raw,nz}}
 // Fläche einer Zeichnung: geschlossener Umriss wird gefüllt, sonst konvexe Hülle
-function kzSil(pts,N){const ink=kzRaster(pts,N,3.2),f=kzFill(ink,N);let a=0,b=0;for(let i=0;i<N*N;i++){a+=f[i];b+=ink[i]}
-  if(a>b*1.6)return f;
-  const P=[];for(const st of pts)for(const q of st)P.push(q);P.sort((u,v)=>u[0]-v[0]||u[1]-v[1]);if(P.length<3)return f;
+function kzSilMask(ink,N){const d=new Uint8Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(ink[i]||(x>0&&ink[i-1])||(x<N-1&&ink[i+1])||(y>0&&ink[i-N])||(y<N-1&&ink[i+N]))d[i]=1}
+  const f=kzFill(d,N);let a=0,b=0;for(let i=0;i<N*N;i++){a+=f[i];b+=d[i]}if(a>b*1.6)return f;
+  const P=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(ink[y*N+x])P.push([x+.5,y+.5]);if(P.length<3)return f;
   const cr=(o,a2,b2)=>(a2[0]-o[0])*(b2[1]-o[1])-(a2[1]-o[1])*(b2[0]-o[0]),lo=[],up=[];
   for(const p of P){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
   for(let i=P.length-1;i>=0;i--){const p=P[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
   const H=lo.slice(0,-1).concat(up.slice(0,-1));const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true});x.beginPath();H.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.fill();
-  const d=x.getImageData(0,0,N,N).data,m=new Uint8Array(N*N);for(let i=0;i<N*N;i++)m[i]=d[i*4+3]>100?1:0;return m}
-// Deine Zeichnung als Figur (Füllung + Schraffur + deine Bleistiftstriche)
-function kzDrawingCanvas(enc,white,size){const st=typeof enc==='string'?kzDec(enc):enc;if(!st)return null;const N=96,c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d'),s=size/N,u=size/100;
-  const sil=kzSil(st,N),outer=kzContours(sil,N).map(p=>kzChaikin(kzSimplify(p,.6),true).map(([a,b])=>[a*s,b*s]));
-  const path=kzPath(outer),box=kzBox(outer),seed=enc.length||7;
+  const dd=x.getImageData(0,0,N,N).data,m=new Uint8Array(N*N);for(let i=0;i<N*N;i++)m[i]=dd[i*4+3]>100?1:0;return m}
+function kzMaskOf(c,N,thr){const x=c.getContext('2d',{willReadFrequently:true}),d=x.getImageData(0,0,N,N).data,m=new Uint8Array(N*N);for(let i=0;i<N*N;i++)m[i]=d[i*4+3]>(thr||70)?1:0;return m}
+// Bewertung direkt aus dem gemalten Bild (Radierer zählt mit). ink: Leinwand im Maßstab K, box: [l,t,w,h] in Papier-Einheiten
+function kzScoreInk(ink,K,box,t){const N=96,[l,u,uw,uh]=box;if(uh<4||uw<2)return{p:0};
+  const tm=kzFill(kzGlyphMask(t,N),N),te=kzEdges(tm,N),[tl,tt,tw,th]=kzMaskBox(tm,N),s=th/uh;
+  const nz={s,ux:l+uw/2,uy:u,tx:tl+tw/2,ty:tt,uw,uh,map:([x,y])=>[(x-(l+uw/2))*s+(tl+tw/2),(y-u)*s+tt]};
+  const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true});
+  x.setTransform(s/K,0,0,s/K,(tl+tw/2)-(l+uw/2)*s,tt-u*s);x.imageSmoothingEnabled=true;x.drawImage(ink,0,0);
+  const um=kzMaskOf(c,N,40),dT=kzDist(te,N),dU=kzDist(um,N),tau=6.5;
+  let rc=0,rn=0,pc=0,pn=0;for(let i=0;i<N*N;i++){if(te[i]){rn++;rc+=Math.max(0,1-dU[i]/tau)}if(um[i]){pn++;pc+=Math.max(0,1-dT[i]/(tau*1.25))}}
+  if(pn<6)return{p:0};
+  const rec=rn?rc/rn:0,pre=pn?pc/pn:0,raw=rec*pre,M=[[0,0],[.12,12],[.2,25],[.3,40],[.45,60],[.55,72],[.7,86],[.85,97],[1,100]];let p=0;
+  for(let i=1;i<M.length;i++)if(raw<=M[i][0]){const[a0,b0]=M[i-1],[a1,b1]=M[i];p=b0+(b1-b0)*(raw-a0)/(a1-a0);break}
+  return{p:Math.round(Math.max(0,Math.min(100,p))),rec,pre,raw,nz}}
+// Deine Zeichnung als Figur (Füllung + Schraffur + deine Bleistiftstriche, Radierer zählt mit)
+function kzInkLayer(st,size,col,seed,wk,minW){const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d'),s=size/96,g=kzGrain(x,true);
+  for(const q of st){const pts=q.pts.map(([a,b])=>[a*s,b*s]);if(q.e){x.save();x.globalCompositeOperation='destination-out';x.lineCap=x.lineJoin='round';x.lineWidth=Math.max(1,q.w*s);x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));if(pts.length===1)x.lineTo(pts[0][0]+.1,pts[0][1]);x.stroke();x.restore();continue}
+    const w=Math.max(minW||.8,q.w*s*(wk||1));if(pts.length===1){x.fillStyle=col;x.beginPath();x.arc(pts[0][0],pts[0][1],w/2,0,7);x.fill();continue}
+    kzPencil(x,pts,{col,w,amp:.18*s,seed:seed+pts.length,grain:col.indexOf('245')<0?g:null,passes:1})}
+  return c}
+function kzDrawingCanvas(enc,white,size){const st=typeof enc==='string'?kzDec(enc):enc;if(!st)return null;const N=96,c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d'),s=size/N,u=size/100,seed=(typeof enc==='string'?enc.length:7);
+  // Fläche aus der echten Tinte
+  const m96=kzMaskOf((()=>{const k=document.createElement('canvas');k.width=k.height=N;k.getContext('2d').drawImage(kzInkLayer(st,size,'#000',seed,1.1,2.1*u),0,0,N,N);return k})(),N,50);
+  const sil=kzSilMask(m96,N),outer=kzContours(sil,N).map(p=>kzChaikin(kzSimplify(p,.6),true).map(([a,b])=>[a*s,b*s]));if(!outer.length)return null;
+  const path=kzPath(outer),box=kzBox(outer);
   x.fillStyle='rgba(40,30,20,.18)';x.beginPath();x.ellipse(box[0]+box[2]/2,box[1]+box[3]+1.5*u,box[2]*.46,2.6*u,0,0,7);x.fill();
   if(white){x.fillStyle='#fbf7ee';x.fill(path,'evenodd');kzHatch(x,path,box,{col:'#3a3a44',gap:2.6*u,lw:.7*u,alpha:.4,seed,ang:-1.05,side:(cx)=>cx-(box[0]+box[2]*.58)})}
   else{x.fillStyle='#34343c';x.fill(path,'evenodd');kzHatch(x,path,box,{col:'#16161b',gap:1.7*u,lw:.8*u,alpha:.75,seed,ang:-1.05});kzHatch(x,path,box,{col:'#cfd3dc',gap:3.4*u,lw:.5*u,alpha:.28,seed:seed+9,ang:-1.05,side:(cx)=>(box[0]+box[2]*.33)-cx})}
-  const sc=st.map(q=>q.map(([a,b])=>[a*s,b*s])),g=kzGrain(x,true);
-  if(!white)for(const q of sc)kzPencil(x,q,{col:'rgba(245,240,230,.95)',w:3.8*u,amp:.2*u,seed:seed+1,passes:1});
-  for(const q of sc)kzPencil(x,q,{col:white?'#232329':'#0d0d10',w:2.3*u,amp:.25*u,seed:seed+2,grain:g});
+  if(!white){const halo=kzInkLayer(st,size,'rgba(245,240,230,.95)',seed,1.6,3.4*u),o=1.4*u;for(const[dx,dy]of[[o,0],[-o,0],[0,o],[0,-o],[o*.7,o*.7],[-o*.7,-o*.7],[o*.7,-o*.7],[-o*.7,o*.7]])x.drawImage(halo,dx,dy)}
+  x.drawImage(kzInkLayer(st,size,white?'#232329':'#0d0d10',seed,1.15,2.1*u),0,0);
   return c}
 
 /* Mini-Schach für das Künstler-Endspiel: Weiß (du) K + eine Figur, Schwarz (Künstler) k + Bauern */
@@ -10919,7 +11024,7 @@ const KZ_LV={
   b:{b:'.........k.................p.............p.................B..K.'},
   n:{b:'....................N.....p.....K..p................k...........'}};
 const KZ_N={q:['Dame','eine Dame','deine Dame'],r:['Turm','einen Turm','dein Turm'],b:['Läufer','einen Läufer','dein Läufer'],n:['Springer','einen Springer','dein Springer']};
-const KZ_TIME=45;
+const KZ_TIME=90;
 // Töne: Bleistift, Radierer, Stempel, Papier
 function kzSfx(kind,o){try{if(!audio||!CFG.sound)return;const A=audio,t=A.currentTime+.01;o=o||{};const out=A.createGain();out.gain.value=.9;out.connect(A.destination);
   const noise=(t0,d,type,f0,f1,q,g,att)=>{const s=A.createBufferSource();s.buffer=noiseBuf();s.loop=true;const f=A.createBiquadFilter();f.type=type;f.Q.value=q||.7;f.frequency.setValueAtTime(f0,t0);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t0+d);const v=A.createGain();v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+(att||.004));v.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(f).connect(v).connect(out);s.start(t0,Math.random()*.8);s.stop(t0+d+.05)};
@@ -10939,6 +11044,10 @@ function kzSfx(kind,o){try{if(!audio||!CFG.sound)return;const A=audio,t=A.curren
   else if(kind==='erase'){for(let k=0;k<5;k++)noise(t+k*.075,.085,'bandpass',800+Math.random()*500,500,1.3,.1,.012);noise(t+.38,.25,'highpass',3000,0,.4,.025,.02)}
   else if(kind==='win'){[523.3,659.3,784,1046.5,1318.5].forEach((f,k)=>{try{chime(t+k*.1,f,.06,1.8)}catch(e){tone(t+k*.1,f,0,.8,.05)}});scratch(t+.6,.5,.03)}
   else if(kind==='lose'){tone(t,330,250,.3,.06,'triangle');tone(t+.25,262,200,.35,.06,'triangle');tone(t+.55,196,130,.6,.06,'triangle')}
+  else if(kind==='flip'){noise(t,.22,'bandpass',600,2600,.7,.05,.04);tone(t+.2,1400,900,.06,.03,'triangle');noise(t+.21,.03,'bandpass',3000,0,2,.05,.002)}
+  else if(kind==='redo'){for(let k=0;k<3;k++)noise(t+k*.06,.06,'bandpass',900+k*260,1500,1.6,.06,.01)}
+  else if(kind==='ruler'){noise(t,.025,'highpass',2500,0,.7,.12,.002);tone(t,2350,2300,.22,.025,'sine');tone(t+.01,3520,0,.12,.012,'sine');noise(t+.05,.16,'bandpass',1200,700,1,.03,.02)}
+  else if(kind==='rulerOff'){noise(t,.12,'bandpass',1400,600,1,.05,.01);noise(t+.1,.02,'highpass',2200,0,.7,.08,.002)}
   else if(kind==='page'){noise(t,.28,'bandpass',1400,3600,.6,.06,.03);noise(t+.12,.22,'lowpass',2200,500,.6,.05,.02)}
 }catch(e){}}
 // Bleistift-Kratzen, solange gezeichnet wird (Lautstärke folgt dem Tempo)
@@ -10968,12 +11077,39 @@ const KZ_PENCIL='<svg class="kzpen" viewBox="0 0 220 40" aria-hidden="true"><def
   '<path d="M204 12.6 H210 C213 12.6 214.4 14.4 214.8 16.6" stroke="#fff" stroke-width="1" fill="none" opacity=".35" stroke-linecap="round"/>'+
   '</svg>';
 
+const KZ_UPEN='<svg class="kzusvg" viewBox="0 0 220 40" aria-hidden="true"><defs>'+
+  '<linearGradient id="kzuB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--acc) 70%,#fff)"/><stop offset=".3" style="stop-color:var(--acc)"/><stop offset=".34" style="stop-color:color-mix(in srgb,var(--acc) 80%,#fff)"/><stop offset=".64" style="stop-color:color-mix(in srgb,var(--acc) 80%,#000)"/><stop offset=".68" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 55%,#000)"/></linearGradient>'+
+  '<linearGradient id="kzuW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ecd0a4"/><stop offset="1" stop-color="#c99c64"/></linearGradient>'+
+  '<linearGradient id="kzuF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f2"/><stop offset=".45" stop-color="#a8adb4"/><stop offset="1" stop-color="#6c727a"/></linearGradient>'+
+  '<linearGradient id="kzuE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b2ac"/><stop offset="1" stop-color="#c06a63"/></linearGradient></defs>'+
+  '<path d="M2 20 L34 11.2 C36 13 38.5 12.2 40.6 11 C42.6 13.2 45.4 12.6 47.2 11 L47.2 29 C45.4 27.4 42.6 26.8 40.6 29 C38.5 27.8 36 27 34 28.8 Z" fill="url(#kzuW)"/>'+
+  '<path d="M34 11.2 C36 13 38.5 12.2 40.6 11 C42.6 13.2 45.4 12.6 47.2 11 L47.2 14 C44 15.5 39 15 34 14.4 Z" fill="#f6e4c4" opacity=".6"/>'+
+  '<path d="M2 20 L11.5 17.4 C12.3 18.6 12.3 21.4 11.5 22.6 Z" fill="#2a2a2e"/>'+
+  '<rect x="47" y="11" width="138" height="18" fill="url(#kzuB)"/><rect x="47" y="11" width="138" height="1.2" fill="#fff" opacity=".25"/>'+
+  '<rect x="185" y="10.4" width="17" height="19.2" rx="1" fill="url(#kzuF)"/><path d="M188 10.6 V29.4 M191.5 10.6 V29.4 M195 10.6 V29.4 M198.5 10.6 V29.4" stroke="#5d636b" stroke-width=".8" opacity=".6"/>'+
+  '<path d="M202 10.8 H210 C215 10.8 217 14 217 20 C217 26 215 29.2 210 29.2 H202 Z" fill="url(#kzuE)"/><path d="M204 12.6 H210 C213 12.6 214.4 14.4 214.8 16.6" stroke="#fff" stroke-width="1" fill="none" opacity=".35" stroke-linecap="round"/></svg>';
+const KZ_RUB='<svg viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="kzrbP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c3bd"/><stop offset=".55" stop-color="#ea9d95"/><stop offset="1" stop-color="#c9736b"/></linearGradient>'+
+  '<linearGradient id="kzrbS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--acc) 75%,#fff)"/><stop offset=".5" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 60%,#000)"/></linearGradient></defs>'+
+  '<path d="M6 9 Q5 5 9 5 H56 Q60 5 60 9 V31 Q60 35 56 35 H11 Q4 35 3 28 Z" fill="url(#kzrbP)"/>'+
+  '<path d="M3 28 Q4 35 11 35 H17 Q10 33 9 26 Z" fill="#b8645c" opacity=".55"/>'+
+  '<path d="M9 7 H55" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>'+
+  '<rect x="26" y="4.2" width="34.8" height="31.6" rx="2.6" fill="url(#kzrbS)"/>'+
+  '<rect x="26" y="4.2" width="34.8" height="3" rx="1.5" fill="#fff" opacity=".3"/>'+
+  '<path d="M32 12 H55 M32 17 H50" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>'+
+  '</svg>';
+const KZR={n:null,g:null};
+function kzRubOn(){try{if(!audio||!CFG.sound||KZR.n)return;const A=audio,s=A.createBufferSource();s.buffer=noiseBuf();s.loop=true;const b=A.createBiquadFilter();b.type='bandpass';b.frequency.value=950;b.Q.value=1.4;
+  const g=A.createGain();g.gain.value=0;const am=A.createGain();am.gain.value=.6;const lfo=A.createOscillator(),lg=A.createGain();lfo.frequency.value=17;lg.gain.value=.4;lfo.connect(lg).connect(am.gain);lfo.start();
+  s.connect(b).connect(am).connect(g).connect(A.destination);s.start();KZR.n=[s,lfo];KZR.g=g}catch(e){}}
+function kzRub(v){try{if(KZR.g)KZR.g.gain.setTargetAtTime(Math.min(.2,v),audio.currentTime,.03)}catch(e){}}
+function kzRubOff(){try{if(KZR.n){const[s,l]=KZR.n;KZR.g.gain.setTargetAtTime(0,audio.currentTime,.02);setTimeout(()=>{try{s.stop();l.stop()}catch(e){}},200)}}catch(e){}KZR.n=null;KZR.g=null}
 function xg10(){
   const ST={phase:'intro',t:null,strokes:[],cur:null,timer:0,tleft:KZ_TIME,score:null,enc:null,game:null,tries:0};
   xgShell(10,'Der Künstler','Male die Figur so echt wie möglich. Ab 70 % spielt deine Zeichnung eine Runde gegen den Künstler.','');
   const xg=$('#xg');xg.classList.add('kzxg');
   const W=$('#xgW');W.classList.add('kzwrap');W.style.setProperty('--kzpaper','url('+kzPaper()+')');
   W.innerHTML='<div class="kzpg" id="kzPg"></div><div class="kzfx" id="kzFx"></div>';
+  const fitWrap=()=>{const hd=xg.querySelector('.xghd'),aw=xg.querySelector('.xgbox').clientWidth,ah=window.innerHeight-hd.offsetHeight-64;const w=Math.round(Math.max(240,Math.min(aw,540,ah*.74))),h=Math.round(Math.max(330,Math.min(ah,w/.64)));W.style.width=w+'px';W.style.height=h+'px'};fitWrap();
   const PG=W.querySelector('#kzPg'),FX=W.querySelector('#kzFx'),FT=xg.querySelector('.xgft');
   const G={dead:0,st:ST};XG.g=G;XG.re=()=>intro();
   const alive=()=>W.isConnected&&XG.g===G;
@@ -10986,68 +11122,181 @@ function xg10(){
   function intro(){ST.phase='intro';kzScratchOff();clearInterval(ST.timer);ft('');FX.innerHTML='';
     ST.t=ST.t||pickT();
     PG.innerHTML='<div class="kzintro"><div class="kzq"><span class="kzqm">„</span>Schach spielen kann jeder. Aber kannst du eine Figur <em>zeichnen</em>?<span class="kzqm">“</span></div>'+
-      '<ol class="kzsteps"><li><b>Malen</b><span>'+KZ_N[ST.t][1]+' mit dem Finger, '+KZ_TIME+' Sekunden</span></li><li><b>Prüfen</b><span>ab 70 % zählt sie als echte Figur</span></li><li><b>Spielen</b><span>deine Zeichnung tritt gegen den Künstler an</span></li></ol>'+
+      '<ol class="kzsteps"><li><b>Malen</b><span>'+KZ_N[ST.t][1]+' mit Stift, Radierer und Lineal – ohne Zeitdruck</span></li><li><b>Prüfen</b><span>ab 70 % zählt sie als echte Figur</span></li><li><b>Spielen</b><span>deine Zeichnung tritt gegen den Künstler an</span></li></ol>'+
       '<div class="kzpick"><img alt="" src="'+refImg(ST.t)+'"><div><small>Deine Figur</small><b>'+KZ_N[ST.t][0]+'</b><button class="kzlink" data-xgb="other">Andere Figur</button></div></div>'+
       '<button class="btn pri kzgo" data-xgb="draw">Stift in die Hand</button></div>';
     requestAnimationFrame(()=>PG.querySelector('.kzintro').classList.add('on'))}
 
-  /* ---------- Malen ---------- */
-  let cv,ctx,dpr=1,ov,ox;
-  function drawPhase(){ST.phase='draw';ST.strokes=[];ST.cur=null;ST.tleft=KZ_TIME;kzSfx('page');
+  /* ---------- Malen (Stift, Radierer, Zoom, Lineal) ---------- */
+  const D={acts:[],redo:[],tool:'pen',den:{pen:4,eraser:4},v:{s:1,tx:0,ty:0},fit:1,pW:0,pH:0,K:3,off:null,ox:null,cur:null,ptr:new Map(),gest:null,block:0,dirty:0,ruler:null,pen:null,lastC:null};
+  let cv,dctx,ov,ox,dpr=1,BOX;
+  const IC={pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4.3L15.8 4.9a2 2 0 0 1 2.8 0l.5.5a2 2 0 0 1 0 2.8L8.8 18.5z"/><path d="M13.8 6.9l3.3 3.3"/><path d="M4.5 19.5l2.6-.6"/></svg>',
+    er:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20h11"/><path d="M5.3 15.3l8.9-8.9a2 2 0 0 1 2.8 0l2.6 2.6a2 2 0 0 1 0 2.8L11.9 19.5H9.5z"/><path d="M9.4 11.2l5.4 5.4"/></svg>',
+    ru:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 16.2L16.2 3.6l4.2 4.2L7.8 20.4z"/><path d="M7.6 12.2l1.8 1.8M10.4 9.4l1.2 1.2M13.2 6.6l1.8 1.8"/></svg>',
+    redo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleX(-1)"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+    undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+    clr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.8h5V7M6.5 7l1 12.2h9l1-12.2"/></svg>',
+    rot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
+    grip:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="7" r="1.6"/><circle cx="16" cy="7" r="1.6"/><circle cx="8" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>'};
+  const penW=()=>(.9+D.den.pen*.55),penA=()=>.5+D.den.pen*.05,erW=()=>8+D.den.eraser*4.2;// Bildschirm-Pixel
+  function drawPhase(){ST.phase='draw';D.acts=[];D.redo=[];D.v={s:1,tx:0,ty:0};D.cur=null;D.ptr.clear();D.gest=null;D.block=0;ST.tleft=KZ_TIME;kzSfx('page');
     PG.innerHTML='<div class="kzdraw"><div class="kzhd"><div class="kztask"><small>Der Künstler wünscht sich</small><b>'+KZ_N[ST.t][1].replace(/^(\S+) /,'$1 <u>')+'</u></b></div>'+
       '<div class="kzref"><img alt="Vorlage" src="'+refImg(ST.t)+'"><span>Vorlage</span></div>'+
-      '<div class="kzclock"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="kzcb"/><circle cx="20" cy="20" r="16" class="kzcf" id="kzCf"/></svg><b id="kzSec">'+KZ_TIME+'</b></div></div>'+
-      '<div class="kzcanvas"><canvas id="kzCv"></canvas><canvas id="kzOv" class="kzov"></canvas><div class="kzmarks"><i></i><i></i><i></i><i></i></div><div class="kzhint" id="kzHint">Hier malen</div></div></div>';
-    ft('<button class="btn" data-xgb="undo">'+I.undo+'<span>Zurück</span></button><button class="btn" data-xgb="clear"><span>Leeren</span></button><button class="btn pri" data-xgb="done">'+I.check+'<span>Fertig</span></button>');
-    cv=PG.querySelector('#kzCv');ov=PG.querySelector('#kzOv');fitCv();
-    cv.addEventListener('pointerdown',pDown);cv.addEventListener('pointermove',pMove);cv.addEventListener('pointerup',pUp);cv.addEventListener('pointercancel',pUp);cv.addEventListener('lostpointercapture',pUp);
-    clearInterval(ST.timer);const t0=Date.now();ST.timer=setInterval(()=>{if(!alive()){clearInterval(ST.timer);return}if(ST.phase!=='draw')return;
-      const left=Math.max(0,KZ_TIME-(Date.now()-t0)/1000);ST.tleft=left;const s=Math.ceil(left),e=$('#kzSec'),c=$('#kzCf');if(e&&e.textContent!==String(s)){e.textContent=s;if(s<=5&&s>0)kzSfx('tick',{n:40})}
-      if(c)c.style.strokeDashoffset=(100.5*(1-left/KZ_TIME)).toFixed(2);if(PG.querySelector('.kzclock'))PG.querySelector('.kzclock').classList.toggle('low',left<=10);
-      if(left<=0){clearInterval(ST.timer);finish(true)}},100)}
-  function fitCv(){const r=cv.getBoundingClientRect();dpr=Math.min(2.5,window.devicePixelRatio||1);for(const c of[cv,ov]){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}
-    ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ox=ov.getContext('2d');ox.setTransform(dpr,0,0,dpr,0,0);redraw()}
-  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,performance.now(),e.pressure||.5,e.pointerType]};
-  function seg(a,b,w){// ein Stück Bleistiftstrich
-    const sp=Math.hypot(b[0]-a[0],b[1]-a[1])/Math.max(1,b[2]-a[2]),pr=b[4]==='pen'?.6+b[3]*.8:1,lw=Math.max(1.1,w*pr*(1.15-Math.min(.55,sp*.35)));
-    ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='rgba(38,38,46,.86)';ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
-    ctx.strokeStyle=kzGrain(ctx,true);ctx.globalAlpha=.55;ctx.lineWidth=lw*1.25;ctx.stroke();ctx.globalAlpha=1;return sp}
-  const baseW=()=>Math.max(2,cv.getBoundingClientRect().width*.011);
-  function redraw(){if(!ctx)return;const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);const w=baseW();
-    for(const st of ST.strokes){if(st.length===1){ctx.fillStyle='rgba(38,38,46,.86)';ctx.beginPath();ctx.arc(st[0][0],st[0][1],w*.55,0,7);ctx.fill()}for(let i=1;i<st.length;i++)seg(st[i-1],st[i],w)}}
-  function pDown(e){if(ST.phase!=='draw')return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
-    initAudio&&initAudio();const p=pos(e);ST.cur=[p];ST.strokes.push(ST.cur);kzSfx('down');kzScratchOn();const h=$('#kzHint');if(h)h.classList.add('off');
-    ctx.fillStyle='rgba(38,38,46,.86)';ctx.beginPath();ctx.arc(p[0],p[1],baseW()*.5,0,7);ctx.fill()}
-  function pMove(e){if(!ST.cur)return;e.preventDefault();const list=e.getCoalescedEvents?e.getCoalescedEvents():[e];let sp=0;
-    for(const ev of list.length?list:[e]){const p=pos(ev),q=ST.cur[ST.cur.length-1];if(Math.hypot(p[0]-q[0],p[1]-q[1])<1.2)continue;ST.cur.push(p);sp=seg(q,p,baseW())}
-    kzScratch(.025+Math.min(.13,sp*.09))}
-  function pUp(){if(!ST.cur)return;ST.cur=null;kzScratch(0)}
-  function finish(auto){if(ST.phase!=='draw')return;const pts=ST.strokes.map(s=>s.map(p=>[p[0],p[1]]));let n=0;pts.forEach(s=>n+=s.length);
-    if(n<10){if(auto){ST.phase='x';kzScratchOff();say('Die Zeit ist um – und das Blatt ist noch leer. Neuer Versuch!');T(drawPhase,1800)}else{const h=$('#kzHint');if(h){h.textContent='Erst malen, dann prüfen';h.classList.remove('off');h.classList.add('shake')}}return}
-    clearInterval(ST.timer);kzScratchOff();ST.phase='score';ft('');const ck=PG.querySelector('.kzclock');if(ck)ck.classList.add('gone');judge(pts)}
+      '</div>'+
+      '<div class="kzcanvas" id="kzBox"><canvas id="kzCv"></canvas><canvas id="kzOv" class="kzov"></canvas>'+
+        '<div class="kzruler" id="kzRu" hidden><div class="kzrb"><i class="kzrt"></i><i class="kzrt b"></i><span class="kzrdeg" id="kzRd">0°</span></div><button class="kzrh kzrrot l" aria-label="Lineal drehen">'+IC.rot+'</button><button class="kzrh kzrgrip" aria-label="Lineal verschieben">'+IC.grip+'</button><button class="kzrh kzrrot r" aria-label="Lineal drehen">'+IC.rot+'</button></div>'+
+        '<div class="kzupen" id="kzPen"><div class="kzupin">'+KZ_UPEN+'</div><i class="kzering"></i></div>'+
+        '<button class="kzzoom" id="kzZoom" hidden>100 %</button><div class="kzhint" id="kzHint">Hier malen<small>Zwei Finger: zoomen und verschieben</small></div></div>'+
+      '<div class="kztools"><div class="kzrow"><div class="kzseg" id="kzSeg"><i class="kzsegbg"></i><button class="on" data-kt="pen" aria-label="Stift">'+IC.pen+'</button><button data-kt="eraser" aria-label="Radierer">'+IC.er+'</button></div>'+
+        '<label class="kzden"><span class="kzdot" id="kzDot"></span><input type="range" min="1" max="10" step="1" id="kzDen" aria-label="Dichte"><b id="kzDenV"></b></label>'+
+        '<button class="kzib" data-kt="ruler" aria-label="Lineal">'+IC.ru+'</button></div>'+
+        '<div class="kzrow"><button class="kzib" data-kt="undo" aria-label="Rückgängig" id="kzUndo">'+IC.undo+'</button><button class="kzib" data-kt="redo" aria-label="Wiederholen" id="kzRedo">'+IC.redo+'</button><button class="kzib" data-kt="clear" aria-label="Alles löschen">'+IC.clr+'</button>'+
+        '<button class="btn pri kzdone" data-xgb="done">'+I.check+'<span>Fertig</span></button></div></div></div>';
+    ft('');BOX=PG.querySelector('#kzBox');D.pc=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);BOX.classList.toggle('kzmouse',D.pc);
+    if(D.pc){BOX.insertAdjacentHTML('beforeend','<div class="kzcur" id="kzCur"><i class="kzcring"></i><div class="kzrub">'+KZ_RUB+'</div></div>');D.curEl=BOX.querySelector('#kzCur');const h=BOX.querySelector('#kzHint small');if(h)h.innerHTML='Rechte Maustaste radiert · <kbd>E</kbd> Radierer · <kbd>B</kbd> Stift · <kbd>Strg</kbd>+<kbd>Z</kbd> zurück · Mausrad zoomt'}
+    BOX.addEventListener('contextmenu',e=>e.preventDefault());cv=BOX.querySelector('#kzCv');ov=BOX.querySelector('#kzOv');D.pen=BOX.querySelector('#kzPen');D.ruler=null;
+    const r=BOX.getBoundingClientRect();D.pW=r.width;D.pH=r.height;D.K=Math.max(2.5,Math.min(4.5,(window.devicePixelRatio||1)*1.8));
+    D.off=document.createElement('canvas');D.off.width=Math.round(D.pW*D.K);D.off.height=Math.round(D.pH*D.K);D.ox=D.off.getContext('2d');
+    fitCv();setTool('pen',true);toolUI();placePen(D.pW*.62,D.pH*.6,false);
+    BOX.addEventListener('pointerdown',pDown);BOX.addEventListener('pointermove',pMove);BOX.addEventListener('pointerup',pUp);BOX.addEventListener('pointercancel',pUp);
+    BOX.addEventListener('wheel',e=>{if(ST.phase!=='draw')return;e.preventDefault();const b=BOX.getBoundingClientRect();zoomAt(e.clientX-b.left,e.clientY-b.top,Math.exp(-e.deltaY*.0018))},{passive:false});
+    BOX.querySelector('#kzZoom').onclick=()=>animView({s:1,tx:0,ty:0});
+    PG.querySelector('#kzDen').oninput=e=>{D.den[D.tool]=+e.target.value;toolUI()};
+    PG.querySelector('#kzDen').onchange=()=>kzSfx('sel');
+    PG.querySelectorAll('[data-kt]').forEach(b=>b.addEventListener('click',()=>tool(b.dataset.kt)));
+    initRuler();
+    if(D.pc){const kd=e=>{if(!alive()||ST.phase!=='draw'){document.removeEventListener('keydown',kd,true);return}if(e.target.closest&&e.target.closest('input:not([type=range]),textarea'))return;const k=e.key.toLowerCase(),m=e.ctrlKey||e.metaKey;
+      if(m&&k==='z'){e.preventDefault();tool(e.shiftKey?'redo':'undo')}else if(m&&k==='y'){e.preventDefault();tool('redo')}else if(m)return;else if(k==='e')tool('eraser');else if(k==='b'||k==='p')tool('pen');else if(k==='r')tool('ruler');
+      else if(k==='['||k===']'||k==='-'||k==='+'){const t=D.tool;D.den[t]=Math.max(1,Math.min(10,D.den[t]+(k===']'||k==='+'?1:-1)));const i=PG.querySelector('#kzDen');if(i)i.value=D.den[t];toolUI()}};document.addEventListener('keydown',kd,true);
+      BOX.addEventListener('pointerleave',()=>{if(D.curEl)D.curEl.classList.remove('in')})}
+    clearInterval(ST.timer)}
+  function fitCv(){const r=BOX.getBoundingClientRect();dpr=Math.min(2.5,window.devicePixelRatio||1);for(const c of[cv,ov]){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}
+    D.fit=r.width/D.pW;dctx=cv.getContext('2d');ox=ov.getContext('2d');blit()}
+  // Papier <-> Bildschirm
+  const S=()=>D.fit*D.v.s;
+  const toP=(x,y)=>[(x-D.v.tx)/S(),(y-D.v.ty)/S()];
+  const toS=(x,y)=>[x*S()+D.v.tx,y*S()+D.v.ty];
+  function clampV(v){const W=D.pW*D.fit,H=D.pH*D.fit;v.s=Math.max(1,Math.min(6,v.s));v.tx=Math.min(0,Math.max(W-W*v.s,v.tx));v.ty=Math.min(0,Math.max(H-H*v.s,v.ty));return v}
+  function zoomAt(x,y,f){const v=D.v,ns=Math.max(1,Math.min(6,v.s*f)),k=ns/v.s;D.v=clampV({s:ns,tx:x-(x-v.tx)*k,ty:y-(y-v.ty)*k});blit();zoomUI()}
+  function animView(to){const fr={...D.v},t0=performance.now(),d=320;const st=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);D.v={s:fr.s+(to.s-fr.s)*e,tx:fr.tx+(to.tx-fr.tx)*e,ty:fr.ty+(to.ty-fr.ty)*e};blit();zoomUI();if(k<1&&alive())requestAnimationFrame(st)};requestAnimationFrame(st)}
+  function zoomUI(){const z=BOX&&BOX.querySelector('#kzZoom');if(!z)return;z.hidden=D.v.s<1.02;z.textContent=Math.round(D.v.s*100)+' %'}
+  function blit(){if(!dctx)return;D.dirty=0;const W=cv.width,H=cv.height;dctx.setTransform(1,0,0,1,0,0);dctx.clearRect(0,0,W,H);const s=S()*dpr;
+    dctx.setTransform(s,0,0,s,D.v.tx*dpr,D.v.ty*dpr);
+    // Schnittmarken auf dem Papier (zoomen mit)
+    dctx.strokeStyle='rgba(43,42,48,.35)';dctx.lineWidth=1.4/S();const mx=D.pW*.1,my=D.pH*.07,L=16/D.fit;
+    for(const[x,y,dx,dy]of[[mx,my,1,1],[D.pW-mx,my,-1,1],[mx,D.pH-my,1,-1],[D.pW-mx,D.pH-my,-1,-1]]){dctx.beginPath();dctx.moveTo(x+dx*L,y);dctx.lineTo(x,y);dctx.lineTo(x,y+dy*L);dctx.stroke()}
+    dctx.imageSmoothingEnabled=true;dctx.drawImage(D.off,0,0,D.pW,D.pH)}
+  const reqBlit=()=>{if(D.dirty)return;D.dirty=1;requestAnimationFrame(()=>{if(alive())blit()})};
+  // ein Stück Strich aufs Papier
+  function segP(a,b,st){const x=D.ox,K=D.K;x.setTransform(K,0,0,K,0,0);x.lineCap='round';x.lineJoin='round';
+    if(st.e){x.globalCompositeOperation='destination-out';x.lineWidth=st.w;x.strokeStyle='#000';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();x.globalCompositeOperation='source-over';return}
+    const sp=b[2]&&a[2]?Math.hypot(b[0]-a[0],b[1]-a[1])*S()/Math.max(1,b[2]-a[2]):0,lw=Math.max(.35,st.w*(st.snap?1:(1.12-Math.min(.4,sp*.28))));
+    const v=Math.round(38+(1-st.a)*170);x.strokeStyle='rgb('+v+','+v+','+(v+8)+')';x.lineWidth=lw;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();
+    x.strokeStyle=kzGrain(x,true);x.globalAlpha=.28;x.lineWidth=lw*1.15;x.stroke();x.globalAlpha=1}
+  function dotP(p,st){const x=D.ox;x.setTransform(D.K,0,0,D.K,0,0);if(st.e){x.globalCompositeOperation='destination-out';x.beginPath();x.arc(p[0],p[1],st.w/2,0,7);x.fill();x.globalCompositeOperation='source-over';return}const v=Math.round(38+(1-st.a)*170);x.fillStyle='rgb('+v+','+v+','+(v+8)+')';x.beginPath();x.arc(p[0],p[1],st.w/2,0,7);x.fill()}
+  function replay(){const x=D.ox;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,D.off.width,D.off.height);
+    for(const a of D.acts){if(a.clear){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,D.off.width,D.off.height);continue}dotP(a.pts[0],a);for(let i=1;i<a.pts.length;i++)segP(a.pts[i-1],a.pts[i],a)}blit();histUI()}
+  function histUI(){const u=PG.querySelector('#kzUndo'),r=PG.querySelector('#kzRedo');if(u)u.disabled=!D.acts.length;if(r)r.disabled=!D.redo.length}
+  // Stift-Spitze: bei Fingern etwas über dem Finger, damit man sieht, wo man malt
+  const OFF={x:-20,y:-46};
+  function contact(e){const b=BOX.getBoundingClientRect();let x=e.clientX-b.left,y=e.clientY-b.top;if(e.pointerType==='touch'){x+=OFF.x;y+=OFF.y}return[x,y]}
+  function placeCur(x,y,down){const c=D.curEl;if(!c)return;const er=D.tool==='eraser'||D.rmb;c.classList.toggle('er',er);c.classList.toggle('down',!!down);
+    const d=er?erW():Math.max(3,penW());c.style.setProperty('--d',d.toFixed(1)+'px');
+    const px=D.lcx==null?x:D.lcx,dx=x-px;D.lcx=x;D.tilt=(D.tilt||0)*.8+Math.max(-14,Math.min(14,dx*1.6))*.2;
+    c.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';c.style.setProperty('--tilt',D.tilt.toFixed(1)+'deg')}
+  function placePen(x,y,down){if(D.pc)placeCur(x,y,down);const p=D.pen;if(!p)return;p.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';p.classList.toggle('down',!!down);
+    const r=p.querySelector('.kzering');if(r){const d=erW()*1;r.style.width=r.style.height=d+'px'}}
+  // Lineal: Punkte an die Kante legen
+  function snapInit(sx,sy){const R=D.ruler;if(!R||!R.on)return null;const c=Math.cos(R.a),s=Math.sin(R.a),dx=sx-R.x,dy=sy-R.y,along=dx*c+dy*s,perp=-dx*s+dy*c;
+    if(Math.abs(along)>R.len/2)return null;const h=R.h/2;for(const sg of[-1,1]){const d=perp-sg*h;if(Math.abs(d)<24)return{sg,off:sg*(h+Math.max(1,penW()/2)*(sg))}}return null}
+  function snapPt(sx,sy,sn){const R=D.ruler,c=Math.cos(R.a),s=Math.sin(R.a),dx=sx-R.x,dy=sy-R.y,along=dx*c+dy*s,o=sn.sg*(R.h/2+penW()/2+.5);return[R.x+along*c-o*s,R.y+along*s+o*c]}
+  function pDown(e){if(ST.phase!=='draw'||e.target.closest('.kzrh,.kzzoom'))return;e.preventDefault();try{BOX.setPointerCapture(e.pointerId)}catch(_){}
+    try{initAudio()}catch(_){}
+    const b=BOX.getBoundingClientRect();D.ptr.set(e.pointerId,{x:e.clientX-b.left,y:e.clientY-b.top});
+    if(D.ptr.size>=2){// zwei Finger: zoomen statt malen
+      if(D.cur){const c=D.cur;D.cur=null;kzScratchOff();if(c.pts.length<8||performance.now()-c.t0<260){D.acts.pop();replay()}}
+      const[p1,p2]=[...D.ptr.values()];D.gest={d:Math.hypot(p2.x-p1.x,p2.y-p1.y),m:[(p1.x+p2.x)/2,(p1.y+p2.y)/2],v:{...D.v}};D.block=1;hint();return}
+    if(D.block)return;
+    let[sx,sy]=contact(e);const sn=(D.tool==='pen'&&!(D.pc&&e.button===2))?snapInit(sx,sy):null;if(sn){[sx,sy]=snapPt(sx,sy,sn);kzSfx('tick',{n:10})}
+    D.rmb=D.pc&&e.button===2;const useEr=D.tool==='eraser'||D.rmb;
+    const p=toP(sx,sy);const st=!useEr?{e:false,w:penW()/S(),a:penA(),pts:[[p[0],p[1],performance.now()]],snap:sn,t0:performance.now()}:{e:true,w:erW()/S(),pts:[[p[0],p[1],performance.now()]],t0:performance.now()};
+    D.cur=st;D.acts.push(st);D.redo=[];dotP(st.pts[0],st);reqBlit();histUI();placePen(sx,sy,true);hint();
+    kzSfx('down');if(st.e)kzRubOn();else kzScratchOn()}
+  function pMove(e){if(ST.phase!=='draw')return;const b=BOX.getBoundingClientRect(),pt=D.ptr.get(e.pointerId);
+    if(pt){pt.x=e.clientX-b.left;pt.y=e.clientY-b.top}
+    if(D.gest&&D.ptr.size>=2){const[p1,p2]=[...D.ptr.values()],d=Math.hypot(p2.x-p1.x,p2.y-p1.y),m=[(p1.x+p2.x)/2,(p1.y+p2.y)/2],g=D.gest,ns=Math.max(1,Math.min(6,g.v.s*d/Math.max(10,g.d))),k=ns/g.v.s;
+      D.v=clampV({s:ns,tx:m[0]-(g.m[0]-g.v.tx)*k,ty:m[1]-(g.m[1]-g.v.ty)*k});reqBlit();zoomUI();return}
+    if(!D.cur){if(e.pointerType!=='touch'&&!D.block){const[sx,sy]=contact(e);placePen(sx,sy,false);if(D.curEl)D.curEl.classList.add('in')}return}
+    e.preventDefault();const st=D.cur,list=e.getCoalescedEvents?e.getCoalescedEvents():[];let sp=0,lx=0,ly=0;
+    for(const ev of list.length?list:[e]){let[sx,sy]=contact(ev);if(st.snap)[sx,sy]=snapPt(sx,sy,st.snap);const p=toP(sx,sy),q=st.pts[st.pts.length-1];const dd=Math.hypot(p[0]-q[0],p[1]-q[1])*S();if(dd<1)continue;
+      const np=[p[0],p[1],performance.now()];st.pts.push(np);segP(q,np,st);sp=dd/Math.max(1,np[2]-q[2]);lx=sx;ly=sy;
+      if(st.e&&Math.random()<.18)crumb(sx,sy)}
+    if(lx||ly)placePen(lx,ly,true);reqBlit();if(st.e)kzRub(.03+Math.min(.14,sp*.07));else kzScratch(.025+Math.min(.13,sp*.09))}
+  function pUp(e){D.ptr.delete(e.pointerId);if(D.ptr.size<2)D.gest=null;if(!D.ptr.size)D.block=0;
+    if(D.cur){D.cur=null;kzScratch(0);kzRub(0)}if(D.rmb){D.rmb=false;const[x,y]=penXY();placeCur(x,y,false)}}
+  function crumb(x,y){const c=document.createElement('i');c.className='kzcrumb';c.style.left=x+'px';c.style.top=y+'px';c.style.setProperty('--dx',((Math.random()-.5)*28).toFixed(1)+'px');c.style.setProperty('--dy',(14+Math.random()*26).toFixed(1)+'px');BOX.appendChild(c);setTimeout(()=>c.remove(),950)}
+  function hint(){const h=BOX&&BOX.querySelector('#kzHint');if(h)h.classList.add('off')}
+  function setTool(t,quiet){D.tool=t;const p=D.pen;if(D.curEl&&!quiet){const c=D.curEl;c.classList.remove('swap');void c.offsetWidth;c.classList.add('swap')}if(p)p.classList.toggle('er',t==='eraser');const sg=PG.querySelector('#kzSeg');if(sg){sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.kt===t));sg.classList.toggle('r',t==='eraser')}
+    const inp=PG.querySelector('#kzDen');if(inp)inp.value=D.den[t];toolUI();if(!quiet){kzSfx('flip');if(p){p.classList.remove('flip');void p.offsetWidth;p.classList.add('flip')}}}
+  function toolUI(){const d=PG.querySelector('#kzDot'),v=PG.querySelector('#kzDenV'),k=PG.querySelector('.kzden');if(!d)return;const er=D.tool==='eraser',w=er?erW():penW();
+    d.style.width=d.style.height=Math.max(4,Math.min(30,w))+'px';d.classList.toggle('er',er);if(!er)d.style.opacity=penA().toFixed(2);else d.style.opacity=1;
+    if(v)v.textContent=er?['XS','XS','S','S','M','M','L','L','XL','XL'][D.den.eraser-1]:(['9H','6H','4H','2H','HB','B','2B','4B','6B','8B'][D.den.pen-1]);if(k)k.style.setProperty('--p',((D.den[D.tool]-1)/9*100).toFixed(0)+'%');placePen(...penXY(),false)}
+  const penXY=()=>{const m=(D.pen&&D.pen.style.transform||'').match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);return m?[+m[1],+m[2]]:[D.pW*.6,D.pH*.6]};
+  function tool(k){if(ST.phase!=='draw')return;
+    if(k==='pen'||k==='eraser'){if(D.tool!==k)setTool(k)}
+    else if(k==='undo'){if(!D.acts.length)return;D.redo.push(D.acts.pop());replay();kzSfx('undo')}
+    else if(k==='redo'){if(!D.redo.length)return;D.acts.push(D.redo.pop());replay();kzSfx('redo')}
+    else if(k==='clear'){if(!D.acts.length||D.acts[D.acts.length-1].clear)return;D.acts.push({clear:1,pts:[]});D.redo=[];cv.classList.remove('wipe');void cv.offsetWidth;cv.classList.add('wipe');kzSfx('clear');setTimeout(replay,160)}
+    else if(k==='ruler'){const R=D.ruler;R.on=!R.on;const el=BOX.querySelector('#kzRu');el.hidden=!R.on;PG.querySelector('[data-kt="ruler"]').classList.toggle('on',R.on);kzSfx(R.on?'ruler':'rulerOff');if(R.on){el.classList.remove('in');void el.offsetWidth;el.classList.add('in');rulerPos()}}}
+  // Lineal: Griff in der Mitte verschiebt, Knöpfe an den Enden drehen (rastet bei 0°, 45°, 90° …)
+  function initRuler(){const b=BOX.getBoundingClientRect();D.ruler={on:false,x:b.width/2,y:b.height*.62,a:0,len:Math.max(b.width,b.height)*1.25,h:Math.max(40,b.width*.12)};
+    const el=BOX.querySelector('#kzRu');el.style.width=D.ruler.len+'px';el.style.height=D.ruler.h+'px';el.style.setProperty('--rk',Math.round(b.width*.34)+'px');rulerPos();
+    const drag=(btn,mode)=>{btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{btn.setPointerCapture(e.pointerId)}catch(_){}const R=D.ruler,bb=BOX.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,x0=R.x,y0=R.y,a0=R.a,ang0=Math.atan2(e.clientY-bb.top-R.y,e.clientX-bb.left-R.x);el.classList.add('act');let lastSnap=null;
+      const mv=ev=>{if(mode==='move'){R.x=Math.max(0,Math.min(bb.width,x0+ev.clientX-sx));R.y=Math.max(0,Math.min(bb.height,y0+ev.clientY-sy))}
+        else{let a=a0+Math.atan2(ev.clientY-bb.top-R.y,ev.clientX-bb.left-R.x)-ang0,deg=a*180/Math.PI;const sn=Math.round(deg/45)*45;if(Math.abs(deg-sn)<4){deg=sn;if(lastSnap!==sn){lastSnap=sn;kzSfx('tick',{n:30})}}else lastSnap=null;R.a=deg*Math.PI/180}
+        rulerPos()};
+      const up=()=>{btn.removeEventListener('pointermove',mv);btn.removeEventListener('pointerup',up);btn.removeEventListener('pointercancel',up);el.classList.remove('act')};
+      btn.addEventListener('pointermove',mv);btn.addEventListener('pointerup',up);btn.addEventListener('pointercancel',up)})};
+    drag(el.querySelector('.kzrgrip'),'move');el.querySelectorAll('.kzrrot').forEach(b=>drag(b,'rot'))}
+  function rulerPos(){const R=D.ruler,el=BOX&&BOX.querySelector('#kzRu');if(!R||!el)return;el.style.transform='translate('+(R.x-R.len/2).toFixed(1)+'px,'+(R.y-R.h/2).toFixed(1)+'px) rotate('+R.a+'rad)';
+    let deg=Math.round(((R.a*180/Math.PI)%180+180)%180);if(deg>90)deg=deg-180;const d=el.querySelector('#kzRd');if(d)d.textContent=Math.abs(deg)+'°'}
+  function finish(auto){if(ST.phase!=='draw')return;if(D.cur){D.cur=null;kzScratchOff();kzRubOff()}
+    // Tinte auf dem Papier finden
+    const k=document.createElement('canvas');k.width=Math.ceil(D.pW);k.height=Math.ceil(D.pH);const kx=k.getContext('2d',{willReadFrequently:true});kx.drawImage(D.off,0,0,k.width,k.height);
+    const dd=kx.getImageData(0,0,k.width,k.height).data,hx=new Uint32Array(k.width),hy=new Uint32Array(k.height);let n=0;for(let y=0;y<k.height;y++)for(let x=0;x<k.width;x++)if(dd[(y*k.width+x)*4+3]>60){n++;hx[x]++;hy[y]++}
+    // Rand ohne einzelne Krümel bestimmen (je 0,6 % der Tinte an den Rändern ignorieren)
+    const cut=(h,len)=>{const q=Math.floor(n*.006);let a=0,lo=0,hi=len-1;for(let i=0;i<len;i++){a+=h[i];if(a>q){lo=i;break}}a=0;for(let i=len-1;i>=0;i--){a+=h[i];if(a>q){hi=i;break}}return[lo,hi]};
+    const[l,r]=cut(hx,k.width),[t,bt]=cut(hy,k.height);
+    if(n<25){if(auto){ST.phase='x';kzScratchOff();kzRubOff();say('Die Zeit ist um – und das Blatt ist noch leer. Neuer Versuch!');T(drawPhase,1800)}else{const h=BOX.querySelector('#kzHint');if(h){h.firstChild.textContent='Erst malen, dann prüfen';h.classList.remove('off');h.classList.remove('shake');void h.offsetWidth;h.classList.add('shake')}}return}
+    clearInterval(ST.timer);kzScratchOff();kzRubOff();ST.phase='score';const ck=PG.querySelector('.kzclock');if(ck)ck.classList.add('gone');
+    PG.querySelector('.kztools').classList.add('gone');if(D.curEl)D.curEl.classList.add('gone');const ru=BOX.querySelector('#kzRu');if(ru)ru.hidden=true;D.pen.classList.add('gone');
+    animView({s:1,tx:0,ty:0});T(()=>judge([l,t,r-l+1,bt-t+1]),340)}
   function say(txt){const d=document.createElement('div');d.className='kzsay';d.textContent=txt;FX.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
   /* ---------- Prüfen ---------- */
-  function judge(pts){const r=cv.getBoundingClientRect(),res=kzScore(pts,ST.t);ST.score=res.p;ST.tries++;
-    // Normierte Zeichnung speichern (96er-Raum)
-    ST.enc=res.nz?kzEnc(res.nz.pts):null;
-    // rote Kontur der echten Figur über die Zeichnung legen
-    const N=96,tm=kzFill(kzGlyphMask(ST.t,N),N),cs=kzContours(tm,N).sort((a,b)=>b.length-a.length).slice(0,1).map(p=>kzChaikin(kzSimplify(p,.6),true));
-    const nz=res.nz,inv=([x,y])=>[(x-nz.tx)/nz.s+nz.ux,(y-nz.ty)/nz.s+nz.uy];const red=cs.map(p=>p.map(inv));
-    const total=red.reduce((a,p)=>a+p.length,0);const D=1300,t0=performance.now();kzSfx('red',{d:D/1000});
-    const num=document.createElement('div');num.className='kzpct';num.innerHTML='<b>0</b><span>%</span>';FX.appendChild(num);requestAnimationFrame(()=>num.classList.add('on'));
+  function judge(box){const res=kzScoreInk(D.off,D.K,box,ST.t);ST.score=res.p;ST.tries++;
+    // Zeichnung (nur nach dem letzten "Leeren") in den Figuren-Raum
+    let from=0;D.acts.forEach((a,i)=>{if(a.clear)from=i+1});const nz=res.nz;
+    ST.enc=nz?kzEnc(D.acts.slice(from).filter(a=>!a.clear).map(a=>({e:a.e,w:a.w*nz.s,pts:kzSimplify(a.pts.map(p=>nz.map(p)),.35)}))):null;
+    const b=BOX.getBoundingClientRect();ox.setTransform(dpr,0,0,dpr,0,0);
+    const N=96,tm=kzFill(kzGlyphMask(ST.t,N),N),cs=kzContours(tm,N).sort((a,c)=>c.length-a.length).slice(0,1).map(p=>kzChaikin(kzSimplify(p,.6),true));
+    const inv=([x,y])=>{const px=(x-nz.tx)/nz.s+nz.ux,py=(y-nz.ty)/nz.s+nz.uy;return[px*D.fit,py*D.fit]};const red=nz?cs.map(p=>p.map(inv)):[];
+    const total=red.reduce((a,p)=>a+p.length,0)||1;const Dur=1300,t0=performance.now();kzSfx('red',{d:Dur/1000});
+    const num=document.createElement('div');num.className='kzpct';num.innerHTML='<b>0</b><span>%</span>';BOX.appendChild(num);requestAnimationFrame(()=>num.classList.add('on'));
     let lastN=-1;
-    const step=now=>{if(!alive())return;const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,2);ox.clearRect(0,0,r.width,r.height);
-      let left=Math.round(total*e);for(const p of red){const n=Math.min(p.length,left);left-=n;if(n>1)kzPencil(ox,p.slice(0,n),{col:'rgba(200,44,52,.9)',w:Math.max(1.6,r.width*.008),amp:.8,seed:11,passes:1})}
-      const v=Math.round(ST.score*e);num.querySelector('b').textContent=v;if(v!==lastN&&v%3===0){kzSfx('tick',{n:v})}lastN=v;
+    const step=now=>{if(!alive())return;const k=Math.min(1,(now-t0)/Dur),e=1-Math.pow(1-k,2);ox.clearRect(0,0,b.width,b.height);
+      let left=Math.round(total*e);for(const p of red){const n=Math.min(p.length,left);left-=n;if(n>1)kzPencil(ox,p.slice(0,n),{col:'rgba(200,44,52,.9)',w:Math.max(1.6,b.width*.008),amp:.8,seed:11,passes:1})}
+      const v=Math.round(ST.score*e);num.querySelector('b').textContent=v;if(v!==lastN&&v%3===0)kzSfx('tick',{n:v});lastN=v;
       if(k<1)requestAnimationFrame(step);else T(stamp,250)};
     requestAnimationFrame(step)}
-  function stamp(){const ok=ST.score>=70,p=ST.score,n=KZ_N[ST.t][0];
+  function stamp(){const ok=ST.score>=70,p=ST.score;
     const txt=p>=92?'Wie gedruckt! Das hängt bald im Museum.':p>=82?'Eindeutig '+KZ_N[ST.t][1]+'. Respekt.':p>=70?'Erkennbar! Knapp, aber das zählt.':p>=55?'Mit viel Fantasie … '+KZ_N[ST.t][1]+'?':p>=35?'Das sieht eher nach einer Kartoffel aus.':'Ist das … abstrakte Kunst?';
     const s=document.createElement('img');s.className='kzstamp '+(ok?'ok':'no');s.src=kzStampImg(p,ok);FX.appendChild(s);
     T(()=>{kzSfx('stamp');W.classList.remove('thump');void W.offsetWidth;W.classList.add('thump');T(()=>kzSfx(ok?'pass':'fail'),180)},260);
-    const card=document.createElement('div');card.className='kzverd '+(ok?'ok':'no');card.innerHTML='<b>'+txt+'</b><span>'+(ok?'Bestanden – jetzt spielt '+KZ_N[ST.t][2]+'.':'Ab 70 % geht’s weiter. Versuch '+(ST.tries+1)+'?')+'</span>';FX.appendChild(card);T(()=>card.classList.add('on'),700);
-    T(()=>ft(ok?'<button class="btn" data-xgb="redraw">'+I.undo+'<span>Nochmal malen</span></button><button class="btn pri" data-xgb="play">'+I.play+'<span>Gegen den Künstler</span></button>':'<button class="btn" data-xgb="other2"><span>Andere Figur</span></button><button class="btn pri" data-xgb="redraw">'+I.undo+'<span>Nochmal malen</span></button>'),900)}
+    const card=document.createElement('div');card.className='kzverd '+(ok?'ok':'no');
+    card.innerHTML='<b>'+txt+'</b><span>'+(ok?'Bestanden – jetzt spielt '+KZ_N[ST.t][2]+'.':'Ab 70 % geht’s weiter. Versuch '+(ST.tries+1)+'?')+'</span><div class="kzvb">'+
+      (ok?'<button class="btn" data-xgb="redraw">'+I.undo+'<span>Nochmal malen</span></button><button class="btn pri" data-xgb="play">'+I.play+'<span>Gegen den Künstler</span></button>':'<button class="btn" data-xgb="other2"><span>Andere Figur</span></button><button class="btn pri" data-xgb="redraw">'+I.undo+'<span>Nochmal malen</span></button>')+'</div>';
+    FX.appendChild(card);T(()=>card.classList.add('on'),700)}
 
   /* ---------- Endspiel ---------- */
   let BD,PCS,MK,mk,sqz=0;const img={};
@@ -11058,13 +11307,13 @@ function xg10(){
     delete img[X];kzSfx('page');
     PG.innerHTML='<div class="kzplay"><div class="kzbar"><div class="kzartist"><i class="kzav"><img alt="" src="'+pieceSrc('k')+'"></i><div><small>Der Künstler</small><span id="kzLine">„Na dann. Zeig mir, was '+KZ_N[ST.t][2]+' kann.“</span></div></div><div class="kzpaw" id="kzPaw"></div></div>'+
       '<div class="kzbd" id="kzBd"><canvas class="kzgrid"></canvas><canvas class="kzmk"></canvas><div class="kzpcs"></div></div>'+
-      '<div class="kzgoal">Schnapp dir alle Bauern, bevor einer unten ankommt. Pass auf '+KZ_N[ST.t][2].replace('dein ','deinen ').replace('deine ','deine ')+' auf!</div></div>';
-    ft('<button class="btn" data-xgb="restart">'+I.undo+'<span>Neu starten</span></button><button class="btn" data-xgb="redraw"><span>Neu malen</span></button>');
+      '<div class="kzgoal">Schnapp dir alle Bauern, bevor einer unten ankommt. Pass auf '+KZ_N[ST.t][2].replace('dein ','deinen ').replace('deine ','deine ')+' auf!</div><div class="kzpb"><button class="btn" data-xgb="restart">'+I.undo+'<span>Neu starten</span></button><button class="btn" data-xgb="redraw">'+IC.pen+'<span>Neu malen</span></button></div></div>';
+    ft('');
     BD=PG.querySelector('#kzBd');PCS=BD.querySelector('.kzpcs');MK=BD.querySelector('.kzmk');
     sketchBoard();placeAll(true);paw();
     BD.addEventListener('pointerdown',bTap)}
   function sqAt(e){const r=BD.getBoundingClientRect(),c=Math.floor((e.clientX-r.left)/r.width*8),rw=Math.floor((e.clientY-r.top)/r.height*8);return c<0||c>7||rw<0||rw>7?-1:rw*8+c}
-  function fitBd(){const pl=PG.querySelector('.kzplay');if(!pl)return;const bar=pl.querySelector('.kzbar'),goal=pl.querySelector('.kzgoal'),pw=pl.clientWidth,ph=pl.clientHeight-bar.offsetHeight-goal.offsetHeight-16;const z=Math.floor(Math.max(120,Math.min(pw,ph))/8)*8;BD.style.width=BD.style.height=z+'px'}
+  function fitBd(){const pl=PG.querySelector('.kzplay');if(!pl)return;const bar=pl.querySelector('.kzbar'),goal=pl.querySelector('.kzgoal'),pb=pl.querySelector('.kzpb'),pw=pl.clientWidth,ph=pl.clientHeight-bar.offsetHeight-goal.offsetHeight-(pb?pb.offsetHeight:0)-24;const z=Math.floor(Math.max(96,Math.min(pw,ph))/8)*8;BD.style.width=BD.style.height=z+'px'}
   function sketchBoard(){fitBd();const gc=BD.querySelector('.kzgrid'),r=BD.getBoundingClientRect(),d=Math.min(2.5,window.devicePixelRatio||1);gc.width=MK.width=Math.round(r.width*d);gc.height=MK.height=Math.round(r.height*d);
     const x=gc.getContext('2d');x.setTransform(d,0,0,d,0,0);mk=MK.getContext('2d');mk.setTransform(d,0,0,d,0,0);sqz=r.width/8;const q=sqz,L=r.width;
     // dunkle Felder: Bleistift-Schraffur, Feld für Feld ins Bild
@@ -11131,18 +11380,15 @@ function xg10(){
         xgClose();advTaskDone(10)},2600);return}
     const why=st==='draw'?'Patt – keiner kann mehr ziehen.':cap==='time'?'40 Züge vorbei – die Farbe ist getrocknet.':!g.b.some(p=>p&&p===ST.t.toUpperCase())?'Der Künstler hat '+KZ_N[ST.t][2].replace('dein ','deinen ')+' geschnappt.':'Ein Bauer ist unten angekommen.';
     kzSfx(st==='draw'?'fail':'lose');line(st==='draw'?'Unentschieden? Langweilig.':'Tja. Kunst kommt von Können.');
-    T(()=>{const c=document.createElement('div');c.className='kzverd no on big';c.innerHTML='<b>'+why+'</b><span>Deine Zeichnung darf es nochmal versuchen.</span>';FX.appendChild(c);
-      ft('<button class="btn" data-xgb="redraw"><span>Neu malen</span></button><button class="btn pri" data-xgb="restart">'+I.undo+'<span>Nochmal spielen</span></button>')},700)}
+    T(()=>{const c=document.createElement('div');c.className='kzverd no on big';c.innerHTML='<b>'+why+'</b><span>Deine Zeichnung darf es nochmal versuchen.</span><div class="kzvb"><button class="btn" data-xgb="redraw">'+IC.pen+'<span>Neu malen</span></button><button class="btn pri" data-xgb="restart">'+I.undo+'<span>Nochmal spielen</span></button></div>';FX.appendChild(c)},700)}
   G.btn=a=>{if(a==='draw'){drawPhase()}else if(a==='other'){ST.t=pickT();intro()}else if(a==='other2'){ST.t=pickT();FX.innerHTML='';drawPhase()}
-    else if(a==='undo'){if(ST.phase!=='draw'||!ST.strokes.length)return;ST.strokes.pop();redraw();kzSfx('undo')}
-    else if(a==='clear'){if(ST.phase!=='draw'||!ST.strokes.length)return;ST.strokes=[];cv.classList.remove('wipe');void cv.offsetWidth;cv.classList.add('wipe');kzSfx('clear');setTimeout(redraw,180)}
     else if(a==='done')finish(false);
     else if(a==='redraw'){FX.innerHTML='';drawPhase()}
     else if(a==='play')play();
     else if(a==='restart'){FX.innerHTML='';play()}};
   // Start auch per Tipp irgendwo
   W.addEventListener('click',e=>{if(ST.phase==='intro'&&!e.target.closest('[data-xgb]')&&e.target.closest('.kzintro'))drawPhase()});
-  const onR=()=>{if(!alive()){window.removeEventListener('resize',onR);return}if(ST.phase==='draw'&&cv)fitCv();else if(ST.phase==='play'&&BD){sketchBoard();marks()}};window.addEventListener('resize',onR);
+  const onR=()=>{if(!alive()){window.removeEventListener('resize',onR);return}fitWrap();if(ST.phase==='draw'&&cv){fitCv();if(D.ruler)rulerPos()}else if(ST.phase==='play'&&BD){sketchBoard();marks()}};window.addEventListener('resize',onR);
   intro()}
 // Stempel mit Tinte (Zahl oder "Meisterwerk")
 function kzStampImg(p,ok){const S=260,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),r=kzRng(p+3),col=ok?'#c62f38':'#6f6f78';
@@ -11170,7 +11416,7 @@ function kzSetCSS(force){const kz=CFG.kz&&typeof CFG.kz.d==='string'&&/^[nbrq]$/
   if(!KZSET.fw&&document.fonts&&document.fonts.load){KZSET.fw=1;document.fonts.load("100px 'Noto Sans Symbols 2'",'♞').then(()=>{for(const k in KZ.cache)if(k[0]==='m')delete KZ.cache[k];KZSET.key='';kzSetCSS(true)}).catch(()=>{})}}
 // Gegner-Figur (online): nur die gemalte Figur des Gegners in seiner Farbe
 function kzSendMine(){try{if(CFG.pieces==='kritzel'&&CFG.kz&&CFG.kz.d)onlSend({t:'kz',k:CFG.kz.t,d:CFG.kz.d})}catch(e){}}
-function kzOpp(m){try{if(!m||!/^[nbrq]$/.test(m.k)||typeof m.d!=='string'||m.d.length>5000||!kzDec(m.d))return;ONL.kzo={k:m.k,d:m.d};kzOppCSS();try{render()}catch(e){}}catch(e){}}
+function kzOpp(m){try{if(!m||!/^[nbrq]$/.test(m.k)||typeof m.d!=='string'||m.d.length>9000||!kzDec(m.d))return;ONL.kzo={k:m.k,d:m.d};kzOppCSS();try{render()}catch(e){}}catch(e){}}
 function kzOppCSS(){let el=document.getElementById('kzOppCss');if(!el){el=document.createElement('style');el.id='kzOppCss';document.head.appendChild(el)}
   const o=ONL&&ONL.kzo;if(!o||!HC){el.textContent='';return}const c=HC==='w'?'b':'w',cv=kzDrawingCanvas(o.d,c==='w',160);if(!cv){el.textContent='';return}
   const s=':root.kzo .pc.'+c+'.t-'+o.k+':not(.xi *)';el.textContent=s+'{background:center/contain no-repeat url('+cv.toDataURL()+')!important;filter:none!important}'+s+' text{display:none!important}'}
