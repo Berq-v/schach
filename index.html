@@ -11005,14 +11005,16 @@ function kzNormalize(strokes,t){const N=96,tm=kzFill(kzGlyphMask(t,N),N),[tl,tt,
   const map=([x,y])=>[(x-(l+uw/2))*s+(tl+tw/2),(y-u)*s+tt];
   return{pts:strokes.map(st=>st.map(map)),s,ux:l+uw/2,uy:u,tx:tl+tw/2,ty:tt,uw,uh}}
 // Fläche einer Zeichnung: geschlossener Umriss wird gefüllt, sonst konvexe Hülle
-function kzSilMask(ink,N){const d=new Uint8Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(ink[i]||(x>0&&ink[i-1])||(x<N-1&&ink[i+1])||(y>0&&ink[i-N])||(y<N-1&&ink[i+N]))d[i]=1}
-  const f=kzFill(d,N);let a=0,b=0;for(let i=0;i<N*N;i++){a+=f[i];b+=d[i]}if(a>b*1.6)return f;
-  const P=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(ink[y*N+x])P.push([x+.5,y+.5]);if(P.length<3)return f;
-  const cr=(o,a2,b2)=>(a2[0]-o[0])*(b2[1]-o[1])-(a2[1]-o[1])*(b2[0]-o[0]),lo=[],up=[];
-  for(const p of P){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
-  for(let i=P.length-1;i>=0;i--){const p=P[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
-  const H=lo.slice(0,-1).concat(up.slice(0,-1));const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true});x.beginPath();H.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.fill();
-  const dd=x.getImageData(0,0,N,N).data,m=new Uint8Array(N*N);for(let i=0;i<N*N;i++)m[i]=dd[i*4+3]>100?1:0;return m}
+// Fläche einer Zeichnung: Lücken im Umriss werden geschlossen, dann gefüllt – die Füllung folgt genau den Strichen
+function kzMorph(m,N,r,grow){const o=new Uint8Array(N*N),r2=r*r+r;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){let hit=!grow;
+    for(let dy=-r;dy<=r&&hit!==grow;dy++){const yy=y+dy;for(let dx=-r;dx<=r;dx++){if(dx*dx+dy*dy>r2)continue;const xx=x+dx;const v=(xx<0||yy<0||xx>=N||yy>=N)?0:m[yy*N+xx];if(grow&&v){hit=true;break}if(!grow&&!v){hit=false;break}}}
+    o[y*N+x]=hit?1:0}
+  return o}
+function kzSilMask(ink,N){let a0=0;for(let i=0;i<N*N;i++)a0+=ink[i];if(!a0)return ink;
+  for(const r of[1,2,3,4,6]){const d=kzMorph(ink,N,r,true),f=kzFill(d,N);let a=0,b=0;for(let i=0;i<N*N;i++){a+=f[i];b+=d[i]}
+    if(a>b*1.35){return kzMorph(f,N,r+1,false)}}
+  return new Uint8Array(N*N)}
 function kzMaskOf(c,N,thr){const x=c.getContext('2d',{willReadFrequently:true}),d=x.getImageData(0,0,N,N).data,m=new Uint8Array(N*N);for(let i=0;i<N*N;i++)m[i]=d[i*4+3]>(thr||70)?1:0;return m}
 // Bewertung direkt aus dem gemalten Bild (Radierer zählt mit). ink: Leinwand im Maßstab K, box: [l,t,w,h] in Papier-Einheiten
 function kzScoreInk(ink,K,box,t){const N=96,[l,u,uw,uh]=box;if(uh<4||uw<2)return{p:0};
@@ -11035,10 +11037,11 @@ function kzInkLayer(st,size,col,seed,wk,minW){const c=document.createElement('ca
 function kzDrawingCanvas(enc,white,size){const st=typeof enc==='string'?kzDec(enc):enc;if(!st)return null;const N=96,c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d'),s=size/N,u=size/100,seed=(typeof enc==='string'?enc.length:7);
   // Fläche aus der echten Tinte
   const m96=kzMaskOf((()=>{const k=document.createElement('canvas');k.width=k.height=N;k.getContext('2d').drawImage(kzInkLayer(st,size,'#000',seed,1.1,2.1*u),0,0,N,N);return k})(),N,50);
-  const sil=kzSilMask(m96,N),outer=kzContours(sil,N).map(p=>kzChaikin(kzSimplify(p,.6),true).map(([a,b])=>[a*s,b*s]));if(!outer.length)return null;
-  const path=kzPath(outer),box=kzBox(outer);
-  x.fillStyle='rgba(40,30,20,.18)';x.beginPath();x.ellipse(box[0]+box[2]/2,box[1]+box[3]+1.5*u,box[2]*.46,2.6*u,0,0,7);x.fill();
-  if(white){x.fillStyle='#fbf7ee';x.fill(path,'evenodd');kzHatch(x,path,box,{col:'#3a3a44',gap:2.6*u,lw:.7*u,alpha:.4,seed,ang:-1.05,side:(cx)=>cx-(box[0]+box[2]*.58)})}
+  const sil=kzSilMask(m96,N),outer=kzContours(sil,N).map(p=>kzSimplify(p,.45).map(([a,b])=>[a*s,b*s]));
+  const inkBox=(()=>{let l=N,r=-1,t=N,b=-1;for(let y=0;y<N;y++)for(let X=0;X<N;X++)if(m96[y*N+X]){if(X<l)l=X;if(X>r)r=X;if(y<t)t=y;if(y>b)b=y}return[l*s,t*s,(r-l+1)*s,(b-t+1)*s]})();
+  const path=kzPath(outer),box=outer.length?kzBox(outer):inkBox;
+  x.fillStyle='rgba(40,30,20,.18)';x.beginPath();x.ellipse(inkBox[0]+inkBox[2]/2,inkBox[1]+inkBox[3]+1.5*u,inkBox[2]*.46,2.6*u,0,0,7);x.fill();
+  if(!outer.length){}else if(white){x.fillStyle='#fbf7ee';x.fill(path,'evenodd');kzHatch(x,path,box,{col:'#3a3a44',gap:2.6*u,lw:.7*u,alpha:.4,seed,ang:-1.05,side:(cx)=>cx-(box[0]+box[2]*.58)})}
   else{x.fillStyle='#34343c';x.fill(path,'evenodd');kzHatch(x,path,box,{col:'#16161b',gap:1.7*u,lw:.8*u,alpha:.75,seed,ang:-1.05});kzHatch(x,path,box,{col:'#cfd3dc',gap:3.4*u,lw:.5*u,alpha:.28,seed:seed+9,ang:-1.05,side:(cx)=>(box[0]+box[2]*.33)-cx})}
   if(!white){const halo=kzInkLayer(st,size,'rgba(245,240,230,.95)',seed,1.6,3.4*u),o=1.4*u;for(const[dx,dy]of[[o,0],[-o,0],[0,o],[0,-o],[o*.7,o*.7],[-o*.7,-o*.7],[o*.7,-o*.7],[-o*.7,o*.7]])x.drawImage(halo,dx,dy)}
   x.drawImage(kzInkLayer(st,size,white?'#232329':'#0d0d10',seed,1.15,2.1*u),0,0);
