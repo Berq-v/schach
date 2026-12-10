@@ -3520,6 +3520,77 @@ body:has(>#xg.full) :is(#bgArt,header.top,main){visibility:hidden}
 .kzcur.swap .kzcring{animation:kzCurSwap .35s ease}
 @keyframes kzCurSwap{40%{transform:translate(-50%,-50%) scale(1.5)}}
 .kzhint kbd{display:inline-block;padding:0 4px;margin:0 1px;border-radius:4px;border:1px solid #2b2a3033;background:#fffaf0;font:600 10px 'DM Sans',sans-serif;color:#3a3a44;line-height:15px}
+/* Symbol im Kalender / auf der Karte */
+img.kzrw{display:block;width:100%;height:100%;object-fit:contain}
+.ati:has(img.kzrw){background:#f6f0e3!important;box-shadow:inset 0 0 0 1px #0000000f;overflow:hidden}
+.ati img.kzrw{padding:6%}
+/* Stift nur beim Drücken sichtbar (Handy) */
+.kzupen{opacity:0}
+.kzupen.down,.kzupen.peek{opacity:1}
+/* Dein Kritzel-Set */
+.kzset{display:flex;flex-direction:column;gap:clamp(10px,3cqh,18px);height:100%;justify-content:center}
+.kzsethd{display:flex;flex-direction:column;gap:3px;text-align:center}
+.kzsethd small{font-size:11.5px;color:#8a7f6c}
+.kzsethd b{font-size:clamp(17px,5.6cqw,23px);color:#26252b}
+.kzsethd span{font-size:clamp(11.5px,3.4cqw,13.5px);color:#6f6656;line-height:1.35;max-width:26em;margin:0 auto}
+.kzsetg{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,2.4cqw,12px)}
+.kzsett{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:clamp(6px,2cqw,10px) 4px;border-radius:12px;border:1.5px dashed #b6aa95;background:#fffaf0aa;cursor:pointer;font-family:inherit;opacity:0;animation:kzTileIn .4s ease forwards;animation-delay:calc(var(--i)*.06s);transition:transform .15s,box-shadow .2s}
+@keyframes kzTileIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.kzsett:active{transform:scale(.96)}
+.kzsett img{width:clamp(48px,20cqw,86px);height:clamp(48px,20cqw,86px)}
+.kzsett b{font-size:clamp(12px,3.8cqw,15px);color:#26252b}
+.kzsett span{font-size:clamp(9.5px,2.9cqw,11.5px);color:#8a7f6c}
+.kzsett.own{border-style:solid;border-color:color-mix(in srgb,var(--acc) 55%,#b6aa95);background:#fffdf8}
+.kzsett.own span{color:color-mix(in srgb,var(--acc) 70%,#26252b);font-weight:600}
+.kzsett.own::after{content:"";position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
+/* Stift angehoben: schwebt, malt nicht */
+.kzcanvas.kzmouse .kzlift{display:none}
+.kzupen.hover{opacity:.92}
+.kzupen.hover .kzupin{filter:drop-shadow(-10px 22px 10px rgba(40,30,20,.22));margin-top:calc(var(--pl)*-20/220 - 6px)}
+.kzupen.hover::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--acc) 80%,#000);background:color-mix(in srgb,var(--acc) 15%,transparent)}
+.kzcanvas.lifted{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--acc) 60%,transparent)}
+.kzib.kzlift.on{animation:kzLiftOn .35s cubic-bezier(.4,1.6,.5,1)}
+@keyframes kzLiftOn{40%{transform:translateY(-4px)}}
+.kzsay{font-size:13px}
+
+.kzsay{top:24%;padding:8px 14px}
+/* Stift bleibt sichtbar (liegt auf dem Papier, wo du ihn losgelassen hast) */
+.kzupen{opacity:1}
+.kzupen:not(.down):not(.hover) .kzupin{filter:drop-shadow(-6px 14px 8px rgba(40,30,20,.24))}
+/* Dichte auf dem Handy: Knopf + Menü */
+.kzdraw{position:relative}
+.kzdenb{display:none}
+.kzdraw:not(.kzpcui) .kzden{display:none}
+.kzdraw:not(.kzpcui) .kzdenb{flex:1;min-width:0;display:flex;align-items:center;gap:9px;height:40px;padding:0 10px 0 6px;border:0;border-radius:12px;background:#2b2a3014;color:#3a3a44;font-family:inherit;cursor:pointer;transition:background .2s}
+.kzdenb.on{background:color-mix(in srgb,var(--acc) 18%,#2b2a3010)}
+.kzdenbp{flex:none;width:30px;height:30px;border-radius:9px;background:#fffdf8;box-shadow:inset 0 0 0 1px #0000000f;display:grid;place-items:center}
+.kzdenbp i{display:block;border-radius:50%;background:#26252b;transition:width .15s,height .15s}
+.kzdenbp i.er{background:#f2b8b2;box-shadow:inset 0 0 0 1.5px #b8645e}
+.kzdenbt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.kzdenbt small{font-size:10.5px;color:#8a7f6c}
+.kzdenbt b{font-size:14px;color:#26252b}
+.kzchev{flex:none;width:16px;height:16px;color:#8a7f6c;transition:transform .25s}
+.kzdenb.on .kzchev{transform:rotate(180deg)}
+.kzdpop{position:absolute;left:0;right:0;bottom:96px;z-index:8;padding:12px 14px 14px;border-radius:16px;background:#fffdf8;box-shadow:0 14px 34px #0003,0 0 0 1px #0000000f;display:flex;flex-direction:column;gap:10px;transform-origin:30% 100%}
+.kzdpop.in{animation:kzPopIn .28s cubic-bezier(.3,1.4,.5,1)}
+@keyframes kzPopIn{from{opacity:0;transform:translateY(10px) scale(.94)}}
+.kzdpop::after{content:"";position:absolute;bottom:-7px;left:38%;width:14px;height:14px;background:#fffdf8;transform:rotate(45deg);box-shadow:3px 3px 4px #0000000d}
+.kzdph{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.kzdph b{font-size:14.5px;color:#26252b}.kzdph span{font-size:12px;color:#8a7f6c}
+.kzdpc{width:100%;height:52px;border-radius:10px;background:#f6f0e3 var(--kzpaper);box-shadow:inset 0 0 0 1px #0000000d}
+.kzdps{display:flex;justify-content:space-between;gap:6px}
+.kzdps button{flex:1;height:44px;border:0;border-radius:12px;background:#2b2a3010;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .15s}
+.kzdps button:active{transform:scale(.92)}
+.kzdps button i{display:block;width:var(--w,8px);height:var(--w,8px);border-radius:50%;background:#26252b}
+.kzdps button.er i{background:#f2b8b2;box-shadow:inset 0 0 0 1.5px #b8645e}
+.kzdps button.on{background:color-mix(in srgb,var(--acc) 22%,#fff);box-shadow:inset 0 0 0 2px var(--acc)}
+.kzdpop input{width:100%;height:28px;margin:0;-webkit-appearance:none;appearance:none;background:transparent}
+.kzdpop input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--p,50%),#2b2a3026 var(--p,50%))}
+.kzdpop input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--p,50%),#2b2a3026 var(--p,50%))}
+.kzdpop input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0004,0 0 0 2.5px var(--acc)}
+.kzdpop input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0004,0 0 0 2.5px var(--acc)}
+.kzdpop[hidden]{display:none!important}
+.kzdraw.kzpcui .kzlift{display:none}
 
 /* Antippen: kein blaues Aufleuchten, kein versehentliches Text-Markieren */
 *,*::before,*::after{-webkit-tap-highlight-color:transparent}
@@ -6427,7 +6498,7 @@ const TITLES={WFNSG6PM:'The Brilliant',A5BY8RCZ:'Owner'};
 // In Ranglisten ausgeblendet: taucht bei anderen nicht auf und sieht selbst nur sich
 const LB_HIDDEN=new Set(['FSFM3JAY']);
 const lbHiddenMe=()=>{try{return LB_HIDDEN.has(myFid())}catch(e){return false}};
-const TDEF={legende:{n:'Weihnachtslegende',how:'Geheim',ok:()=>!!(PROG.unl&&PROG.unl.legend24)},kuenstler:{n:'Künstler',how:'Adventskalender',ok:()=>!!(PROG.unl&&PROG.unl.kritzel)},elf:{n:'Weihnachtself',how:'Adventskalender',ok:()=>!!(PROG.unl&&PROG.unl.elf24)},owner:{n:'Owner',fid:'A5BY8RCZ'},brilliant:{n:'The Brilliant',fid:'WFNSG6PM'}};
+const TDEF={legende:{n:'Weihnachtslegende',how:'Geheim',ok:()=>!!(PROG.unl&&PROG.unl.legend24)},elf:{n:'Weihnachtself',how:'Adventskalender',ok:()=>!!(PROG.unl&&PROG.unl.elf24)},owner:{n:'Owner',fid:'A5BY8RCZ'},brilliant:{n:'The Brilliant',fid:'WFNSG6PM'}};
 const TCACHE={};
 // vom Owner vergebene Titel: Schlüssel 'g:<Text>', gültig nur für den Spieler, dem der Server ihn gegeben hat
 let GIFTS={};try{GIFTS=JSON.parse(localStorage.getItem('schach-gifts')||'{}')||{}}catch(e){GIFTS={}}
@@ -9505,7 +9576,7 @@ const ADV_TASKS={
   2:{t:'Schneeflocken-Fangen',d:'Schneeflocken landen auf dem Brett und schmelzen schnell wieder. Fang 10 Stück, indem du eine Figur draufziehst.',rw:'Schneeflocken statt Konfetti',rk:'snow',ic:'flake',sub:'Minispiel · 60 Sekunden'},
   24:{t:'Heiligabend-Finale',d:'Der Weihnachtsmann persönlich fordert dich heraus! Während der Partie darfst du Geschenke öffnen – jedes zeigt dir einen Tipp.',rw:'Titel „Weihnachtself“',rk:'elf24',ic:'crown',sub:'Boss-Partie. Wer ganz ohne Geschenke gewinnt, bekommt noch etwas Besonderes …'},
   11:{t:'Plätzchen naschen',d:'Auf dem Backblech liegen Plätzchen, die ziehen wie Schachfiguren. Jeder Zug muss ein anderes Plätzchen naschen – bis nur noch eins übrig ist. 3 Bleche, jedes kniffliger.',rw:'Emote „Keks-Mampfer“',rk:'emkeks',ic:'emkeks',sub:'Knobelspiel · 3 Bleche'},
-  10:{t:'Der Künstler',d:'Der Künstler will sehen, ob du zeichnen kannst: Mal eine Schachfigur so echt, dass sie zu 70 % stimmt. Dann tritt deine Zeichnung im Endspiel gegen ihn an.',rw:'Figurenset „Kritzel“ + Titel „Künstler“',rk:'kritzel',ic:'kritzel',sub:'Zeichnen · Endspiel gegen den Künstler'},
+  10:{t:'Der Künstler',d:'Der Künstler will sehen, ob du zeichnen kannst: Mal eine Schachfigur so echt, dass sie zu 70 % stimmt. Dann tritt deine Zeichnung im Endspiel gegen ihn an.',rw:'Figurenset „Kritzel“',rk:'kritzel',ic:'kritzel',sub:'Zeichnen · Endspiel gegen den Künstler'},
   9:{t:'Geschenke-Turm',d:'Der Weihnachtsmann stapelt seine Geschenke zu einem riesigen Turm. Lass sie im richtigen Moment vom Seil fallen – 15 Stück hoch, ohne dass alles umkippt.',rw:'Emote „Weihnachts-König“',rk:'emking',ic:'emking',sub:'Geschicklichkeitsspiel · Rekordjagd'},
   8:{t:'Eisrutsche',d:'Auf dem zugefrorenen See kann der Eisturm nicht bremsen. Schubs ihn so geschickt an, dass er genau auf dem Geschenk stehen bleibt – über 3 Teiche voller Tannen, Eislöcher und Schneebälle.',rw:'Song „Jingle Rock“',rk:'xrock',ic:'vinyl',sub:'Knobelspiel · 3 Teiche'},
   7:{t:'Weihnachtsbaum schmücken',d:'Häng 6 Kugeln an den Baum. Jede Kugel greift an wie eine Dame – keine darf eine andere treffen. Dann leuchtet der Stern.',rw:'Weihnachtsbrett',rk:'xboard',ic:'board',sub:'Knobelspiel auf dem Weihnachtsbrett'},
@@ -9554,7 +9625,7 @@ function advTaskDone(d,o){
   if(leg){el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC.crown+'</div><span class="advcn">Geheimer Bonus</span><h3>'+(hadL?'Immer noch legendär!':'Weihnachtslegende!')+'</h3><p>Du hast den Weihnachtsmann ganz ohne Geschenke und ohne Zurücknehmen besiegt. Dafür gibt es den Titel <b>„Weihnachtslegende“</b> – und „Weihnachtself“ obendrauf.</p><button class="btn pri" data-advuse="legende">'+ADV_IC.crown+'<span>Titel anlegen</span></button><button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
     document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));try{confetti()}catch(e){}return}
   const act=t.rk==='kritzel'?'<button class="btn pri" data-advuse="kritzel">'+I.palette+'<span>Gleich einschalten</span></button>':t.rk==='emkeks'?'<button class="btn pri" data-advuse="emkeks">'+ADV_IC.emkeks+'<span>Nochmal abspielen</span></button>':t.rk==='emking'?'<button class="btn pri" data-advuse="emking">'+ADV_IC.emking+'<span>Nochmal abspielen</span></button>':t.rk==='xrock'?'<button class="btn pri" data-advuse="xrock">'+IC_VINYL+'<span>Im Musikplayer abspielen</span></button>':t.rk==='snow'?'<button class="btn pri" data-advuse="snow">'+IC_FLAKE+'<span>Gleich einschalten</span></button>':t.rk==='xboard'?'<button class="btn pri" data-advuse="xboard">'+ADV_IC.board+'<span>Gleich einschalten</span></button>':t.rk==='xpieces'?'<button class="btn pri" data-advuse="xpieces">'+ADV_IC.pieces+'<span>Gleich einschalten</span></button>':t.rk==='bell'?'<button class="btn pri" data-advuse="bell">'+IC_BELL+'<span>Gleich einschalten</span></button>':t.rk==='candy'?'<button class="btn pri" data-advuse="candy">'+IC_CANDY+'<span>Gleich einschalten</span></button>':t.rk==='sleigh'?'<button class="btn pri" data-advuse="sleigh">'+IC_SLED+'<span>Gleich einschalten</span></button>':t.rk==='frame'?'<button class="btn pri" data-advuse="frame">'+IC_FRAME+'<span>Gleich anlegen</span></button>':t.rk==='skin'?'<button class="btn pri" data-advuse="skin">'+IC_SKIN+'<span>Gleich einschalten</span></button>':t.rk==='niko'?'<button class="btn pri" data-advuse="niko">'+IC_NIKO+'<span>Als Profilbild nehmen</span></button>':'<button class="btn pri" data-advuse="elf">'+ADV_IC.crown+'<span>Titel anlegen</span></button>';
-  el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC[t.ic]+'</div><span class="advcn">Türchen '+d+' geschafft</span><h3>'+(had&&!first?'Schon freigeschaltet':'Belohnung freigeschaltet!')+'</h3><p><b>'+esc(t.rw)+'</b><br>'+(t.rk==='kritzel'?'Unter Personalisierung → Figuren: Alle Figuren sehen aus wie mit Bleistift gezeichnet – und '+(CFG.kz&&KZ_N[CFG.kz.t]?KZ_N[CFG.kz.t][2]:'deine Figur')+' ist deine eigene Zeichnung. In Online-Partien sieht dein Gegner sie auch. Dazu gibt es den Titel „Künstler“.':t.rk==='emkeks'?'Ab jetzt in Online-Partien und unter Personalisierung → Emotes: Der Keks-Mampfer nascht genüsslich ein Plätzchen.':t.rk==='emking'?'Ab jetzt in Online-Partien im Emote-Menü: Der Weihnachts-König lacht dreimal laut „Ho Ho Ho“ – für dich und deinen Gegner.':t.rk==='xrock'?'Dein eigener Weihnachtssong: Rock ’n’ Roll mit Schlittenglocken, Boogie-Piano und Twang-Gitarre. Ab jetzt im Musikplayer.':t.rk==='snow'?'Wenn du ein Rätsel löst oder gewinnst, fallen jetzt Schneeflocken. Einstellbar unter Einstellungen → Sieg-Effekt.':t.rk==='xboard'?'Das rot-grüne Weihnachtsbrett gehört jetzt dir. Einstellbar unter Einstellungen → Brett.':t.rk==='xpieces'?'Weihnachtsmann, Eiskönigin, Rentier & Co. gehören jetzt dir. Einstellbar unter Einstellungen → Figuren.':t.rk==='bell'?'Deine Züge klingen jetzt nach Glöckchen. Einstellbar unter Einstellungen → Zug-Sound.':t.rk==='candy'?'Rechtsklick und ziehen zeichnet rot-weiß gestreifte Pfeile aufs Brett. Einstellbar unter Einstellungen → Pfeile.':t.rk==='sleigh'?'Deine Figuren gleiten jetzt wie ein Schlitten übers Brett und ziehen eine Glitzerspur hinter sich her. Einstellbar unter Einstellungen → Zug-Animation.':t.rk==='skin'?'Die ganze Website wird winterlich: Schnee liegt auf allen Karten und Menüs, Tannenzweige mit Kugeln schmücken die Ecken, eine Lichterkette hängt oben und es schneit leise. Einstellbar unter Einstellungen → Website-Skin. Als Bonus gibt es das Profilbild „Nikolaus“.':t.rk==='niko'?'Der Nikolaus mit Bischofsmütze und goldenem Stab ist jetzt dein Profilbild – falls du willst. Zu finden unter Profil → Profilbild.':t.rk==='frame'?'Um dein Profilbild leuchtet jetzt eine bunte Lichterkette – auch bei deinen Freunden, in Ranglisten und Partien. Einstellbar unter Profil bearbeiten → Profilrahmen.':'Wähl ihn in deinem Profil als Titel aus – dann sehen ihn alle vor deinem Namen.')+'</p>'+act+'<button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
+  el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC[t.ic]+'</div><span class="advcn">Türchen '+d+' geschafft</span><h3>'+(had&&!first?'Schon freigeschaltet':'Belohnung freigeschaltet!')+'</h3><p><b>'+esc(t.rw)+'</b><br>'+(t.rk==='kritzel'?'Unter Personalisierung → Figuren: Alle Figuren sehen aus wie mit Bleistift gezeichnet – und deine selbst gemalten Figuren sind deine eigenen Zeichnungen. In Online-Partien sieht dein Gegner sie auch. Im Türchen kannst du jederzeit weitere Figuren malen.':t.rk==='emkeks'?'Ab jetzt in Online-Partien und unter Personalisierung → Emotes: Der Keks-Mampfer nascht genüsslich ein Plätzchen.':t.rk==='emking'?'Ab jetzt in Online-Partien im Emote-Menü: Der Weihnachts-König lacht dreimal laut „Ho Ho Ho“ – für dich und deinen Gegner.':t.rk==='xrock'?'Dein eigener Weihnachtssong: Rock ’n’ Roll mit Schlittenglocken, Boogie-Piano und Twang-Gitarre. Ab jetzt im Musikplayer.':t.rk==='snow'?'Wenn du ein Rätsel löst oder gewinnst, fallen jetzt Schneeflocken. Einstellbar unter Einstellungen → Sieg-Effekt.':t.rk==='xboard'?'Das rot-grüne Weihnachtsbrett gehört jetzt dir. Einstellbar unter Einstellungen → Brett.':t.rk==='xpieces'?'Weihnachtsmann, Eiskönigin, Rentier & Co. gehören jetzt dir. Einstellbar unter Einstellungen → Figuren.':t.rk==='bell'?'Deine Züge klingen jetzt nach Glöckchen. Einstellbar unter Einstellungen → Zug-Sound.':t.rk==='candy'?'Rechtsklick und ziehen zeichnet rot-weiß gestreifte Pfeile aufs Brett. Einstellbar unter Einstellungen → Pfeile.':t.rk==='sleigh'?'Deine Figuren gleiten jetzt wie ein Schlitten übers Brett und ziehen eine Glitzerspur hinter sich her. Einstellbar unter Einstellungen → Zug-Animation.':t.rk==='skin'?'Die ganze Website wird winterlich: Schnee liegt auf allen Karten und Menüs, Tannenzweige mit Kugeln schmücken die Ecken, eine Lichterkette hängt oben und es schneit leise. Einstellbar unter Einstellungen → Website-Skin. Als Bonus gibt es das Profilbild „Nikolaus“.':t.rk==='niko'?'Der Nikolaus mit Bischofsmütze und goldenem Stab ist jetzt dein Profilbild – falls du willst. Zu finden unter Profil → Profilbild.':t.rk==='frame'?'Um dein Profilbild leuchtet jetzt eine bunte Lichterkette – auch bei deinen Freunden, in Ranglisten und Partien. Einstellbar unter Profil bearbeiten → Profilrahmen.':'Wähl ihn in deinem Profil als Titel aus – dann sehen ihn alle vor deinem Namen.')+'</p>'+act+'<button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
   if(t.rk==='xrock'){try{vnlReveal(el)}catch(e){}try{trUnlocked()}catch(e){}}else if(t.rk==='emking'||t.rk==='emkeks'){try{emRwPlay(el,t.rk==='emkeks'?'keks':'king')}catch(e){}try{confetti()}catch(e){}}else try{confetti()}catch(e){}
 }
@@ -10977,9 +11048,11 @@ function kzDrawingCanvas(enc,white,size){const st=typeof enc==='string'?kzDec(en
 const KZ_DIR={K:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]],N:[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],B:[[1,1],[1,-1],[-1,1],[-1,-1]],R:[[1,0],[-1,0],[0,1],[0,-1]]};
 KZ_DIR.Q=KZ_DIR.K;
 const kzW=p=>p>='A'&&p<='Z';
+let KZ_WN=1;// so viele weiße Figuren (ohne König) gibt es am Anfang – fehlt eine, ist verloren
+function kzSetWN(n){KZ_WN=n}
 function kzAtt(b,sq,byW){const r=sq>>3,c=sq&7;
   for(let i=0;i<64;i++){const p=b[i];if(!p||kzW(p)!==byW)continue;const pr=i>>3,pc=i&7,t=p.toUpperCase(),dr=r-pr,dc=c-pc;
-    if(t==='P'){if(!byW&&dr===1&&Math.abs(dc)===1)return true;continue}
+    if(t==='P'){if(Math.abs(dc)===1&&dr===(byW?-1:1))return true;continue}
     if(t==='K'){if(Math.max(Math.abs(dr),Math.abs(dc))===1)return true;continue}
     if(t==='N'){if(Math.abs(dr*dc)===2)return true;continue}
     const diag=Math.abs(dr)===Math.abs(dc)&&dr!==0,orth=(dr===0)!==(dc===0);
@@ -10989,24 +11062,23 @@ function kzAtt(b,sq,byW){const r=sq>>3,c=sq&7;
 function kzKing(b,w){return b.indexOf(w?'K':'k')}
 function kzPseudo(b,w){const out=[];
   for(let i=0;i<64;i++){const p=b[i];if(!p||kzW(p)!==w)continue;const r=i>>3,c=i&7,t=p.toUpperCase();
-    if(t==='P'){const f=i+8;if(r<7&&!b[f]){out.push([i,f]);if(r===1&&!b[f+8])out.push([i,f+8])}
-      for(const dc of[-1,1]){const cc=c+dc;if(r<7&&cc>=0&&cc<8){const q=(r+1)*8+cc;if(b[q]&&kzW(b[q]))out.push([i,q])}}continue}
+    if(t==='P'){const d=w?-1:1,f=i+8*d,r2=r+d;if(r2>=0&&r2<=7&&!b[f]){out.push([i,f]);if(r===(w?6:1)&&!b[f+8*d])out.push([i,f+8*d])}
+      for(const dc of[-1,1]){const cc=c+dc;if(r2>=0&&r2<=7&&cc>=0&&cc<8){const q=r2*8+cc;if(b[q]&&kzW(b[q])!==w)out.push([i,q])}}continue}
     const slide=t==='B'||t==='R'||t==='Q';
     for(const[dr,dc]of KZ_DIR[t]){let rr=r+dr,cc=c+dc;while(rr>=0&&rr<8&&cc>=0&&cc<8){const q=rr*8+cc;if(b[q]){if(kzW(b[q])!==w)out.push([i,q]);break}out.push([i,q]);if(!slide)break;rr+=dr;cc+=dc}}}
   return out}
-function kzDo(b,m){const n=b.slice();n[m[1]]=n[m[0]];n[m[0]]=null;return n}
+function kzDo(b,m){const n=b.slice();n[m[1]]=n[m[0]];n[m[0]]=null;if(n[m[1]]==='P'&&m[1]<8)n[m[1]]='Q';return n}
 function kzMoves(b,w){return kzPseudo(b,w).filter(m=>{const n=kzDo(b,m);const k=kzKing(n,w);return k>=0&&!kzAtt(n,k,!w)})}
 // Stand nach einem Zug; w = wer jetzt am Zug ist
 function kzStatus(b,w){
   for(let c=0;c<8;c++)if(b[56+c]==='p')return 'lose';
-  if(!b.some(p=>p&&kzW(p)&&p!=='K'))return 'lose';
+  if(b.reduce((a,p)=>a+(p&&kzW(p)&&p!=='K'?1:0),0)<KZ_WN)return 'lose';
   if(!b.includes('p'))return 'win';
   if(!kzMoves(b,w).length){const chk=kzAtt(b,kzKing(b,w),!w);return chk?(w?'lose':'win'):'draw'}
   return null}
 // Bewertung aus Sicht von Schwarz (Künstler)
 function kzEval(b){let s=0;const wk=kzKing(b,true),bk=kzKing(b,false);let xs=-1;
-  for(let i=0;i<64;i++){const p=b[i];if(p==='p'){const r=i>>3;s+=120+r*r*9;if(kzAtt(b,i,true)&&!kzAtt(b,i,false))s-=60;if(bk>=0)s-=Math.max(Math.abs((bk>>3)-r),Math.abs((bk&7)-(i&7)))*3}else if(p&&kzW(p)&&p!=='K')xs=i}
-  if(xs>=0&&bk>=0){const d=Math.max(Math.abs((bk>>3)-(xs>>3)),Math.abs((bk&7)-(xs&7)));s-=d*4;if(kzAtt(b,xs,false)&&!kzAtt(b,xs,true))s+=150}
+  for(let i=0;i<64;i++){const p=b[i];if(p==='p'){const r=i>>3;s+=120+r*r*9;if(kzAtt(b,i,true)&&!kzAtt(b,i,false))s-=60;if(bk>=0)s-=Math.max(Math.abs((bk>>3)-r),Math.abs((bk&7)-(i&7)))*3}else if(p&&kzW(p)&&p!=='K'){xs=i;if(bk>=0){const d=Math.max(Math.abs((bk>>3)-(i>>3)),Math.abs((bk&7)-(i&7)));s-=d*3}if(kzAtt(b,i,false)&&!kzAtt(b,i,true))s+=150}}
   return s}
 function kzSearch(b,w,d,al,be,ply){const st=kzStatus(b,w);
   if(st==='win')return -100000+ply;if(st==='lose')return 100000-ply;if(st==='draw')return 0;
@@ -11022,8 +11094,13 @@ const KZ_LV={
   q:{b:'........p.k................p...........p...K.Q..................'},
   r:{b:'............p......k.....R.........p........................K...'},
   b:{b:'.........k.................p.............p.................B..K.'},
-  n:{b:'....................N.....p.....K..p................k...........'}};
-const KZ_N={q:['Dame','eine Dame','deine Dame'],r:['Turm','einen Turm','dein Turm'],b:['Läufer','einen Läufer','dein Läufer'],n:['Springer','einen Springer','dein Springer']};
+  n:{b:'....................N.....p.....K..p................k...........'},
+  k:{b:'............p......k.....R.........p........................K...',help:'deinen Turm'},
+  p:{b:'...........k....R...........p..........K.p..........P...........',wn:2,help:'deinen Turm'}};
+const KZ_ORDER=['k','q','r','b','n','p'];
+const KZ_N={q:['Dame','eine Dame','deine Dame'],r:['Turm','einen Turm','dein Turm'],b:['Läufer','einen Läufer','dein Läufer'],n:['Springer','einen Springer','dein Springer'],k:['König','einen König','dein König'],p:['Bauer','einen Bauern','dein Bauer']};
+// alle selbst gemalten Figuren {t: Zeichnung}
+function kzMine(){const o={};try{const s=CFG.kzs;if(s&&typeof s==='object')for(const t of KZ_ORDER)if(typeof s[t]==='string'&&s[t])o[t]=s[t];const k=CFG.kz;if(k&&typeof k.d==='string'&&/^[kqrbnp]$/.test(k.t)&&!o[k.t])o[k.t]=k.d}catch(e){}return o}
 const KZ_TIME=90;
 // Töne: Bleistift, Radierer, Stempel, Papier
 function kzSfx(kind,o){try{if(!audio||!CFG.sound)return;const A=audio,t=A.currentTime+.01;o=o||{};const out=A.createGain();out.gain.value=.9;out.connect(A.destination);
@@ -11119,11 +11196,17 @@ function xg10(){
   const refImg=(t,sz)=>{const c=kzPieceCanvas(t,true,sz||160);return c?c.toDataURL():''};
 
   /* ---------- Start ---------- */
-  function intro(){ST.phase='intro';kzScratchOff();clearInterval(ST.timer);ft('');FX.innerHTML='';
-    ST.t=ST.t||pickT();
+  /* ---------- Dein Kritzel-Set: jede Figur einzeln malen ---------- */
+  function setView(msg){ST.phase='set';kzScratchOff();ft('');FX.innerHTML='';const mine=kzMine(),n=Object.keys(mine).length;
+    PG.innerHTML='<div class="kzset"><div class="kzsethd"><small>'+(msg||'Dein Kritzel-Set')+'</small><b>'+n+' von 6 Figuren selbst gemalt</b><span>Tippe eine Figur an, um sie (neu) zu malen. Jede Figur muss die Prüfung und das Endspiel schaffen.</span></div>'+
+      '<div class="kzsetg">'+KZ_ORDER.map((t,i)=>{let c=mine[t]?kzDrawingCanvas(mine[t],true,160):null;if(!c)c=kzPieceCanvas(t,true,160);
+        return '<button class="kzsett'+(mine[t]?' own':'')+'" data-kzt="'+t+'" style="--i:'+i+'"><img alt="" src="'+(c?c.toDataURL():'')+'"><b>'+KZ_N[t][0]+'</b><span>'+(mine[t]?'selbst gemalt':'noch nicht gemalt')+'</span></button>'}).join('')+'</div></div>';
+    PG.querySelectorAll('[data-kzt]').forEach(b=>b.onclick=()=>{ST.t=b.dataset.kzt;kzSfx('sel');intro(true)})}
+  function intro(again){ST.phase='intro';kzScratchOff();clearInterval(ST.timer);ft('');FX.innerHTML='';
+    ST.t=ST.t||pickT();const hasSet=Object.keys(kzMine()).length>0;
     PG.innerHTML='<div class="kzintro"><div class="kzq"><span class="kzqm">„</span>Schach spielen kann jeder. Aber kannst du eine Figur <em>zeichnen</em>?<span class="kzqm">“</span></div>'+
       '<ol class="kzsteps"><li><b>Malen</b><span>'+KZ_N[ST.t][1]+' mit Stift, Radierer und Lineal – ohne Zeitdruck</span></li><li><b>Prüfen</b><span>ab 70 % zählt sie als echte Figur</span></li><li><b>Spielen</b><span>deine Zeichnung tritt gegen den Künstler an</span></li></ol>'+
-      '<div class="kzpick"><img alt="" src="'+refImg(ST.t)+'"><div><small>Deine Figur</small><b>'+KZ_N[ST.t][0]+'</b><button class="kzlink" data-xgb="other">Andere Figur</button></div></div>'+
+      '<div class="kzpick"><img alt="" src="'+refImg(ST.t)+'"><div><small>Deine Figur</small><b>'+KZ_N[ST.t][0]+'</b>'+(hasSet?'<button class="kzlink" data-xgb="set">Zurück zum Set</button>':'<button class="kzlink" data-xgb="other">Andere Figur</button>')+'</div></div>'+
       '<button class="btn pri kzgo" data-xgb="draw">Stift in die Hand</button></div>';
     requestAnimationFrame(()=>PG.querySelector('.kzintro').classList.add('on'))}
 
@@ -11137,9 +11220,10 @@ function xg10(){
     undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
     clr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.8h5V7M6.5 7l1 12.2h9l1-12.2"/></svg>',
     rot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
+    lift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5l.8-3.4 8.2-8.2a1.8 1.8 0 0 1 2.5 0l.6.6a1.8 1.8 0 0 1 0 2.5l-8.2 8.2z"/><path d="M4 21.5h6" stroke-dasharray="1.6 2.4"/><path d="M19 2.5v4M17 4.5l2-2 2 2"/></svg>',
     grip:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="7" r="1.6"/><circle cx="16" cy="7" r="1.6"/><circle cx="8" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>'};
   const penW=()=>(.9+D.den.pen*.55),penA=()=>.5+D.den.pen*.05,erW=()=>8+D.den.eraser*4.2;// Bildschirm-Pixel
-  function drawPhase(){ST.phase='draw';D.acts=[];D.redo=[];D.v={s:1,tx:0,ty:0};D.cur=null;D.ptr.clear();D.gest=null;D.block=0;ST.tleft=KZ_TIME;kzSfx('page');
+  function drawPhase(){ST.phase='draw';D.lift=false;D.hov=null;D.acts=[];D.redo=[];D.v={s:1,tx:0,ty:0};D.cur=null;D.ptr.clear();D.gest=null;D.block=0;ST.tleft=KZ_TIME;kzSfx('page');
     PG.innerHTML='<div class="kzdraw"><div class="kzhd"><div class="kztask"><small>Der Künstler wünscht sich</small><b>'+KZ_N[ST.t][1].replace(/^(\S+) /,'$1 <u>')+'</u></b></div>'+
       '<div class="kzref"><img alt="Vorlage" src="'+refImg(ST.t)+'"><span>Vorlage</span></div>'+
       '</div>'+
@@ -11147,9 +11231,13 @@ function xg10(){
         '<div class="kzruler" id="kzRu" hidden><div class="kzrb"><i class="kzrt"></i><i class="kzrt b"></i><span class="kzrdeg" id="kzRd">0°</span></div><button class="kzrh kzrrot l" aria-label="Lineal drehen">'+IC.rot+'</button><button class="kzrh kzrgrip" aria-label="Lineal verschieben">'+IC.grip+'</button><button class="kzrh kzrrot r" aria-label="Lineal drehen">'+IC.rot+'</button></div>'+
         '<div class="kzupen" id="kzPen"><div class="kzupin">'+KZ_UPEN+'</div><i class="kzering"></i></div>'+
         '<button class="kzzoom" id="kzZoom" hidden>100 %</button><div class="kzhint" id="kzHint">Hier malen<small>Zwei Finger: zoomen und verschieben</small></div></div>'+
+      '<div class="kzdpop" id="kzDPop" hidden><div class="kzdph"><b id="kzDPT">Stift-Dichte</b><span id="kzDPV"></span></div><canvas class="kzdpc" id="kzDPC"></canvas>'+
+        '<div class="kzdps" id="kzDPS">'+[2,4,6,8,10].map(v=>'<button data-dv="'+v+'"><i style="--s:'+v+'"></i></button>').join('')+'</div>'+
+        '<input type="range" min="1" max="10" step="1" id="kzDen2" aria-label="Feineinstellung"></div>'+
       '<div class="kztools"><div class="kzrow"><div class="kzseg" id="kzSeg"><i class="kzsegbg"></i><button class="on" data-kt="pen" aria-label="Stift">'+IC.pen+'</button><button data-kt="eraser" aria-label="Radierer">'+IC.er+'</button></div>'+
         '<label class="kzden"><span class="kzdot" id="kzDot"></span><input type="range" min="1" max="10" step="1" id="kzDen" aria-label="Dichte"><b id="kzDenV"></b></label>'+
-        '<button class="kzib" data-kt="ruler" aria-label="Lineal">'+IC.ru+'</button></div>'+
+        '<button class="kzdenb" id="kzDenB" aria-label="Dichte einstellen"><span class="kzdenbp"><i id="kzDot2"></i></span><span class="kzdenbt"><small id="kzDenL">Dichte</small><b id="kzDenV2"></b></span><svg class="kzchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>'+
+        '<button class="kzib kzlift" data-kt="lift" aria-label="Stift anheben (nicht malen)">'+IC.lift+'</button><button class="kzib" data-kt="ruler" aria-label="Lineal">'+IC.ru+'</button></div>'+
         '<div class="kzrow"><button class="kzib" data-kt="undo" aria-label="Rückgängig" id="kzUndo">'+IC.undo+'</button><button class="kzib" data-kt="redo" aria-label="Wiederholen" id="kzRedo">'+IC.redo+'</button><button class="kzib" data-kt="clear" aria-label="Alles löschen">'+IC.clr+'</button>'+
         '<button class="btn pri kzdone" data-xgb="done">'+I.check+'<span>Fertig</span></button></div></div></div>';
     ft('');BOX=PG.querySelector('#kzBox');D.pc=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);BOX.classList.toggle('kzmouse',D.pc);
@@ -11163,6 +11251,13 @@ function xg10(){
     BOX.querySelector('#kzZoom').onclick=()=>animView({s:1,tx:0,ty:0});
     PG.querySelector('#kzDen').oninput=e=>{D.den[D.tool]=+e.target.value;toolUI()};
     PG.querySelector('#kzDen').onchange=()=>kzSfx('sel');
+    PG.querySelector('.kzdraw').classList.toggle('kzpcui',D.pc);
+    const pop=PG.querySelector('#kzDPop'),popT=(o)=>{pop.hidden=!o;PG.querySelector('#kzDenB').classList.toggle('on',o);if(o){pop.classList.remove('in');void pop.offsetWidth;pop.classList.add('in');toolUI()}};
+    PG.querySelector('#kzDenB').onclick=e=>{e.stopPropagation();popT(pop.hidden);kzSfx('sel')};
+    PG.querySelector('#kzDen2').oninput=e=>{D.den[D.tool]=+e.target.value;toolUI()};
+    PG.querySelectorAll('[data-dv]').forEach(b=>b.onclick=e=>{e.stopPropagation();D.den[D.tool]=+b.dataset.dv;toolUI();kzSfx('sel')});
+    pop.addEventListener('pointerdown',e=>e.stopPropagation());
+    PG.querySelector('.kzdraw').addEventListener('pointerdown',e=>{if(!pop.hidden&&!e.target.closest('#kzDPop,#kzDenB,#kzSeg'))popT(false)},true);
     PG.querySelectorAll('[data-kt]').forEach(b=>b.addEventListener('click',()=>tool(b.dataset.kt)));
     initRuler();
     if(D.pc){const kd=e=>{if(!alive()||ST.phase!=='draw'){document.removeEventListener('keydown',kd,true);return}if(e.target.closest&&e.target.closest('input:not([type=range]),textarea'))return;const k=e.key.toLowerCase(),m=e.ctrlKey||e.metaKey;
@@ -11198,7 +11293,7 @@ function xg10(){
     for(const a of D.acts){if(a.clear){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,D.off.width,D.off.height);continue}dotP(a.pts[0],a);for(let i=1;i<a.pts.length;i++)segP(a.pts[i-1],a.pts[i],a)}blit();histUI()}
   function histUI(){const u=PG.querySelector('#kzUndo'),r=PG.querySelector('#kzRedo');if(u)u.disabled=!D.acts.length;if(r)r.disabled=!D.redo.length}
   // Stift-Spitze: bei Fingern etwas über dem Finger, damit man sieht, wo man malt
-  const OFF={x:-20,y:-46};
+  const OFF={x:-6,y:-48};
   function contact(e){const b=BOX.getBoundingClientRect();let x=e.clientX-b.left,y=e.clientY-b.top;if(e.pointerType==='touch'){x+=OFF.x;y+=OFF.y}return[x,y]}
   function placeCur(x,y,down){const c=D.curEl;if(!c)return;const er=D.tool==='eraser'||D.rmb;c.classList.toggle('er',er);c.classList.toggle('down',!!down);
     const d=er?erW():Math.max(3,penW());c.style.setProperty('--d',d.toFixed(1)+'px');
@@ -11217,6 +11312,7 @@ function xg10(){
       if(D.cur){const c=D.cur;D.cur=null;kzScratchOff();if(c.pts.length<8||performance.now()-c.t0<260){D.acts.pop();replay()}}
       const[p1,p2]=[...D.ptr.values()];D.gest={d:Math.hypot(p2.x-p1.x,p2.y-p1.y),m:[(p1.x+p2.x)/2,(p1.y+p2.y)/2],v:{...D.v}};D.block=1;hint();return}
     if(D.block)return;
+    if(D.lift){const[hx,hy]=contact(e);D.hov=e.pointerId;placePen(hx,hy,false);D.pen&&D.pen.classList.add('hover');hint();return}
     let[sx,sy]=contact(e);const sn=(D.tool==='pen'&&!(D.pc&&e.button===2))?snapInit(sx,sy):null;if(sn){[sx,sy]=snapPt(sx,sy,sn);kzSfx('tick',{n:10})}
     D.rmb=D.pc&&e.button===2;const useEr=D.tool==='eraser'||D.rmb;
     const p=toP(sx,sy);const st=!useEr?{e:false,w:penW()/S(),a:penA(),pts:[[p[0],p[1],performance.now()]],snap:sn,t0:performance.now()}:{e:true,w:erW()/S(),pts:[[p[0],p[1],performance.now()]],t0:performance.now()};
@@ -11226,27 +11322,42 @@ function xg10(){
     if(pt){pt.x=e.clientX-b.left;pt.y=e.clientY-b.top}
     if(D.gest&&D.ptr.size>=2){const[p1,p2]=[...D.ptr.values()],d=Math.hypot(p2.x-p1.x,p2.y-p1.y),m=[(p1.x+p2.x)/2,(p1.y+p2.y)/2],g=D.gest,ns=Math.max(1,Math.min(6,g.v.s*d/Math.max(10,g.d))),k=ns/g.v.s;
       D.v=clampV({s:ns,tx:m[0]-(g.m[0]-g.v.tx)*k,ty:m[1]-(g.m[1]-g.v.ty)*k});reqBlit();zoomUI();return}
+    if(D.lift&&D.hov===e.pointerId){const[hx,hy]=contact(e);placePen(hx,hy,false);return}
     if(!D.cur){if(e.pointerType!=='touch'&&!D.block){const[sx,sy]=contact(e);placePen(sx,sy,false);if(D.curEl)D.curEl.classList.add('in')}return}
     e.preventDefault();const st=D.cur,list=e.getCoalescedEvents?e.getCoalescedEvents():[];let sp=0,lx=0,ly=0;
     for(const ev of list.length?list:[e]){let[sx,sy]=contact(ev);if(st.snap)[sx,sy]=snapPt(sx,sy,st.snap);const p=toP(sx,sy),q=st.pts[st.pts.length-1];const dd=Math.hypot(p[0]-q[0],p[1]-q[1])*S();if(dd<1)continue;
       const np=[p[0],p[1],performance.now()];st.pts.push(np);segP(q,np,st);sp=dd/Math.max(1,np[2]-q[2]);lx=sx;ly=sy;
       if(st.e&&Math.random()<.18)crumb(sx,sy)}
     if(lx||ly)placePen(lx,ly,true);reqBlit();if(st.e)kzRub(.03+Math.min(.14,sp*.07));else kzScratch(.025+Math.min(.13,sp*.09))}
-  function pUp(e){D.ptr.delete(e.pointerId);if(D.ptr.size<2)D.gest=null;if(!D.ptr.size)D.block=0;
+  function pUp(e){D.ptr.delete(e.pointerId);if(D.hov===e.pointerId){D.hov=null;D.pen&&D.pen.classList.remove('hover')}if(D.ptr.size<2)D.gest=null;if(!D.ptr.size)D.block=0;
     if(D.cur){D.cur=null;kzScratch(0);kzRub(0)}if(D.rmb){D.rmb=false;const[x,y]=penXY();placeCur(x,y,false)}}
   function crumb(x,y){const c=document.createElement('i');c.className='kzcrumb';c.style.left=x+'px';c.style.top=y+'px';c.style.setProperty('--dx',((Math.random()-.5)*28).toFixed(1)+'px');c.style.setProperty('--dy',(14+Math.random()*26).toFixed(1)+'px');BOX.appendChild(c);setTimeout(()=>c.remove(),950)}
   function hint(){const h=BOX&&BOX.querySelector('#kzHint');if(h)h.classList.add('off')}
   function setTool(t,quiet){D.tool=t;const p=D.pen;if(D.curEl&&!quiet){const c=D.curEl;c.classList.remove('swap');void c.offsetWidth;c.classList.add('swap')}if(p)p.classList.toggle('er',t==='eraser');const sg=PG.querySelector('#kzSeg');if(sg){sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.kt===t));sg.classList.toggle('r',t==='eraser')}
-    const inp=PG.querySelector('#kzDen');if(inp)inp.value=D.den[t];toolUI();if(!quiet){kzSfx('flip');if(p){p.classList.remove('flip');void p.offsetWidth;p.classList.add('flip')}}}
-  function toolUI(){const d=PG.querySelector('#kzDot'),v=PG.querySelector('#kzDenV'),k=PG.querySelector('.kzden');if(!d)return;const er=D.tool==='eraser',w=er?erW():penW();
+    const inp=PG.querySelector('#kzDen');if(inp)inp.value=D.den[t];toolUI();if(!quiet){kzSfx('flip');if(p){p.classList.remove('flip','peek');void p.offsetWidth;p.classList.add('flip','peek');clearTimeout(D.peekT);D.peekT=setTimeout(()=>p.classList.remove('peek'),1100)}}}
+  function toolUI(){popUI();const d=PG.querySelector('#kzDot'),v=PG.querySelector('#kzDenV'),k=PG.querySelector('.kzden');if(!d)return;const er=D.tool==='eraser',w=er?erW():penW();
     d.style.width=d.style.height=Math.max(4,Math.min(30,w))+'px';d.classList.toggle('er',er);if(!er)d.style.opacity=penA().toFixed(2);else d.style.opacity=1;
     if(v)v.textContent=er?['XS','XS','S','S','M','M','L','L','XL','XL'][D.den.eraser-1]:(['9H','6H','4H','2H','HB','B','2B','4B','6B','8B'][D.den.pen-1]);if(k)k.style.setProperty('--p',((D.den[D.tool]-1)/9*100).toFixed(0)+'%');placePen(...penXY(),false)}
+  const DEN_N=['9H','6H','4H','2H','HB','B','2B','4B','6B','8B'],ER_N=['XS','XS','S','S','M','M','L','L','XL','XL'];
+  function popUI(){const er=D.tool==='eraser',lv=D.den[D.tool],w=er?erW():penW(),q=s=>PG.querySelector(s);if(!q('#kzDenB'))return;
+    const dot=q('#kzDot2');dot.style.width=dot.style.height=Math.max(4,Math.min(22,w))+'px';dot.className=er?'er':'';if(!er)dot.style.opacity=penA().toFixed(2);else dot.style.opacity=1;
+    q('#kzDenL').textContent=er?'Radierer':'Dichte';q('#kzDenV2').textContent=er?ER_N[lv-1]:DEN_N[lv-1];
+    const pop=q('#kzDPop');if(!pop||pop.hidden)return;q('#kzDPT').textContent=er?'Radierer-Größe':'Stift-Dichte';q('#kzDPV').textContent=er?ER_N[lv-1]:DEN_N[lv-1]+(lv<=3?' · hell und fein':lv>=8?' · dunkel und kräftig':' · mittel');
+    const i2=q('#kzDen2');i2.value=lv;i2.style.setProperty('--p',((lv-1)/9*100).toFixed(0)+'%');
+    q('#kzDPS').querySelectorAll('button').forEach(b=>{const v=+b.dataset.dv;b.classList.toggle('on',v===Math.min(10,Math.max(2,Math.round(lv/2)*2)));b.classList.toggle('er',er);const ww=er?8+v*4.2:.9+v*.55;b.querySelector('i').style.setProperty('--w',Math.max(4,Math.min(30,ww*(er?.55:1.6)))+'px');if(!er)b.querySelector('i').style.opacity=(.5+v*.05).toFixed(2);else b.querySelector('i').style.opacity=1});
+    // Vorschau-Strich
+    const c=q('#kzDPC'),r=c.getBoundingClientRect(),dp=Math.min(2.5,window.devicePixelRatio||1);c.width=Math.round(r.width*dp);c.height=Math.round(r.height*dp);const x=c.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,r.width,r.height);
+    const W=r.width,H=r.height,pts=[];for(let k=0;k<=60;k++){const t=k/60;pts.push([W*.08+t*W*.84,H*.5+Math.sin(t*Math.PI*2.2)*H*.24])}
+    if(er){x.lineCap='round';x.strokeStyle='#2b2a30';x.lineWidth=1.6;x.beginPath();for(let k=0;k<=7;k++){const yy=H*.2+k*H*.6/7;x.moveTo(W*.06,yy);x.lineTo(W*.94,yy+((k%2)?3:-3))}x.globalAlpha=.7;x.stroke();x.globalAlpha=1;
+      x.globalCompositeOperation='destination-out';x.lineWidth=w;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.globalCompositeOperation='source-over'}
+    else{const v=Math.round(38+(1-penA())*170);x.lineCap=x.lineJoin='round';x.strokeStyle='rgb('+v+','+v+','+(v+8)+')';x.lineWidth=w;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.strokeStyle=kzGrain(x,true);x.globalAlpha=.28;x.lineWidth=w*1.15;x.stroke();x.globalAlpha=1}}
   const penXY=()=>{const m=(D.pen&&D.pen.style.transform||'').match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);return m?[+m[1],+m[2]]:[D.pW*.6,D.pH*.6]};
   function tool(k){if(ST.phase!=='draw')return;
-    if(k==='pen'||k==='eraser'){if(D.tool!==k)setTool(k)}
+    if(k==='pen'||k==='eraser'){if(D.lift)tool('lift');if(D.tool!==k)setTool(k)}
     else if(k==='undo'){if(!D.acts.length)return;D.redo.push(D.acts.pop());replay();kzSfx('undo')}
     else if(k==='redo'){if(!D.redo.length)return;D.acts.push(D.redo.pop());replay();kzSfx('redo')}
     else if(k==='clear'){if(!D.acts.length||D.acts[D.acts.length-1].clear)return;D.acts.push({clear:1,pts:[]});D.redo=[];cv.classList.remove('wipe');void cv.offsetWidth;cv.classList.add('wipe');kzSfx('clear');setTimeout(replay,160)}
+    else if(k==='lift'){D.lift=!D.lift;const b=PG.querySelector('[data-kt="lift"]');if(b)b.classList.toggle('on',D.lift);BOX.classList.toggle('lifted',D.lift);kzSfx(D.lift?'rulerOff':'down');say(D.lift?'Stift angehoben – malt gerade nicht':'Stift malt wieder')}
     else if(k==='ruler'){const R=D.ruler;R.on=!R.on;const el=BOX.querySelector('#kzRu');el.hidden=!R.on;PG.querySelector('[data-kt="ruler"]').classList.toggle('on',R.on);kzSfx(R.on?'ruler':'rulerOff');if(R.on){el.classList.remove('in');void el.offsetWidth;el.classList.add('in');rulerPos()}}}
   // Lineal: Griff in der Mitte verschiebt, Knöpfe an den Enden drehen (rastet bei 0°, 45°, 90° …)
   function initRuler(){const b=BOX.getBoundingClientRect();D.ruler={on:false,x:b.width/2,y:b.height*.62,a:0,len:Math.max(b.width,b.height)*1.25,h:Math.max(40,b.width*.12)};
@@ -11271,7 +11382,7 @@ function xg10(){
     clearInterval(ST.timer);kzScratchOff();kzRubOff();ST.phase='score';const ck=PG.querySelector('.kzclock');if(ck)ck.classList.add('gone');
     PG.querySelector('.kztools').classList.add('gone');if(D.curEl)D.curEl.classList.add('gone');const ru=BOX.querySelector('#kzRu');if(ru)ru.hidden=true;D.pen.classList.add('gone');
     animView({s:1,tx:0,ty:0});T(()=>judge([l,t,r-l+1,bt-t+1]),340)}
-  function say(txt){const d=document.createElement('div');d.className='kzsay';d.textContent=txt;FX.appendChild(d);setTimeout(()=>d.remove(),2600)}
+  function say(txt){FX.querySelectorAll('.kzsay').forEach(x=>x.remove());const d=document.createElement('div');d.className='kzsay';d.textContent=txt;FX.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
   /* ---------- Prüfen ---------- */
   function judge(box){const res=kzScoreInk(D.off,D.K,box,ST.t);ST.score=res.p;ST.tries++;
@@ -11304,10 +11415,10 @@ function xg10(){
     if(p===ST.t.toUpperCase())c=kzDrawingCanvas(ST.enc,true,200);else c=kzPieceCanvas(p.toLowerCase(),p===p.toUpperCase(),200);
     return img[k]=c?c.toDataURL():''}
   function play(){ST.phase='play';FX.innerHTML='';const X=ST.t.toUpperCase();const g=ST.game={b:KZ_LV[ST.t].b.split('').map(c=>c==='.'?null:c),sel:-1,busy:0,moves:0,last:null,over:0};
-    delete img[X];kzSfx('page');
+    for(const k in img)delete img[k];kzSetWN(KZ_LV[ST.t].wn||1);kzSfx('page');
     PG.innerHTML='<div class="kzplay"><div class="kzbar"><div class="kzartist"><i class="kzav"><img alt="" src="'+pieceSrc('k')+'"></i><div><small>Der Künstler</small><span id="kzLine">„Na dann. Zeig mir, was '+KZ_N[ST.t][2]+' kann.“</span></div></div><div class="kzpaw" id="kzPaw"></div></div>'+
       '<div class="kzbd" id="kzBd"><canvas class="kzgrid"></canvas><canvas class="kzmk"></canvas><div class="kzpcs"></div></div>'+
-      '<div class="kzgoal">Schnapp dir alle Bauern, bevor einer unten ankommt. Pass auf '+KZ_N[ST.t][2].replace('dein ','deinen ').replace('deine ','deine ')+' auf!</div><div class="kzpb"><button class="btn" data-xgb="restart">'+I.undo+'<span>Neu starten</span></button><button class="btn" data-xgb="redraw">'+IC.pen+'<span>Neu malen</span></button></div></div>';
+      '<div class="kzgoal">Schnapp dir alle schwarzen Bauern, bevor einer unten ankommt. Pass auf '+(KZ_LV[ST.t].help?(ST.t==='p'?'deinen Bauern und ':'')+KZ_LV[ST.t].help:KZ_N[ST.t][2].replace('dein ','deinen '))+' auf!</div><div class="kzpb"><button class="btn" data-xgb="restart">'+I.undo+'<span>Neu starten</span></button><button class="btn" data-xgb="redraw">'+IC.pen+'<span>Neu malen</span></button></div></div>';
     ft('');
     BD=PG.querySelector('#kzBd');PCS=BD.querySelector('.kzpcs');MK=BD.querySelector('.kzmk');
     sketchBoard();placeAll(true);paw();
@@ -11375,21 +11486,29 @@ function xg10(){
       const f=document.createElement('div');f.className='kzframe';BD.appendChild(f);
       const s=document.createElement('img');s.className='kzstamp big ok';s.src=kzStampImg(-1,true);FX.appendChild(s);T(()=>{kzSfx('stamp');W.classList.remove('thump');void W.offsetWidth;W.classList.add('thump')},900);
       try{confetti()}catch(e){}
-      T(()=>{// Zeichnung übernehmen und Belohnung
-        try{CFG.kz={t:ST.t,d:ST.enc,v:ST.score};applyCfg();kzSetCSS(true)}catch(e){}
-        xgClose();advTaskDone(10)},2600);return}
-    const why=st==='draw'?'Patt – keiner kann mehr ziehen.':cap==='time'?'40 Züge vorbei – die Farbe ist getrocknet.':!g.b.some(p=>p&&p===ST.t.toUpperCase())?'Der Künstler hat '+KZ_N[ST.t][2].replace('dein ','deinen ')+' geschnappt.':'Ein Bauer ist unten angekommen.';
+      // Zeichnung ins Set übernehmen, Belohnung sichern (Karte kommt beim Schließen)
+      try{CFG.kzs=Object.assign({},kzMine(),{[ST.t]:ST.enc});CFG.kz={t:ST.t,d:ST.enc,v:ST.score};if(!advDone(10)){claim=true;PROG.unl=PROG.unl||{};PROG.unl.kritzel=1;saveProg()}applyCfg();kzSetCSS(true)}catch(e){}
+      T(()=>{const c=document.createElement('div');c.className='kzverd ok on big';const n=Object.keys(kzMine()).length;
+        c.innerHTML='<b>'+KZ_N[ST.t][2].replace(/^./,m=>m.toUpperCase())+' ist jetzt im Kritzel-Set!</b><span>'+(n<6?n+' von 6 Figuren selbst gemalt. Willst du noch eine malen?':'Alle 6 Figuren sind selbst gemalt – ein echtes Meisterwerk.')+'</span><div class="kzvb"><button class="btn" data-xgb="set">'+IC.pen+'<span>'+(n<6?'Nächste Figur':'Figur neu malen')+'</span></button><button class="btn pri" data-xgb="fin">'+I.check+'<span>Fertig</span></button></div>';FX.appendChild(c)},2300);return}
+    const why=st==='draw'?'Patt – keiner kann mehr ziehen.':cap==='time'?'40 Züge vorbei – die Farbe ist getrocknet.':g.b.reduce((a,p)=>a+(p&&p!=='K'&&p===p.toUpperCase()?1:0),0)<(KZ_LV[ST.t].wn||1)?(g.b.some(p=>p&&p===ST.t.toUpperCase())?'Der Künstler hat eine deiner Figuren geschnappt.':'Der Künstler hat '+KZ_N[ST.t][2].replace('dein ','deinen ')+' geschnappt.'):'Ein Bauer ist unten angekommen.';
     kzSfx(st==='draw'?'fail':'lose');line(st==='draw'?'Unentschieden? Langweilig.':'Tja. Kunst kommt von Können.');
     T(()=>{const c=document.createElement('div');c.className='kzverd no on big';c.innerHTML='<b>'+why+'</b><span>Deine Zeichnung darf es nochmal versuchen.</span><div class="kzvb"><button class="btn" data-xgb="redraw">'+IC.pen+'<span>Neu malen</span></button><button class="btn pri" data-xgb="restart">'+I.undo+'<span>Nochmal spielen</span></button></div>';FX.appendChild(c)},700)}
   G.btn=a=>{if(a==='draw'){drawPhase()}else if(a==='other'){ST.t=pickT();intro()}else if(a==='other2'){ST.t=pickT();FX.innerHTML='';drawPhase()}
     else if(a==='done')finish(false);
     else if(a==='redraw'){FX.innerHTML='';drawPhase()}
     else if(a==='play')play();
-    else if(a==='restart'){FX.innerHTML='';play()}};
+    else if(a==='restart'){FX.innerHTML='';play()}
+    else if(a==='set'){setView()}
+    else if(a==='fin'){finishAll()}};
+  let claim=false;
+  const finishAll=()=>{const c=claim;claim=false;window.removeEventListener('keydown',onEsc,true);xgClose(!c);if(c)advTaskDone(10)};
+  const onEsc=e=>{if(!xg.isConnected){window.removeEventListener('keydown',onEsc,true);return}if(e.key==='Escape'&&claim){e.preventDefault();e.stopImmediatePropagation();finishAll()}};
+  window.addEventListener('keydown',onEsc,true);
+  xg.addEventListener('click',e=>{if(e.target.closest('[data-xgx]')&&claim){e.stopPropagation();finishAll()}},true);
   // Start auch per Tipp irgendwo
   W.addEventListener('click',e=>{if(ST.phase==='intro'&&!e.target.closest('[data-xgb]')&&e.target.closest('.kzintro'))drawPhase()});
   const onR=()=>{if(!alive()){window.removeEventListener('resize',onR);return}fitWrap();if(ST.phase==='draw'&&cv){fitCv();if(D.ruler)rulerPos()}else if(ST.phase==='play'&&BD){sketchBoard();marks()}};window.addEventListener('resize',onR);
-  intro()}
+  if(Object.keys(kzMine()).length||advDone(10))setView();else intro()}
 // Stempel mit Tinte (Zahl oder "Meisterwerk")
 function kzStampImg(p,ok){const S=260,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),r=kzRng(p+3),col=ok?'#c62f38':'#6f6f78';
   x.translate(S/2,S/2);x.strokeStyle=col;x.fillStyle=col;
@@ -11404,24 +11523,25 @@ function kzStampImg(p,ok){const S=260,c=document.createElement('canvas');c.width
 
 /* ===== Figurenset „Kritzel“ und deine gemalte Figur online ===== */
 const KZSET={css:'',key:''};
-function kzSetCSS(force){const kz=CFG.kz&&typeof CFG.kz.d==='string'&&/^[nbrq]$/.test(CFG.kz.t)?CFG.kz:null,key=(kz?kz.t+kz.d.length+kz.d.slice(0,30):'-');
+function kzSetCSS(force){const mine=kzMine(),key=Object.keys(mine).map(t=>t+mine[t].length+mine[t].slice(1,24)).join('|')||'-';
   if(!force&&KZSET.key===key&&KZSET.css)return;KZSET.key=key;
   const sel=(c,t)=>':root.pset-kz:not(.xbot-'+c+') .pc.'+c+'.t-'+t+':not(.xi *),.pp.kz .pc.'+c+'.t-'+t;
   let css=':root.pset-kz .pc:not(.xi *) text,.pp.kz .pc text{display:none}:root.pset-kz .pc:not(.xi *),.pp.kz .pc{background:center/contain no-repeat;filter:none!important}'+
     ':root.pset-kz .pp:not(.kz) .pc{background-image:none!important}:root.pset-kz .pp:not(.kz) .pc text{display:inline}';
-  const build=()=>{for(const c of['w','b'])for(const t of'kqrbnp'){let cv=null;if(kz&&kz.t===t)cv=kzDrawingCanvas(kz.d,c==='w',160);if(!cv)cv=kzPieceCanvas(t,c==='w',160);if(cv)css+=sel(c,t)+'{background-image:url('+cv.toDataURL()+')}'}
+  const build=()=>{for(const c of['w','b'])for(const t of'kqrbnp'){let cv=null;if(mine[t])cv=kzDrawingCanvas(mine[t],c==='w',160);if(!cv)cv=kzPieceCanvas(t,c==='w',160);if(cv)css+=sel(c,t)+'{background-image:url('+cv.toDataURL()+')}'}
     let el=document.getElementById('kzSetCss');if(!el){el=document.createElement('style');el.id='kzSetCss';document.head.appendChild(el)}el.textContent=css;KZSET.css=css};
   build();
   // Sobald die Schachschrift geladen ist, mit den richtigen Umrissen neu zeichnen
   if(!KZSET.fw&&document.fonts&&document.fonts.load){KZSET.fw=1;document.fonts.load("100px 'Noto Sans Symbols 2'",'♞').then(()=>{for(const k in KZ.cache)if(k[0]==='m')delete KZ.cache[k];KZSET.key='';kzSetCSS(true)}).catch(()=>{})}}
 // Gegner-Figur (online): nur die gemalte Figur des Gegners in seiner Farbe
-function kzSendMine(){try{if(CFG.pieces==='kritzel'&&CFG.kz&&CFG.kz.d)onlSend({t:'kz',k:CFG.kz.t,d:CFG.kz.d})}catch(e){}}
-function kzOpp(m){try{if(!m||!/^[nbrq]$/.test(m.k)||typeof m.d!=='string'||m.d.length>9000||!kzDec(m.d))return;ONL.kzo={k:m.k,d:m.d};kzOppCSS();try{render()}catch(e){}}catch(e){}}
+function kzSendMine(){try{const m=kzMine();if(CFG.pieces==='kritzel'&&Object.keys(m).length)onlSend({t:'kz',s:m})}catch(e){}}
+function kzOpp(m){try{if(!m)return;const src=m.s&&typeof m.s==='object'?m.s:(m.k?{[m.k]:m.d}:{}),o={};for(const t of KZ_ORDER){const d=src[t];if(typeof d==='string'&&d.length<=9000&&kzDec(d))o[t]=d}if(!Object.keys(o).length)return;ONL.kzo=o;kzOppCSS();try{render()}catch(e){}}catch(e){}}
 function kzOppCSS(){let el=document.getElementById('kzOppCss');if(!el){el=document.createElement('style');el.id='kzOppCss';document.head.appendChild(el)}
-  const o=ONL&&ONL.kzo;if(!o||!HC){el.textContent='';return}const c=HC==='w'?'b':'w',cv=kzDrawingCanvas(o.d,c==='w',160);if(!cv){el.textContent='';return}
-  const s=':root.kzo .pc.'+c+'.t-'+o.k+':not(.xi *)';el.textContent=s+'{background:center/contain no-repeat url('+cv.toDataURL()+')!important;filter:none!important}'+s+' text{display:none!important}'}
+  const o=ONL&&ONL.kzo;if(!o||!HC){el.textContent='';return}const c=HC==='w'?'b':'w';let css='';
+  for(const t in o){const cv=kzDrawingCanvas(o[t],c==='w',160);if(!cv)continue;const s=':root.kzo .pc.'+c+'.t-'+t+':not(.xi *)';css+=s+'{background:center/contain no-repeat url('+cv.toDataURL()+')!important;filter:none!important}'+s+' text{display:none!important}'}
+  el.textContent=css}
 
-const KZRW={k:'',v:''};function kzRwSrc(){const kz=CFG.kz,k=kz&&kz.d?kz.t+kz.d.length:'-';if(KZRW.k!==k){let c=kz&&kz.d?kzDrawingCanvas(kz.d,true,180):null;if(!c)c=kzPieceCanvas('n',true,180);KZRW.k=k;KZRW.v=c?c.toDataURL():''}return KZRW.v}
+const KZRW={k:'',v:''};function kzRwSrc(){const m=kzMine(),t=Object.keys(m)[0],k=t?t+m[t].length:'-';if(KZRW.k!==k){let c=t?kzDrawingCanvas(m[t],true,180):null;if(!c)c=kzPieceCanvas('n',true,180);KZRW.k=k;KZRW.v=c?c.toDataURL():''}return KZRW.v}
 try{Object.defineProperty(ADV_IC,'kritzel',{get(){return '<img class="kzrw" alt="" src="'+kzRwSrc()+'">'},configurable:true})}catch(e){}
 
 /* Türchen 7: Weihnachtsbaum schmücken */
