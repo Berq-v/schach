@@ -9576,7 +9576,7 @@ const ADV_TASKS={
   2:{t:'Schneeflocken-Fangen',d:'Schneeflocken landen auf dem Brett und schmelzen schnell wieder. Fang 10 Stück, indem du eine Figur draufziehst.',rw:'Schneeflocken statt Konfetti',rk:'snow',ic:'flake',sub:'Minispiel · 60 Sekunden'},
   24:{t:'Heiligabend-Finale',d:'Der Weihnachtsmann persönlich fordert dich heraus! Während der Partie darfst du Geschenke öffnen – jedes zeigt dir einen Tipp.',rw:'Titel „Weihnachtself“',rk:'elf24',ic:'crown',sub:'Boss-Partie. Wer ganz ohne Geschenke gewinnt, bekommt noch etwas Besonderes …'},
   11:{t:'Plätzchen naschen',d:'Auf dem Backblech liegen Plätzchen, die ziehen wie Schachfiguren. Jeder Zug muss ein anderes Plätzchen naschen – bis nur noch eins übrig ist. 3 Bleche, jedes kniffliger.',rw:'Emote „Keks-Mampfer“',rk:'emkeks',ic:'emkeks',sub:'Knobelspiel · 3 Bleche'},
-  10:{t:'Der Künstler',d:'Der Künstler will sehen, ob du zeichnen kannst: Mal eine Schachfigur so echt, dass sie zu 70 % stimmt. Dann tritt deine Zeichnung im Endspiel gegen ihn an.',rw:'Figurenset „Kritzel“',rk:'kritzel',ic:'kritzel',sub:'Zeichnen · Endspiel gegen den Künstler'},
+  10:{t:'Der Künstler',d:'Der Künstler will sehen, ob du zeichnen kannst: Mal eine Schachfigur so echt, dass sie zu 60 % stimmt. Dann tritt deine Zeichnung im Endspiel gegen ihn an.',rw:'Figurenset „Kritzel“',rk:'kritzel',ic:'kritzel',sub:'Zeichnen · Endspiel gegen den Künstler'},
   9:{t:'Geschenke-Turm',d:'Der Weihnachtsmann stapelt seine Geschenke zu einem riesigen Turm. Lass sie im richtigen Moment vom Seil fallen – 15 Stück hoch, ohne dass alles umkippt.',rw:'Emote „Weihnachts-König“',rk:'emking',ic:'emking',sub:'Geschicklichkeitsspiel · Rekordjagd'},
   8:{t:'Eisrutsche',d:'Auf dem zugefrorenen See kann der Eisturm nicht bremsen. Schubs ihn so geschickt an, dass er genau auf dem Geschenk stehen bleibt – über 3 Teiche voller Tannen, Eislöcher und Schneebälle.',rw:'Song „Jingle Rock“',rk:'xrock',ic:'vinyl',sub:'Knobelspiel · 3 Teiche'},
   7:{t:'Weihnachtsbaum schmücken',d:'Häng 6 Kugeln an den Baum. Jede Kugel greift an wie eine Dame – keine darf eine andere treffen. Dann leuchtet der Stern.',rw:'Weihnachtsbrett',rk:'xboard',ic:'board',sub:'Knobelspiel auf dem Weihnachtsbrett'},
@@ -11182,7 +11182,7 @@ function kzRub(v){try{if(KZR.g)KZR.g.gain.setTargetAtTime(Math.min(.2,v),audio.c
 function kzRubOff(){try{if(KZR.n){const[s,l]=KZR.n;KZR.g.gain.setTargetAtTime(0,audio.currentTime,.02);setTimeout(()=>{try{s.stop();l.stop()}catch(e){}},200)}}catch(e){}KZR.n=null;KZR.g=null}
 function xg10(){
   const ST={phase:'intro',t:null,strokes:[],cur:null,timer:0,tleft:KZ_TIME,score:null,enc:null,game:null,tries:0};
-  xgShell(10,'Der Künstler','Male die Figur so echt wie möglich. Ab 70 % spielt deine Zeichnung eine Runde gegen den Künstler.','');
+  xgShell(10,'Der Künstler','Male die Figur so echt wie möglich. Ab 60 % spielt deine Zeichnung eine Runde gegen den Künstler.','');
   const xg=$('#xg');xg.classList.add('kzxg');
   const W=$('#xgW');W.classList.add('kzwrap');W.style.setProperty('--kzpaper','url('+kzPaper()+')');
   W.innerHTML='<div class="kzpg" id="kzPg"></div><div class="kzfx" id="kzFx"></div>';
@@ -11205,7 +11205,7 @@ function xg10(){
   function intro(again){ST.phase='intro';kzScratchOff();clearInterval(ST.timer);ft('');FX.innerHTML='';
     ST.t=ST.t||pickT();const hasSet=Object.keys(kzMine()).length>0;
     PG.innerHTML='<div class="kzintro"><div class="kzq"><span class="kzqm">„</span>Schach spielen kann jeder. Aber kannst du eine Figur <em>zeichnen</em>?<span class="kzqm">“</span></div>'+
-      '<ol class="kzsteps"><li><b>Malen</b><span>'+KZ_N[ST.t][1]+' mit Stift, Radierer und Lineal – ohne Zeitdruck</span></li><li><b>Prüfen</b><span>ab 70 % zählt sie als echte Figur</span></li><li><b>Spielen</b><span>deine Zeichnung tritt gegen den Künstler an</span></li></ol>'+
+      '<ol class="kzsteps"><li><b>Malen</b><span>'+KZ_N[ST.t][1]+' mit Stift, Radierer und Lineal – ohne Zeitdruck</span></li><li><b>Prüfen</b><span>ab 60 % zählt sie als echte Figur</span></li><li><b>Spielen</b><span>deine Zeichnung tritt gegen den Künstler an</span></li></ol>'+
       '<div class="kzpick"><img alt="" src="'+refImg(ST.t)+'"><div><small>Deine Figur</small><b>'+KZ_N[ST.t][0]+'</b>'+(hasSet?'<button class="kzlink" data-xgb="set">Zurück zum Set</button>':'<button class="kzlink" data-xgb="other">Andere Figur</button>')+'</div></div>'+
       '<button class="btn pri kzgo" data-xgb="draw">Stift in die Hand</button></div>';
     requestAnimationFrame(()=>PG.querySelector('.kzintro').classList.add('on'))}
@@ -11400,12 +11400,12 @@ function xg10(){
       const v=Math.round(ST.score*e);num.querySelector('b').textContent=v;if(v!==lastN&&v%3===0)kzSfx('tick',{n:v});lastN=v;
       if(k<1)requestAnimationFrame(step);else T(stamp,250)};
     requestAnimationFrame(step)}
-  function stamp(){const ok=ST.score>=70,p=ST.score;
-    const txt=p>=92?'Wie gedruckt! Das hängt bald im Museum.':p>=82?'Eindeutig '+KZ_N[ST.t][1]+'. Respekt.':p>=70?'Erkennbar! Knapp, aber das zählt.':p>=55?'Mit viel Fantasie … '+KZ_N[ST.t][1]+'?':p>=35?'Das sieht eher nach einer Kartoffel aus.':'Ist das … abstrakte Kunst?';
+  function stamp(){const ok=ST.score>=60,p=ST.score;
+    const txt=p>=92?'Wie gedruckt! Das hängt bald im Museum.':p>=82?'Eindeutig '+KZ_N[ST.t][1]+'. Respekt.':p>=70?'Gut erkennbar – das zählt.':p>=60?'Erkennbar! Knapp, aber das zählt.':p>=45?'Mit viel Fantasie … '+KZ_N[ST.t][1]+'?':p>=35?'Das sieht eher nach einer Kartoffel aus.':'Ist das … abstrakte Kunst?';
     const s=document.createElement('img');s.className='kzstamp '+(ok?'ok':'no');s.src=kzStampImg(p,ok);FX.appendChild(s);
     T(()=>{kzSfx('stamp');W.classList.remove('thump');void W.offsetWidth;W.classList.add('thump');T(()=>kzSfx(ok?'pass':'fail'),180)},260);
     const card=document.createElement('div');card.className='kzverd '+(ok?'ok':'no');
-    card.innerHTML='<b>'+txt+'</b><span>'+(ok?'Bestanden – jetzt spielt '+KZ_N[ST.t][2]+'.':'Ab 70 % geht’s weiter. Versuch '+(ST.tries+1)+'?')+'</span><div class="kzvb">'+
+    card.innerHTML='<b>'+txt+'</b><span>'+(ok?'Bestanden – jetzt spielt '+KZ_N[ST.t][2]+'.':'Ab 60 % geht’s weiter. Versuch '+(ST.tries+1)+'?')+'</span><div class="kzvb">'+
       (ok?'<button class="btn" data-xgb="redraw">'+I.undo+'<span>Nochmal malen</span></button><button class="btn pri" data-xgb="play">'+I.play+'<span>Gegen den Künstler</span></button>':'<button class="btn" data-xgb="other2"><span>Andere Figur</span></button><button class="btn pri" data-xgb="redraw">'+I.undo+'<span>Nochmal malen</span></button>')+'</div>';
     FX.appendChild(card);T(()=>card.classList.add('on'),700)}
 
