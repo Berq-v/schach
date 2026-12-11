@@ -12213,7 +12213,7 @@ const IC_RADIER='<svg class="icrad" viewBox="0 0 64 64" aria-hidden="true"><defs
 const IC_RADIER_SW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5-9 9H6l-2.5-2.5a1.8 1.8 0 0 1 0-2.5z"/><path d="M9.5 9.5l5 5"/><path d="M12 20h8" stroke-dasharray="1 3"/></svg>';
 
 /* ===== Türchen 12: Springer-Sprung – Doodle-Jump im Zeichenstil ===== */
-const DJ={W:360,G:1500,JV:-760,SPV:-1320,STV:-900,RV:-1150,GOAL:30000,CP:[10000,20000]};
+const DJ={W:360,G:1500,JV:-760,SPV:-1320,STV:-900,RV:-1150,GOAL:17647,CP:[5882,11765],MS:.17};
 // Schachfiguren-Umrisse (45er Raster), gezeichnet wie mit Bleistift
 const DJ_P={
   n:['M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18','M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10'],
@@ -12354,14 +12354,14 @@ function xg12(){
     G.camY=y0-G.vh*.7;G.top=y0;gen(G.camY-G.vh)}
   // Schwierigkeit steigt in Stufen: erst nur normale Linien, dann kaputte, bewegte, Figuren, falsche und blinkende Linien
   const ramp=(m,a,b)=>Math.max(0,Math.min(1,(m-a)/(b-a)));
-  function gen(upto){let guard=0;while(G.genY>upto&&guard++<400){const y0=G.genY,h0=-y0,m=h0/10;if(h0>=DJ.GOAL){G.genY=-1e9;break}
-      const d=ramp(m,0,2100),gap=Math.min(165,rnd(34+56*d,70+92*d));let y=y0-gap;
+  function gen(upto){let guard=0;while(G.genY>upto&&guard++<400){const y0=G.genY,h0=-y0,m=h0*DJ.MS;if(h0>=DJ.GOAL){G.genY=-1e9;break}
+      const d=ramp(m,0,1800),gap=Math.min(170,rnd(40+70*d,80+92*d));let y=y0-gap;
       const cpN=DJ.CP.find(c=>c>h0&&c<=-y+20);
       if(cpN){y=-cpN;addPlat({x:rnd(80,W-110),y,w:120,kind:'cp'});G.genY=y;G.lastX=G.plats[G.plats.length-1].x;continue}
       if(-y>DJ.GOAL-60){y=-DJ.GOAL;addPlat({x:W/2-14,y,w:300,kind:'goal'});G.genY=-1e9;break}
-      const w=m<450?64:m<1500?58:52;let kind='n';
-      if(m>250&&G.R()<.08+.3*d)kind='m';
-      else if(m>750&&G.R()<.08+.18*ramp(m,750,2400))kind='b';
+      const w=m<300?64:m<1000?58:52;let kind='n';
+      if(m>200&&G.R()<.12+.36*d)kind='m';
+      else if(m>600&&G.R()<.12+.24*ramp(m,600,2200))kind='b';
       else if(m>1950&&G.R()<.12+.2*ramp(m,1950,2850))kind='g';
       let x,tries=0;do{x=rnd(w/2+8,W-w/2-34)}while(tries++<6&&dw(x,G.lastX)<40);
       const pl=addPlat({x,y,w,kind,vx:kind==='m'?(G.R()<.5?-1:1)*(40+70*d):0,ph:G.R()*2.6});
@@ -12372,11 +12372,11 @@ function xg12(){
       // Ablenkungen: Linien, die nach einem Sprung wegradiert werden
       if(m>120&&G.R()<.12+.25*d){let bx,tr=0;do{bx=rnd(40,W-60)}while(tr++<8&&dw(bx,x)<80);addPlat({x:bx,y:y+gap*rnd(.35,.65),w:58,kind:'b'})}
       // falsche Linien: sehen fast echt aus, brechen aber durch
-      if(m>1350&&G.R()<.12+.22*ramp(m,1350,2700)){let fx,tr=0;do{fx=rnd(40,W-60)}while(tr++<8&&dw(fx,x)<70);addPlat({x:fx,y:y+gap*rnd(.3,.7),w,kind:'f'})}
+      if(m>1200&&G.R()<.18+.27*ramp(m,1200,2600)){let fx,tr=0;do{fx=rnd(40,W-60)}while(tr++<8&&dw(fx,x)<70);addPlat({x:fx,y:y+gap*rnd(.3,.7),w,kind:'f'})}
       // schwarze Figuren: erst einzelne Bauern, später mehr und dazu Läufer
       const e1=ramp(m,450,2100);
-      if(m>450&&G.R()<.05+.16*e1){let ex,tr=0;do{ex=rnd(30,W-56)}while(tr++<10&&(dw(ex,x)<88||dw(ex,G.lastX)<88));G.ens.push({t:'p',x:ex,y:y+gap*.5-10,ph:G.R()*6,a:1})}
-      if(m>900&&G.R()<.03+.09*ramp(m,900,2550))G.ens.push({t:'b',x:rnd(30,W-56),y:y+gap*.5-14,vx:(G.R()<.5?-1:1)*(50+70*d),ph:G.R()*6,a:1});
+      if(m>450&&G.R()<.025+.07*e1){let ex,tr=0;do{ex=rnd(30,W-56)}while(tr++<10&&(dw(ex,x)<88||dw(ex,G.lastX)<88));G.ens.push({t:'p',x:ex,y:y+gap*.5-10,ph:G.R()*6,a:1})}
+      if(m>900&&G.R()<.015+.04*ramp(m,900,2550))G.ens.push({t:'b',x:rnd(30,W-56),y:y+gap*.5-14,vx:(G.R()<.5?-1:1)*(50+70*d),ph:G.R()*6,a:1});
       if(G.R()<.38)G.dood.push({x:rnd(10,W-50),y:y+rnd(0,gap),i:G.R()*6|0,r:rnd(-.5,.5),s:rnd(.7,1.15)});
       G.genY=y;G.lastX=x}}
   const ghostA=pl=>{const t=((G.time+(pl.ph||0))%2.6+2.6)%2.6;return t<1.7?1:t<1.95?1-(t-1.7)/.25:t<2.35?0:(t-2.35)/.25};
@@ -12391,7 +12391,7 @@ function xg12(){
 
   /* ---------- Spiel ---------- */
   function start(fromCp){try{initAudio()}catch(e){}FX.innerHTML='';G.phase='play';reset(fromCp?G.cp:0);G.shield=0;G.gm=0;G.inv=0;G.shoes=0;G.gifts=fromCp?G.gifts:0;if(!fromCp)G.cpHit=0;djSfx('start');HUD.classList.add('on');CTL.classList.toggle('on',matchMedia('(pointer:coarse)').matches&&!G.tiltOn);hud()}
-  function hud(){const dots=WR.querySelector('#djGd');if(dots){const k2=G.shield+'|'+G.shoes;if(dots.dataset.k!==k2){dots.dataset.k=k2;dots.innerHTML=(G.shield?'<i class="sh" title="Schutzschild"></i>':'')+(G.shoes?'<i class="sn">'+G.shoes+'</i>':'');WR.querySelector('.djg').classList.toggle('sh',!!G.shield)}}const m=Math.max(0,Math.min(Math.round(DJ.GOAL/10),Math.round(-G.top/10)));const e=WR.querySelector('#djM');if(e&&e.textContent!==String(m))e.textContent=m;const g=WR.querySelector('#djG');if(g&&g.textContent!==String(G.gifts)){g.textContent=G.gifts;g.parentNode.classList.remove('pop');void g.offsetWidth;g.parentNode.classList.add('pop')}}
+  function hud(){const dots=WR.querySelector('#djGd');if(dots){const k2=G.shield+'|'+G.shoes;if(dots.dataset.k!==k2){dots.dataset.k=k2;dots.innerHTML=(G.shield?'<i class="sh" title="Schutzschild"></i>':'')+(G.shoes?'<i class="sn">'+G.shoes+'</i>':'');WR.querySelector('.djg').classList.toggle('sh',!!G.shield)}}const m=Math.max(0,Math.min(Math.round(DJ.GOAL*DJ.MS),Math.round(-G.top*DJ.MS)));const e=WR.querySelector('#djM');if(e&&e.textContent!==String(m))e.textContent=m;const g=WR.querySelector('#djG');if(g&&g.textContent!==String(G.gifts)){g.textContent=G.gifts;g.parentNode.classList.remove('pop');void g.offsetWidth;g.parentNode.classList.add('pop')}}
   function step(dt){G.time+=dt;
     if(G.phase==='intro'){// Vorführung: der Springer hüpft auf der Startlinie
       p.vy+=DJ.G*dt;p.y+=p.vy*dt;const pl=G.plats[0];if(p.vy>0&&p.y>=pl.y){p.y=pl.y;p.vy=DJ.JV*.72;p.land=.14;landFx(p.x,p.y);p.face=-p.face}p.x=pl.x+Math.sin(G.time*1.3)*20;p.vx=Math.cos(G.time*1.3)*26;scarf(dt);parts(dt);return}
@@ -12411,7 +12411,7 @@ function xg12(){
     // Gegner
     for(const e of G.ens){if(e.dead===undefined&&Math.random()<dt*7&&Math.abs(e.y-G.camY-G.vh/2)<G.vh)part({k:'em',x:e.x+rnd(-14,14),y:e.y+8,vx:rnd(-8,8),vy:-rnd(20,45),g:-25,life:rnd(.6,1.1),s:rnd(.8,1.6)});if(e.t==='b'){e.x+=e.vx*dt;if(e.x<24){e.x=24;e.vx=Math.abs(e.vx)}else if(e.x>W-50){e.x=W-50;e.vx=-Math.abs(e.vx)}}e.ph+=dt*2.4;if(e.dead!==undefined){e.dead+=dt;continue}
       if(p.dead)continue;const ey=e.y+Math.sin(e.ph)*4,cx=p.x,cy=p.y-20,dx=dw(cx,e.x),dy=cy-(ey-14);
-      if(dx<22&&Math.abs(dy)<26){if(p.vy>0&&oy-20<ey-22){e.dead=0;p.vy=DJ.STV;p.land=.16;djSfx('stomp');crumbs(e.x,ey-14,16,1.2);G.shake=Math.max(G.shake,6);word(e.x,ey-40,'Geschlagen!')}
+      if(dx<22&&Math.abs(dy)<26){const lowHit=dy>9;if(!lowHit||p.vy>0&&oy-20<ey-22){e.dead=0;p.vy=DJ.STV;p.land=.16;djSfx('stomp');crumbs(e.x,ey-14,16,1.2);G.shake=Math.max(G.shake,6);word(e.x,ey-40,'Geschlagen!')}
         else if(p.rocket>0||p.sboost||G.inv>0){if(p.rocket>0||p.sboost){e.dead=0;djSfx('stomp');crumbs(e.x,ey-14,16,1.2);G.shake=Math.max(G.shake,5);word(e.x,ey-40,'Weggefegt!')}}
         else if(G.shield){G.shield=0;G.inv=.7;e.dead=0;p.vy=DJ.STV;djSfx('pop');crumbs(e.x,ey-14,16,1.2);sparkle(p.x,p.y-24,26,'#e6b84a');G.shake=Math.max(G.shake,7);word(p.x,p.y-60,'Gerettet!','#b8860b');hud()}
         else{p.dead=1;p.vy=-420;p.vx=(cx<e.x?-1:1)*120;djSfx('hit');G.shake=9;G.phase='dead';G.why='hit'}}}
@@ -12444,9 +12444,9 @@ function xg12(){
     for(let it=0;it<3;it++)for(let i=1;i<s.length;i++){const a=s[i-1],b=s[i];let dx=b.x-a.x,dy=b.y-a.y;if(dx>W/2){b.x-=W;b.ox-=W;dx-=W}else if(dx<-W/2){b.x+=W;b.ox+=W;dx+=W}const L=Math.hypot(dx,dy)||1,f=(L-3.4)/L;b.x-=dx*f;b.y-=dy*f}}
   function parts(dt){for(const q of G.parts){q.t+=dt;if(q.vx!==undefined){q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.g)q.vy+=q.g*dt;else{q.vx*=Math.pow(.05,dt);q.vy*=Math.pow(.05,dt)}}if(q.k==='tx')q.y+=q.vy*dt;if(q.vr)q.r+=q.vr*dt}
     G.parts=G.parts.filter(q=>q.t<q.life);G.shake=Math.max(0,G.shake-dt*30)}
-  function over(why){G.phase='over';G.ptr.clear();G.keys={};djSfx(why==='hit'?'fall':'fall');const h=Math.round(-G.top/10),nb=h>G.best;if(nb){G.best=h;try{localStorage.setItem('schach-dj-best',String(h))}catch(e){}}
+  function over(why){G.phase='over';G.ptr.clear();G.keys={};djSfx(why==='hit'?'fall':'fall');const h=Math.round(-G.top*DJ.MS),nb=h>G.best;if(nb){G.best=h;try{localStorage.setItem('schach-dj-best',String(h))}catch(e){}}
     CTL.classList.remove('on');
-    T(()=>card(why==='hit'?'Erwischt!':'Abgestürzt!',(why==='hit'?'Ein schwarzer Bauer hat dich erwischt. Spring ihm nächstes Mal von oben auf den Kopf.':'Du bist von der Linie gefallen.')+' Höhe: '+h+' m'+(nb?' – neuer Rekord!':'')+(G.cp?' Dein Lesezeichen liegt bei '+Math.round(G.cp/10)+' m.':''),G.cp?[['cp','Ab Lesezeichen',1],['re','Von vorn',0]]:[['re','Nochmal',1]]),650)}
+    T(()=>card(why==='hit'?'Erwischt!':'Abgestürzt!',(why==='hit'?'Du bist von unten gegen eine schwarze Figur gestoßen. Triff sie lieber oben oder an der Seite.':'Du bist von der Linie gefallen.')+' Höhe: '+h+' m'+(nb?' – neuer Rekord!':'')+(G.cp?' Dein Lesezeichen liegt bei '+Math.round(G.cp*DJ.MS)+' m.':''),G.cp?[['cp','Ab Lesezeichen',1],['re','Von vorn',0]]:[['re','Nochmal',1]]),650)}
 
   /* ---------- Ziel: Schachmatt und Radiergummi ---------- */
   function startWin(pl){G.phase='win';G.win={t:0,pl,kx:pl.x,ky:pl.y,rot:0,al:1,er:null,sig:null,stage:0};p.vx=0;p.dead=0;djSfx('flash');G.shake=10;
@@ -12467,7 +12467,7 @@ function xg12(){
   let rubEl=null,penEl=null;const putRub=(x,y,r)=>{if(rubEl)rubEl.style.transform='translate('+(x-rubEl.offsetWidth*.17).toFixed(1)+'px,'+(y-rubEl.offsetHeight*.78).toFixed(1)+'px) rotate('+r.toFixed(1)+'deg)'};
   function finish(){const first=!advDone(12);djSfx('win');sparkle(W/2,G.win.ky-60,30,'#e6b84a');
     const st=document.createElement('img');st.className='gsstamp';st.src=gsStampImg('MATT',3);FX.appendChild(st);T(()=>{try{kzSfx('stamp')}catch(e){}WR.classList.remove('thump');void WR.offsetWidth;WR.classList.add('thump')},300);
-    const h=Math.round(DJ.GOAL/10);try{if(h>G.best){G.best=h;localStorage.setItem('schach-dj-best',String(h))}}catch(e){}
+    const h=Math.round(DJ.GOAL*DJ.MS);try{if(h>G.best){G.best=h;localStorage.setItem('schach-dj-best',String(h))}}catch(e){}
     if(first){claim=true;try{PROG.unl=PROG.unl||{};PROG.unl.radier=1;saveProg()}catch(e){}}T(()=>{try{confetti()}catch(e){}},500);
     T(()=>card('Schachmatt!','Du bist '+h+' m hochgesprungen und hast '+G.gifts+' Geschenk'+(G.gifts===1?'':'e')+' gesammelt. '+(first?'Ab jetzt radiert der Radiergummi nach deinem Sieg die gegnerischen Figuren weg.':'Nochmal hoch?'),first?[['re','Nochmal',0],['fin','Belohnung abholen',1]]:[['re','Nochmal',0],['x','Fertig',1]]),1300)}
   function card(t,s,btns){FX.querySelectorAll('.gscard').forEach(c=>c.remove());const c=document.createElement('div');c.className='gscard djcard';c.innerHTML='<b>'+t+'</b><span>'+s+'</span><div class="gscb">'+btns.map(([a,l,pri])=>'<button class="btn'+(pri?' pri':'')+'" data-djc="'+a+'">'+l+'</button>').join('')+'</div>';FX.appendChild(c);requestAnimationFrame(()=>c.classList.add('on'));
@@ -12590,8 +12590,8 @@ function xg12(){
     const c=document.createElement('div');c.className='djintro';
     let pref=true;try{pref=localStorage.getItem('schach-dj-tilt')!=='0'}catch(e){}
     const ctlTxt=t=>touch?(t?'<em>Neig dein Handy</em> nach links oder rechts, um zu lenken.':'Halte <em>links</em> oder <em>rechts</em> gedrückt, um zu lenken.'):'Lenke mit <em>← →</em> oder <em>A D</em>.';
-    c.innerHTML='<div class="djit"><b>Spring bis zum schwarzen König!</b>'+(touch?'<div class="djseg"><button data-djt="1"'+(pref?' class="on"':'')+'>Neigen</button><button data-djt="0"'+(pref?'':' class="on"')+'>Tippen</button></div>':'')+'<span><i class="djct">'+ctlTxt(pref)+'</i> Spring schwarzen Figuren auf den Kopf, nicht von der Seite – mit Rakete oder Sprungfeder fegst du sie einfach weg. In jedem <em>Geschenk</em> steckt ein Extra. Je höher, desto schwerer: kaputte, bewegte und sogar falsche Linien. Bei 1000 m und 2000 m merkt sich ein rotes Lesezeichen deine Höhe.</span>'+
-      (G.usedMine?'<small>Dein eigener Springer aus Türchen 10 springt mit.</small>':'')+(G.best?'<small>Rekord: '+G.best+' m von '+Math.round(DJ.GOAL/10)+' m</small>':'')+'</div><button class="btn pri gsgo" data-djgo>Los geht’s</button>';
+    c.innerHTML='<div class="djit"><b>Spring bis zum schwarzen König!</b>'+(touch?'<div class="djseg"><button data-djt="1"'+(pref?' class="on"':'')+'>Neigen</button><button data-djt="0"'+(pref?'':' class="on"')+'>Tippen</button></div>':'')+'<span><i class="djct">'+ctlTxt(pref)+'</i> Schwarze Figuren schlägst du, wenn du sie oben oder an der Seite triffst. Nur ihr <em>unteres Drittel</em> ist gefährlich. Mit Rakete oder Sprungfeder fegst du sie einfach weg. In jedem <em>Geschenk</em> steckt ein Extra. Je höher, desto schwerer: kaputte, bewegte und sogar falsche Linien. Bei 1000 m und 2000 m merkt sich ein rotes Lesezeichen deine Höhe.</span>'+
+      (G.usedMine?'<small>Dein eigener Springer aus Türchen 10 springt mit.</small>':'')+(G.best?'<small>Rekord: '+G.best+' m von '+Math.round(DJ.GOAL*DJ.MS)+' m</small>':'')+'</div><button class="btn pri gsgo" data-djgo>Los geht’s</button>';
     FX.appendChild(c);requestAnimationFrame(()=>c.classList.add('on'));
     c.querySelectorAll('[data-djt]').forEach(b=>b.onclick=e=>{e.stopPropagation();pref=b.dataset.djt==='1';try{localStorage.setItem('schach-dj-tilt',pref?'1':'0')}catch(_){}c.querySelectorAll('[data-djt]').forEach(o=>o.classList.toggle('on',o===b));c.querySelector('.djct').innerHTML=ctlTxt(pref);try{gsSfx('tap')}catch(_){}});
     c.querySelector('[data-djgo]').onclick=e=>{e.stopPropagation();if(touch&&pref)tiltOn();else G.tiltOn=false;c.classList.add('out');setTimeout(()=>c.remove(),250);start(false)}}
