@@ -3775,6 +3775,21 @@ img.kzrw{display:block;width:100%;height:100%;object-fit:contain}
 .djseg button.on{background:#fffdf6;color:#2a2421;box-shadow:0 1px 3px rgba(60,40,20,.2)}
 .djit .djct{font-style:normal}
 
+.djg small{font-size:11px;font-weight:700;color:#8a7d70;margin-right:1px}
+.djg .djm{font-size:12px;font-weight:700;color:#6b5f55;margin-left:-2px}
+.djgi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4h10v3.5c0 3-2.2 5.5-5 5.5S7 10.5 7 7.5z' fill='%23e6b84a' stroke='%23231f1c' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M7 6H4.5c0 2.4 1.4 4 3.3 4.3M17 6h2.5c0 2.4-1.4 4-3.3 4.3' fill='none' stroke='%23231f1c' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M12 13v3.5M8.5 20h7l-.8-3.5H9.3z' fill='%23d9a441' stroke='%23231f1c' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+.djg.nr{background:linear-gradient(#fff6d8,#f6e2a6);box-shadow:0 0 0 1.5px #d9a441,0 0 14px rgba(230,184,74,.55)}
+.djnote{margin:10px 0 0;padding:8px 10px;border-radius:9px;background:#fbe7e4;color:#8f1d22;font-size:13px;font-weight:600;line-height:1.35}
+.djcard .btn.djwarn{background:#c4262f;color:#fff;border-color:#c4262f}
+
+/* Handy: über leere Felder des Bretts kann man die Seite scrollen, Figuren lassen sich weiter ziehen */
+#board{touch-action:pan-y}
+#board [data-i]:has(.pc),#board .pcol,#board .ov{touch-action:none}
+/* Abzeichen-Popup: Kreis darf nicht zusammengedrückt werden */
+.achic{flex:0 0 54px!important;width:54px!important;height:54px!important;min-width:54px;aspect-ratio:1/1}
+.bic{flex:0 0 auto;aspect-ratio:1/1}
+.achpop{width:max-content;max-width:calc(100vw - 32px)}
+
 /* Antippen: kein blaues Aufleuchten, kein versehentliches Text-Markieren */
 *,*::before,*::after{-webkit-tap-highlight-color:transparent}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -12312,7 +12327,7 @@ function xg12(){
   xgShell(12,'Springer-Sprung','Spring mit dem Springer von Linie zu Linie nach oben und setz ganz oben den schwarzen König matt.','');
   const xg=$('#xg');xg.classList.add('djxg');
   const WR=$('#xgW');WR.classList.add('djwrap');WR.style.setProperty('--kzpaper','url('+kzPaper()+')');
-  WR.innerHTML='<canvas class="djcv" id="djCv"></canvas><div class="djhud" id="djHud"><div class="djh"><b id="djM">0</b><span>m</span></div><div class="djg"><i class="djgi"></i><b id="djG">0</b><span class="djgd" id="djGd"></span></div></div><div class="djctl" id="djCtl"><i class="djl"></i><i class="djr"></i></div><div class="djfx" id="djFx"></div>';
+  WR.innerHTML='<canvas class="djcv" id="djCv"></canvas><div class="djhud" id="djHud"><div class="djh"><b id="djM">0</b><span>m</span></div><div class="djg"><i class="djgi"></i><small>Rekord</small><b id="djG">0</b><span class="djm">m</span><span class="djgd" id="djGd"></span></div></div><div class="djctl" id="djCtl"><i class="djl"></i><i class="djr"></i></div><div class="djfx" id="djFx"></div>';
   const CV=WR.querySelector('#djCv'),X=CV.getContext('2d'),FX=WR.querySelector('#djFx'),HUD=WR.querySelector('#djHud'),CTL=WR.querySelector('#djCtl'),FT=xg.querySelector('.xgft');FT.innerHTML='';
   const G0={dead:0};XG.g=G0;const alive=()=>WR.isConnected&&XG.g===G0;const T=(fn,ms)=>xgT(()=>{if(alive())fn()},ms);
   const fitWrap=()=>{const hd=xg.querySelector('.xghd'),aw=xg.querySelector('.xgbox').clientWidth,ah=window.innerHeight-hd.offsetHeight-64;const w=Math.round(Math.max(260,Math.min(aw,520,ah*.72))),h=Math.round(Math.max(380,Math.min(ah,w/.62)));WR.style.width=w+'px';WR.style.height=h+'px'};
@@ -12355,7 +12370,7 @@ function xg12(){
   // Schwierigkeit steigt in Stufen: erst nur normale Linien, dann kaputte, bewegte, Figuren, falsche und blinkende Linien
   const ramp=(m,a,b)=>Math.max(0,Math.min(1,(m-a)/(b-a)));
   function gen(upto){let guard=0;while(G.genY>upto&&guard++<400){const y0=G.genY,h0=-y0,m=h0*DJ.MS;if(h0>=DJ.GOAL){G.genY=-1e9;break}
-      const d=ramp(m,0,1800),gap=Math.min(170,rnd(40+70*d,80+92*d));let y=y0-gap;
+      const d=ramp(m,0,1800),gap=Math.min(148,rnd(38+62*d,74+74*d));let y=y0-gap;
       const cpN=DJ.CP.find(c=>c>h0&&c<=-y+20);
       if(cpN){y=-cpN;addPlat({x:rnd(80,W-110),y,w:120,kind:'cp'});G.genY=y;G.lastX=G.plats[G.plats.length-1].x;continue}
       if(-y>DJ.GOAL-60){y=-DJ.GOAL;addPlat({x:W/2-14,y,w:300,kind:'goal'});G.genY=-1e9;break}
@@ -12363,8 +12378,9 @@ function xg12(){
       if(m>200&&G.R()<.12+.36*d)kind='m';
       else if(m>600&&G.R()<.12+.24*ramp(m,600,2200))kind='b';
       else if(m>1950&&G.R()<.12+.2*ramp(m,1950,2850))kind='g';
-      let x,tries=0;do{x=rnd(w/2+8,W-w/2-34)}while(tries++<6&&dw(x,G.lastX)<40);
-      const pl=addPlat({x,y,w,kind,vx:kind==='m'?(G.R()<.5?-1:1)*(40+70*d):0,ph:G.R()*2.6});
+      // immer erreichbar: je höher der Abstand, desto näher liegt die nächste Linie seitlich
+      const reach=Math.max(70,205-gap*.85);let x,tries=0;do{x=rnd(w/2+8,W-w/2-34)}while(tries++<40&&(dw(x,G.lastX)>reach||dw(x,G.lastX)<30));
+      const pl=addPlat({ch:1,x,y,w,kind,vx:kind==='m'?(G.R()<.5?-1:1)*(40+70*d):0,ph:G.R()*2.6});
       const giftP=Math.max(.035,.15-.12*ramp(m,0,2400));
       if(kind==='n'&&h0>320&&h0<DJ.GOAL-700&&G.R()<.07)pl.spring={x:rnd(-w/2+12,w/2-12),c:0};
       else if(kind!=='b'&&kind!=='g'&&h0>1400&&h0<DJ.GOAL-1700&&G.R()<.012)G.items.push({t:'cane',pl,dx:rnd(-w/4,w/4),y:y});
@@ -12390,8 +12406,8 @@ function xg12(){
   function word(x,y,txt,col){x=Math.max(60,Math.min(W-90,x));part({k:'tx',x,y,txt,c:col||'#c4262f',life:1.1,vy:-38})}
 
   /* ---------- Spiel ---------- */
-  function start(fromCp){try{initAudio()}catch(e){}FX.innerHTML='';G.phase='play';reset(fromCp?G.cp:0);G.shield=0;G.gm=0;G.inv=0;G.shoes=0;G.gifts=fromCp?G.gifts:0;if(!fromCp)G.cpHit=0;djSfx('start');HUD.classList.add('on');CTL.classList.toggle('on',matchMedia('(pointer:coarse)').matches&&!G.tiltOn);hud()}
-  function hud(){const dots=WR.querySelector('#djGd');if(dots){const k2=G.shield+'|'+G.shoes;if(dots.dataset.k!==k2){dots.dataset.k=k2;dots.innerHTML=(G.shield?'<i class="sh" title="Schutzschild"></i>':'')+(G.shoes?'<i class="sn">'+G.shoes+'</i>':'');WR.querySelector('.djg').classList.toggle('sh',!!G.shield)}}const m=Math.max(0,Math.min(Math.round(DJ.GOAL*DJ.MS),Math.round(-G.top*DJ.MS)));const e=WR.querySelector('#djM');if(e&&e.textContent!==String(m))e.textContent=m;const g=WR.querySelector('#djG');if(g&&g.textContent!==String(G.gifts)){g.textContent=G.gifts;g.parentNode.classList.remove('pop');void g.offsetWidth;g.parentNode.classList.add('pop')}}
+  function start(fromCp){try{initAudio()}catch(e){}FX.innerHTML='';G.phase='play';G.best0=G.best;{const ch=WR.querySelector('.djg');if(ch)ch.classList.remove('nr')}reset(fromCp?G.cp:0);G.shield=0;G.gm=0;G.inv=0;G.shoes=0;G.gifts=fromCp?G.gifts:0;if(!fromCp)G.cpHit=0;djSfx('start');HUD.classList.add('on');CTL.classList.toggle('on',matchMedia('(pointer:coarse)').matches&&!G.tiltOn);hud()}
+  function hud(){const dots=WR.querySelector('#djGd');if(dots){const k2=G.shield+'|'+G.shoes;if(dots.dataset.k!==k2){dots.dataset.k=k2;dots.innerHTML=(G.shield?'<i class="sh" title="Schutzschild"></i>':'')+(G.shoes?'<i class="sn">'+G.shoes+'</i>':'');WR.querySelector('.djg').classList.toggle('sh',!!G.shield)}}const m=Math.max(0,Math.min(Math.round(DJ.GOAL*DJ.MS),Math.round(-G.top*DJ.MS)));const e=WR.querySelector('#djM');if(e&&e.textContent!==String(m))e.textContent=m;const rec=Math.max(G.best,G.phase==='intro'?0:m),g=WR.querySelector('#djG');if(g&&g.textContent!==String(rec)){g.textContent=rec;const ch=g.parentNode;if(G.phase==='play'&&G.best0>0&&m>G.best0){if(!ch.classList.contains('nr')){ch.classList.add('nr');word(p.x,p.y-70,'Neuer Rekord!','#b8860b');sparkle(p.x,p.y-30,18,'#e6b84a');djSfx('cp')}}}}
   function step(dt){G.time+=dt;
     if(G.phase==='intro'){// Vorführung: der Springer hüpft auf der Startlinie
       p.vy+=DJ.G*dt;p.y+=p.vy*dt;const pl=G.plats[0];if(p.vy>0&&p.y>=pl.y){p.y=pl.y;p.vy=DJ.JV*.72;p.land=.14;landFx(p.x,p.y);p.face=-p.face}p.x=pl.x+Math.sin(G.time*1.3)*20;p.vx=Math.cos(G.time*1.3)*26;scarf(dt);parts(dt);return}
@@ -12446,7 +12462,7 @@ function xg12(){
     G.parts=G.parts.filter(q=>q.t<q.life);G.shake=Math.max(0,G.shake-dt*30)}
   function over(why){G.phase='over';G.ptr.clear();G.keys={};djSfx(why==='hit'?'fall':'fall');const h=Math.round(-G.top*DJ.MS),nb=h>G.best;if(nb){G.best=h;try{localStorage.setItem('schach-dj-best',String(h))}catch(e){}}
     CTL.classList.remove('on');
-    T(()=>card(why==='hit'?'Erwischt!':'Abgestürzt!',(why==='hit'?'Du bist von unten gegen eine schwarze Figur gestoßen. Triff sie lieber oben oder an der Seite.':'Du bist von der Linie gefallen.')+' Höhe: '+h+' m'+(nb?' – neuer Rekord!':'')+(G.cp?' Dein Lesezeichen liegt bei '+Math.round(G.cp*DJ.MS)+' m.':''),G.cp?[['cp','Ab Lesezeichen',1],['re','Von vorn',0]]:[['re','Nochmal',1]]),650)}
+    T(()=>card(why==='hit'?'Erwischt!':'Abgestürzt!',(why==='hit'?'Du bist von unten gegen eine schwarze Figur gestoßen. Triff sie lieber oben oder an der Seite.':'Du bist von der Linie gefallen.')+' Höhe: '+h+' m'+(nb?' – neuer Rekord!':'')+(G.cp?' Dein Lesezeichen liegt bei '+Math.round(G.cp*DJ.MS)+' m.':''),G.cp?[['re','Von vorn',0],['cp','Ab Lesezeichen',1]]:[['re','Nochmal',1]]),650)}
 
   /* ---------- Ziel: Schachmatt und Radiergummi ---------- */
   function startWin(pl){G.phase='win';G.win={t:0,pl,kx:pl.x,ky:pl.y,rot:0,al:1,er:null,sig:null,stage:0};p.vx=0;p.dead=0;djSfx('flash');G.shake=10;
@@ -12471,7 +12487,7 @@ function xg12(){
     if(first){claim=true;try{PROG.unl=PROG.unl||{};PROG.unl.radier=1;saveProg()}catch(e){}}T(()=>{try{confetti()}catch(e){}},500);
     T(()=>card('Schachmatt!','Du bist '+h+' m hochgesprungen und hast '+G.gifts+' Geschenk'+(G.gifts===1?'':'e')+' gesammelt. '+(first?'Ab jetzt radiert der Radiergummi nach deinem Sieg die gegnerischen Figuren weg.':'Nochmal hoch?'),first?[['re','Nochmal',0],['fin','Belohnung abholen',1]]:[['re','Nochmal',0],['x','Fertig',1]]),1300)}
   function card(t,s,btns){FX.querySelectorAll('.gscard').forEach(c=>c.remove());const c=document.createElement('div');c.className='gscard djcard';c.innerHTML='<b>'+t+'</b><span>'+s+'</span><div class="gscb">'+btns.map(([a,l,pri])=>'<button class="btn'+(pri?' pri':'')+'" data-djc="'+a+'">'+l+'</button>').join('')+'</div>';FX.appendChild(c);requestAnimationFrame(()=>c.classList.add('on'));
-    c.querySelectorAll('[data-djc]').forEach(b=>b.onclick=()=>{const a=b.dataset.djc;try{gsSfx('tap')}catch(e){}if(a==='re'){G.cp=0;start(false)}else if(a==='cp')start(true);else if(a==='fin')finishAll();else if(a==='x'){cleanup();xgClose(true)}})}
+    c.querySelectorAll('[data-djc]').forEach(b=>b.onclick=()=>{const a=b.dataset.djc;try{gsSfx('tap')}catch(e){}if(a==='re'&&G.cp&&G.phase==='over'&&!b.dataset.sure){b.dataset.sure='1';b.classList.add('djwarn');b.textContent='Ja, von vorn';let n=c.querySelector('.djnote');if(!n){n=document.createElement('p');n.className='djnote';c.querySelector('.gscb').before(n)}n.textContent='Achtung: Dein Lesezeichen bei '+Math.round(G.cp*DJ.MS)+' m geht verloren und du startest wieder bei 0 m.';try{djSfx('hit')}catch(_){}return}if(a==='re'){G.cp=0;start(false)}else if(a==='cp')start(true);else if(a==='fin')finishAll();else if(a==='x'){cleanup();xgClose(true)}})}
 
   /* ---------- Zeichnen ---------- */
   function draw(){const k=G.k,d=G.d,x=X,cw=G.cw,ch=G.ch,S=G.spr;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,cw,ch);
