@@ -510,6 +510,8 @@ details.sumt[open] .sh{margin-top:8px}
 .bt-neon .sq.l,.bt-neon .sq.d,.bx.bt-neon i{box-shadow:inset 0 0 0 1px rgba(62,242,255,.28)}
 .bt-neon .sq.d,.bx.bt-neon i:nth-child(2),.bx.bt-neon i:nth-child(3){box-shadow:inset 0 0 14px rgba(255,63,212,.22),inset 0 0 0 1px rgba(62,242,255,.18)}
 .bt-neon .sq.l .co{color:#3ef2ff}.bt-neon .sq.d .co{color:#ff3fd4}
+.bt-kb .sq.l,.bt-kb .sq.d,.bx.bt-kb i{box-shadow:inset 0 0 0 .7px rgba(44,38,34,.42)}
+.bt-kb .sq.l .co{color:#5b5046}.bt-kb .sq.d .co{color:#3b332c}
 .swatch em{font-style:normal;font-size:10px;font-weight:700;color:var(--acc);margin-top:-4px}
 .accrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
 .accsw{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid transparent;background:var(--card);border-radius:12px;padding:8px 4px;cursor:pointer;color:var(--ink);font:600 12px DM Sans,sans-serif}
@@ -5250,6 +5252,7 @@ const BOARDS={
  schoko:{n:'Schoko',l:'#e9d2b6',d:'#6b4430',h:'rgba(255,200,80,.5)'},
  nacht:{n:'Nacht',l:'#a9b4bf',d:'#4f5b67',h:'rgba(255,214,70,.5)'},
  grau:{n:'Grau',l:'#e6e6e6',d:'#a0a0a0',h:'rgba(255,230,80,.55)'},
+ kuenstler:{n:'Künstler',l:'#f6f1e4',d:'#ebe3cf',h:'rgba(214,60,50,.38)',li:TX.paper,di:'repeating-linear-gradient(135deg,rgba(48,42,38,.62) 0 1.3px,transparent 1.3px 5.5px),'+TX.paper,cls:'kb',tex:1,lock:'kbrett',how:'Adventskalender'},
  weihnacht:{n:'Weihnachten',lock:'xboard',how:'Adventskalender',l:'#c8102e',d:'#0f4a22',h:'rgba(255,214,64,.55)',li:'url(data:image/webp;base64,UklGRoQCAABXRUJQVlA4IHgCAADQEgCdASqAAIAAPm00lkikIqIhJBQKSIANiWUA05BBllYwG2T51/o/+pa3mvIiQHE+rf0Uov8728ocXetRHiLQTeNMVamqTuKktT2uTcwo+XuOEgy3rmivL5+swZsJkYz6KAoYhVMEBHgBDsgDdKOFHEHwIjjY7Wnsds/lDK4qBS4oyeWQzhjbkcN/QipFnTneAqOixu2lWY+0CjWk1YAA/v9VwMp/HfGzMSk4mQgl/kMeCeM1q//8uRZJvvdO//H8ft9/+w3cbf7ycxRr+YYfk7/LL/q93XkjexNzvW8RCdB6ZmuG/5VCIdTjBMqR/BuDhhISvPQL9J7Sa5/RG9/IOanoOhJC9QV8PbIbQLabb57tDustAHvRqo0z51XW93pTD+EkRQYv59uezG6fb9s2QiL7Vlk49Xo8+62l0FJz4MQGdQ7hSp0ZWxxLF2ukJAP8ejl4oLrHhHECg5vNF38Ee7mZdrpSNnsKwxeDwPRiE9XRSHOoi6tCHbAkAiCcHbPSwmeTyp/OMqAnH4rA+P8ov0Zc9fAoLrfD3SJ1PNL7iP/SvgxwNcg090/fAg4RDwhXPyHqGR4zh0yr/hysCJ2wlUE98pDK9bUQED0CJdssBgM5dfJibePM2p+x9+eyv8ikU0bg+sPQmQl6wN0xzydbmi6gmTjohrOwQy9xqI4B41HEnYm7LT1cXL8NrWHpAmT5OKECcqfr++ZdM6hW0E8cQS6Omfs4gX4vaO6KnGawXCCYFutZVc2w59GUnUsQOrmnIf95Zp4R9BB21GbMAERSlRZejtk0P01E2dtFi9iZMuoMsVrTSP+KKx4NO6K7dZEDVsZfvSAAAA==) center/cover',di:'url(data:image/webp;base64,UklGRhAEAABXRUJQVlA4IAQEAABwFgCdASqAAIAAPm02l0ikIyKhJJOZcIANiWcA0P294ulVTuz/q34NtfefMft+8KO6LSl9lP9HCugN14oSDLjtQ+79LCGhyjGQJTX8osfWq289O5/cjV5p5x1IsJQ0CzagY4fC4moX16XaZB8HJNcbgvzP4HPmSMCpAyZbM1AME6Ar5NFoNFCg3CpBtKNiJNsdXFlw9fBjz3SDIOQftaZTqgBPwR3eYIjy55RHiqs9qOy1FO/vVfBPxV6AAAD++m3XrOk5zw8b/r70952+SxB8WAXXQhfTZVhpgjk2fTAz00OD3yFe4jLhEWAQMcmGzPFmJEzkTsJDxgOCXS4yR2ACd3YSt1zNKp3XbKCUUpd7w9w1ZQJQ9Zj7pypxoyzLX0HZYejaEMO43v3d8gGgzQ+U0PObe+LZ//fDTC73f+4RB+ssc4iDXu0t3FQ+vq9iqAXwCSK9nV86VL2O64ijKG0f680EIkmATOhEvr4yTE/d7Q3+QoJGNum1eQ/O7RYB9T0SrNBrPDGVTvRAJ6sr9es59PfiRR+xPwbBvde5i7fUfo3j4uPHEPNuZnJuwGQ49VgN+F8YMaxdhcUf1LB3f13LAYmFoYK1fQzLzKVL3AJvnG2mySE0hOv8uA4LCYj28r67EyJT8Ufvm3obdLYI17Hs1YGWrN+Vff1wx+bBs5mTxXaG55tdw7ODDFm1hnk3nj695LkIVi9tNkjSRMMsy1ZzyiNvJ+52S9r557cOgpRyiHHwK+CjVYwnfWZ51y2ojSfkNDLZ3S+WADV1ZD1CwYQYgmXoKzsKD8MT+zoGT+xQHFhI3MgLYYUQaozIzu67erSyi35jmo6B5mnw0oOtp5Z1mJI9m9vq8sx8BxGNi0nrkz3NZL5nB4UsftKMAUGNobcUAYbheQi6XO6DJNXk1aBAAZM6tsKuo5o0AuCch58mU9dg41WejukHGEZY3qbVsWtEbxYD+TygSFSm6JPLFI0r1gw52yVQ2qk9E5qIuWcY4BwY55l4napOpp6jV1WxDyq0D1O58OxEqk+psAYzAj4wwNlJyDg9l93BvStGnp9ahQmVGPa7yKuihKwnwp5WiZtpdBfkTdsCgG0lROR6J9LyF9kv096KEJO06FsMuqtZmzQUeuPINwSGhRKPfzUMy/5FmcxgSD3BEEB8+vfv0rNEvhgCJslzmkr+y9sAHs0jjidSGBgqnmFtgc1juZPkwXMAZXKlrmyK3tGrZ1xCyz6WgW6wqeCnMDmAJ/dxa2T4uaEQYICJmMT1qy96omiRlL3+r3okFIWMq8TS7e9YCrm6bV24adrNUjvQAIBy9iBqqlwDwrb4H6AaLp/C5OdWcJJRzajV0lxnKveWgbciXJQBeEYAAA==) center/cover',cls:'xmas',tex:1}
 };
 const SH='drop-shadow(0 2px 1px rgba(0,0,0,.28))';
@@ -5405,7 +5408,7 @@ function fresh(tc){
   const [base,inc]=String(tc||'0').split(',').map(Number);
   S={b:parseB(INIT),turn:'w',cr:{K:1,Q:1,k:1,q:1},ep:-1,half:0,moves:[],hist:[],rep:{},over:null,
      clock:base?{w:base*1000,b:base*1000,inc:(inc||0)*1000}:null,tc:tc||'0'};
-  S.rep[key(S)]=1;resetUi();
+  S.rep[key(S)]=1;resetUi();try{kbArm()}catch(e){}
 }
 function resetUi(){hideBubble();mateSaid=false;lastMood=-99;botScore=0;sel=-1;targets=[];selPre=false;preT=[];premoves=[];hover=-1;viewIdx=null;pendingPromo=null;confirmKey=null;showOver=false;thinking=false;drag=null;dragEl.style.display='none';gameTok++;badCount=0;anim=null}
 function snapshot(){return JSON.stringify({b:S.b,turn:S.turn,cr:S.cr,ep:S.ep,half:S.half,moves:S.moves,rep:S.rep,over:S.over,clock:S.clock,recorded:S.recorded||null,histId:S.histId||null})}
@@ -9843,7 +9846,7 @@ const advDone=d=>(advData().done||[]).includes(d);
 function advGo(d){
   const t=ADV_TASKS[d];if(!t||d>advDay())return;
   const ov=$('#advOv');if(ov){ov.classList.remove('on');setTimeout(()=>ov.remove(),200)}
-  if(d===1)xg1();else if(d===2)xg2();else if(d===4)xg4();else if(d===5)xg5();else if(d===6)xg6();else if(d===7)xg7();else if(d===8)xg8();else if(d===9)xg9();else if(d===12)xg12();else if(d===11)xg11();else if(d===10)xg10();else if(d===13)xg13();else if(d===15)xg15();
+  if(d===1)xg1();else if(d===2)xg2();else if(d===4)xg4();else if(d===5)xg5();else if(d===6)xg6();else if(d===7)xg7();else if(d===8)xg8();else if(d===9)xg9();else if(d===12)xg12();else if(d===11)xg11();else if(d===10)xg10();else if(d===13)xg13();else if(d===15)xg15();else if(d===16)xg16();
   else{try{closeSheet()}catch(e){}startBot(d===3?wichtelBot():d===14?wichtelBot2():santaBot(),'w','0')}
 }
 function advTaskDone(d,o){
@@ -9855,15 +9858,15 @@ function advTaskDone(d,o){
   el=document.createElement('div');el.id='advRw';el.className='advrev advrw'+(leg?' legend':'');
   if(leg){el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC.crown+'</div><span class="advcn">Geheimer Bonus</span><h3>'+(hadL?'Immer noch legendär!':'Weihnachtslegende!')+'</h3><p>Du hast den Weihnachtsmann ganz ohne Geschenke und ohne Zurücknehmen besiegt. Dafür gibt es den Titel <b>„Weihnachtslegende“</b> – und „Weihnachtself“ obendrauf.</p><button class="btn pri" data-advuse="legende">'+ADV_IC.crown+'<span>Titel anlegen</span></button><button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
     document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));try{confetti()}catch(e){}return}
-  const act=t.rk==='embauer'?'<button class="btn pri" data-advuse="embauer">'+ADV_IC.embauer+'<span>Nochmal abspielen</span></button>':t.rk==='radier'?'<button class="btn pri" data-advuse="radier">'+I.check+'<span>Gleich einschalten</span></button>':t.rk==='stiftanim'?'<button class="btn pri" data-advuse="stiftanim">'+I.check+'<span>Gleich einschalten</span></button>':t.rk==='kritzel'?'<button class="btn pri" data-advuse="kritzel">'+I.palette+'<span>Gleich einschalten</span></button>':t.rk==='emkeks'?'<button class="btn pri" data-advuse="emkeks">'+ADV_IC.emkeks+'<span>Nochmal abspielen</span></button>':t.rk==='emking'?'<button class="btn pri" data-advuse="emking">'+ADV_IC.emking+'<span>Nochmal abspielen</span></button>':t.rk==='xrock'?'<button class="btn pri" data-advuse="xrock">'+IC_VINYL+'<span>Im Musikplayer abspielen</span></button>':t.rk==='snow'?'<button class="btn pri" data-advuse="snow">'+IC_FLAKE+'<span>Gleich einschalten</span></button>':t.rk==='xboard'?'<button class="btn pri" data-advuse="xboard">'+ADV_IC.board+'<span>Gleich einschalten</span></button>':t.rk==='xpieces'?'<button class="btn pri" data-advuse="xpieces">'+ADV_IC.pieces+'<span>Gleich einschalten</span></button>':t.rk==='bell'?'<button class="btn pri" data-advuse="bell">'+IC_BELL+'<span>Gleich einschalten</span></button>':t.rk==='candy'?'<button class="btn pri" data-advuse="candy">'+IC_CANDY+'<span>Gleich einschalten</span></button>':t.rk==='sleigh'?'<button class="btn pri" data-advuse="sleigh">'+IC_SLED+'<span>Gleich einschalten</span></button>':t.rk==='frame'?'<button class="btn pri" data-advuse="frame">'+IC_FRAME+'<span>Gleich anlegen</span></button>':t.rk==='skin'?'<button class="btn pri" data-advuse="skin">'+IC_SKIN+'<span>Gleich einschalten</span></button>':t.rk==='niko'?'<button class="btn pri" data-advuse="niko">'+IC_NIKO+'<span>Als Profilbild nehmen</span></button>':'<button class="btn pri" data-advuse="elf">'+ADV_IC.crown+'<span>Titel anlegen</span></button>';
-  el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC[t.ic]+'</div><span class="advcn">Türchen '+d+' geschafft</span><h3>'+(had&&!first?'Schon freigeschaltet':'Belohnung freigeschaltet!')+'</h3><p><b>'+esc(t.rw)+'</b><br>'+(t.rk==='embauer'?'Ab jetzt in Online-Partien und unter Personalisierung → Emotes: Der Bleistift des Künstlers zeichnet blitzschnell einen Bauern aufs Papier.':t.rk==='radier'?'Gewinnst du eine Partie mit Schachmatt, radiert ein Radiergummi die Figuren deines Gegners weg, und der Bleistift unterschreibt mit „Matt“. Einstellbar unter Personalisierung → Sieg-Effekt.':t.rk==='stiftanim'?'Bei jedem Zug fährt jetzt der Bleistift des Künstlers übers Brett, zeichnet einen roten Pfeil vor – und erst dann zieht die Figur. Einstellbar unter Personalisierung → Zug-Animation.':t.rk==='kritzel'?'Unter Personalisierung → Figuren: Alle Figuren sehen aus wie mit Bleistift gezeichnet – und deine selbst gemalten Figuren sind deine eigenen Zeichnungen. In Online-Partien sieht dein Gegner sie auch. Im Türchen kannst du jederzeit weitere Figuren malen.':t.rk==='emkeks'?'Ab jetzt in Online-Partien und unter Personalisierung → Emotes: Der Keks-Mampfer nascht genüsslich ein Plätzchen.':t.rk==='emking'?'Ab jetzt in Online-Partien im Emote-Menü: Der Weihnachts-König lacht dreimal laut „Ho Ho Ho“ – für dich und deinen Gegner.':t.rk==='xrock'?'Dein eigener Weihnachtssong: Rock ’n’ Roll mit Schlittenglocken, Boogie-Piano und Twang-Gitarre. Ab jetzt im Musikplayer.':t.rk==='snow'?'Wenn du ein Rätsel löst oder gewinnst, fallen jetzt Schneeflocken. Einstellbar unter Einstellungen → Sieg-Effekt.':t.rk==='xboard'?'Das rot-grüne Weihnachtsbrett gehört jetzt dir. Einstellbar unter Einstellungen → Brett.':t.rk==='xpieces'?'Weihnachtsmann, Eiskönigin, Rentier & Co. gehören jetzt dir. Einstellbar unter Einstellungen → Figuren.':t.rk==='bell'?'Deine Züge klingen jetzt nach Glöckchen. Einstellbar unter Einstellungen → Zug-Sound.':t.rk==='candy'?'Rechtsklick und ziehen zeichnet rot-weiß gestreifte Pfeile aufs Brett. Einstellbar unter Einstellungen → Pfeile.':t.rk==='sleigh'?'Deine Figuren gleiten jetzt wie ein Schlitten übers Brett und ziehen eine Glitzerspur hinter sich her. Einstellbar unter Einstellungen → Zug-Animation.':t.rk==='skin'?'Die ganze Website wird winterlich: Schnee liegt auf allen Karten und Menüs, Tannenzweige mit Kugeln schmücken die Ecken, eine Lichterkette hängt oben und es schneit leise. Einstellbar unter Einstellungen → Website-Skin. Als Bonus gibt es das Profilbild „Nikolaus“.':t.rk==='niko'?'Der Nikolaus mit Bischofsmütze und goldenem Stab ist jetzt dein Profilbild – falls du willst. Zu finden unter Profil → Profilbild.':t.rk==='frame'?'Um dein Profilbild leuchtet jetzt eine bunte Lichterkette – auch bei deinen Freunden, in Ranglisten und Partien. Einstellbar unter Profil bearbeiten → Profilrahmen.':'Wähl ihn in deinem Profil als Titel aus – dann sehen ihn alle vor deinem Namen.')+'</p>'+act+'<button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
+  const act=t.rk==='kbrett'?'<button class="btn pri" data-advuse="kbrett">'+I.palette+'<span>Gleich einschalten</span></button>':t.rk==='embauer'?'<button class="btn pri" data-advuse="embauer">'+ADV_IC.embauer+'<span>Nochmal abspielen</span></button>':t.rk==='radier'?'<button class="btn pri" data-advuse="radier">'+I.check+'<span>Gleich einschalten</span></button>':t.rk==='stiftanim'?'<button class="btn pri" data-advuse="stiftanim">'+I.check+'<span>Gleich einschalten</span></button>':t.rk==='kritzel'?'<button class="btn pri" data-advuse="kritzel">'+I.palette+'<span>Gleich einschalten</span></button>':t.rk==='emkeks'?'<button class="btn pri" data-advuse="emkeks">'+ADV_IC.emkeks+'<span>Nochmal abspielen</span></button>':t.rk==='emking'?'<button class="btn pri" data-advuse="emking">'+ADV_IC.emking+'<span>Nochmal abspielen</span></button>':t.rk==='xrock'?'<button class="btn pri" data-advuse="xrock">'+IC_VINYL+'<span>Im Musikplayer abspielen</span></button>':t.rk==='snow'?'<button class="btn pri" data-advuse="snow">'+IC_FLAKE+'<span>Gleich einschalten</span></button>':t.rk==='xboard'?'<button class="btn pri" data-advuse="xboard">'+ADV_IC.board+'<span>Gleich einschalten</span></button>':t.rk==='xpieces'?'<button class="btn pri" data-advuse="xpieces">'+ADV_IC.pieces+'<span>Gleich einschalten</span></button>':t.rk==='bell'?'<button class="btn pri" data-advuse="bell">'+IC_BELL+'<span>Gleich einschalten</span></button>':t.rk==='candy'?'<button class="btn pri" data-advuse="candy">'+IC_CANDY+'<span>Gleich einschalten</span></button>':t.rk==='sleigh'?'<button class="btn pri" data-advuse="sleigh">'+IC_SLED+'<span>Gleich einschalten</span></button>':t.rk==='frame'?'<button class="btn pri" data-advuse="frame">'+IC_FRAME+'<span>Gleich anlegen</span></button>':t.rk==='skin'?'<button class="btn pri" data-advuse="skin">'+IC_SKIN+'<span>Gleich einschalten</span></button>':t.rk==='niko'?'<button class="btn pri" data-advuse="niko">'+IC_NIKO+'<span>Als Profilbild nehmen</span></button>':'<button class="btn pri" data-advuse="elf">'+ADV_IC.crown+'<span>Titel anlegen</span></button>';
+  el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC[t.ic]+'</div><span class="advcn">Türchen '+d+' geschafft</span><h3>'+(had&&!first?'Schon freigeschaltet':'Belohnung freigeschaltet!')+'</h3><p><b>'+esc(t.rw)+'</b><br>'+(t.rk==='embauer'?'Ab jetzt in Online-Partien und unter Personalisierung → Emotes: Der Bleistift des Künstlers zeichnet blitzschnell einen Bauern aufs Papier.':t.rk==='radier'?'Gewinnst du eine Partie mit Schachmatt, radiert ein Radiergummi die Figuren deines Gegners weg, und der Bleistift unterschreibt mit „Matt“. Einstellbar unter Personalisierung → Sieg-Effekt.':t.rk==='stiftanim'?'Bei jedem Zug fährt jetzt der Bleistift des Künstlers übers Brett, zeichnet einen roten Pfeil vor – und erst dann zieht die Figur. Einstellbar unter Personalisierung → Zug-Animation.':t.rk==='kritzel'?'Unter Personalisierung → Figuren: Alle Figuren sehen aus wie mit Bleistift gezeichnet – und deine selbst gemalten Figuren sind deine eigenen Zeichnungen. In Online-Partien sieht dein Gegner sie auch. Im Türchen kannst du jederzeit weitere Figuren malen.':t.rk==='emkeks'?'Ab jetzt in Online-Partien und unter Personalisierung → Emotes: Der Keks-Mampfer nascht genüsslich ein Plätzchen.':t.rk==='emking'?'Ab jetzt in Online-Partien im Emote-Menü: Der Weihnachts-König lacht dreimal laut „Ho Ho Ho“ – für dich und deinen Gegner.':t.rk==='xrock'?'Dein eigener Weihnachtssong: Rock ’n’ Roll mit Schlittenglocken, Boogie-Piano und Twang-Gitarre. Ab jetzt im Musikplayer.':t.rk==='snow'?'Wenn du ein Rätsel löst oder gewinnst, fallen jetzt Schneeflocken. Einstellbar unter Einstellungen → Sieg-Effekt.':t.rk==='xboard'?'Das rot-grüne Weihnachtsbrett gehört jetzt dir. Einstellbar unter Einstellungen → Brett.':t.rk==='xpieces'?'Weihnachtsmann, Eiskönigin, Rentier & Co. gehören jetzt dir. Einstellbar unter Einstellungen → Figuren.':t.rk==='bell'?'Deine Züge klingen jetzt nach Glöckchen. Einstellbar unter Einstellungen → Zug-Sound.':t.rk==='candy'?'Rechtsklick und ziehen zeichnet rot-weiß gestreifte Pfeile aufs Brett. Einstellbar unter Einstellungen → Pfeile.':t.rk==='sleigh'?'Deine Figuren gleiten jetzt wie ein Schlitten übers Brett und ziehen eine Glitzerspur hinter sich her. Einstellbar unter Einstellungen → Zug-Animation.':t.rk==='skin'?'Die ganze Website wird winterlich: Schnee liegt auf allen Karten und Menüs, Tannenzweige mit Kugeln schmücken die Ecken, eine Lichterkette hängt oben und es schneit leise. Einstellbar unter Einstellungen → Website-Skin. Als Bonus gibt es das Profilbild „Nikolaus“.':t.rk==='niko'?'Der Nikolaus mit Bischofsmütze und goldenem Stab ist jetzt dein Profilbild – falls du willst. Zu finden unter Profil → Profilbild.':t.rk==='frame'?'Um dein Profilbild leuchtet jetzt eine bunte Lichterkette – auch bei deinen Freunden, in Ranglisten und Partien. Einstellbar unter Profil bearbeiten → Profilrahmen.':t.rk==='kbrett'?'Das Künstler-Brett gehört jetzt dir: Papier mit Bleistift-Schraffur – und zu Beginn jeder Partie zeichnet der Künstler das Brett vor deinen Augen. Einstellbar unter Einstellungen → Brett.':'Wähl ihn in deinem Profil als Titel aus – dann sehen ihn alle vor deinem Namen.')+'</p>'+act+'<button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
   if(t.rk==='xrock'){try{vnlReveal(el)}catch(e){}try{trUnlocked()}catch(e){}}else if(t.rk==='emking'||t.rk==='emkeks'||t.rk==='embauer'){try{emRwPlay(el,t.rk==='emkeks'?'keks':t.rk==='embauer'?'bauer':'king')}catch(e){}try{confetti()}catch(e){}}else try{confetti()}catch(e){}
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-advgo]');if(g){advGo(+g.dataset.advgo);return}
   const u=e.target.closest('[data-advuse]');
-  if(u){const k=u.dataset.advuse;if(k==='snow'){CFG.conf='snow';applyCfg();try{confetti()}catch(x){}}else if(k==='xboard'){CFG.board='weihnacht';applyCfg()}else if(k==='xpieces'){CFG.pieces='weihnacht';applyCfg()}else if(k==='bell'){CFG.msnd='bell';applyCfg();try{initAudio();sound('move')}catch(x){}}else if(k==='candy'){CFG.arrow='candy';applyCfg()}else if(k==='sleigh'){CFG.manim='sleigh';CFG.anim=true;applyCfg()}else if(k==='xrock'){const tr=trackOf('xmasrock');if(tr){initAudio();switchTo(tr)}}else if(k==='frame'){CFG.pfr='lights';applyCfg();try{saveProf()}catch(x){}}else if(k==='niko'&&PROF){PROF.av=avPre(AVP_NIKO);saveProf()}else if(k==='skin'){CFG.skin='winter';applyCfg()}else if(k==='elf'&&PROF){PROF.title='elf';saveProf()}else if(k==='emking'){emRwPlay(u.closest('#advRw'));return}else if(k==='emkeks'){emRwPlay(u.closest('#advRw'),'keks');return}else if(k==='embauer'){emRwPlay(u.closest('#advRw'),'bauer');return}else if(k==='kritzel'){CFG.pieces='kritzel';applyCfg()}else if(k==='stiftanim'){CFG.manim='stift';CFG.anim=true;applyCfg()}else if(k==='radier'){CFG.conf='radier';applyCfg()}else if(k==='legende'&&PROF){PROF.title='legende';saveProf()}
+  if(u){const k=u.dataset.advuse;if(k==='snow'){CFG.conf='snow';applyCfg();try{confetti()}catch(x){}}else if(k==='xboard'){CFG.board='weihnacht';applyCfg()}else if(k==='xpieces'){CFG.pieces='weihnacht';applyCfg()}else if(k==='bell'){CFG.msnd='bell';applyCfg();try{initAudio();sound('move')}catch(x){}}else if(k==='candy'){CFG.arrow='candy';applyCfg()}else if(k==='sleigh'){CFG.manim='sleigh';CFG.anim=true;applyCfg()}else if(k==='xrock'){const tr=trackOf('xmasrock');if(tr){initAudio();switchTo(tr)}}else if(k==='frame'){CFG.pfr='lights';applyCfg();try{saveProf()}catch(x){}}else if(k==='niko'&&PROF){PROF.av=avPre(AVP_NIKO);saveProf()}else if(k==='skin'){CFG.skin='winter';applyCfg()}else if(k==='elf'&&PROF){PROF.title='elf';saveProf()}else if(k==='emking'){emRwPlay(u.closest('#advRw'));return}else if(k==='emkeks'){emRwPlay(u.closest('#advRw'),'keks');return}else if(k==='embauer'){emRwPlay(u.closest('#advRw'),'bauer');return}else if(k==='kritzel'){CFG.pieces='kritzel';applyCfg()}else if(k==='kbrett'){CFG.board='kuenstler';applyCfg()}else if(k==='stiftanim'){CFG.manim='stift';CFG.anim=true;applyCfg()}else if(k==='radier'){CFG.conf='radier';applyCfg()}else if(k==='legende'&&PROF){PROF.title='legende';saveProf()}
     u.innerHTML=I.check+'<span>Eingeschaltet</span>';u.disabled=true;return}
   if(e.target.closest('[data-advrwx]')){const r=$('#advRw');if(r)r.remove();advShow();return}
 });
@@ -12857,6 +12860,160 @@ function xg15(){
     x.restore()}
   let last=performance.now();const loop=now=>{if(!alive()){cleanup();return}const dt=Math.min(.04,(now-last)/1000);last=now;let rem=dt;while(rem>0){const h=Math.min(rem,1/120);step(h);rem-=h}draw();requestAnimationFrame(loop)};
   layout();G0.dr={G,p,press,release,duck,start};requestAnimationFrame(loop)}
+
+/* ================= Türchen 16: Der Mampf-König (Pac-Man auf Papier) ================= */
+ADV_TASKS[16]={t:'Der Mampf-König',d:'Der Künstler hat ein Labyrinth aufs Papier gekritzelt! Mampf alle Tintenpunkte, flieh vor Turm, Läufer und Springer – und schnapp dir eine Dame, dann jagst du sie. Schaff 2 Blätter.',rw:'Brett „Künstler“',rk:'kbrett',ic:'kbrett',sub:'Arcade · 2 Blätter · 3 Leben'};
+ADV_IC.kbrett='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="#f6f1e4" stroke="#2c2622" stroke-width="1.4"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18" stroke="#2c2622" stroke-width=".8"/><path d="M9.8 9l-.8.8M11.8 9l-2.8 2.8M13.8 9l-4.8 4.8M15 9.9L9.9 15M15 12l-3 3M15 14l-1 1M3.8 15L3 15.8M5.8 15L3 17.8M7.8 15L3 19.8M9 15.9L3.9 21M9 18l-3 3M15 15.8l-.8.8M17 15l-2 2M19 15l-4 4M21 15.2L15.2 21M21 17.2l-3.8 3.8" stroke="#2c2622" stroke-width=".7" stroke-linecap="round"/></svg>';
+const PM_TEST=false;
+const PM_M=['###############','#o.....#.....o#','#.##.#.#.#.##.#','#.............#','#.##.##.##.##.#','#....#...#....#','####.#.#.#.####','.....#HHH#.....','#....#####....#','#.##.#...#.##.#','#.....#.#.....#','###.#.#.#.#.###','#.............#','#o.##.....##.o#','###############'];
+function pmSfx(k,o){try{if(!audio||!CFG.sound)return;const A=audio,t=A.currentTime+.004;o=o||{};const out=A.createGain();out.gain.value=.8;out.connect(A.destination);
+  const nz=(t0,d,ty,f0,f1,q,g)=>{const s=A.createBufferSource();s.buffer=noiseBuf();s.loop=true;const f=A.createBiquadFilter();f.type=ty;f.Q.value=q||.8;f.frequency.setValueAtTime(f0,t0);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t0+d);const v=A.createGain();v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.004);v.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(f).connect(v).connect(out);s.start(t0,Math.random()*.8);s.stop(t0+d+.05)};
+  const tn=(t0,f,f2,d,g,ty)=>{const os=A.createOscillator(),v=A.createGain();os.type=ty||'sine';os.frequency.setValueAtTime(f,t0);if(f2)os.frequency.exponentialRampToValueAtTime(f2,t0+d);v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.006);v.gain.exponentialRampToValueAtTime(.0001,t0+d);os.connect(v).connect(out);os.start(t0);os.stop(t0+d+.05)};
+  if(k==='dot'){const a=o.n%2?520:390;nz(t,.05,'bandpass',3200,1800,1.4,.05);tn(t,a,a*1.5,.07,.05,'triangle')}
+  else if(k==='queen'){nz(t,.5,'bandpass',300,3400,.7,.08);[392,523,659,784].forEach((f,i)=>tn(t+i*.07,f,f*2,.3,.04,'sawtooth'))}
+  else if(k==='eat'){tn(t,200,1200,.14,.07,'square');nz(t+.02,.18,'bandpass',900,200,1,.1);tn(t+.12,660,0,.12,.05,'triangle')}
+  else if(k==='die'){tn(t,700,60,.9,.08,'sawtooth');nz(t,.9,'bandpass',2400,200,.6,.08);for(let i=0;i<5;i++)tn(t+i*.13,500-i*70,0,.1,.04,'square')}
+  else if(k==='start'){[392,523,659,784,1047].forEach((f,i)=>tn(t+i*.11,f,0,.16,.05,'square'));nz(t,.5,'highpass',5000,0,.5,.03)}
+  else if(k==='clear'){[523,659,784,1047,1319].forEach((f,i)=>{tn(t+i*.09,f,0,.3,.05,'triangle');tn(t+i*.09,f*2,0,.2,.02,'sine')})}
+  else if(k==='over'){[392,370,349,330].forEach((f,i)=>tn(t+i*.2,f,f*.97,.32,.06,'triangle'))}
+}catch(e){}}
+function xg16(){
+  const C=15,R=15,TEST=PM_TEST,DIRS=[[0,-1],[-1,0],[0,1],[1,0]],LV=[{p:5.5,g:4.8,fr:7,rel:[0,3,6]},{p:5.9,g:5.6,fr:5,rel:[0,2,4]}],NL=TEST?1:2;
+  const G={lv:0,score:0,best:0,lives:3,phase:'intro',t:0,pt:0,side:300,cell:20,d:1,left:0,pwT:0,combo:0,ms:0,mt:0,shake:0,flash:0,freeze:0,parts:[],dn:0,dt:0,rd:0,hs:''};
+  try{G.best=+(localStorage.getItem('schach-pm-best')||0)||0}catch(e){}
+  xgShell(16,'Der Mampf-König','Wische oder nimm die Pfeiltasten. Mampf alle Tintenpunkte, flieh vor Turm, Läufer und Springer – und schnapp dir eine Dame, dann jagst du sie.','');
+  const xg=$('#xg'),WR=$('#xgW');WR.classList.add('drwrap');WR.style.setProperty('--kzpaper','url('+kzPaper()+')');
+  WR.innerHTML='<canvas class="drcv" id="pmCv"></canvas><div class="drfx" id="pmFx"></div>';
+  const CV=WR.querySelector('#pmCv'),X=CV.getContext('2d'),FX=WR.querySelector('#pmFx');
+  const G0={};XG.g=G0;const alive=()=>WR.isConnected&&XG.g===G0;const T=(fn,ms)=>xgT(()=>{if(alive())fn()},ms);
+  let M=[],HD=null,LD=null,BG=null,SQ=null;const SG={},SW={};
+  const P={},GH=[['r',[13,1],7],['b',[1,1],6],['n',[13,13],8]].map(([k,sc,c0],i)=>({k,sc,c0,i}));
+  const L=()=>LV[Math.min(G.lv,1)];
+  const wall=(c,r,gh)=>{if(r<0||r>=R)return true;const v=M[r][(c+C)%C];return v==='#'||(v==='H'&&!gh)};
+  const pos=e=>[e.c+e.dx*e.t,e.r+e.dy*e.t];
+  const rev=e=>{e.c=(e.c+e.dx+C)%C;e.r+=e.dy;e.t=1-e.t;e.dx=-e.dx;e.dy=-e.dy};
+  const bfs=(tc,tr)=>{const D=new Array(C*R).fill(999),q=[[tc,tr]];D[tr*C+tc]=0;for(let i=0;i<q.length;i++){const[c,r]=q[i];for(const[x,y]of DIRS){const cc=(c+x+C)%C,rr=r+y;if(rr<0||rr>=R||M[rr][cc]==='#'||D[rr*C+cc]<999)continue;D[rr*C+cc]=D[r*C+c]+1;q.push([cc,rr])}}return D};
+  const ink=(x,y,n)=>{for(let i=0;i<n;i++){const a=Math.random()*7,v=2+Math.random()*5;G.parts.push({k:'i',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,life:.4+Math.random()*.4,s:.04+Math.random()*.08})}};
+  const ring=(x,y,r,col)=>G.parts.push({k:'r',x,y,R:r,t:0,life:.55,col});
+  /* ---------- Aufbau ---------- */
+  function layout(){const hd=xg.querySelector('.xghd'),aw=xg.querySelector('.xgbox').clientWidth,ah=window.innerHeight-hd.offsetHeight-170;const s=Math.round(Math.max(255,Math.min(aw,ah,520)));
+    WR.style.width=s+'px';WR.style.height=s+'px';G.side=s;G.d=Math.min(2,devicePixelRatio||1);CV.width=CV.height=Math.round(s*G.d);CV.style.width=CV.style.height=s+'px';G.cell=s/C;
+    if(!M.length)M=PM_M.map(r=>r.split(''));mkBG();sprites()}
+  const onR=()=>{if(!alive()){window.removeEventListener('resize',onR);return}layout()};window.addEventListener('resize',onR);
+  function mkBG(){const k=G.cell,d=G.d;BG=document.createElement('canvas');BG.width=BG.height=Math.round(G.side*d);const b=BG.getContext('2d');b.setTransform(d,0,0,d,0,0);
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){if(PM_M[r][c]!=='#')continue;b.save();b.beginPath();b.rect(c*k,r*k,k,k);b.clip();b.strokeStyle='rgba(48,42,38,.5)';b.lineWidth=1;b.beginPath();for(let o=-k;o<k;o+=6){b.moveTo(c*k+o,r*k+k);b.lineTo(c*k+o+k,r*k)}b.stroke();b.restore();
+      for(const[dx,dy]of[[0,-1],[1,0],[0,1],[-1,0]]){const rr=r+dy,cc=c+dx;if(rr<0||rr>=R||cc<0||cc>=C||PM_M[rr][cc]==='#')continue;
+        const x0=c*k+(dx===1?k:0),y0=r*k+(dy===1?k:0),x1=dx?x0:x0+k,y1=dy?y0:y0+k;kzPencil(b,[[x0,y0],[x1,y1]],{col:'rgba(34,29,26,.85)',w:1.6,amp:.5,seed:(r*31+c*7+dx*3+dy+9)|0,passes:2})}}}
+  function sprites(){const px=Math.ceil(G.cell*1.1*G.d);try{SQ=djPiece('q',px,false,7)}catch(e){SQ=null}for(const g of GH){SG[g.k]=djPiece(g.k,px,true,g.k.charCodeAt(0));SW[g.k]=djPiece(g.k,px,false,g.k.charCodeAt(0)+5)}}
+  function resetPos(){Object.assign(P,{c:7,r:12,dx:0,dy:0,t:0,wx:0,wy:0,fx:-1,fy:0,mo:0,tr:[]});G.pt=0;G.pwT=0;G.ms=0;G.mt=0;
+    for(const g of GH)Object.assign(g,{c:g.c0,r:7,dx:0,dy:0,t:0,eyes:false,fr:false,hold:true,leaving:false})}
+  function newLevel(){M=PM_M.map(r=>r.split(''));if(TEST)for(let r=0;r<10;r++)for(let c=0;c<C;c++)if(M[r][c]==='.'||M[r][c]==='o')M[r][c]=' ';
+    G.left=0;for(const row of M)for(const v of row)if(v==='.'||v==='o')G.left++;HD=bfs(7,7);LD=bfs(7,4);resetPos();ready()}
+  function ready(){G.phase='ready';G.rd=1.8;pmSfx('start')}
+  function begin(){G.lv=0;G.score=0;G.lives=3;G.parts=[];FX.innerHTML='';newLevel()}
+  /* ---------- Spielregeln ---------- */
+  function card(t,s,btns){FX.innerHTML='';const cd=document.createElement('div');cd.className='gscard drcard';cd.innerHTML='<b>'+t+'</b><span>'+s+'</span><div class="gscb">'+btns.map(([a,l,pri])=>'<button class="btn'+(pri?' pri':'')+'" data-drc="'+a+'">'+l+'</button>').join('')+'</div>';FX.appendChild(cd);requestAnimationFrame(()=>cd.classList.add('on'));
+    cd.querySelectorAll('[data-drc]').forEach(b=>b.onclick=e=>{e.stopPropagation();try{gsSfx('tap')}catch(_){}const a=b.dataset.drc;if(a==='next'){G.lv++;FX.innerHTML='';newLevel()}else if(a==='retry')begin();else{xgClose(false);advTaskDone(16)}})}
+  function clear(){G.phase='clear';G.dt=0;pmSfx('clear');try{confetti()}catch(e){}const last=G.lv>=NL-1;
+    const st=document.createElement('img');st.className='gsstamp';st.src=gsStampImg('MATT!',3);FX.appendChild(st);
+    T(()=>card(last?'Alles gemampft!':'Blatt '+(G.lv+1)+' geschafft!',G.score+' Punkte'+(last?' – der Künstler schenkt dir sein Brett.':'. Das nächste Blatt wird schneller.'),last?[['fin','Belohnung abholen',1]]:[['next','Nächstes Blatt',1]]),1500)}
+  function over(){G.phase='over';pmSfx('over');const nb=G.score>G.best;if(nb){G.best=G.score;try{localStorage.setItem('schach-pm-best',String(G.best))}catch(e){}}
+    T(()=>card('Matt gesetzt!',G.score+' Punkte'+(nb?' – neuer Rekord!':''),[['retry','Nochmal',1]]),700)}
+  function die(){if(G.phase!=='play')return;G.phase='dying';G.dt=0;G.shake=8;pmSfx('die');const[x,y]=pos(P);ink(x+.5,y+.5,16)}
+  function power(){G.pwT=L().fr;G.combo=0;pmSfx('queen');G.flash=.35;G.shake=5;ring(P.c+.5,P.r+.5,4,'#c4262f');ink(P.c+.5,P.r+.5,22);
+    for(const g of GH)if(!g.hold&&!g.eyes){if(!g.fr&&(g.dx||g.dy)&&!g.leaving)rev(g);g.fr=true}}
+  function eat(g){const pts=200<<G.combo;G.combo=Math.min(3,G.combo+1);G.score+=pts;g.eyes=true;g.fr=false;g.leaving=false;G.freeze=.14;G.shake=6;pmSfx('eat');const[x,y]=pos(g);ink(x+.5,y+.5,18);ring(x+.5,y+.5,2,'#2a2420');G.parts.push({k:'t',x:x+.5,y:y+.5,t:0,life:1,s:'+'+pts})}
+  function arrive(){const v=M[P.r][P.c];
+    if(v==='.'){M[P.r][P.c]=' ';G.left--;G.score+=10;G.dn++;pmSfx('dot',{n:G.dn});ink(P.c+.5,P.r+.5,3)}
+    else if(v==='o'){M[P.r][P.c]=' ';G.left--;G.score+=50;power()}
+    if(!G.left)clear()}
+  function ppick(){const ok=(P.wx||P.wy)&&!wall(P.c+P.wx,P.r+P.wy);if(ok){P.dx=P.wx;P.dy=P.wy}else if(wall(P.c+P.dx,P.r+P.dy)||!(P.dx||P.dy))P.dx=P.dy=0;if(P.dx||P.dy){P.fx=P.dx;P.fy=P.dy}}
+  function tgt(g){const p=P.c,q=P.r;if(G.ms%2===0)return g.sc;if(g.k==='r')return[p,q];if(g.k==='b')return[p+P.fx*4,q+P.fy*4];
+    const K=[[2,1],[1,2],[-1,2],[-2,1],[-2,-1],[-1,-2],[1,-2],[2,-1]],o=K[(G.t/2.5|0)%8];return[p+o[0]*2,q+o[1]*2]}
+  function gpick(g){const o=DIRS.filter(([x,y])=>!(x===-g.dx&&y===-g.dy&&(g.dx||g.dy))&&!wall(g.c+x,g.r+y,true)&&!(M[g.r+y][(g.c+x+C)%C]==='H'&&!(g.eyes||g.leaving)));
+    if(!o.length){g.dx=-g.dx;g.dy=-g.dy;if(!(g.dx||g.dy)){g.dx=0;g.dy=-1}return}
+    let b=o[0];
+    if(g.eyes||g.leaving){const D=g.eyes?HD:LD;let m=1e9;for(const d of o){const v=D[(g.r+d[1])*C+(g.c+d[0]+C)%C];if(v<m){m=v;b=d}}}
+    else if(g.fr)b=o[Math.random()*o.length|0];
+    else{const[tx,ty]=tgt(g);let m=1e9;for(const d of o){const v=(g.c+d[0]-tx)**2+(g.r+d[1]-ty)**2;if(v<m){m=v;b=d}}}
+    g.dx=b[0];g.dy=b[1]}
+  /* ---------- Eingabe ---------- */
+  function want(x,y){if(G.phase==='intro'){begin();return}P.wx=x;P.wy=y;if((P.dx||P.dy)&&P.dx===-x&&P.dy===-y)rev(P)}
+  const kd=e=>{if(!alive()){window.removeEventListener('keydown',kd);return}const m={ArrowUp:[0,-1],w:[0,-1],W:[0,-1],ArrowLeft:[-1,0],a:[-1,0],A:[-1,0],ArrowDown:[0,1],s:[0,1],S:[0,1],ArrowRight:[1,0],d:[1,0],D:[1,0]}[e.key];if(m){e.preventDefault();want(m[0],m[1])}else if(e.key===' '&&G.phase==='intro'){e.preventDefault();begin()}};
+  window.addEventListener('keydown',kd);
+  let sw=null;CV.addEventListener('pointerdown',e=>{e.preventDefault();sw={x:e.clientX,y:e.clientY,id:e.pointerId};try{CV.setPointerCapture(e.pointerId)}catch(_){}if(G.phase==='intro')begin()});
+  CV.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;if(Math.hypot(dx,dy)<16)return;Math.abs(dx)>Math.abs(dy)?want(dx>0?1:-1,0):want(0,dy>0?1:-1);sw.x=e.clientX;sw.y=e.clientY});
+  const su=()=>{sw=null};CV.addEventListener('pointerup',su);CV.addEventListener('pointercancel',su);
+  /* ---------- Schritt ---------- */
+  function step(dt){G.t+=dt;G.shake=Math.max(0,G.shake-dt*30);G.flash=Math.max(0,G.flash-dt*2);
+    for(const p of G.parts){p.t+=dt;if(p.k==='i'){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.9;p.vy*=.9}else if(p.k==='t')p.y-=dt*1.4}G.parts=G.parts.filter(p=>p.t<p.life);
+    if(G.freeze>0){G.freeze-=dt;return}
+    if(G.phase==='ready'){G.rd-=dt;if(G.rd<=0)G.phase='play';return}
+    if(G.phase==='clear'||G.phase==='dying')G.dt+=dt;
+    if(G.phase==='dying'&&G.dt>1.3){G.lives--;if(G.lives>0){resetPos();ready()}else over();return}
+    if(G.phase!=='play')return;
+    const lv=L();G.pt+=dt;
+    if(G.pwT>0){G.pwT-=dt;if(G.pwT<=0){for(const g of GH)g.fr=false}}else{G.mt+=dt;const S=[6,20,5,999];if(G.mt>S[Math.min(G.ms,3)]){G.mt=0;G.ms++;for(const g of GH)if(!g.hold&&!g.eyes&&!g.leaving&&(g.dx||g.dy))rev(g)}}
+    if(!(P.dx||P.dy))ppick();
+    if(P.dx||P.dy){P.t+=lv.p*dt;P.mo+=dt*14;P.tr.push(pos(P));if(P.tr.length>6)P.tr.shift();
+      while(P.t>=1){P.t-=1;P.c=(P.c+P.dx+C)%C;P.r+=P.dy;arrive();if(G.phase!=='play')return;ppick();if(!(P.dx||P.dy)){P.t=0;break}}}
+    for(const g of GH){if(g.hold){if(G.pt>=lv.rel[g.i]){g.hold=false;g.leaving=true;gpick(g)}else continue}
+      const tun=g.r===7&&(g.c<=3||g.c>=11)?.6:1,sp=g.eyes?13:g.fr?lv.g*.55:lv.g*tun;if(!(g.dx||g.dy))gpick(g);
+      g.t+=sp*dt;while(g.t>=1){g.t-=1;g.c=(g.c+g.dx+C)%C;g.r+=g.dy;if(g.leaving&&g.r<=5)g.leaving=false;if(g.eyes&&g.c===7&&g.r===7){g.eyes=false;g.fr=false;g.leaving=true}gpick(g)}}
+    for(const g of GH){if(g.hold||g.eyes)continue;const a=pos(P),b=pos(g);if(Math.hypot(a[0]-b[0],a[1]-b[1])<.6){if(g.fr)eat(g);else{die();break}}}}
+  /* ---------- Zeichnen ---------- */
+  function draw(){const x=X,k=G.cell,d=G.d,F='"DM Sans",system-ui,sans-serif';x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,G.side,G.side);x.save();if(G.shake)x.translate((Math.random()-.5)*G.shake,(Math.random()-.5)*G.shake);
+    x.drawImage(BG,0,0,G.side,G.side);
+    if(G.phase==='clear'&&Math.floor(G.dt*6)%2===0){x.fillStyle='rgba(196,38,47,.28)';for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(PM_M[r][c]==='#')x.fillRect(c*k,r*k,k,k)}
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){const v=M[r]&&M[r][c];if(v==='.'){x.fillStyle='#2a2420';x.beginPath();x.ellipse(c*k+k/2+((r*7+c*3)%3-1)*.4,r*k+k/2,k*.1,k*.085,.5,0,7);x.fill()}
+      else if(v==='o'){const s=1+Math.sin(G.t*6)*.12;x.save();x.translate(c*k+k/2,r*k+k/2);x.fillStyle='rgba(230,184,74,.4)';x.beginPath();x.arc(0,0,k*.55*s,0,7);x.fill();x.scale(s,s);if(SQ)x.drawImage(SQ,-k*.55,-k*.6,k*1.1,k*1.1);x.restore()}}
+    // Schmierspur und König
+    if(G.phase!=='intro'){const tr=P.tr||[];for(let i=0;i<tr.length;i++){x.fillStyle='rgba(60,50,44,'+(.04+i*.015)+')';x.beginPath();x.arc((tr[i][0]+.5)*k,(tr[i][1]+.5)*k,k*.36*(i+1)/tr.length,0,7);x.fill()}
+      const[px,py]=pos(P),cx=(px+.5)*k,cy=(py+.5)*k,dead=G.phase==='dying'?Math.min(1,G.dt/1.1):0;
+      if(dead<1){const r=k*.46*(1-dead*.3),mo=dead?Math.PI*dead:.08+Math.abs(Math.sin(P.mo))*.62;x.save();x.translate(cx,cy);x.rotate(dead?-Math.PI/2:Math.atan2(P.fy,P.fx));x.beginPath();x.moveTo(0,0);x.arc(0,0,r,mo,Math.PI*2-mo);x.closePath();x.fillStyle='#fffdf5';x.fill();x.strokeStyle='#2a2420';x.lineWidth=1.8;x.lineJoin='round';x.stroke();
+        if(!dead){x.fillStyle='#2a2420';x.beginPath();x.arc(r*.1,-r*.5,r*.11,0,7);x.fill()}x.restore();
+        if(dead<.8){x.save();x.translate(cx,cy-r*1.02);x.fillStyle='#e6b84a';x.strokeStyle='#8a6414';x.lineWidth=1.1;x.beginPath();x.moveTo(-r*.45,r*.3);x.lineTo(-r*.45,-r*.15);x.lineTo(-r*.22,r*.05);x.lineTo(0,-r*.3);x.lineTo(r*.22,r*.05);x.lineTo(r*.45,-r*.15);x.lineTo(r*.45,r*.3);x.closePath();x.fill();x.stroke();x.restore()}}
+      // Geister: Schachfiguren
+      for(const g of GH){if(G.phase==='dying'&&G.dt>.5)break;const[gx,gy]=pos(g),gcx=(gx+.5)*k,gcy=(gy+.5)*k+(g.hold?Math.sin(G.t*5+g.i)*2:0);
+        if(g.eyes){x.strokeStyle='#2a2420';x.lineWidth=1.2;[-1,1].forEach(s=>{x.fillStyle='#fff';x.beginPath();x.ellipse(gcx+s*k*.17,gcy,k*.13,k*.17,0,0,7);x.fill();x.stroke();x.fillStyle='#2a2420';x.beginPath();x.arc(gcx+s*k*.17+g.dx*k*.05,gcy+g.dy*k*.05,k*.06,0,7);x.fill()})}
+        else{const fr=g.fr,bl=fr&&G.pwT<2&&Math.floor(G.t*8)%2===0,spr=fr&&!bl?SW[g.k]:SG[g.k];x.save();x.translate(gcx+(fr?Math.sin(G.t*40+g.i)*1.2:0),gcy);x.fillStyle='rgba(40,30,20,.2)';x.beginPath();x.ellipse(0,k*.4,k*.38,k*.09,0,0,7);x.fill();x.drawImage(spr,-k*.55,-k*.62,k*1.1,k*1.1);
+          if(fr){x.strokeStyle='#3b6fb6';x.lineWidth=1.5;x.setLineDash([3,3]);x.beginPath();x.arc(0,-k*.05,k*.55,0,7);x.stroke()}x.restore()}}}
+    // Partikel
+    for(const p of G.parts){const a=1-p.t/p.life;x.save();x.globalAlpha=Math.max(0,a);
+      if(p.k==='i'){x.fillStyle='#2a2420';x.beginPath();x.arc(p.x*k,p.y*k,p.s*k*a+.5,0,7);x.fill()}
+      else if(p.k==='r'){x.strokeStyle=p.col;x.lineWidth=2.2;x.setLineDash([5,4]);x.lineDashOffset=-p.t*40;x.beginPath();x.arc(p.x*k,p.y*k,p.R*k*(p.t/p.life),0,7);x.stroke()}
+      else{x.font='800 '+k*.7+'px '+F;x.textAlign='center';x.lineWidth=3;x.strokeStyle='rgba(255,252,244,.95)';x.strokeText(p.s,p.x*k,p.y*k);x.fillStyle='#c4262f';x.fillText(p.s,p.x*k,p.y*k)}x.restore()}
+    x.restore();x.textAlign='center';
+    if(G.flash>0){x.fillStyle='rgba(255,236,170,'+(G.flash*.6).toFixed(3)+')';x.fillRect(0,0,G.side,G.side)}
+    if(G.phase==='ready'){x.font='800 '+k*.95+'px '+F;x.lineWidth=4;x.strokeStyle='rgba(255,252,244,.95)';x.strokeText('Bereit?',G.side/2,9.45*k);x.fillStyle='#c4262f';x.fillText('Bereit?',G.side/2,9.45*k)}
+    if(G.phase==='intro'){x.fillStyle='rgba(251,248,241,.86)';x.fillRect(0,0,G.side,G.side);x.fillStyle='#2a2420';x.font='800 '+k*1.35+'px '+F;x.fillText('Tippen zum Starten',G.side/2,G.side*.42);x.font='600 '+k*.62+'px '+F;x.fillStyle='#6b5f55';
+      x.fillText('Wischen oder Pfeiltasten = Richtung',G.side/2,G.side*.42+k*1.5);x.fillText('Dame fressen = Geister jagen',G.side/2,G.side*.42+k*2.3);x.fillText('Turm, Läufer und Springer jagen dich',G.side/2,G.side*.42+k*3.1)}
+    const hs='<b>Blatt '+(G.lv+1)+' von '+NL+'</b> · Punkte '+G.score+' · Rekord '+Math.max(G.best,G.score)+' · '+'♔'.repeat(Math.max(0,G.lives));if(hs!==G.hs){G.hs=hs;xgSt(hs)}}
+  let last=performance.now();const loop=now=>{if(!alive())return;const dt=Math.min(.05,(now-last)/1000);last=now;step(dt);draw();requestAnimationFrame(loop)};
+  M=PM_M.map(r=>r.split(''));resetPos();layout();requestAnimationFrame(loop)}
+
+/* ===== Brett „Künstler“: zeichnet sich beim Rundenstart selbst ===== */
+var KB_T=0;
+function kbArm(){clearTimeout(KB_T);KB_T=setTimeout(kbDraw,160)}
+function kbDraw(){
+  const bd=$('#board');if(!bd||!root.classList.contains('bt-kb')||(S&&S.fromHist)||bd.offsetWidth<60||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const old=document.getElementById('kbDraw');if(old)old.remove();
+  const cv=document.createElement('canvas');cv.id='kbDraw';document.body.appendChild(cv);const x=cv.getContext('2d'),d=Math.min(2,devicePixelRatio||1),T0=performance.now(),DUR=2300;
+  try{kzSfx('sketch')}catch(e){}setTimeout(()=>{try{kzSfx('sketch')}catch(e){}},1000);
+  const fr=now=>{if(!cv.isConnected)return;const t=now-T0;if(t>=DUR||!bd.isConnected){cv.remove();return}
+    const R=bd.getBoundingClientRect(),W=R.width,H=R.height;cv.style.cssText='position:fixed;left:'+R.left+'px;top:'+R.top+'px;width:'+W+'px;height:'+H+'px;z-index:40;pointer-events:none;border-radius:'+getComputedStyle(bd).borderRadius;
+    if(cv.width!==Math.round(W*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+    x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);x.globalAlpha=t>DUR-350?(DUR-t)/350:1;x.fillStyle='#f6f1e4';x.fillRect(0,0,W,H);
+    const q=W/8;let tip=null;x.lineCap='round';x.strokeStyle='rgba(44,38,34,.72)';x.lineWidth=1.2;
+    const pa=Math.min(1,t/1100);
+    for(let n=0;n<18;n++){const pr=Math.max(0,Math.min(1,pa*18-n));if(pr<=0)continue;const i=n>>1,hor=n%2===0,L=W*pr;x.beginPath();
+      for(let u=0;u<=L;u+=6){const w=Math.sin(u*.05+n*2.3)*.9,px=hor?u:i*q+w,py=hor?i*q+w:u;u?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();if(pr<1)tip=hor?[L,i*q]:[i*q,L]}
+    const pb=Math.max(0,Math.min(1,(t-1000)/1000));let idx=0;
+    for(let r=0;r<8;r++)for(let c=0;c<8;c++){if(!((r+c)%2))continue;const pr=Math.max(0,Math.min(1,pb*32-idx));idx++;if(pr<=0)continue;
+      x.save();x.beginPath();x.rect(c*q,r*q,q,q);x.clip();x.strokeStyle='rgba(48,42,38,.62)';x.lineWidth=1.2;x.beginPath();for(let o=-q;o<q*pr*2;o+=7.8){x.moveTo(c*q+o,r*q+q);x.lineTo(c*q+o+q,r*q)}x.stroke();x.restore();if(pr<1)tip=[c*q+q*pr,r*q+q*(1-pr)]}
+    if(tip&&t<DUR-350){x.save();x.translate(tip[0],tip[1]);x.rotate(-.8);x.fillStyle='#e8b93a';x.fillRect(0,-3,22,6);x.fillStyle='#f0d9b0';x.beginPath();x.moveTo(0,-3);x.lineTo(-7,0);x.lineTo(0,3);x.fill();x.fillStyle='#333';x.beginPath();x.moveTo(-5,-1);x.lineTo(-7,0);x.lineTo(-5,1);x.fill();x.fillStyle='#c4262f';x.fillRect(22,-3,5,6);x.restore()}
+    requestAnimationFrame(fr)};
+  requestAnimationFrame(fr)}
 
 /* Türchen 7: Weihnachtsbaum schmücken */
 const XT_R=[null,[2,5],[1,6],[0,7],[2,5],[1,6],[0,7],null];
