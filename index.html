@@ -12878,7 +12878,7 @@ function pmSfx(k,o){try{if(!audio||!CFG.sound)return;const A=audio,t=A.currentTi
   else if(k==='over'){[392,370,349,330].forEach((f,i)=>tn(t+i*.2,f,f*.97,.32,.06,'triangle'))}
 }catch(e){}}
 function xg16(){
-  const C=15,R=15,TEST=PM_TEST,DIRS=[[0,-1],[-1,0],[0,1],[1,0]],LV=[{p:5.5,g:4.8,fr:7,rel:[0,3,6]},{p:5.9,g:5.6,fr:5,rel:[0,2,4]}],NL=TEST?1:2;
+  const C=15,R=15,TEST=PM_TEST,DIRS=[[0,-1],[-1,0],[0,1],[1,0]],LV=[{p:5.5,g:4.0,fr:9,rel:[0,5,10]},{p:5.5,g:4.8,fr:7,rel:[0,3,6]}],NL=TEST?1:2;
   const G={lv:0,score:0,best:0,lives:3,phase:'intro',t:0,pt:0,side:300,cell:20,d:1,left:0,pwT:0,combo:0,ms:0,mt:0,shake:0,flash:0,freeze:0,parts:[],dn:0,dt:0,rd:0,hs:''};
   try{G.best=+(localStorage.getItem('schach-pm-best')||0)||0}catch(e){}
   xgShell(16,'Der Mampf-König','Wische oder nimm die Pfeiltasten. Mampf alle Tintenpunkte, flieh vor Turm, Läufer und Springer – und schnapp dir eine Dame, dann jagst du sie.','');
@@ -12908,17 +12908,18 @@ function xg16(){
   function resetPos(){Object.assign(P,{c:7,r:12,dx:0,dy:0,t:0,wx:0,wy:0,fx:-1,fy:0,mo:0,tr:[]});G.pt=0;G.pwT=0;G.ms=0;G.mt=0;
     for(const g of GH)Object.assign(g,{c:g.c0,r:7,dx:0,dy:0,t:0,eyes:false,fr:false,hold:true,leaving:false})}
   function newLevel(){M=PM_M.map(r=>r.split(''));if(TEST)for(let r=0;r<10;r++)for(let c=0;c<C;c++)if(M[r][c]==='.'||M[r][c]==='o')M[r][c]=' ';
-    G.left=0;for(const row of M)for(const v of row)if(v==='.'||v==='o')G.left++;HD=bfs(7,7);LD=bfs(7,4);resetPos();ready()}
+    G.sc0=G.score;G.left=0;for(const row of M)for(const v of row)if(v==='.'||v==='o')G.left++;HD=bfs(7,7);LD=bfs(7,4);resetPos();ready()}
   function ready(){G.phase='ready';G.rd=1.8;pmSfx('start')}
+  function retry(){G.score=G.sc0;G.lives=3;G.parts=[];FX.innerHTML='';newLevel()}
   function begin(){G.lv=0;G.score=0;G.lives=3;G.parts=[];FX.innerHTML='';newLevel()}
   /* ---------- Spielregeln ---------- */
   function card(t,s,btns){FX.innerHTML='';const cd=document.createElement('div');cd.className='gscard drcard';cd.innerHTML='<b>'+t+'</b><span>'+s+'</span><div class="gscb">'+btns.map(([a,l,pri])=>'<button class="btn'+(pri?' pri':'')+'" data-drc="'+a+'">'+l+'</button>').join('')+'</div>';FX.appendChild(cd);requestAnimationFrame(()=>cd.classList.add('on'));
-    cd.querySelectorAll('[data-drc]').forEach(b=>b.onclick=e=>{e.stopPropagation();try{gsSfx('tap')}catch(_){}const a=b.dataset.drc;if(a==='next'){G.lv++;FX.innerHTML='';newLevel()}else if(a==='retry')begin();else{xgClose(false);advTaskDone(16)}})}
+    cd.querySelectorAll('[data-drc]').forEach(b=>b.onclick=e=>{e.stopPropagation();try{gsSfx('tap')}catch(_){}const a=b.dataset.drc;if(a==='next'){G.lv++;FX.innerHTML='';newLevel()}else if(a==='retry')retry();else{xgClose(false);advTaskDone(16)}})}
   function clear(){G.phase='clear';G.dt=0;pmSfx('clear');try{confetti()}catch(e){}const last=G.lv>=NL-1;
     const st=document.createElement('img');st.className='gsstamp';st.src=gsStampImg('MATT!',3);FX.appendChild(st);
     T(()=>card(last?'Alles gemampft!':'Blatt '+(G.lv+1)+' geschafft!',G.score+' Punkte'+(last?' – der Künstler schenkt dir sein Brett.':'. Das nächste Blatt wird schneller.'),last?[['fin','Belohnung abholen',1]]:[['next','Nächstes Blatt',1]]),1500)}
   function over(){G.phase='over';pmSfx('over');const nb=G.score>G.best;if(nb){G.best=G.score;try{localStorage.setItem('schach-pm-best',String(G.best))}catch(e){}}
-    T(()=>card('Matt gesetzt!',G.score+' Punkte'+(nb?' – neuer Rekord!':''),[['retry','Nochmal',1]]),700)}
+    T(()=>card('Matt gesetzt!',G.score+' Punkte'+(nb?' – neuer Rekord!':'')+'. Du startest wieder auf Blatt '+(G.lv+1)+', nicht ganz von vorn.',[['retry','Blatt nochmal',1]]),700)}
   function die(){if(G.phase!=='play')return;G.phase='dying';G.dt=0;G.shake=8;pmSfx('die');const[x,y]=pos(P);ink(x+.5,y+.5,16)}
   function power(){G.pwT=L().fr;G.combo=0;pmSfx('queen');G.flash=.35;G.shake=5;ring(P.c+.5,P.r+.5,4,'#c4262f');ink(P.c+.5,P.r+.5,22);
     for(const g of GH)if(!g.hold&&!g.eyes){if(!g.fr&&(g.dx||g.dy)&&!g.leaving)rev(g);g.fr=true}}
