@@ -511,7 +511,7 @@ details.sumt[open] .sh{margin-top:8px}
 .bt-neon .sq.d,.bx.bt-neon i:nth-child(2),.bx.bt-neon i:nth-child(3){box-shadow:inset 0 0 14px rgba(255,63,212,.22),inset 0 0 0 1px rgba(62,242,255,.18)}
 .bt-neon .sq.l .co{color:#3ef2ff}.bt-neon .sq.d .co{color:#ff3fd4}
 .bx.bt-kb i{box-shadow:inset 0 0 0 .7px rgba(44,38,34,.42)}
-.bt-kb #board{background-color:#f6f1e4;background-image:var(--kbd),var(--kbp);background-size:100% 100%,260px}
+.bt-kb #board,.bt-kb .mini{background-color:#f6f1e4;background-image:var(--kbd),var(--kbp);background-size:100% 100%,260px}
 .bt-kb .sq.l .co{color:#5b5046}.bt-kb .sq.d .co{color:#3b332c}
 .swatch em{font-style:normal;font-size:10px;font-weight:700;color:var(--acc);margin-top:-4px}
 .accrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
@@ -2038,7 +2038,7 @@ button.hst{cursor:pointer}button.hst:hover b{color:var(--acc)}
 }
 @media(max-width:700px){
   body.sub .mebtn{display:none}
-  .mebtn .pfav{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px color-mix(in srgb,var(--acc) 70%,transparent)}
+  .mebtn .pfav{width:36px;height:36px;border-radius:10px;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px color-mix(in srgb,var(--acc) 70%,transparent)}.mebtn .pfav.pffr{box-shadow:none;margin:3px}
 }
 /* Profil in den Einstellungen nur noch als Verweis */
 .pfopen{display:flex;align-items:center;gap:14px;padding:4px 0 14px}
@@ -2634,12 +2634,14 @@ body.ingame #bgArt{opacity:.6}
 @keyframes pfSp2{0%{transform:scale(1)}50%{transform:scale(3.2);opacity:1}100%{transform:scale(1);opacity:.6}}
 @media(prefers-reduced-motion:reduce){.pfls.pfbr *{animation:none!important}}
 .pfls.pfpc .pfpl{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:pfPcDraw 1.2s ease-out forwards}
+.pfls.pfpc .pfpu{fill:none;stroke:rgba(250,246,236,.94);stroke-width:6.4;stroke-linejoin:round;opacity:0;animation:pfPcFade .4s ease-out forwards}
+@keyframes pfPcFade{to{opacity:1}}
 .pfls.pfpc .pfpl.b{animation-delay:.18s}
 .pfls.pfpc .pfpl.z{animation:pfPcDraw .65s linear 1.15s forwards}
 @keyframes pfPcDraw{to{stroke-dashoffset:0}}
 .pfls.pfpc .pfcr{opacity:0;transform-box:fill-box;animation:pfCr 3.6s ease-out infinite}
 @keyframes pfCr{0%{transform:translate(0,0) scale(1);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
-@media(prefers-reduced-motion:reduce){.pfls.pfpc *{animation:none!important}.pfls.pfpc .pfpl{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.pfls.pfpc *{animation:none!important}.pfls.pfpc .pfpl{stroke-dashoffset:0}.pfls.pfpc .pfpu{opacity:1}}
 @media(prefers-reduced-motion:reduce){.pfls circle{animation:none!important}}
 /* ===== Türchen 5: Rentier-Rennen ===== */
 .rr{position:relative;height:clamp(118px,22vw,150px);border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.35)}
@@ -6684,7 +6686,7 @@ function pfPencil(){const a=10.94,w=78.12,r=19.5,x0=a,x1=a+w,y0=a,y1=a+w,cx=a+w/
   const pt=(d,sd,am)=>{const p=at(d),nx=p[0]-50,ny=p[1]-50,nl=Math.hypot(nx,ny)||1,j=Math.sin(d*.45+sd)*am+Math.sin(d*1.3+sd*2.1)*am*.5;return[p[0]+nx/nl*j,p[1]+ny/nl*j]};
   const path=(d0,d1,sd,am)=>{let h='',n=Math.max(6,Math.round((d1-d0)/3));for(let i=0;i<=n;i++){const p=pt(d0+(d1-d0)*i/n,sd,am);h+=(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)}return h};
   const cut=P*.84,col='#3a3a44',pl=(d,cls,sd,am,sw,op)=>'<path class="pfpl'+cls+'" pathLength="100" d="'+d+'" stroke="'+col+'" stroke-width="'+sw+'" opacity="'+op+'"/>';
-  let h='<svg class="pfls pfpc" viewBox="0 0 100 100" aria-hidden="true">'+pl(path(0,cut,1.3,.7),'',0,0,1.5,.9)+pl(path(0,cut,4.1,.9),' b',0,0,.8,.55)+pl(path(cut,P,1.3,.7),' z',0,0,1.5,.9)+pl(path(cut,P,4.1,.9),' z',0,0,.8,.55);
+  let h='<svg class="pfls pfpc" viewBox="0 0 100 100" aria-hidden="true"><path class="pfpu" d="'+path(0,P,0,0)+'Z"/>'+pl(path(0,cut,1.3,.7),'',0,0,1.5,.9)+pl(path(0,cut,4.1,.9),' b',0,0,.8,.55)+pl(path(cut,P,1.3,.7),' z',0,0,1.5,.9)+pl(path(cut,P,4.1,.9),' z',0,0,.8,.55);
   h+='<g opacity="0"><set attributeName="opacity" to="1" begin="1.15s" fill="freeze"/><animate attributeName="opacity" from="1" to="0" begin="2.5s" dur=".5s" fill="freeze"/><animateMotion dur=".65s" begin="1.15s" fill="freeze" path="'+path(cut,P,1.3,.7)+'"/><g transform="rotate(-38)"><path d="M0 0L3 -1.3V1.3Z" fill="#e8c9a0"/><path d="M0 0L1 -.45V.45Z" fill="#3a3a44"/><rect x="3" y="-1.3" width="8" height="2.6" fill="#f2b632" stroke="#8a6414" stroke-width=".3"/><rect x="11" y="-1.3" width="1.8" height="2.6" fill="#e58a8a" stroke="#8a4a4a" stroke-width=".3"/></g></g>';
   [.06,.2,.37,.52,.68,.88].forEach((f,i)=>{const p=at(P*f),nx=p[0]-50,ny=p[1]-50,nl=Math.hypot(nx,ny)||1;h+='<circle class="pfcr" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(.7+(i%3)*.25)+'" fill="#4a4a55" style="--dx:'+(nx/nl*8).toFixed(1)+'px;--dy:'+(ny/nl*8).toFixed(1)+'px;animation-delay:'+(1.6+i*.6)+'s"/>'});
   return h+'</svg>'}
@@ -6737,12 +6739,12 @@ function showWelcome(){
   const ov=document.createElement('div');ov.className='welcome';ov.innerHTML='<div class="wbox"><div class="wk">♞</div><h2>Willkommen bei Schach!</h2><p>Wie sollen dich deine Gegner nennen? Such dir auch ein Profilbild aus. Das sieht auch dein Freund, wenn ihr online spielt.</p><div id="pfWel"></div>'+
     '<div class="wbtns"><button class="btn" data-w="skip">Später</button><button class="btn pri" data-w="go">Los geht’s</button></div>'+(serverUrl()?'<p class="whave">Schon ein Konto? <button class="lnk" data-w="login">Hier anmelden</button></p>':'')+'</div>';
   document.body.appendChild(ov);
-  const draw=()=>{const old=$('#pfW .pfname'),v=old?old.value:'';$('#pfWel').innerHTML=profEditor('pfW');$('#pfW .pfname').value=v;bindProfEditor($('#pfW'),full=>{if(full)draw()})};
+  const draw=()=>{const old=$('#pfW .pfname'),v=old?old.value:'';try{$('#pfWel').innerHTML=profEditor('pfW');const ni=$('#pfW .pfname');if(ni)ni.value=v;bindProfEditor($('#pfW'),full=>{if(full)draw()})}catch(err){console.warn(err)}};
   draw();
   ov.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;
     if(b.dataset.w==='login'){PROF=null;ov.classList.add('out');setTimeout(()=>ov.remove(),300);acctOpen('login');return}
-    const n=$('#pfW .pfname').value.trim();
-    if(b.dataset.w==='go'&&!n){const i=$('#pfW .pfname');i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');i.focus();return}
+    const nI=$('#pfW .pfname'),n=nI?nI.value.trim():'';
+    if(b.dataset.w==='go'&&!n&&nI){const i=nI;i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');i.focus();return}
     PROF.name=(n||'Spieler').slice(0,18);delete PROF._tmp;saveProf();
     ov.classList.add('out');setTimeout(()=>ov.remove(),320);if(curView==='design')renderProfileSec()});
   ov.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pfname')){e.preventDefault();ov.querySelector('[data-w="go"]').click()}});
@@ -8289,8 +8291,43 @@ function bellNote(opp){BELL_I=Math.max(0,Math.min(BELL_SC.length-1,BELL_I+[-2,-1
 function sleigh(t,p,v,n){p*=1+(Math.random()-.5)*.04;for(let k=0;k<n;k++)jingle(t+k*.016+Math.random()*.014,p*(1+(Math.random()-.5)*.14),v*(k?.45+Math.random()*.45:1))}
 function bellAt(t,f,v){const o1=audio.createOscillator(),o2=audio.createOscillator(),g=audio.createGain();o1.type='sine';o2.type='sine';o1.frequency.value=f;o2.frequency.value=f*2.76;const g2=audio.createGain();g2.gain.value=.35;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0008,t+.7);o1.connect(g);o2.connect(g2).connect(g);g.connect(audio.destination);o1.start(t);o2.start(t);o1.stop(t+.72);o2.stop(t+.72)}
+/* Stift-Zug-Sound: ein Stift zieht eine Linie. Jeder Strich ist leicht anders (Dauer, Tonlage, Körnung, Druck), damit es nie nach Wiederholung klingt. */
+var PEN_GR=null;
+function penGrain(){if(PEN_GR&&PEN_GR.sampleRate===audio.sampleRate)return PEN_GR;const sr=audio.sampleRate,n=sr,b=audio.createBuffer(1,n,sr),d=b.getChannelData(0);let e=0,tg=0,k=0;const st=Math.round(sr/170);
+  for(let i=0;i<n;i++){if(i%st===0){tg=.25+Math.random()*.9;k=(tg-e)/st}e+=k;d[i]=(Math.random()*2-1)*e}
+  let lp=0;for(let i=0;i<n;i++){lp+=(d[i]-lp)*.55;d[i]=lp*1.8}return PEN_GR=b}
+function penStroke(t,o){const A=audio,r=Math.random,dur=o.dur*(.88+r()*.26),v=(o.vol||.15)*(.9+r()*.2),dk=o.dk||1;
+  const out=A.createGain();out.gain.value=1.05;out.connect(A.destination);
+  const lane=(fa,fb,q,g,lp)=>{const s=A.createBufferSource();s.buffer=penGrain();s.loop=true;
+    const hp=A.createBiquadFilter();hp.type='highpass';hp.frequency.value=180;hp.Q.value=.5;
+    const bp=A.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(fa,t);bp.frequency.exponentialRampToValueAtTime(fb,t+dur);
+    const lo=A.createBiquadFilter();lo.type='lowpass';lo.frequency.value=lp;lo.Q.value=.4;
+    const am=A.createGain();am.gain.value=.78;const lf=A.createOscillator(),lg=A.createGain();lf.frequency.value=30+r()*30;lg.gain.value=.1;lf.connect(lg).connect(am.gain);
+    const e=A.createGain(),n=32,c=new Float32Array(n),ph=r()*6.3,w=.08+r()*.1,k=2+r()*3;
+    for(let i=0;i<n;i++){const x=i/(n-1),a=Math.sin(Math.min(1,x/.24)*Math.PI/2),b=Math.sin(Math.min(1,(1-x)/.42)*Math.PI/2);c[i]=g*a*a*b*b*(1+w*Math.sin(x*Math.PI*k+ph))}c[n-1]=0;
+    e.gain.setValueCurveAtTime(c,t,dur);s.connect(hp).connect(bp).connect(lo).connect(am).connect(e).connect(out);s.start(t,r()*.8);lf.start(t);s.stop(t+dur+.03);lf.stop(t+dur+.03)};
+  const up=o.f1>o.f0;const j=.9+r()*.2;
+  lane(o.f0*j*dk*.4,o.f1*j*dk*.4,.65,v*1.1,1900*dk);        // Spitze auf Papier
+  lane(300*j*dk,(up?370:250)*j*dk,.9,v*.8,900*dk)}      // warmer Körper darunter
+function penTap(t,vol,pitch,dk){const A=audio,r=Math.random,p=pitch*(.92+r()*.16)*(dk||1);
+  const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.setValueAtTime(p,t);o.frequency.exponentialRampToValueAtTime(p*.6,t+.05);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.075);o.connect(g).connect(A.destination);o.start(t);o.stop(t+.09);
+  const s=A.createBufferSource();s.buffer=noiseBuf();const f=A.createBiquadFilter();f.type='lowpass';f.frequency.value=1000*(dk||1);const g2=A.createGain();
+  g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(vol*.7,t+.002);g2.gain.exponentialRampToValueAtTime(.0001,t+.022);s.connect(f).connect(g2).connect(A.destination);s.start(t,r()*.8);s.stop(t+.04)}
+function penSnd(kind){if(!audio||!CFG.sound)return false;const A=audio,t=A.currentTime+.006,r=Math.random,dk=sndOpp?.86:1,q=sndOpp?.8:1,fl=()=>r()<.5;
+  const S=(dt,o)=>penStroke(t+dt,Object.assign({dk,vol:(o.vol||.15)*q},o));
+  if(kind==='move'){penTap(t,.05*q,150,dk);const u=fl();S(.012,{dur:.17,f0:u?2300:3100,f1:u?3100:2300})}
+  else if(kind==='cap'){penTap(t,.09*q,105,dk);S(.01,{dur:.09,f0:3300,f1:2600,vol:.2});S(.11,{dur:.07,f0:2500,f1:3500,vol:.12});S(.18,{dur:.07,f0:3500,f1:2600,vol:.1});penTap(t+.26,.03*q,190,dk)}
+  else if(kind==='castle'){penTap(t,.05*q,150,dk);S(.01,{dur:.13,f0:2300,f1:3000});penTap(t+.17,.045*q,175,dk);S(.18,{dur:.15,f0:2800,f1:3500})}
+  else if(kind==='check'){penTap(t,.05*q,150,dk);S(.01,{dur:.14,f0:2400,f1:3200});S(.2,{dur:.05,f0:2600,f1:3800,vol:.1});penTap(t+.27,.06*q,230,dk)}
+  else if(kind==='end'){penTap(t,.06*q,140,dk);S(.01,{dur:.5,f0:1900,f1:3100,vol:.15});penTap(t+.56,.06*q,200,dk)}
+  else if(kind==='win'||kind==='good'){S(0,{dur:.11,f0:3000,f1:2100,vol:.14});S(.12,{dur:kind==='win'?.28:.2,f0:2100,f1:3700,vol:.17});penTap(t+(kind==='win'?.4:.32),.04*q,210,dk)}
+  else if(kind==='bad'){S(0,{dur:.08,f0:2100,f1:1600,vol:.12});S(.09,{dur:.08,f0:1600,f1:2100,vol:.12});S(.18,{dur:.1,f0:2100,f1:1400,vol:.11})}
+  else return false;
+  return true}
 function sound(kind){
   if(!audio||!CFG.sound)return;
+  if(CFG.msnd==='pen'&&PROG.unl&&PROG.unl.stiftsnd){try{if(penSnd(kind))return}catch(e){}}
   if(CFG.msnd==='bell'&&PROG.unl&&PROG.unl.bell&&(kind==='move'||kind==='cap'||kind==='castle'||kind==='check')){const t=audio.currentTime;
     const p=sndOpp?.86:1;
     const op=!!sndOpp,f=bellNote(op);
@@ -9880,7 +9917,7 @@ const advDone=d=>(advData().done||[]).includes(d);
 function advGo(d){
   const t=ADV_TASKS[d];if(!t||d>advDay())return;
   const ov=$('#advOv');if(ov){ov.classList.remove('on');setTimeout(()=>ov.remove(),200)}
-  if(d===1)xg1();else if(d===2)xg2();else if(d===4)xg4();else if(d===5)xg5();else if(d===6)xg6();else if(d===7)xg7();else if(d===8)xg8();else if(d===9)xg9();else if(d===12)xg12();else if(d===11)xg11();else if(d===10)xg10();else if(d===13)xg13();else if(d===15)xg15();else if(d===16)xg16();else if(d===17)xg17();
+  if(d===1)xg1();else if(d===2)xg2();else if(d===4)xg4();else if(d===5)xg5();else if(d===6)xg6();else if(d===7)xg7();else if(d===8)xg8();else if(d===9)xg9();else if(d===12)xg12();else if(d===11)xg11();else if(d===10)xg10();else if(d===13)xg13();else if(d===15)xg15();else if(d===16)xg16();else if(d===17)xg17();else if(d===18)xg18();
   else{try{closeSheet()}catch(e){}startBot(d===3?wichtelBot():d===14?wichtelBot2():santaBot(),'w','0')}
 }
 function advTaskDone(d,o){
@@ -9892,15 +9929,15 @@ function advTaskDone(d,o){
   el=document.createElement('div');el.id='advRw';el.className='advrev advrw'+(leg?' legend':'');
   if(leg){el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC.crown+'</div><span class="advcn">Geheimer Bonus</span><h3>'+(hadL?'Immer noch legendär!':'Weihnachtslegende!')+'</h3><p>Du hast den Weihnachtsmann ganz ohne Geschenke und ohne Zurücknehmen besiegt. Dafür gibt es den Titel <b>„Weihnachtslegende“</b> – und „Weihnachtself“ obendrauf.</p><button class="btn pri" data-advuse="legende">'+ADV_IC.crown+'<span>Titel anlegen</span></button><button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
     document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));try{confetti()}catch(e){}return}
-  const act=t.rk==='pinsel'?'<button class="btn pri" data-advuse="pinsel">'+I.palette+'<span>Gleich anlegen</span></button>':t.rk==='kbrett'?'<button class="btn pri" data-advuse="kbrett">'+I.palette+'<span>Gleich einschalten</span></button>':t.rk==='embauer'?'<button class="btn pri" data-advuse="embauer">'+ADV_IC.embauer+'<span>Nochmal abspielen</span></button>':t.rk==='radier'?'<button class="btn pri" data-advuse="radier">'+I.check+'<span>Gleich einschalten</span></button>':t.rk==='stiftanim'?'<button class="btn pri" data-advuse="stiftanim">'+I.check+'<span>Gleich einschalten</span></button>':t.rk==='kritzel'?'<button class="btn pri" data-advuse="kritzel">'+I.palette+'<span>Gleich einschalten</span></button>':t.rk==='emkeks'?'<button class="btn pri" data-advuse="emkeks">'+ADV_IC.emkeks+'<span>Nochmal abspielen</span></button>':t.rk==='emking'?'<button class="btn pri" data-advuse="emking">'+ADV_IC.emking+'<span>Nochmal abspielen</span></button>':t.rk==='xrock'?'<button class="btn pri" data-advuse="xrock">'+IC_VINYL+'<span>Im Musikplayer abspielen</span></button>':t.rk==='snow'?'<button class="btn pri" data-advuse="snow">'+IC_FLAKE+'<span>Gleich einschalten</span></button>':t.rk==='xboard'?'<button class="btn pri" data-advuse="xboard">'+ADV_IC.board+'<span>Gleich einschalten</span></button>':t.rk==='xpieces'?'<button class="btn pri" data-advuse="xpieces">'+ADV_IC.pieces+'<span>Gleich einschalten</span></button>':t.rk==='bell'?'<button class="btn pri" data-advuse="bell">'+IC_BELL+'<span>Gleich einschalten</span></button>':t.rk==='candy'?'<button class="btn pri" data-advuse="candy">'+IC_CANDY+'<span>Gleich einschalten</span></button>':t.rk==='sleigh'?'<button class="btn pri" data-advuse="sleigh">'+IC_SLED+'<span>Gleich einschalten</span></button>':t.rk==='frame'?'<button class="btn pri" data-advuse="frame">'+IC_FRAME+'<span>Gleich anlegen</span></button>':t.rk==='skin'?'<button class="btn pri" data-advuse="skin">'+IC_SKIN+'<span>Gleich einschalten</span></button>':t.rk==='niko'?'<button class="btn pri" data-advuse="niko">'+IC_NIKO+'<span>Als Profilbild nehmen</span></button>':'<button class="btn pri" data-advuse="elf">'+ADV_IC.crown+'<span>Titel anlegen</span></button>';
-  el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC[t.ic]+'</div><span class="advcn">Türchen '+d+' geschafft</span><h3>'+(had&&!first?'Schon freigeschaltet':'Belohnung freigeschaltet!')+'</h3><p><b>'+esc(t.rw)+'</b><br>'+(t.rk==='embauer'?'Ab jetzt in Online-Partien und unter Personalisierung → Emotes: Der Bleistift des Künstlers zeichnet blitzschnell einen Bauern aufs Papier.':t.rk==='radier'?'Gewinnst du eine Partie mit Schachmatt, radiert ein Radiergummi die Figuren deines Gegners weg, und der Bleistift unterschreibt mit „Matt“. Einstellbar unter Personalisierung → Sieg-Effekt.':t.rk==='stiftanim'?'Bei jedem Zug fährt jetzt der Bleistift des Künstlers übers Brett, zeichnet einen roten Pfeil vor – und erst dann zieht die Figur. Einstellbar unter Personalisierung → Zug-Animation.':t.rk==='kritzel'?'Unter Personalisierung → Figuren: Alle Figuren sehen aus wie mit Bleistift gezeichnet – und deine selbst gemalten Figuren sind deine eigenen Zeichnungen. In Online-Partien sieht dein Gegner sie auch. Im Türchen kannst du jederzeit weitere Figuren malen.':t.rk==='emkeks'?'Ab jetzt in Online-Partien und unter Personalisierung → Emotes: Der Keks-Mampfer nascht genüsslich ein Plätzchen.':t.rk==='emking'?'Ab jetzt in Online-Partien im Emote-Menü: Der Weihnachts-König lacht dreimal laut „Ho Ho Ho“ – für dich und deinen Gegner.':t.rk==='xrock'?'Dein eigener Weihnachtssong: Rock ’n’ Roll mit Schlittenglocken, Boogie-Piano und Twang-Gitarre. Ab jetzt im Musikplayer.':t.rk==='snow'?'Wenn du ein Rätsel löst oder gewinnst, fallen jetzt Schneeflocken. Einstellbar unter Einstellungen → Sieg-Effekt.':t.rk==='xboard'?'Das rot-grüne Weihnachtsbrett gehört jetzt dir. Einstellbar unter Einstellungen → Brett.':t.rk==='xpieces'?'Weihnachtsmann, Eiskönigin, Rentier & Co. gehören jetzt dir. Einstellbar unter Einstellungen → Figuren.':t.rk==='bell'?'Deine Züge klingen jetzt nach Glöckchen. Einstellbar unter Einstellungen → Zug-Sound.':t.rk==='candy'?'Rechtsklick und ziehen zeichnet rot-weiß gestreifte Pfeile aufs Brett. Einstellbar unter Einstellungen → Pfeile.':t.rk==='sleigh'?'Deine Figuren gleiten jetzt wie ein Schlitten übers Brett und ziehen eine Glitzerspur hinter sich her. Einstellbar unter Einstellungen → Zug-Animation.':t.rk==='skin'?'Die ganze Website wird winterlich: Schnee liegt auf allen Karten und Menüs, Tannenzweige mit Kugeln schmücken die Ecken, eine Lichterkette hängt oben und es schneit leise. Einstellbar unter Einstellungen → Website-Skin. Als Bonus gibt es das Profilbild „Nikolaus“.':t.rk==='niko'?'Der Nikolaus mit Bischofsmütze und goldenem Stab ist jetzt dein Profilbild – falls du willst. Zu finden unter Profil → Profilbild.':t.rk==='frame'?'Um dein Profilbild leuchtet jetzt eine bunte Lichterkette – auch bei deinen Freunden, in Ranglisten und Partien. Einstellbar unter Profil bearbeiten → Profilrahmen.':t.rk==='pinsel'?'Zwei Rahmen für dein Profilbild: Pinsel (Farbe fließt, mit Tropfen und Spritzern) und Bleistift (zeichnet sich selbst nach, mit Graphit-Krümeln). Wähl sie unter Profil → Profilrahmen.':t.rk==='kbrett'?'Das Künstler-Brett gehört jetzt dir: Papier mit Bleistift-Schraffur – und zu Beginn jeder Partie zeichnet der Künstler das Brett vor deinen Augen. Einstellbar unter Einstellungen → Brett.':'Wähl ihn in deinem Profil als Titel aus – dann sehen ihn alle vor deinem Namen.')+'</p>'+act+'<button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
+  const act=t.rk==='stiftsnd'?'<button class="btn pri" data-advuse="stiftsnd">'+I.edit+'<span>Gleich einschalten</span></button>':t.rk==='bleistift'?'<button class="btn pri" data-advuse="bleistift">'+I.edit+'<span>Gleich anlegen</span></button>':t.rk==='kbrett'?'<button class="btn pri" data-advuse="kbrett">'+I.palette+'<span>Gleich einschalten</span></button>':t.rk==='embauer'?'<button class="btn pri" data-advuse="embauer">'+ADV_IC.embauer+'<span>Nochmal abspielen</span></button>':t.rk==='radier'?'<button class="btn pri" data-advuse="radier">'+I.check+'<span>Gleich einschalten</span></button>':t.rk==='stiftanim'?'<button class="btn pri" data-advuse="stiftanim">'+I.check+'<span>Gleich einschalten</span></button>':t.rk==='kritzel'?'<button class="btn pri" data-advuse="kritzel">'+I.palette+'<span>Gleich einschalten</span></button>':t.rk==='emkeks'?'<button class="btn pri" data-advuse="emkeks">'+ADV_IC.emkeks+'<span>Nochmal abspielen</span></button>':t.rk==='emking'?'<button class="btn pri" data-advuse="emking">'+ADV_IC.emking+'<span>Nochmal abspielen</span></button>':t.rk==='xrock'?'<button class="btn pri" data-advuse="xrock">'+IC_VINYL+'<span>Im Musikplayer abspielen</span></button>':t.rk==='snow'?'<button class="btn pri" data-advuse="snow">'+IC_FLAKE+'<span>Gleich einschalten</span></button>':t.rk==='xboard'?'<button class="btn pri" data-advuse="xboard">'+ADV_IC.board+'<span>Gleich einschalten</span></button>':t.rk==='xpieces'?'<button class="btn pri" data-advuse="xpieces">'+ADV_IC.pieces+'<span>Gleich einschalten</span></button>':t.rk==='bell'?'<button class="btn pri" data-advuse="bell">'+IC_BELL+'<span>Gleich einschalten</span></button>':t.rk==='candy'?'<button class="btn pri" data-advuse="candy">'+IC_CANDY+'<span>Gleich einschalten</span></button>':t.rk==='sleigh'?'<button class="btn pri" data-advuse="sleigh">'+IC_SLED+'<span>Gleich einschalten</span></button>':t.rk==='frame'?'<button class="btn pri" data-advuse="frame">'+IC_FRAME+'<span>Gleich anlegen</span></button>':t.rk==='skin'?'<button class="btn pri" data-advuse="skin">'+IC_SKIN+'<span>Gleich einschalten</span></button>':t.rk==='niko'?'<button class="btn pri" data-advuse="niko">'+IC_NIKO+'<span>Als Profilbild nehmen</span></button>':'<button class="btn pri" data-advuse="elf">'+ADV_IC.crown+'<span>Titel anlegen</span></button>';
+  el.innerHTML='<div class="advcard" style="--ox:0px;--oy:0px"><div class="advrwic">'+ADV_IC[t.ic]+'</div><span class="advcn">Türchen '+d+' geschafft</span><h3>'+(had&&!first?'Schon freigeschaltet':'Belohnung freigeschaltet!')+'</h3><p><b>'+esc(t.rw)+'</b><br>'+(t.rk==='embauer'?'Ab jetzt in Online-Partien und unter Personalisierung → Emotes: Der Bleistift des Künstlers zeichnet blitzschnell einen Bauern aufs Papier.':t.rk==='radier'?'Gewinnst du eine Partie mit Schachmatt, radiert ein Radiergummi die Figuren deines Gegners weg, und der Bleistift unterschreibt mit „Matt“. Einstellbar unter Personalisierung → Sieg-Effekt.':t.rk==='stiftanim'?'Bei jedem Zug fährt jetzt der Bleistift des Künstlers übers Brett, zeichnet einen roten Pfeil vor – und erst dann zieht die Figur. Einstellbar unter Personalisierung → Zug-Animation.':t.rk==='kritzel'?'Unter Personalisierung → Figuren: Alle Figuren sehen aus wie mit Bleistift gezeichnet – und deine selbst gemalten Figuren sind deine eigenen Zeichnungen. In Online-Partien sieht dein Gegner sie auch. Im Türchen kannst du jederzeit weitere Figuren malen.':t.rk==='emkeks'?'Ab jetzt in Online-Partien und unter Personalisierung → Emotes: Der Keks-Mampfer nascht genüsslich ein Plätzchen.':t.rk==='emking'?'Ab jetzt in Online-Partien im Emote-Menü: Der Weihnachts-König lacht dreimal laut „Ho Ho Ho“ – für dich und deinen Gegner.':t.rk==='xrock'?'Dein eigener Weihnachtssong: Rock ’n’ Roll mit Schlittenglocken, Boogie-Piano und Twang-Gitarre. Ab jetzt im Musikplayer.':t.rk==='snow'?'Wenn du ein Rätsel löst oder gewinnst, fallen jetzt Schneeflocken. Einstellbar unter Einstellungen → Sieg-Effekt.':t.rk==='xboard'?'Das rot-grüne Weihnachtsbrett gehört jetzt dir. Einstellbar unter Einstellungen → Brett.':t.rk==='xpieces'?'Weihnachtsmann, Eiskönigin, Rentier & Co. gehören jetzt dir. Einstellbar unter Einstellungen → Figuren.':t.rk==='bell'?'Deine Züge klingen jetzt nach Glöckchen. Einstellbar unter Einstellungen → Zug-Sound.':t.rk==='candy'?'Rechtsklick und ziehen zeichnet rot-weiß gestreifte Pfeile aufs Brett. Einstellbar unter Einstellungen → Pfeile.':t.rk==='sleigh'?'Deine Figuren gleiten jetzt wie ein Schlitten übers Brett und ziehen eine Glitzerspur hinter sich her. Einstellbar unter Einstellungen → Zug-Animation.':t.rk==='skin'?'Die ganze Website wird winterlich: Schnee liegt auf allen Karten und Menüs, Tannenzweige mit Kugeln schmücken die Ecken, eine Lichterkette hängt oben und es schneit leise. Einstellbar unter Einstellungen → Website-Skin. Als Bonus gibt es das Profilbild „Nikolaus“.':t.rk==='niko'?'Der Nikolaus mit Bischofsmütze und goldenem Stab ist jetzt dein Profilbild – falls du willst. Zu finden unter Profil → Profilbild.':t.rk==='frame'?'Um dein Profilbild leuchtet jetzt eine bunte Lichterkette – auch bei deinen Freunden, in Ranglisten und Partien. Einstellbar unter Profil bearbeiten → Profilrahmen.':t.rk==='bleistift'?'Ein Rahmen für dein Profilbild: Der Bleistift zeichnet sich selbst nach, mit einem kleinen Stift an der letzten Ecke und Graphit-Krümeln. Wähl ihn unter Profil → Profilrahmen.':t.rk==='stiftsnd'?'Deine Züge klingen jetzt, als würde ein Stift eine Linie ziehen – für Schlagen, Schach und Rochade jeweils anders. Einstellbar unter Einstellungen → Zug-Sound.':t.rk==='kbrett'?'Das Künstler-Brett gehört jetzt dir: Papier mit Bleistift-Schraffur – und zu Beginn jeder Partie zeichnet der Künstler das Brett vor deinen Augen. Einstellbar unter Einstellungen → Brett.':'Wähl ihn in deinem Profil als Titel aus – dann sehen ihn alle vor deinem Namen.')+'</p>'+act+'<button class="btn" data-advrwx style="margin-top:8px;width:100%">Zum Kalender</button></div>';
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
   if(t.rk==='xrock'){try{vnlReveal(el)}catch(e){}try{trUnlocked()}catch(e){}}else if(t.rk==='emking'||t.rk==='emkeks'||t.rk==='embauer'){try{emRwPlay(el,t.rk==='emkeks'?'keks':t.rk==='embauer'?'bauer':'king')}catch(e){}try{confetti()}catch(e){}}else try{confetti()}catch(e){}
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-advgo]');if(g){advGo(+g.dataset.advgo);return}
   const u=e.target.closest('[data-advuse]');
-  if(u){const k=u.dataset.advuse;if(k==='snow'){CFG.conf='snow';applyCfg();try{confetti()}catch(x){}}else if(k==='xboard'){CFG.board='weihnacht';applyCfg()}else if(k==='xpieces'){CFG.pieces='weihnacht';applyCfg()}else if(k==='bell'){CFG.msnd='bell';applyCfg();try{initAudio();sound('move')}catch(x){}}else if(k==='candy'){CFG.arrow='candy';applyCfg()}else if(k==='sleigh'){CFG.manim='sleigh';CFG.anim=true;applyCfg()}else if(k==='xrock'){const tr=trackOf('xmasrock');if(tr){initAudio();switchTo(tr)}}else if(k==='frame'){CFG.pfr='lights';applyCfg();try{saveProf()}catch(x){}}else if(k==='niko'&&PROF){PROF.av=avPre(AVP_NIKO);saveProf()}else if(k==='skin'){CFG.skin='winter';applyCfg()}else if(k==='elf'&&PROF){PROF.title='elf';saveProf()}else if(k==='emking'){emRwPlay(u.closest('#advRw'));return}else if(k==='emkeks'){emRwPlay(u.closest('#advRw'),'keks');return}else if(k==='embauer'){emRwPlay(u.closest('#advRw'),'bauer');return}else if(k==='kritzel'){CFG.pieces='kritzel';applyCfg()}else if(k==='kbrett'){CFG.board='kuenstler';applyCfg()}else if(k==='pinsel'){CFG.pfr='brush';applyCfg();try{saveProf()}catch(x){}}else if(k==='stiftanim'){CFG.manim='stift';CFG.anim=true;applyCfg()}else if(k==='radier'){CFG.conf='radier';applyCfg()}else if(k==='legende'&&PROF){PROF.title='legende';saveProf()}
+  if(u){const k=u.dataset.advuse;if(k==='snow'){CFG.conf='snow';applyCfg();try{confetti()}catch(x){}}else if(k==='xboard'){CFG.board='weihnacht';applyCfg()}else if(k==='xpieces'){CFG.pieces='weihnacht';applyCfg()}else if(k==='bell'){CFG.msnd='bell';applyCfg();try{initAudio();sound('move')}catch(x){}}else if(k==='stiftsnd'){CFG.msnd='pen';applyCfg();try{initAudio();sound('move');setTimeout(()=>sound('cap'),600)}catch(x){}}else if(k==='candy'){CFG.arrow='candy';applyCfg()}else if(k==='sleigh'){CFG.manim='sleigh';CFG.anim=true;applyCfg()}else if(k==='xrock'){const tr=trackOf('xmasrock');if(tr){initAudio();switchTo(tr)}}else if(k==='frame'){CFG.pfr='lights';applyCfg();try{saveProf()}catch(x){}}else if(k==='niko'&&PROF){PROF.av=avPre(AVP_NIKO);saveProf()}else if(k==='skin'){CFG.skin='winter';applyCfg()}else if(k==='elf'&&PROF){PROF.title='elf';saveProf()}else if(k==='emking'){emRwPlay(u.closest('#advRw'));return}else if(k==='emkeks'){emRwPlay(u.closest('#advRw'),'keks');return}else if(k==='embauer'){emRwPlay(u.closest('#advRw'),'bauer');return}else if(k==='kritzel'){CFG.pieces='kritzel';applyCfg()}else if(k==='kbrett'){CFG.board='kuenstler';applyCfg()}else if(k==='bleistift'){CFG.pfr='pencil';applyCfg();try{saveProf()}catch(x){}}else if(k==='pinsel'){CFG.pfr='brush';applyCfg();try{saveProf()}catch(x){}}else if(k==='stiftanim'){CFG.manim='stift';CFG.anim=true;applyCfg()}else if(k==='radier'){CFG.conf='radier';applyCfg()}else if(k==='legende'&&PROF){PROF.title='legende';saveProf()}
     u.innerHTML=I.check+'<span>Eingeschaltet</span>';u.disabled=true;return}
   if(e.target.closest('[data-advrwx]')){const r=$('#advRw');if(r)r.remove();advShow();return}
 });
@@ -10073,12 +10110,12 @@ function skinApply(){const on=skinOn(),root=document.documentElement;root.classL
 function skinSwatches(){const u=PROG.unl||{};return [['std','Standard','Schlicht',0],['winter','Winterzauber','Schnee & Tannenzweige','skin']].map(([k,n,d,lk])=>{const lock=lk&&!u[lk],on=(CFG.skin||'std')===k;
     return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-skin="'+k+'"><span class="xswi">'+(k==='winter'?IC_SKIN:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/></svg>')+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender':d)+'</em></button>'}).join('')}
 function pfrSwatches(){const u=PROG.unl||{};return [['none','Kein Rahmen','Schlicht',0],['lights','Lichterkette','Bunt blinkend','frame'],['brush','Pinsel','Farbe fließt','pinsel'],['pencil','Bleistift','Zeichnet sich selbst','bleistift']].map(([k,n,d,lk])=>{const lock=lk&&!u[lk],on=(CFG.pfr||'none')===k;
-    return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-pfr="'+k+'"><span class="xswi">'+(k==='lights'?IC_FRAME:k==='brush'?I.palette:k==='pencil'?IC.pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="4"/></svg>')+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender':d)+'</em></button>'}).join('');}
+    return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-pfr="'+k+'"><span class="xswi">'+(k==='lights'?IC_FRAME:k==='brush'?I.palette:k==='pencil'?I.edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="4"/></svg>')+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender':d)+'</em></button>'}).join('');}
 function renderXtraDesign(){
   const u=PROG.unl||{};
   const sk=$('#swSkin');if(sk)sk.innerHTML=skinSwatches();
-  const sn=$('#swSnd');if(sn)sn.innerHTML=[['std','Standard','Klassischer Klick',0],['bell','Glöckchen','Weihnachtlich bimmeln','bell']].map(([k,n,d,lk])=>{const lock=lk&&!u[lk],on=(CFG.msnd||'std')===k;
-    return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-msnd="'+k+'"><span class="xswi">'+(k==='bell'?IC_BELL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>')+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender':d)+'</em></button>'}).join('');
+  const sn=$('#swSnd');if(sn)sn.innerHTML=[['std','Standard','Klassischer Klick',0],['bell','Glöckchen','Weihnachtlich bimmeln','bell'],['pen','Stift-Linie','Zeichnet beim Ziehen','stiftsnd']].map(([k,n,d,lk])=>{const lock=lk&&!u[lk],on=(CFG.msnd||'std')===k;
+    return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-msnd="'+k+'"><span class="xswi">'+(k==='bell'?IC_BELL:k==='pen'?I.edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>')+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender':d)+'</em></button>'}).join('');
   const ma=$('#swMan');if(ma)ma.innerHTML=[['std','Standard','Schnell und schlicht',0],['sleigh','Schlitten','Gleiten mit Glitzerspur','sleigh'],['stift','Bleistift','Roter Pfeil wird vorgezeichnet','stiftanim']].map(([k,n,d,lk])=>{const lock=lk&&!u[lk],on=(CFG.manim||'std')===k;
     return '<button class="swatch xsw'+(on?' on':'')+(lock?' lock':'')+'" data-manim="'+k+'"><span class="xswi">'+(k==='sleigh'?IC_SLED:k==='stift'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1-4 9.8-9.8a1.9 1.9 0 0 1 2.7 0l.8.8a1.9 1.9 0 0 1 0 2.7L8 20z"/><path d="M14 14.5c2.6.4 4.7-.4 6.5-2.5M18.2 9.6l2.3 2.4-2.9 1.1" stroke="#c4262f"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 7l5 5-5 5"/></svg>')+'</span>'+n+'<em>'+(lock?I.lock+'Adventskalender':d)+'</em></button>'}).join('');
   const cf=$('#swConf');if(cf)cf.innerHTML=[['std','Konfetti','Bunte Schnipsel',0],['snow','Schneeflocken','Leiser Schneefall','snow'],['radier','Radiergummi','Radiert den Gegner weg','radier']].map(([k,n,d,lk])=>{const lock=lk&&!u[lk],on=(CFG.conf||'std')===k;
@@ -10094,7 +10131,7 @@ document.addEventListener('click',e=>{
     document.querySelectorAll('[data-pfrhost]').forEach(h=>h.innerHTML=pfrSwatches());document.querySelectorAll('.pfbig .pfav').forEach(p=>{p.outerHTML=avHTML(PROF&&PROF.av,'pfav big')});return}
   const ma=e.target.closest('[data-manim]');if(ma){const k=ma.dataset.manim;const lkM={sleigh:'sleigh',stift:'stiftanim'}[k];if(lkM&&!(PROG.unl&&PROG.unl[lkM])){ma.classList.remove('shake');void ma.offsetWidth;ma.classList.add('shake');try{friendToast('Freischalten im Adventskalender')}catch(x){}return}
     CFG.manim=k;if(k!=='std')CFG.anim=true;applyCfg();renderXtraDesign();return}
-  const m=e.target.closest('[data-msnd]');if(m){const k=m.dataset.msnd;if(k==='bell'&&!(PROG.unl&&PROG.unl.bell)){m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');try{friendToast('Freischalten im Adventskalender')}catch(x){}return}
+  const m=e.target.closest('[data-msnd]');if(m){const k=m.dataset.msnd;if((k==='bell'&&!(PROG.unl&&PROG.unl.bell))||(k==='pen'&&!(PROG.unl&&PROG.unl.stiftsnd))){m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');try{friendToast('Freischalten im Adventskalender')}catch(x){}return}
     CFG.msnd=k;applyCfg();renderXtraDesign();try{initAudio();sound('move')}catch(x){}return}
   const cf=e.target.closest('[data-conf]');if(cf){const k=cf.dataset.conf;if((k==='snow'||k==='radier')&&!(PROG.unl&&PROG.unl[k])){cf.classList.remove('shake');void cf.offsetWidth;cf.classList.add('shake');try{friendToast('Freischalten im Adventskalender')}catch(x){}return}
     CFG.conf=k;applyCfg();renderXtraDesign();return}
@@ -10106,7 +10143,7 @@ setTimeout(()=>{try{if(advDone(2)&&!(PROG.unl&&PROG.unl.snow)){PROG.unl=PROG.unl
 
 document.addEventListener('click',e=>{if(!e.target.closest('[data-advreset]')||!advTester())return;
   if(!confirm('Adventskalender zurücksetzen? Alle Türchen werden wieder zu und die Belohnungen wieder gesperrt.'))return;
-  PROG.adv={y:advNow().getFullYear(),o:[],done:[]};PROG.unl=PROG.unl||{};['bell','candy','snow','xboard','xpieces','elf24','elf','legend24','sleigh','xrock','emking','emkeks','kritzel','stiftanim','radier','embauer'].forEach(k=>delete PROG.unl[k]);
+  PROG.adv={y:advNow().getFullYear(),o:[],done:[]};PROG.unl=PROG.unl||{};['bell','candy','snow','xboard','xpieces','elf24','elf','legend24','sleigh','xrock','emking','emkeks','kritzel','stiftanim','radier','embauer','pinsel','bleistift','kbrett','stiftsnd'].forEach(k=>delete PROG.unl[k]);
   saveProg();applyCfg();advRenderRow();advShow();try{friendToast('Kalender zurückgesetzt')}catch(x){}});
 
 /* ================= Advent-Minispiele (Türchen 1, 2, 7) ================= */
@@ -12900,6 +12937,11 @@ ADV_TASKS[16]={t:'Der Mampf-König',d:'Der Künstler hat ein Labyrinth aufs Papi
 ADV_IC.kbrett='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="#f6f1e4" stroke="#2c2622" stroke-width="1.4"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18" stroke="#2c2622" stroke-width=".8"/><path d="M9.8 9l-.8.8M11.8 9l-2.8 2.8M13.8 9l-4.8 4.8M15 9.9L9.9 15M15 12l-3 3M15 14l-1 1M3.8 15L3 15.8M5.8 15L3 17.8M7.8 15L3 19.8M9 15.9L3.9 21M9 18l-3 3M15 15.8l-.8.8M17 15l-2 2M19 15l-4 4M21 15.2L15.2 21M21 17.2l-3.8 3.8" stroke="#2c2622" stroke-width=".7" stroke-linecap="round"/></svg>';
 const PM_TEST=false;
 const PM_M=['###############','#o.....#.....o#','#.##.#.#.#.##.#','#.............#','#.##.##.##.##.#','#....#...#....#','####.#.#.#.####','.....#HHH#.....','#....#####....#','#.##.#...#.##.#','#.....#.#.....#','###.#.#.#.#.###','#.............#','#o.##.....##.o#','###############'];
+function mkQueen(px){const c=document.createElement('canvas');c.width=c.height=Math.ceil(px);const x=c.getContext('2d'),s=px/45,pts=[[13,40],[32,40],[29,22],[34,10],[26,17],[22.5,7],[19,17],[11,10],[16,22],[13,40]].map(p=>[p[0]*s,p[1]*s]);
+  const P=new Path2D();pts.forEach((p,i)=>i?P.lineTo(p[0],p[1]):P.moveTo(p[0],p[1]));P.closePath();x.fillStyle='#fbf8f1';x.fill(P);
+  try{kzHatch(x,P,[px*.5,0,px*.5,px],{col:'#5e564f',gap:px/22,lw:px/70,alpha:.5,seed:5,ang:-.9})}catch(e){}
+  kzPencil(x,pts,{col:'#27221f',w:Math.max(1,px/28),amp:.4,seed:7,passes:2});
+  x.fillStyle='#e6b84a';x.strokeStyle='#27221f';x.lineWidth=Math.max(1,px/50);[[34,9],[22.5,6],[11,9]].forEach(a=>{x.beginPath();x.arc(a[0]*s,a[1]*s,2.2*s,0,7);x.fill();x.stroke()});return c}
 function pmSfx(k,o){try{if(!audio||!CFG.sound)return;const A=audio,t=A.currentTime+.004;o=o||{};const out=A.createGain();out.gain.value=.8;out.connect(A.destination);
   const nz=(t0,d,ty,f0,f1,q,g)=>{const s=A.createBufferSource();s.buffer=noiseBuf();s.loop=true;const f=A.createBiquadFilter();f.type=ty;f.Q.value=q||.8;f.frequency.setValueAtTime(f0,t0);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t0+d);const v=A.createGain();v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.004);v.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(f).connect(v).connect(out);s.start(t0,Math.random()*.8);s.stop(t0+d+.05)};
   const tn=(t0,f,f2,d,g,ty)=>{const os=A.createOscillator(),v=A.createGain();os.type=ty||'sine';os.frequency.setValueAtTime(f,t0);if(f2)os.frequency.exponentialRampToValueAtTime(f2,t0+d);v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.006);v.gain.exponentialRampToValueAtTime(.0001,t0+d);os.connect(v).connect(out);os.start(t0);os.stop(t0+d+.05)};
@@ -12944,7 +12986,7 @@ function xg16(){
     for(let r=0;r<R;r++)for(let c=0;c<C;c++){if(PM_M[r][c]!=='#')continue;b.save();b.beginPath();b.rect(c*k,r*k,k,k);b.clip();b.strokeStyle='rgba(48,42,38,.5)';b.lineWidth=1;b.beginPath();for(let o=-k;o<k;o+=6){b.moveTo(c*k+o,r*k+k);b.lineTo(c*k+o+k,r*k)}b.stroke();b.restore();
       for(const[dx,dy]of[[0,-1],[1,0],[0,1],[-1,0]]){const rr=r+dy,cc=c+dx;if(rr<0||rr>=R||cc<0||cc>=C||PM_M[rr][cc]==='#')continue;
         const x0=c*k+(dx===1?k:0),y0=r*k+(dy===1?k:0),x1=dx?x0:x0+k,y1=dy?y0:y0+k;kzPencil(b,[[x0,y0],[x1,y1]],{col:'rgba(34,29,26,.85)',w:1.6,amp:.5,seed:(r*31+c*7+dx*3+dy+9)|0,passes:2})}}}
-  function sprites(){const px=Math.ceil(G.cell*1.1*G.d);try{SQ=djPiece('q',px,false,7)}catch(e){SQ=null}for(const g of GH){SG[g.k]=djPiece(g.k,px,true,g.k.charCodeAt(0));SW[g.k]=djPiece(g.k,px,false,g.k.charCodeAt(0)+5)}}
+  function sprites(){const px=Math.ceil(G.cell*1.1*G.d);SQ=mkQueen(px);for(const g of GH){SG[g.k]=djPiece(g.k,px,true,g.k.charCodeAt(0));SW[g.k]=djPiece(g.k,px,false,g.k.charCodeAt(0)+5)}}
   function resetPos(){Object.assign(P,{c:7,r:12,dx:0,dy:0,t:0,wx:0,wy:0,fx:-1,fy:0,mo:0,tr:[]});G.pt=0;G.pwT=0;G.ms=0;G.mt=0;
     for(const g of GH)Object.assign(g,{c:g.c0,r:7,dx:0,dy:0,t:0,eyes:false,fr:false,hold:true,leaving:false})}
   function newLevel(){M=PM_M.map(r=>r.split(''));if(TEST)for(let r=0;r<10;r++)for(let c=0;c<C;c++)if(M[r][c]==='.'||M[r][c]==='o')M[r][c]=' ';
@@ -13034,7 +13076,9 @@ function xg16(){
   M=PM_M.map(r=>r.split(''));resetPos();layout();requestAnimationFrame(loop)}
 
 /* ================= Türchen 17: Tinten-Springer ================= */
-ADV_TASKS[17]={t:'Tinten-Springer',d:'Ein Springer hüpft über Tintenkleckse – nur Springerzüge! Die Tinte steigt, und Kleckse zerbröseln, sobald du sie verlässt. Erreiche die Signatur ganz oben (Höhe 45).',rw:'Pinsel- und Bleistift-Profilrahmen',rk:'pinsel',ic:'pinsel',sub:'Geschicklichkeit · Springer-Sprünge'};
+ADV_TASKS[17]={t:'Tinten-Springer',d:'Ein Springer hüpft über Tintenkleckse – nur Springerzüge! Die Tinte steigt, und Kleckse zerbröseln, sobald du sie verlässt. Erreiche die Signatur ganz oben (Höhe 45).',rw:'Bleistift-Profilrahmen',rk:'bleistift',ic:'stiftsnd',sub:'Geschicklichkeit · Springer-Sprünge'};
+ADV_TASKS[18]={t:'Läufer-Billard',d:'Zieh den Läufer zurück und lass los – er prallt von den Rändern ab wie eine Billardkugel. Triff alle schwarzen Figuren, bevor deine Züge aufgebraucht sind. 3 Blätter, jedes voller als das letzte.',rw:'Zug-Sound „Stift-Linie“',rk:'stiftsnd',ic:'stiftsnd',sub:'Geschicklichkeit · 3 Blätter'};
+ADV_IC.stiftsnd='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l1.2-4.3L16.6 3.3a2 2 0 012.8 0l1.3 1.3a2 2 0 010 2.8L8.3 19.8z" fill="#e8b93a" stroke="#6b4a1e" stroke-width="1.2" stroke-linejoin="round"/><path d="M3 20l1.2-4.3 3.1 3.1z" fill="#f0d9b0"/><path d="M10 21c2-1 3.5-1 5-.3s3 .6 6-.9" fill="none" stroke="#3a3842" stroke-width="1.4" stroke-linecap="round"/></svg>';
 ADV_IC.pinsel='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5c3.2.2 4.6-1.4 4.6-3.6L6.4 15.2 3.8 17.6z" fill="#ef476f"/><path d="M8 15.3L17.6 5.7a2.1 2.1 0 013 3L11.2 18.2z" fill="#d9b06a" stroke="#6b4a1e" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.4 15.2l1.7 1.7 3.1-1.3-2.1-2.1z" fill="#118ab2"/><circle cx="20" cy="19" r="1.4" fill="#06d6a0"/><circle cx="16.5" cy="20.5" r=".9" fill="#ffd166"/></svg>';
 function xg17(){
   const C=6,GOAL=PM_TEST?6:45,K=[[1,2],[-1,2],[2,1],[-2,1],[1,-2],[-1,-2],[2,-1],[-2,-1]];
@@ -13057,7 +13101,7 @@ function xg17(){
   function save(){if(G.hmax>G.best){G.best=G.hmax;try{localStorage.setItem('schach-tin-best',String(G.best))}catch(e){}}}
   function die(){if(G.phase!=='play')return;G.phase='dead';G.jump=null;pmSfx('drown');G.shake=7;splash(G.x+.5,Math.max(G.y,G.fl)+.3,26);save();T(()=>card('Abgesoffen!','Höhe '+G.hmax+' von '+GOAL+'. Die Tinte war schneller – versuch es nochmal.',[['retry','Nochmal',1]]),900)}
   function win(){G.phase='win';save();pmSfx('clear');try{confetti()}catch(e){}const st=document.createElement('img');st.className='gsstamp';st.src=gsStampImg('SIGNIERT!',3);FX.appendChild(st);
-    T(()=>card('Signatur gesetzt!','Du bist ganz oben angekommen – der Künstler schenkt dir gleich zwei Profilrahmen: Pinsel und Bleistift.',[['fin','Belohnung abholen',1]]),1500)}
+    T(()=>card('Signatur gesetzt!','Du bist ganz oben angekommen – der Künstler schenkt dir den Bleistift-Profilrahmen.',[['fin','Belohnung abholen',1]]),1500)}
   function go(b){const cur=G.B.get(key(G.x,G.y));if(cur)cur.dry=G.t;G.jump={fx:G.x,fy:G.y,tx:b.x,ty:b.y,u:0};pmSfx('jump')}
   function land(){const j=G.jump;G.x=j.tx;G.y=j.ty;G.jump=null;G.sq=.2;G.shake=2;pmSfx('land');splash(G.x+.5,G.y+.4,9);const b=G.B.get(key(G.x,G.y));
     if(!b){die();return}b.dry=-1;if(G.y>G.hmax)G.hmax=G.y;if(G.hmax>=GOAL){win();return}gen(G.y+16);
@@ -13098,7 +13142,7 @@ function xg17(){
     let kx=G.x+.5,ky=G.y+.5,lift=0;if(G.jump){const u=G.jump.u,e=u*u*(3-2*u);kx=G.jump.fx+(G.jump.tx-G.jump.fx)*e+.5;ky=G.jump.fy+(G.jump.ty-G.jump.fy)*e+.5;lift=Math.sin(Math.PI*Math.min(1,u))*.7}
     if(G.phase!=='dead'||G.fl<G.y){const px=kx*cw,py=sy(ky)-lift*cw,sq=G.sq>0?1-Math.sin(G.sq*Math.PI/.2)*.18:1;
       x.fillStyle='rgba(40,30,20,'+(.25-lift*.2)+')';x.beginPath();x.ellipse(px,sy(ky)+cw*.32,cw*.32,cw*.08,0,0,7);x.fill();
-      x.save();x.translate(px,py+cw*.4);x.scale(1/sq,sq);if(SN)x.drawImage(SN,-cw*.52,-cw*.98,cw*1.04,cw*1.04);else{x.font=cw+'px serif';x.textAlign='center';x.fillText('♘',0,-cw*.2)}x.restore()}
+      x.save();x.translate(px,py+cw*.28);x.scale(1/sq,sq);if(SN)x.drawImage(SN,-cw*.52,-cw*.98,cw*1.04,cw*1.04);else{x.font=cw+'px serif';x.textAlign='center';x.fillText('♘',0,-cw*.2)}x.restore()}
     for(const p of G.parts){x.globalAlpha=Math.max(0,1-p.t/p.life);x.fillStyle='#26223a';x.beginPath();x.arc(p.x*cw,sy(p.y),p.s*cw+.5,0,7);x.fill()}x.globalAlpha=1;
     const fy=sy(G.fl);if(fy<H+20){x.beginPath();x.moveTo(0,H+5);x.lineTo(0,fy);for(let u=0;u<=W;u+=6)x.lineTo(u,fy+Math.sin(u*.06+G.t*2.2)*4+Math.sin(u*.17-G.t*3)*1.8);x.lineTo(W,H+5);x.closePath();
       const g=x.createLinearGradient(0,fy,0,H);g.addColorStop(0,'rgba(24,20,52,.94)');g.addColorStop(1,'rgba(8,6,24,.98)');x.fillStyle=g;x.fill();x.fillStyle='rgba(255,255,255,.2)';
@@ -13110,6 +13154,133 @@ function xg17(){
     const hs='<b>Höhe '+G.hmax+' von '+GOAL+'</b> · Rekord '+Math.max(G.best,G.hmax);if(hs!==G.hs){G.hs=hs;xgSt(hs)}}
   let last=performance.now();const loop=now=>{if(!alive())return;const dt=Math.min(.05,(now-last)/1000);last=now;step(dt);draw();requestAnimationFrame(loop)};
   reset();layout();G.phase='intro';requestAnimationFrame(loop)}
+
+/* ===== Türchen 18: Läufer-Billard ===== */
+function lbSfx(k,o){try{if(!audio||!CFG.sound)return;const A=audio,t=A.currentTime+.004;o=o||{};const out=A.createGain();out.gain.value=.8;out.connect(A.destination);const rr=Math.random;
+  const nz=(t0,d,ty,f0,f1,q,g)=>{const s=A.createBufferSource();s.buffer=noiseBuf();s.loop=true;const f=A.createBiquadFilter();f.type=ty;f.Q.value=q||.8;f.frequency.setValueAtTime(f0,t0);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t0+d);const v=A.createGain();v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.004);v.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(f).connect(v).connect(out);s.start(t0,rr());s.stop(t0+d+.05)};
+  const tn=(t0,f,f2,d,g,ty)=>{const os=A.createOscillator(),v=A.createGain();os.type=ty||'sine';os.frequency.setValueAtTime(f,t0);if(f2)os.frequency.exponentialRampToValueAtTime(f2,t0+d);v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.006);v.gain.exponentialRampToValueAtTime(.0001,t0+d);os.connect(v).connect(out);os.start(t0);os.stop(t0+d+.05)};
+  const j=.92+rr()*.16;
+  if(k==='shot'){nz(t,.22,'bandpass',500,2200,.9,.05);tn(t,190*j,430*j,.09,.05,'triangle')}
+  else if(k==='wall'){const p=Math.min(1,(o.sp||8)/14);tn(t,(150+p*60)*j,90,.1,.05+p*.06,'sine');nz(t,.05,'lowpass',1400,300,.8,.04+p*.04)}
+  else if(k==='cap'){const n=Math.min(5,o.n||1),b=520*(1+.14*(n-1));nz(t,.17,'bandpass',2600,500,1,.08);tn(t,b*j,b*1.9,.09,.06,'triangle');tn(t+.05,b*1.5,0,.12,.04,'sine')}
+  else if(k==='knock'){tn(t,230*j,150,.08,.09,'triangle');nz(t,.04,'bandpass',1800,900,1.2,.05)}
+  else if(k==='hop'){tn(t,300*j,680*j,.14,.05,'sine')}
+  else if(k==='land'){tn(t,190*j,70,.1,.08,'sine');nz(t,.05,'lowpass',900,200,.8,.05)}
+  else if(k==='hurt'){tn(t,120*j,60,.2,.12,'sine');nz(t,.1,'lowpass',800,200,.8,.08);tn(t+.02,320,200,.08,.04,'triangle')}
+  else if(k==='bad'){tn(t,210,110,.26,.06,'sawtooth');nz(t,.14,'lowpass',700,200,.8,.05)}
+  else if(k==='tick'){tn(t,820+(o.p||0)*500,0,.03,.03,'triangle')}
+  else if(k==='clear'){[523,659,784,1047,1319].forEach((f,i)=>{tn(t+i*.09,f,0,.3,.05,'triangle');tn(t+i*.09,f*2,0,.2,.02,'sine')})}
+  else if(k==='fail'){[392,370,349,330].forEach((f,i)=>tn(t+i*.2,f,f*.97,.32,.06,'triangle'))}
+}catch(e){}}
+function xg18(){
+  const N=8,RB=.3,RP=.36,TEST=false;
+  const LV=TEST?[0,1,2].map(()=>({shots:6,p:[[3.5,4.5]],n:[],k:null,w:[]})):[
+    {shots:5,p:[[1.5,1.5],[6.5,1.5],[3.5,2.5],[0.5,4.5],[6.5,5.5]],n:[],k:null,w:[]},
+    {shots:6,p:[[1.5,0.5],[4.5,0.5],[6.5,2.5],[2.5,3.5],[5.5,4.5],[0.5,5.5]],n:[[3.5,1.5],[6.5,0.5]],k:null,w:[[4.5,2.5]]},
+    {shots:9,p:[[0.5,1.5],[5.5,0.5],[6.5,3.5],[2.5,4.5],[5.5,5.5]],n:[[2.5,2.5],[4.5,3.5],[6.5,1.5]],k:[3.5,0.5],w:[[3.5,2.5],[1.5,3.5],[5.5,2.5]]}];
+  const G={lv:0,phase:'intro',b:{x:3.5,y:7.5,vx:0,vy:0},pcs:[],shots:0,caps:0,parts:[],txt:[],shake:0,trail:[],tmr:0,drag:null,t:0,hs:'',w:320,cw:40,d:1,snap:false,wt:0,best:0};
+  try{G.best=+(localStorage.getItem('schach-lb-best')||0)||0}catch(e){}
+  xgShell(18,'Läufer-Billard','Zieh den Läufer zurück und lass los – er schießt los und prallt von den Rändern ab. Triff alle schwarzen Figuren, bevor deine Züge aufgebraucht sind.','');
+  const xg=$('#xg'),WR=$('#xgW');WR.classList.add('drwrap');WR.style.setProperty('--kzpaper','url('+kzPaper()+')');
+  WR.innerHTML='<canvas class="drcv" id="lbCv"></canvas><div class="drfx" id="lbFx"></div>';
+  const CV=WR.querySelector('#lbCv'),X=CV.getContext('2d'),FX=WR.querySelector('#lbFx');
+  const G0={};XG.g=G0;const alive=()=>WR.isConnected&&XG.g===G0;const T=(fn,ms)=>xgT(()=>{if(alive())fn()},ms);
+  const SP={};
+  const mkSp=()=>{const px=Math.ceil(G.cw*1.04*G.d);try{SP.b=djPiece('b',px,false,5);SP.p=djPiece('p',px,true,7);SP.n=djPiece('n',px,true,9);SP.k=djPiece('k',px,true,11);SP.w=djPiece('p',px,false,13)}catch(e){}};
+  const ink=(x,y,n,sp)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(sp||2)*(.4+Math.random());G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,life:.4+Math.random()*.5,s:.04+Math.random()*.06})}};
+  const say=(s,x,y,col)=>G.txt.push({s,x,y,t:0,col:col||'#c4262f'});
+  const liveBlack=()=>G.pcs.filter(p=>p.t!=='w'&&!p.dead);
+  function load(){const L=LV[G.lv];G.pcs=[];
+    L.p.forEach(([x,y],i)=>G.pcs.push({t:'p',x,y,hp:1,s:i*3.1+1}));L.n.forEach(([x,y],i)=>G.pcs.push({t:'n',x,y,hp:2,s:i*2.3+7}));
+    if(L.k)G.pcs.push({t:'k',x:L.k[0],y:L.k[1],hp:3,s:5});L.w.forEach(([x,y],i)=>G.pcs.push({t:'w',x,y,hp:9,s:i*4.4+2}));
+    G.b={x:3.5,y:7.5,vx:0,vy:0};G.shots=L.shots;G.caps=0;G.parts=[];G.txt=[];G.trail=[];G.drag=null;FX.innerHTML=''}
+  function card(t,s,btns){FX.innerHTML='';const cd=document.createElement('div');cd.className='gscard drcard';cd.innerHTML='<b>'+t+'</b><span>'+s+'</span><div class="gscb">'+btns.map(([a,l,pri])=>'<button class="btn'+(pri?' pri':'')+'" data-drc="'+a+'">'+l+'</button>').join('')+'</div>';FX.appendChild(cd);requestAnimationFrame(()=>cd.classList.add('on'));
+    cd.querySelectorAll('[data-drc]').forEach(b=>b.onclick=e=>{e.stopPropagation();try{gsSfx('tap')}catch(_){}const a=b.dataset.drc;
+      if(a==='retry'){load();G.phase='aim'}else if(a==='next'){G.lv++;load();G.phase='aim'}else{xgClose(false);advTaskDone(18)}})}
+  function won(){G.phase='won';G.wt=0;lbSfx('clear');try{confetti()}catch(e){}
+    if(G.lv>=LV.length-1){const st=document.createElement('img');st.className='gsstamp';st.src=gsStampImg('GEZEICHNET!',3);FX.appendChild(st);
+      T(()=>card('Alles getroffen!','Der Künstler ist begeistert – dein Läufer zieht jetzt Linien wie ein Stift. Zug-Sound „Stift-Linie“ gehört dir!',[['fin','Belohnung abholen',1]]),1500)}
+    else T(()=>card('Level '+(G.lv+1)+' geschafft!','Noch '+(shotsTxt())+' übrig. Weiter zum nächsten Blatt – diesmal mit mehr Figuren.',[['next','Nächstes Blatt',1]]),1100)}
+  const shotsTxt=()=>G.shots+(G.shots===1?' Zug':' Züge');
+  function lost(){G.phase='lost';lbSfx('fail');T(()=>card('Keine Züge mehr','Noch '+liveBlack().length+' Figur'+(liveBlack().length===1?'':'en')+' stehen. Dieses Blatt nochmal – dein Fortschritt bleibt.',[['retry','Blatt nochmal',1]]),700)}
+  function stop(){const b=G.b;b.vx=b.vy=0;for(let k=0;k<6;k++)for(const p of G.pcs){if(p.dead||p.hop)continue;const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy)||.01;if(d<RB+RP){b.x=p.x+dx/d*(RB+RP+.01);b.y=p.y+dy/d*(RB+RP+.01)}}
+    b.x=Math.max(RB,Math.min(N-RB,b.x));b.y=Math.max(RB,Math.min(N-RB,b.y));
+    if(!liveBlack().length){won();return}if(G.shots<=0){lost();return}G.phase='aim'}
+  function hop(p){const cx=Math.floor(p.x),cy=Math.floor(p.y),o=[];for(const[dx,dy]of[[1,2],[-1,2],[2,1],[-2,1],[1,-2],[-1,-2],[2,-1],[-2,-1]]){const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=N||y>=N)continue;
+      if(G.pcs.some(q=>!q.dead&&q!==p&&Math.floor(q.hop?q.hop.tx:q.x)===x&&Math.floor(q.hop?q.hop.ty:q.y)===y))continue;if(Math.hypot(x+.5-G.b.x,y+.5-G.b.y)<1.2)continue;o.push([x+.5,y+.5,Math.hypot(x+.5-G.b.x,y+.5-G.b.y)])}
+    if(!o.length)return;o.sort((a,b)=>b[2]-a[2]);const m=o[Math.random()*Math.min(2,o.length)|0];p.hop={fx:p.x,fy:p.y,tx:m[0],ty:m[1],u:0};lbSfx('hop')}
+  function capture(p,nx,ny,sp){p.dead={t:0,vx:-nx*(3+sp*.25),vy:-ny*(3+sp*.25)-1.5,r:(Math.random()-.5)*10};G.caps++;lbSfx('cap',{n:G.caps});G.shake=Math.min(9,4+G.caps*2);ink(p.x,p.y,18,3.5);
+    const b=G.b,a=.2*(Math.random()<.5?-1:1),c=Math.cos(a),s=Math.sin(a),vx=b.vx*.9,vy=b.vy*.9;b.vx=vx*c-vy*s;b.vy=vx*s+vy*c;
+    if(G.caps>=2)say(G.caps===2?'Doppel!':G.caps===3?'Dreifach!':'Wahnsinn!',p.x,p.y-.5,'#8a6414')}
+  function hit(p,nx,ny){const b=G.b,sp=Math.hypot(b.vx,b.vy);
+    const bounce=e=>{const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=(1+e)*vn*nx;b.vy-=(1+e)*vn*ny}b.x=p.x+nx*(RB+RP+.003);b.y=p.y+ny*(RB+RP+.003)};
+    if(p.t==='p'||(p.t==='n'&&p.hopped))capture(p,nx,ny,sp);
+    else if(p.t==='n'){bounce(.8);p.hopped=true;p.shake=.35;lbSfx('knock');ink(p.x,p.y,6,2);hop(p)}
+    else if(p.t==='k'){p.hp--;bounce(.85);p.shake=.5;G.shake=6;ink(p.x,p.y-.2,12,3);if(p.hp<=0){capture(p,nx,ny,sp);lbSfx('hurt')}else{lbSfx('hurt');say(p.hp+(p.hp===1?' Treffer':' Treffer')+' noch',p.x,p.y-.7,'#26223a')}}
+    else{bounce(.85);G.shots=Math.max(0,G.shots-1);p.shake=.4;lbSfx('bad');say('−1 Zug',p.x,p.y-.6)}}
+  function mv(h){const b=G.b,sp=Math.hypot(b.vx,b.vy);if(sp>0){const ns=Math.max(0,sp-(sp*.7+.7)*h);b.vx*=ns/sp;b.vy*=ns/sp}
+    b.x+=b.vx*h;b.y+=b.vy*h;let w=0;
+    if(b.x<RB){b.x=RB;b.vx=Math.abs(b.vx)*.93;w=1}else if(b.x>N-RB){b.x=N-RB;b.vx=-Math.abs(b.vx)*.93;w=1}
+    if(b.y<RB){b.y=RB;b.vy=Math.abs(b.vy)*.93;w=1}else if(b.y>N-RB){b.y=N-RB;b.vy=-Math.abs(b.vy)*.93;w=1}
+    if(w){lbSfx('wall',{sp:Math.hypot(b.vx,b.vy)});ink(b.x,b.y,2,1)}
+    for(const p of G.pcs){if(p.dead||p.hop)continue;const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy);if(d<RB+RP&&d>.001)hit(p,dx/d,dy/d)}}
+  function launch(ax,ay,pw){const sp=4+pw*13;G.b.vx=ax*sp;G.b.vy=ay*sp;G.shots--;G.caps=0;G.phase='fly';G.tmr=0;G.trail=[[G.b.x,G.b.y]];lbSfx('shot')}
+  function layout(){const hd=xg.querySelector('.xghd'),aw=xg.querySelector('.xgbox').clientWidth,ah=window.innerHeight-hd.offsetHeight-170;const w=Math.round(Math.max(240,Math.min(aw,ah,440)));
+    G.w=w;G.cw=w/N;G.d=Math.min(2,devicePixelRatio||1);WR.style.width=w+'px';WR.style.height=w+'px';CV.width=Math.round(w*G.d);CV.height=Math.round(w*G.d);CV.style.width=w+'px';CV.style.height=w+'px';mkSp()}
+  const onR=()=>{if(!alive()){window.removeEventListener('resize',onR);return}layout()};window.addEventListener('resize',onR);
+  const pt=e=>{const r=CV.getBoundingClientRect();return[(e.clientX-r.left)/r.width*G.w,(e.clientY-r.top)/r.height*G.w]};
+  CV.addEventListener('pointerdown',e=>{e.preventDefault();try{CV.setPointerCapture(e.pointerId)}catch(_){}if(G.phase==='intro'){G.phase='aim';return}if(G.phase!=='aim')return;const[x,y]=pt(e);G.drag={x0:x,y0:y,x,y,tk:0}});
+  CV.addEventListener('pointermove',e=>{if(!G.drag)return;const[x,y]=pt(e);G.drag.x=x;G.drag.y=y});
+  const up=()=>{const d=G.drag;G.drag=null;if(!d||G.phase!=='aim')return;let dx=d.x0-d.x,dy=d.y0-d.y;const len=Math.hypot(dx,dy);if(len<G.cw*.4)return;
+    let a=Math.atan2(dy,dx);const dg=[Math.PI/4,3*Math.PI/4,-Math.PI/4,-3*Math.PI/4];for(const g of dg)if(Math.abs(a-g)<.07)a=g;launch(Math.cos(a),Math.sin(a),Math.min(1,len/(G.cw*2.6)))};
+  CV.addEventListener('pointerup',up);CV.addEventListener('pointercancel',()=>{G.drag=null});
+  function aimVec(){const d=G.drag;if(!d)return null;const dx=d.x0-d.x,dy=d.y0-d.y,len=Math.hypot(dx,dy);if(len<G.cw*.4)return null;let a=Math.atan2(dy,dx);G.snap=false;for(const g of[Math.PI/4,3*Math.PI/4,-Math.PI/4,-3*Math.PI/4])if(Math.abs(a-g)<.07){a=g;G.snap=true}return{a,pw:Math.min(1,len/(G.cw*2.6))}}
+  function step(dt){G.t+=dt;G.shake=Math.max(0,G.shake-dt*22);
+    for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=6*dt}G.parts=G.parts.filter(p=>p.t<p.life);for(const x of G.txt)x.t+=dt;G.txt=G.txt.filter(x=>x.t<1.2);
+    for(const p of G.pcs){if(p.shake>0)p.shake-=dt;if(p.dead){p.dead.t+=dt;p.x+=p.dead.vx*dt;p.y+=p.dead.vy*dt;p.dead.vy+=9*dt}
+      if(p.hop){p.hop.u+=dt/.42;const u=Math.min(1,p.hop.u);p.x=p.hop.fx+(p.hop.tx-p.hop.fx)*u;p.y=p.hop.fy+(p.hop.ty-p.hop.fy)*u;if(u>=1){p.x=p.hop.tx;p.y=p.hop.ty;p.hop=null;lbSfx('land');ink(p.x,p.y+.2,5,1.5)}}}
+    G.pcs=G.pcs.filter(p=>!p.dead||p.dead.t<.9);
+    if(G.phase==='fly'){G.tmr+=dt;for(let i=0;i<4;i++)mv(dt/4);const b=G.b;if(!G.trail.length||Math.hypot(b.x-G.trail[G.trail.length-1][0],b.y-G.trail[G.trail.length-1][1])>.08){G.trail.push([b.x,b.y]);if(G.trail.length>90)G.trail.shift()}
+      if(G.phase==='fly'&&(Math.hypot(b.vx,b.vy)<.4||G.tmr>10))stop()}
+    else if(G.trail.length&&G.phase!=='won'){if(G.trail.length>2&&G.t%.03<dt)G.trail.shift()}
+    if(G.drag){const v=aimVec();if(v){G.drag.tk+=dt;if(G.drag.tk>.12){G.drag.tk=0;lbSfx('tick',{p:v.pw})}}}
+    const hs='<b>Blatt '+(G.lv+1)+' von '+LV.length+'</b> · Züge '+G.shots+' · Figuren '+liveBlack().length;if(hs!==G.hs){G.hs=hs;xgSt(hs)}}
+  function draw(){const x=X,cw=G.cw,W=G.w,F='"DM Sans",system-ui,sans-serif',sc=G.d;
+    x.setTransform(sc,0,0,sc,0,0);x.clearRect(0,0,W,W);x.save();if(G.shake)x.translate((Math.random()-.5)*G.shake,(Math.random()-.5)*G.shake);
+    x.strokeStyle='rgba(48,42,38,.17)';x.lineWidth=1;
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(!((c+r)&1))continue;const X0=c*cw,Y0=r*cw;x.save();x.beginPath();x.rect(X0,Y0,cw,cw);x.clip();x.beginPath();for(let o=-cw;o<cw;o+=8){x.moveTo(X0+o,Y0+cw);x.lineTo(X0+o+cw,Y0)}x.stroke();x.restore()}
+    x.strokeStyle='rgba(48,42,38,.28)';x.lineWidth=1.2;x.beginPath();for(let c=0;c<=N;c++){x.moveTo(c*cw,0);x.lineTo(c*cw,W);x.moveTo(0,c*cw);x.lineTo(W,c*cw)}x.stroke();
+    x.strokeStyle='rgba(40,34,30,.65)';x.lineWidth=3;x.strokeRect(1.5,1.5,W-3,W-3);
+    // Bleistift-Spur des Läufers
+    if(G.trail.length>1){x.save();x.lineCap='round';x.lineJoin='round';x.strokeStyle='rgba(58,56,66,.55)';x.lineWidth=1.6;x.beginPath();G.trail.forEach(([a,b],i)=>i?x.lineTo(a*cw,b*cw):x.moveTo(a*cw,b*cw));x.stroke();x.restore()}
+    // Zielhilfe
+    const av=G.phase==='aim'?aimVec():null;
+    if(av){let px=G.b.x,py=G.b.y,dx=Math.cos(av.a),dy=Math.sin(av.a),len=1.6+av.pw*5.5,stp=.05,dist=0;x.fillStyle=G.snap?'#b8860b':'rgba(40,34,30,.75)';
+      while(dist<len){px+=dx*stp;py+=dy*stp;dist+=stp;if(px<RB){px=RB;dx=Math.abs(dx)}else if(px>N-RB){px=N-RB;dx=-Math.abs(dx)}if(py<RB){py=RB;dy=Math.abs(dy)}else if(py>N-RB){py=N-RB;dy=-Math.abs(dy)}
+        if(G.pcs.some(p=>!p.dead&&!p.hop&&Math.hypot(px-p.x,py-p.y)<RB+RP))break;if(Math.round(dist/stp)%5===0){x.globalAlpha=1-dist/len*.8;x.beginPath();x.arc(px*cw,py*cw,2.1,0,7);x.fill()}}x.globalAlpha=1;
+      if(G.snap){x.font='800 '+cw*.26+'px '+F;x.textAlign='center';x.fillStyle='#8a6414';x.fillText('Läufer-Linie',G.b.x*cw,G.b.y*cw-cw*.62)}
+      x.strokeStyle='rgba(196,38,47,.8)';x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(G.b.x*cw,G.b.y*cw);x.lineTo(G.b.x*cw-Math.cos(av.a)*av.pw*cw*.9,G.b.y*cw-Math.sin(av.a)*av.pw*cw*.9);x.stroke()}
+    // Figuren
+    const sprite=(p,px,py,al,rot,sz)=>{const s=SP[p.t];x.save();x.globalAlpha=al;x.translate(px,py);if(rot)x.rotate(rot);x.fillStyle='rgba(40,30,20,.22)';
+      if(s)x.drawImage(s,-sz/2,-sz/2-cw*.06,sz,sz);else{x.font=sz+'px serif';x.textAlign='center';x.fillStyle=p.t==='w'||p.t==='b'?'#fff':'#222';x.fillText('♟',0,sz*.3)}x.restore()};
+    for(const p of G.pcs){let px=p.x*cw,py=p.y*cw,sz=cw*.86;if(p.dead){const u=p.dead.t/.9;sprite(p,px,py,Math.max(0,1-u),p.dead.r*u,sz*(1+u*.4));continue}
+      x.fillStyle='rgba(40,30,20,.2)';x.beginPath();x.ellipse(px,py+cw*.3,cw*.3,cw*.08,0,0,7);x.fill();
+      let lift=0;if(p.hop){lift=Math.sin(Math.PI*Math.min(1,p.hop.u))*cw*.7}
+      const sh=p.shake>0?Math.sin(G.t*60)*p.shake*cw*.08:0;sprite(p,px+sh,py-lift,1,0,sz);
+      if(p.t==='k'){for(let i=0;i<3;i++){x.fillStyle=i<p.hp?'#c4262f':'rgba(60,50,44,.25)';x.beginPath();x.arc(px+(i-1)*cw*.2,py-cw*.55,cw*.06,0,7);x.fill()}}
+      if(p.t==='n'&&p.hopped&&!p.hop){x.strokeStyle='rgba(196,38,47,.7)';x.lineWidth=1.6;x.setLineDash([3,3]);x.beginPath();x.arc(px,py,cw*.4,0,7);x.stroke();x.setLineDash([])}
+      if(p.t==='w'){x.strokeStyle='rgba(196,38,47,.8)';x.lineWidth=1.8;x.beginPath();x.moveTo(px-cw*.26,py-cw*.26);x.lineTo(px+cw*.26,py+cw*.26);x.moveTo(px+cw*.26,py-cw*.26);x.lineTo(px-cw*.26,py+cw*.26);x.stroke()}}
+    // Läufer
+    {const b=G.b,px=b.x*cw,py=b.y*cw,sp=Math.hypot(b.vx,b.vy);x.fillStyle='rgba(40,30,20,.25)';x.beginPath();x.ellipse(px,py+cw*.28,cw*.27,cw*.07,0,0,7);x.fill();
+      x.save();x.translate(px,py);if(sp>1)x.rotate(Math.sin(G.t*14)*.05);const s=cw*.9;if(SP.b)x.drawImage(SP.b,-s/2,-s/2-cw*.06,s,s);else{x.font=s+'px serif';x.textAlign='center';x.fillText('♗',0,s*.3)}x.restore();
+      if(G.phase==='aim'&&!G.drag){x.strokeStyle='rgba(196,38,47,.7)';x.lineWidth=2;x.setLineDash([5,4]);x.lineDashOffset=-G.t*14;x.beginPath();x.arc(px,py,cw*(.52+Math.sin(G.t*5)*.03),0,7);x.stroke();x.setLineDash([])}}
+    for(const p of G.parts){x.globalAlpha=Math.max(0,1-p.t/p.life);x.fillStyle='#26223a';x.beginPath();x.arc(p.x*cw,p.y*cw,p.s*cw+.5,0,7);x.fill()}x.globalAlpha=1;
+    x.textAlign='center';for(const t of G.txt){x.globalAlpha=Math.max(0,1-t.t/1.2);x.fillStyle=t.col;x.font='800 '+cw*.34+'px '+F;x.fillText(t.s,t.x*cw,(t.y-t.t*.6)*cw)}x.globalAlpha=1;
+    x.restore();
+    if(G.phase==='intro'){x.fillStyle='rgba(251,248,241,.88)';x.fillRect(0,0,W,W);x.fillStyle='#2a2420';x.textAlign='center';x.font='800 '+cw*.5+'px '+F;x.fillText('Tippen zum Starten',W/2,W*.38);x.font='600 '+cw*.26+'px '+F;x.fillStyle='#5b5046';
+      x.fillText('Zieh den Läufer zurück und lass los',W/2,W*.38+cw*.75);x.fillText('Er prallt von den Rändern ab',W/2,W*.38+cw*1.15);x.fillText('Bauern: 1 Treffer · Springer hüpft weg',W/2,W*.38+cw*1.55);x.fillText('Weiße Bauern kosten einen Zug',W/2,W*.38+cw*1.95)}}
+  let last=performance.now();const loop=now=>{if(!alive())return;const dt=Math.min(.05,(now-last)/1000);last=now;step(dt);draw();requestAnimationFrame(loop)};
+  layout();load();G.phase='intro';requestAnimationFrame(loop)}
 
 /* ===== Brett „Künstler“: genau das gezeichnete Brett aus Türchen 10, nur größer ===== */
 var KB_T=0,KB_IMG=null;
