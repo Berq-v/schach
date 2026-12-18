@@ -13216,7 +13216,7 @@ function xg18(){
     const bounce=e=>{const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=(1+e)*vn*nx;b.vy-=(1+e)*vn*ny}b.x=p.x+nx*(RB+RP+.003);b.y=p.y+ny*(RB+RP+.003)};
     if(p.t==='p'||(p.t==='n'&&p.hopped))capture(p,nx,ny,sp);
     else if(p.t==='n'){bounce(.8);p.hopped=true;p.shake=.35;lbSfx('knock');ink(p.x,p.y,6,2);hop(p)}
-    else if(p.t==='k'){p.hp--;bounce(.85);p.shake=.5;G.shake=6;ink(p.x,p.y-.2,12,3);if(p.hp<=0){capture(p,nx,ny,sp);lbSfx('hurt')}else{lbSfx('hurt');say(p.hp+(p.hp===1?' Treffer':' Treffer')+' noch',p.x,p.y-.7,'#26223a')}}
+    else if(p.t==='k'){if(G.pcs.some(q=>q!==p&&q.t!=='w'&&!q.dead)){bounce(.85);p.shake=.4;lbSfx('knock');if(!p.sayT||G.t-p.sayT>1.2){p.sayT=G.t;say('Erst die anderen!',p.x,p.y-.7,'#26223a')}}else{bounce(.85);G.shake=6;ink(p.x,p.y-.2,12,3);capture(p,nx,ny,sp);lbSfx('hurt')}}
     else{bounce(.85);G.shots=Math.max(0,G.shots-1);p.shake=.4;lbSfx('bad');say('−1 Zug',p.x,p.y-.6)}}
   function mv(h){const b=G.b,sp=Math.hypot(b.vx,b.vy);if(sp>0){const ns=Math.max(0,sp-(sp*.7+.7)*h);b.vx*=ns/sp;b.vy*=ns/sp}
     b.x+=b.vx*h;b.y+=b.vy*h;let w=0;
@@ -13267,7 +13267,7 @@ function xg18(){
       x.fillStyle='rgba(40,30,20,.2)';x.beginPath();x.ellipse(px,py+cw*.3,cw*.3,cw*.08,0,0,7);x.fill();
       let lift=0;if(p.hop){lift=Math.sin(Math.PI*Math.min(1,p.hop.u))*cw*.7}
       const sh=p.shake>0?Math.sin(G.t*60)*p.shake*cw*.08:0;sprite(p,px+sh,py-lift,1,0,sz);
-      if(p.t==='k'){for(let i=0;i<3;i++){x.fillStyle=i<p.hp?'#c4262f':'rgba(60,50,44,.25)';x.beginPath();x.arc(px+(i-1)*cw*.2,py-cw*.55,cw*.06,0,7);x.fill()}}
+      if(p.t==='k'&&!G.pcs.some(q=>q!==p&&q.t!=='w'&&!q.dead)){x.strokeStyle='rgba(196,38,47,.8)';x.lineWidth=2;x.setLineDash([5,4]);x.lineDashOffset=-G.t*14;x.beginPath();x.arc(px,py,cw*(.5+Math.sin(G.t*6)*.03),0,7);x.stroke();x.setLineDash([])}
       if(p.t==='n'&&p.hopped&&!p.hop){x.strokeStyle='rgba(196,38,47,.7)';x.lineWidth=1.6;x.setLineDash([3,3]);x.beginPath();x.arc(px,py,cw*.4,0,7);x.stroke();x.setLineDash([])}
       if(p.t==='w'){x.strokeStyle='rgba(196,38,47,.8)';x.lineWidth=1.8;x.beginPath();x.moveTo(px-cw*.26,py-cw*.26);x.lineTo(px+cw*.26,py+cw*.26);x.moveTo(px+cw*.26,py-cw*.26);x.lineTo(px-cw*.26,py+cw*.26);x.stroke()}}
     // Läufer
@@ -13278,7 +13278,7 @@ function xg18(){
     x.textAlign='center';for(const t of G.txt){x.globalAlpha=Math.max(0,1-t.t/1.2);x.fillStyle=t.col;x.font='800 '+cw*.34+'px '+F;x.fillText(t.s,t.x*cw,(t.y-t.t*.6)*cw)}x.globalAlpha=1;
     x.restore();
     if(G.phase==='intro'){x.fillStyle='rgba(251,248,241,.88)';x.fillRect(0,0,W,W);x.fillStyle='#2a2420';x.textAlign='center';x.font='800 '+cw*.5+'px '+F;x.fillText('Tippen zum Starten',W/2,W*.38);x.font='600 '+cw*.26+'px '+F;x.fillStyle='#5b5046';
-      x.fillText('Zieh den Läufer zurück und lass los',W/2,W*.38+cw*.75);x.fillText('Er prallt von den Rändern ab',W/2,W*.38+cw*1.15);x.fillText('Bauern: 1 Treffer · Springer hüpft weg',W/2,W*.38+cw*1.55);x.fillText('Weiße Bauern kosten einen Zug',W/2,W*.38+cw*1.95)}}
+      x.fillText('Zieh den Läufer zurück und lass los',W/2,W*.38+cw*.75);x.fillText('Er prallt von den Rändern ab',W/2,W*.38+cw*1.15);x.fillText('Bauern: 1 Treffer · König zuletzt',W/2,W*.38+cw*1.55);x.fillText('Weiße Bauern kosten einen Zug',W/2,W*.38+cw*1.95)}}
   let last=performance.now();const loop=now=>{if(!alive())return;const dt=Math.min(.05,(now-last)/1000);last=now;step(dt);draw();requestAnimationFrame(loop)};
   layout();load();G.phase='intro';requestAnimationFrame(loop)}
 
